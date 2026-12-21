@@ -1,0 +1,52 @@
+% Unified series macros + Volume III notation
+\newcommand{\key}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\key{#1}\enspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\formal}[1]{\par\smallskip{\raggedright\noindent\footnotesize\sffamily\color{slate}Lean~4:\enspace\texttt{#1}\par}}
+\newcommand{\breakbar}{\par\vspace{.25em}\noindent{\color{rulegray}\rule{\linewidth}{.5pt}}\par\vspace{.25em}}
+
+% Standard mathematical symbols (consistent across Volumes I--VI)
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Frob}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\polar}{polar}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Sym}{Sym}
+
+% Volume III macros
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Dloc}{D_{\mathrm{loc}}}
+\newcommand{\Dsens}{D_{\mathrm{sens}}}
+\newcommand{\Dfix}{D_{\mathrm{fix}}}
+
+% Series Context Callout Box (safe lrbox implementation)
+\newsavebox{\seriesboxcontent}
+\newenvironment{seriesbox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\seriesboxcontent}%
+  \begin{minipage}{\dimexpr\linewidth-18pt\relax}%
+  \small\setlength{\parskip}{3pt}%
+  {\sffamily\footnotesize\bfseries\color{teal}#1}\par\vspace{3pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{wash}{\usebox{\seriesboxcontent}}%
+  \par\medskip
+}

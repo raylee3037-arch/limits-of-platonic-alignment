@@ -1,0 +1,83 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{empty}
+
+\noindent{\sffamily\small\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\quad\textperiodcentered\quad VOLUME III}%
+\hfill{\sffamily\small\color{slate}Guicong Li\quad\textperiodcentered\quad December 2026}\par
+\vspace{10pt}
+
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries
+Physical Modalities and\\[2pt] Cross-Environment Reuse\par}
+\vspace{5pt}
+\noindent{\large\color{slate}Multisensory tapping and perturbed gait audits, cross-environment obstructions, and finite-sample limits\par}
+\vspace{8pt}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
+\vspace{5pt}
+
+\noindent\key{Abstract.}\enspace
+How many aligned dimensions actually survive in raw multimodal physical recordings—without
+pretrained models or synthetic noise—and what happens when a single readout must be reused across
+individuals and time?
+Deploying Volume~II's encoder-free target criteria with exact integer congruence certificates onto
+two physical benchmarks reveals three sharp phenomena.
+First, in SENS3 finger-surface tapping (video, audio, and fingernail acceleration across $50$
+materials and $400$ taps), changing \emph{only} the sampling weights over the same $8{,}000$
+windows flips the exact alignable dimension at worst-direction budget $\eps = 0.10$ from $0$ to $1$
+to $2$; on the held-out contact windows at $\eps = 0.10$, the $18$-cell phase $\times$ force-level
+grouping explains between $80.783\%$ and $99.823\%$ of every qualified direction's variance, and
+pairwise alignment overestimates three-way capacity ($2$ vs.\ $1$ dimensions at $\eps = 0.065$).
+Second, in ten-subject treadmill perturbation gait (kinematics, vertical ground reaction forces,
+and surface EMG across $2{,}009$ load-confirmed steps), stripping individual, stance-phase, and
+relative-time templates collapses $\eps = 0.10$ dimension from $1$ to $0$, exposes a persistent
+pairwise-versus-three-way gap ($0.08475$ in 2D; all pairs $\ge 3$ dimensions versus three-way $0$
+under six post-rhythm controls at $\eps = 0.45$), and suffers severe split-half transfer failure
+($4/40$ passing at $\eps = 0.30$).
+Third, to separate ``poor empirical selection'' from ``no shared readout exists,'' we establish the
+complete mathematical theory of cross-environment reuse: general-dimension polar separation,
+one-dimensional ray and quadratic rank-one reformulations, infinite-family compactness, exact
+covariance-perturbation angle bounds via the generalized Wielandt inequality, and arbitrary
+measurable-function overlap gluing with cycle compatibility. We construct a four-environment,
+three-view finite world where dropping any single view or environment permits zero-error sharing,
+yet jointly even arbitrary nonlinear $L^2$ encoders suffer the irreducible floor
+$2 - 2\sqrt{5/6} \approx 0.17426$ (and $2 - 2\sqrt{7/8} \approx 0.12917$ for shared-sensor pairs).
+Applying exact integer positive-definite certificates to the gait archive shows that of the $40$
+directed split-half transfers, $4$ pass; among the remaining $36$, $18$ admit a shared fixed-sensor
+and fixed-target solution (without implying that training-half data alone could identify it), $2$
+admit a shared-sensor solution only when freeing the target, and $16$ are locally infeasible in at
+least one half. Classifying all $1{,}048{,}575$ nonempty subsets of the $20$ sequential
+subject-halves isolates a unique minimal three-cell conflict
+$\{\code{o02R}, \code{o66L}, \code{o76R}\}$ at $\eps = 0.44$ (free targets) and six minimal six-
+and seven-cell fixed-target conflicts at $\eps = 0.46$. Finally, we prove a minimax $1/2$
+finite-sample unidentifiability lower bound across unbounded relabeled alphabets under identical
+uniform marginals and per-environment spectra, alongside a finite-resolution Chernoff certification
+theorem. Selected algebraic, gluing, energy-obstruction, and finite-sample detection theorems are
+verified in Lean~4.34.0 (\textbf{7} new modules, \textbf{59} new theorem and lemma declarations,
+zero \code{sorry}, zero custom axioms), with Section~\ref{sec:audit} separating Lean proofs,
+analytic arguments, integer certificates, and empirical observations.
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume~III} of \emph{Limits of Platonic Alignment} (\textbf{154} new
+Lean~4 modules, \textbf{1,120} new theorem and lemma declarations across six volumes). It brings the
+static alignment theory of \textbf{Volumes~I--II}~\cite{li2026lpa1,li2026lpa2} into raw physical
+sensor recordings and establishes the mathematics of cross-environment reuse. Its concluding
+finite-sample unidentifiability theorem opens the epistemological divide examined in
+\textbf{Volume~IV}~\cite{li2026lpa4} (passive identifiability, active observation, and minimal
+physical intervention), before \textbf{Volumes~V--VI}~\cite{li2026lpa5,li2026lpa6} analyze dynamic
+partial-observation JEPAs, the learned-predictor cliff $\eta_n L_n^{2d} \to 0$, SIGReg instability,
+and optimization reachability exclusion bounds.
+\end{seriesbox}
+
+\input{sections/01_intro}
+\input{sections/02_tapping}
+\input{sections/03_gait}
+\input{sections/04_reuse_theory}
+\input{sections/05_nonlinear_obstruction}
+\input{sections/06_certificates_gait20}
+\input{sections/07_finite_sample}
+\input{sections/08_audit_bridges}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
