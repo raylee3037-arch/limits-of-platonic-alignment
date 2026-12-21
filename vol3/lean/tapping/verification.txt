@@ -1,0 +1,14 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+lean -j2 -DwarningAsError=true PhaseBound.lean
+'ObservedAlignment.seen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.no_orthogonal_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.numeric_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.numeric_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.unavoidable_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.numeric_time_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObservedAlignment.numeric_group_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked 9 theorems. Data premises are external.
