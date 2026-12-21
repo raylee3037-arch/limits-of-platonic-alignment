@@ -1,0 +1,74 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{empty}
+
+\noindent{\sffamily\small\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\quad\textperiodcentered\quad VOLUME I}%
+\hfill{\sffamily\small\color{slate}Guicong Li\quad\textperiodcentered\quad December 2026}\par
+\vspace{10pt}
+
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries
+Multi-Site Sharing Blindness Under\\[2pt] Identical Cut Spectra\par}
+\vspace{5pt}
+\noindent{\large\color{slate}Single-copy tensor subrank, independent pairwise marginals, and planar spectral bounds\par}
+\vspace{8pt}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
+\vspace{5pt}
+
+\noindent\key{Abstract.}\enspace
+How many common labels can three or more sites synthesize from a real coefficient tensor by
+independent real local linear maps?
+We construct two real $d \times d \times d$ tensors whose three one-site unfolding Gram matrices
+agree entry by entry---forcing identical ranks and complete singular spectra across every
+bipartition---yet whose single-copy tensor subranks are $d$ and $3$, for every $d \ge 4$.
+For every power of four $d = 4^k$ ($k \ge 1$), a shared orthogonal change of basis built from real
+mutually unbiased bases simultaneously matches all three corresponding pairwise coordinate
+distributions obtained by squaring and normalizing the tensor entries: every pair of sites becomes
+statistically independent ($0$ bits of pairwise mutual information), while the $d$-versus-$3$
+subrank separation remains intact.
+An independent four-site wire lifts the construction to $d^2 \times d \times d \times d$ arrays
+matching all seven unordered bipartition spectra and, for $d = 4^k$, all six corresponding
+coordinate-pair distributions (with the wire pair sharing $\bitlog d$ bits and the other five pairs
+independent) while preserving the $d$-versus-$3$ subrank gap.
+The finite linear-algebraic, marginal, impossibility, and conditional-interface statements are
+verified in Lean~4.34.0 (10 new modules, 93 new theorem and lemma declarations, zero \code{sorry},
+zero custom axioms; Section~\ref{sec:formal} records the exact audit boundary).
+Under the external planar spectral rules of arithmetic tensor geometry, the raw equal-Gram pair
+exhibits an unbounded price gap for all $d \ge 25$, and the orthogonalized pair inherits both the
+price gap and full-summary blindness for all $d = 4^k \ge 64$. A separate binary multiplication
+splice isolates the role of straight-line cuts in simultaneous adelic comparison—giving identical
+line profiles yet reduced-matrix ranks $8$ versus $4$ on a non-straight-line split—and inherits a
+verified conditional net-increment separation from our companion pricing artifact.
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume I} of the six-volume series \emph{Limits of Platonic Alignment}.
+The six volumes include \textbf{1,120} new Lean~4 theorem and lemma declarations across
+\textbf{154} new modules; each volume identifies the formalized statements, the analytic arguments
+needed to apply them, the computational certificates, and the empirical observations.
+Volume~I establishes an algebraic obstruction: bipartite cut spectra, one-site Gram matrices, and
+pairwise coordinate marginals cannot certify multi-site linear extraction capacity.
+\textbf{Volume~II}~\cite{li2026lpa2} lifts this inquiry to arbitrary nonlinear centered-and-whitened
+encoders aligned by one fixed orthogonal matrix $Q_i \in \OO(m)$ per site---including a
+shared-context inversion on the $64$-dimensional pair $(T,V)$ constructed here (total MSE $126$
+versus $0$ at $m=126$)---and isolates nonnegative pairwise-versus-joint gaps.
+\textbf{Volume~III}~\cite{li2026lpa3} audits raw physical multimodal sensors and cross-environment
+reuse; \textbf{Volume~IV}~\cite{li2026lpa4} separates world existence from passive and active
+physical identifiability; \textbf{Volumes~V--VI}~\cite{li2026lpa5,li2026lpa6} rewrite the dynamic
+partial-observation JEPA Platonic theorem, uncover the learned-predictor cliff
+$\eta_n L_n^{2d} \to 0$, and separate exact orthogonal-orbit uniqueness from near-optimal
+stability, finite-batch SIGReg instability, topological loss barriers, and one-sided real-arithmetic
+AdamW reachability exclusion bounds.
+\end{seriesbox}
+
+\input{sections/01_intro}
+\input{sections/02_grams}
+\input{sections/03_subrank}
+\input{sections/04_marginals}
+\input{sections/05_four_site}
+\input{sections/06_atg_sac}
+\input{sections/07_scope_formal}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
