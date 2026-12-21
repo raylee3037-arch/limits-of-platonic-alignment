@@ -1,0 +1,215 @@
+\section{Complete Theory of Cross-Environment Reuse}
+\label{sec:reuse}
+
+Let $e \in E$ index environments (individuals, time segments, or experimental regimes). In each
+environment $e$, $\Hh_e$ is a real centered $L^2$ space under environment $e$'s expectation, and
+view $i$'s fixed feature map evaluates shared coordinates $a \in V_i$ via
+$X_{ei} : V_i \to \Hh_e$, $a \mapsto \sum_j a_j [\phi_{ij}(O_{ei}) - \E_e\phi_{ij}(O_{ei})]$
+(absorbing any prescribed conditional centering). Crucially, the readout matrix $A_i : \R^m \to V_i$
+is \emph{fixed across all environments $e$}, while each environment performs its own symmetric
+whitening (polar factor):
+\[
+ G_{eij} = X_{ei}^* X_{ej}, \qquad
+ R_{ei} = (A_i^* G_{eii} A_i)^{1/2} \succ 0, \qquad
+ F_{ei} = X_{ei} A_i R_{ei}^{-1} = \polar(X_{ei} A_i).
+\]
+A global orthogonal transformation $Q_i \in \OO(m)$ can be absorbed into $A_i Q_i$ (yielding
+$F_{ei} Q_i$), but per-environment rotations or sign flips $Q_{ei}$ are forbidden. Writing
+$c = 1 - \eps/2 > 0$ and $\sym(M) = (M + M^*)/2$, the worst-direction target criterion across all
+environments and views is
+\begin{equation}\label{eq:reuse-crit}
+ \max_{e,i} \sup_{\norm{u}=1} \norm{(F_{ei} - H_e)u}^2 \le \eps
+ \quad\Longleftrightarrow\quad
+ \sym(H_e^* F_{ei}) \succeq c I_m \quad (\forall e, i).
+\end{equation}
+Three nested optimal infima govern reuse: $\Dloc \le \Dsens \le \Dfix$, where $\Dloc$ selects
+separate $(A_{ei}, H_e)$ per environment, $\Dsens$ fixes $A_i$ across environments while allowing
+per-environment targets $H_e$, and $\Dfix$ additionally fixes a shared target formula
+$H_e = \polar(Y_e B)$ (with $Y_e = [X_{e1}\;X_{e2}\;X_{e3}]$ in the gait audit). Running Volume~II's
+single-environment criterion separately checks $\forall e\,\exists A_{ei}$ ($\Dloc$), whereas reuse
+requires the swapped quantifier $\exists A_i\,\forall e$ ($\Dsens, \Dfix$).
+
+\subsection{General-dimension polar separation}
+
+Fix a single view (dropping subscript $i$) and a family of whitened candidates $U_e : \R^m \to \Hh_e$.
+An \emph{incompatibility witness} is a family of matrices $L_e$ of the same shape as $U_e$ satisfying
+\begin{equation}\label{eq:polar-witness}
+ \sum_e X_e^* L_e = 0, \qquad
+ B_e = \sym(U_e^* L_e) \succeq 0 \quad (\forall e), \qquad
+ \sum_e \tr B_e > 0.
+\end{equation}
+
+\begin{theorem}[General-dimension polar reuse criterion]\label{th:polar-reuse}
+For finite environments and finite-dimensional spaces, there exists a single coefficient matrix $A$
+generating $U_e = \polar(X_e A)$ for every $e$ if and only if~\eqref{eq:polar-witness} has no
+solution. Consequently, a cross-environment reusable readout exists iff there exist whitened frames
+$(H_e, F_{ei})$ satisfying~\eqref{eq:reuse-crit} such that $(X_{ei}, F_{ei})_e$ admits no witness
+\eqref{eq:polar-witness} for any $i$ (plus $(Y_e, H_e)_e$ when a fixed target formula is required).
+\end{theorem}
+
+\begin{proof}
+Define $\mathcal{X} A = (X_e A)_e$, $\mathcal{S} = \bigoplus_e \Sym(\R^m)$,
+$J R = (U_e R_e)_e$, and the nonempty open convex cone $C = \prod_e \{R_e \succ 0\} \subset \mathcal{S}$.
+By uniqueness of polar factors, $\exists A\;\forall e\; U_e = \polar(X_e A)$ holds iff
+$J^{-1}(\im \mathcal{X}) \cap C \neq \varnothing$. If~\eqref{eq:polar-witness} has a solution $L$,
+then $0 = \ip{\mathcal{X} A}{L} = \sum_e \tr(R_e B_e) > 0$, a contradiction. Conversely, if the
+subspace $W = J^{-1}(\im \mathcal{X})$ is disjoint from the open convex cone $C$, Hahn--Banach
+separation yields a linear functional $f$ vanishing on $W$ and strictly positive on $C$. The map
+$(A,R) \mapsto f(R)$ vanishes on $\ker((A,R) \mapsto \mathcal{X}A + JR)$, hence factors through
+$\im \mathcal{X} + \im J$ and extends to a linear functional represented by $L$ with
+$\mathcal{X}^* L = 0$ and $\ip{JR}{L} = \sum_e \tr(R_e B_e) > 0$ for all $R \in C$. Testing
+$R_e = I + t v v^*$ ($t \to \infty$) forces $B_e \succeq 0$ for every $e$, and strict positivity
+at $R_e = I$ gives $\sum_e \tr B_e > 0$.
+\end{proof}
+
+If per-environment whitening is disallowed ($X_e A = U_e$ directly), the condition simplifies to
+$U \in \im \mathcal{X}$. When only labelled cross-Gram matrices are given (putting $X_{e0} = Y_e$),
+fixed-formula feasibility is a finite semi-algebraic condition: existence of $A_j$ and $R_{ej} \succ 0$
+with $R_{ej}^2 = A_j^* G_{ejj} A_j$ and $\sym(R_{e0}^{-1} A_0^* G_{e0i} A_i R_{ei}^{-1}) \succeq c I$.
+
+\subsection{Exact one-dimensional eliminations and rank-one quadratic form}
+
+For $m = 1$, three exact eliminations make feasibility and certification tractable:
+
+\begin{theorem}[Scalar ray elimination, target elimination, and rank-one quadratic form]\label{th:scalar-elim}
+Let $0 < c \le 1$ and let $E$ be finite and nonempty.
+\begin{enumerate}
+ \item \textbf{Eliminating local coefficients:} Given unit targets $h_e \in \Hh_e$, define
+       $\mathcal{C}(X,h,c) = \overline{\conv}\{X_e^* h_e + t X_e^*(h_e - c u) : e \in E,\, \norm{u} \le 1,\, t \ge 0\}$.
+       Then there exists $a$ with $X_e a \neq 0$ and $\ip{X_e a}{h_e} \ge c\norm{X_e a}$ for all $e$
+       if and only if $0 \notin \mathcal{C}(X,h,c)$. (A fixed target formula adds $0 \notin \mathcal{C}(Y,h,1)$.)
+ \item \textbf{Eliminating per-environment targets:} Given unit outputs $u_i$ in environment $e$,
+       there exists a unit target $h$ with $\ip{u_i}{h} \ge c$ for all $i$ if and only if
+       \begin{equation}\label{eq:simplex-hull}
+        \min_{w_i \ge 0,\;\sum_i w_i = 1} \Bigl\lVert \sum_i w_i u_i \Bigr\rVert^2 \ge c^2.
+       \end{equation}
+ \item \textbf{Purely quadratic rank-one reformulation:} Fixed target $y_e = Y_e b \neq 0$ and
+       reusable scalar readouts exist iff there exist $b$ and $z_{ei} \in V_i$ such that
+       \begin{equation}\label{eq:rank1-quad}
+       \begin{aligned}
+        &\norm{Y_e b} > 0 \quad (\forall e),\qquad
+         \norm{X_{ei} z_{ei} - Y_e b}^2 \le (1 - c^2)\norm{Y_e b}^2 \quad (\forall e,i),\\
+        &\rank[z_{1i}\;\cdots\;z_{|E|,i}] = 1, \qquad
+         \ip{z_{ei}}{z_{fi}} > 0 \quad (\forall i,e,f).
+       \end{aligned}
+       \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Any feasible $a$ pairs strictly positively with every base point $X_e^* h_e$ (finitely many,
+hence positive minimum) and nonnegatively with every ray direction $X_e^*(h_e - c u)$, separating
+$0$ from $\mathcal{C}(X,h,c)$. Conversely, strict separation yields $a$ with $\ip{X_e a}{h_e} > 0$
+(at $t = 0$) and $\ip{X_e a}{h_e - c u} \ge 0$ (as $t \to \infty$); setting $u = X_e a/\norm{X_e a}$
+yields the bound.
+(2) Necessity takes inner products with $h$; sufficiency sets $h = p/\norm{p}$ where $p$ is the
+unique minimum-norm point of $\conv\{u_i\}$, which satisfies $\ip{p}{u_i - p} \ge 0$.
+(3) By the identity $\norm{t v - y}^2 - (1 - c^2)\norm{y}^2 = (t\norm{v} - c\norm{y})^2 + 2t(c\norm{v}\norm{y} - \ip{v}{y})$,
+$v \neq 0$ and $\ip{v}{y} \ge c\norm{v}\norm{y}$ hold iff $\exists t > 0$ making the left-hand side
+$\le 0$. Setting $z_{ei} = t_{ei} a_i$ gives necessity; conversely, rank-$1$ plus positive pairwise
+inner products forces all $z_{ei}$ to be positive scalar multiples of a single vector $a_i$.
+\end{proof}
+
+\subsection{Infinite environment families and sharp covariance-perturbation transfer}
+
+To cover continuous time or infinite environment families, normalize shared parameters to unit
+Frobenius norm ($\Frob{A_i} = 1$) and impose a uniform non-degeneracy floor
+$\sigma_{\min}(X_{ei} A_i) \ge \gamma > 0$ (likewise for $B$ when fixed).
+
+\begin{theorem}[Compactness for infinite environment families]\label{th:compact}
+With finitely many views, finite-dimensional shared parameter spaces, and a uniform singular-value
+floor $\gamma > 0$, simultaneous feasibility over an arbitrary (possibly infinite) environment
+family (with worst-case error $\sup_{e \in E} \max_i \sup_{\norm{u}=1}\norm{(F_{ei} - H_e)u}^2 \le \eps$)
+holds if and only if every \emph{finite} subset of environments is feasible at the same budget
+$\eps$ and floor $\gamma$.
+\end{theorem}
+
+\begin{proof}
+The product of unit parameter spheres is compact; for each environment $e$, $\sigma_{\min}(X_{ei} A_i) \ge \gamma$
+is closed and the polar factor is continuous there. For free per-environment targets in general
+(possibly infinite-dimensional) Hilbert spaces $\Hh_e$, decompose any target frame $H_e$ into its
+projection $P_{S_e} H_e$ onto the finite-dimensional span $S_e = \sum_i \im X_{ei}$ plus its
+orthogonal complement component; only the residual Gram matrix
+$R_e = I_m - (P_{S_e} H_e)^*(P_{S_e} H_e) \succeq 0$ (realizable in an at-most-$m$-dimensional
+subspace of $S_e^\perp$ whenever $\dim S_e^\perp \ge m$, else on $S_e^\perp$ directly) affects
+orthonormality while inner products with every $F_{ei} \in S_e$ depend solely on $P_{S_e} H_e$.
+This reduces the per-environment target variable to a compact finite-dimensional set, so projecting
+onto the shared parameters preserves compactness. The finite intersection property on compact sets
+yields a global parameter tuple.
+\end{proof}
+
+Next, how much can the empirical covariances $G_e$ change without breaking scalar alignment?
+Consider any perturbed joint quadratic form $G'_e$ on the same feature coordinates satisfying
+\begin{equation}\label{eq:cov-perturb}
+ (1 - \delta) G_e \preceq G'_e \preceq (1 + \delta) G_e, \qquad 0 \le \delta < 1.
+\end{equation}
+Define $q(D) = D / (4 - D)$, $\kappa = (1 + \delta)/(1 - \delta)$, and
+$\Psi_\delta(D) = 4\kappa D / (4 - D + \kappa D)$.
+
+\begin{theorem}[Exact scalar angle transfer under covariance perturbation]\label{th:wielandt}
+Fix scalar sensor coefficients and target formula, allowing re-normalization under $G'_e$.
+The worst-case error across all $G'_e$ satisfying~\eqref{eq:cov-perturb} given original worst-case
+error $D < 2$ is \emph{exactly} $\Psi_\delta(D)$; hence every perturbed table meets budget $\eps < 2$
+if and only if $\kappa\, q(D) \le q(\eps)$. Moreover, if original feasibility has strict bound
+$D_0 \neq \eps$, the verdict is preserved bidirectionally whenever
+$\delta < \abs{q(D_0) - q(\eps)} / (q(D_0) + q(\eps))$.
+\end{theorem}
+
+\begin{proof}
+For two whitened unit vectors $u, v$ at angle $\theta = 2\alpha$, $D = 2 - 2\cos\theta$ gives
+$q(D) = \tan^2\alpha$. In the collinear case $D = 0$ ($u = v$), both vectors coincide and remain at
+zero angle under any positive-definite inner product, giving $D' = 0 = \Psi_\delta(0)$. Otherwise
+$u$ and $v$ span a nondegenerate two-dimensional plane; in the orthogonal basis of
+$s = (u+v)/\norm{u+v}$ and $t = (u-v)/\norm{u-v}$, if the new inner product restricted to
+$\operatorname{span}(u,v)$ has eigenvalues $0 < \lambda \le \Lambda$, then
+$\ip{u}{v}' = \cos^2\alpha\,\norm{s}'^2 - \sin^2\alpha\,\norm{t}'^2 \ge \lambda\cos^2\alpha - \Lambda\sin^2\alpha$,
+while the new parallelogram area is $\sqrt{\lambda\Lambda}\sin(2\alpha)$ independently of principal
+axes~\cite{lin2012wielandt}. Dividing gives $\cot\theta' \ge \cot(2\arctan(\sqrt{\Lambda/\lambda}\tan\alpha))$,
+so $\tan^2(\theta'/2) \le (\Lambda/\lambda)\tan^2\alpha \le \kappa\, q(D)$, i.e., $D' \le \Psi_\delta(D)$.
+Scaling the $u+v$ direction by $1 - \delta$ and $u-v$ by $1 + \delta$ attains equality across the
+full class~\eqref{eq:cov-perturb}. Reweighting step weights within $1 \pm \delta$ (even after
+recomputing group means $\min_\mu \sum_s p_s(a\trans\phi_s - \mu_{g(s)})^2$) forms a restricted
+subclass satisfying~\eqref{eq:cov-perturb}, so it inherits the sufficient stability radius without
+necessarily attaining sharpness.
+\end{proof}
+
+\subsection{Arbitrary measurable local functions and overlap gluing}
+
+Finally, returning to a finite environment set $E$, relax finite dictionaries to \emph{all}
+square-integrable local functions on a common measurable observation space with environment
+marginals $\mu_e$, average measure $\bar\mu = |E|^{-1}\sum_e \mu_e$, and density supports
+$D_e = \{d\mu_e/d\bar\mu > 0\}$.
+
+\begin{theorem}[Overlap gluing and one-dimensional cycle compatibility]\label{th:gluing}
+A family of centered whitened local candidates $u_e(x) \in \R^m$ arises from a single
+$L^2$-measurable function $f(x)$ after per-environment centering and symmetric whitening if and
+only if there exist positive-definite symmetric matrices $R_e$ and vectors $b_e$ such that
+\begin{equation}\label{eq:gluing}
+ R_e u_e(x) + b_e = R_f u_f(x) + b_f \qquad \bar\mu\text{-a.e.\ on } D_e \cap D_f \;\; (\forall e,f).
+\end{equation}
+For $m = 1$, whenever every overlap $D_e \cap D_f$ is non-degenerate ($u_e$ nonconstant there),
+\eqref{eq:gluing} holds if and only if each overlapping edge admits a positive affine map
+$u_f = a_{ef} u_e + d_{ef}$ ($a_{ef} > 0$) and the composition around every fundamental cycle
+equals the identity.
+\end{theorem}
+
+\begin{proof}
+Necessity sets $b_e = \E_e f$ and $R_e = \cov_e(f)^{1/2}$; on $D_e$, $\mu_e$ and $\bar\mu$ are
+mutually absolutely continuous. Sufficiency discards finitely many null sets and defines
+$f(x) = R_e u_e(x) + b_e$ on $D_e$, well defined by~\eqref{eq:gluing} with mean $b_e$ and
+covariance $R_e^2$. In 1D, non-degeneracy makes $T_{ef}(t) = a_{ef} t + d_{ef}$ unique; picking a
+spanning tree in each connected component fixes $C_f = C_e T_{ef}^{-1}$ consistently across all
+non-tree edges iff every cycle composes to the identity.
+\end{proof}
+
+For example, three environments sharing three disjoint two-point overlap blocks whose raw values on
+edges $(1,2),(2,3)$ map $(-1,1) \mapsto (-1,1)$ and on edge $(3,1)$ map $(-1,1) \mapsto (-2,2)$
+(standardized separately within each environment) satisfy every pairwise positive-affine relation
+yet fail globally because the cycle slope product $2$ is invariant under per-environment rescaling. In $L^2(\bar\mu)$,
+the uncentered evaluation map has closed range ($\sum_e \norm{f(O_e)}_e^2 = |E|\norm{f}_{L^2(\bar\mu)}^2$),
+and subtracting finitely many group means adds a finite-dimensional kernel so $\im\mathcal{X}$ stays
+closed; thus Theorem~\ref{th:polar-reuse}'s witness equation generalizes directly to
+$\sum_e \frac{d\mu_e}{d\bar\mu}(x)\,\E_e[L_e \mid O_e = x] = 0$ $\bar\mu$-a.e. If environment
+marginals are mutually singular, arbitrary functions can be glued piecewise and cross-environment
+reusability imposes no constraint; conversely, identical marginals force identical local functions.
+\formal{vol3/lean/reuse/: Compatible.lean (cone\_alternative, polar\_criterion, shared\_frames\_iff, compact\_uniform\_iff); Reuse.lean (ray\_alternative, shared\_scalar\_iff, shared\_system\_iff); Overlap.lean (overlap\_iff, calibrated\_glue\_iff); Bounds.lean (simultaneous\_fit\_iff, bounded\_angle\_transfer)}

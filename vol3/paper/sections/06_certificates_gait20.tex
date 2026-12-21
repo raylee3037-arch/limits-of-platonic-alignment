@@ -1,0 +1,144 @@
+\section{Integer Positive-Definite Certificates and Complete 20-Cell Gait Anatomy}
+\label{sec:gait20}
+
+We now apply Section~\ref{sec:reuse}'s theory back onto the ten-subject load-confirmed T2 gait
+archive ($2{,}009$ steps, $18{,}081$ windows, $24$ columns per sensor $K, F, E$, $72$ combined target
+columns $Y_e$). Exact rational T2 covariances $G_e$ across $53$ groupings are assembled in
+arbitrary-precision integers via $16$-bit split products without floating-point accumulation
+error.
+
+\subsection{Four families of exact integer positive-definite exclusion certificates}
+
+While upper bounds on $\Dloc, \Dsens, \Dfix$ come from checking rational candidate coefficients
+$(x_i, b)$ via exact integer sign and squared-correlation inequalities
+($r = x_i\trans G_e b > 0$, $r^2 > c^2 (x_i\trans G_e x_i)(b\trans G_e b)$), this paper certifies
+that \emph{no} valid coefficient exists inside the entire dictionary via four sufficient refutation
+families of structured strictly positive-definite block matrices (when no certificate is found,
+feasibility remains undetermined):
+\begin{enumerate}
+ \item \textbf{Local exclusion (A):} In one environment $e$, any simplex weights $w_i > 0$
+       satisfying $c^2 \diag_i(G_{eii}/w_i) - G_e \succ 0$ rule out any 1D common target.
+ \item \textbf{Fixed-target global exclusion (B):} From Theorem~\ref{th:scalar-elim}(3), any valid
+       scalar solution yields $q_{ei} = z_{ei}\trans G_{eii} z_{ei} - 2 z_{ei}\trans G_{ei:} b + c^2 b\trans G_e b \le 0$,
+       and collinearity across environments makes $z_{ei}\trans K_{efi} z_{fi} = 0$ for every
+       skew-symmetric matrix $K_{efi}\trans = -K_{efi}$. Thus any $\lambda_{ei} \ge 0$ and
+       skew blocks $K_{efi}$ making
+       \[
+        \mathcal{Q} = \sum_{e,i} \lambda_{ei} q_{ei} + 2\sum_{i, e < f} z_{ei}\trans K_{efi} z_{fi} \succ 0
+       \]
+       as a quadratic form in $(z, b)$ (up to order $480$) rigorously rules out \emph{all} fixed
+       target and sensor coefficients (even allowing cross-environment sign flips!).
+ \item \textbf{Free-target global exclusion (C):} Let $u_{ei} = a_i / \norm{X_{ei} a_i}$ be unit
+       positive multiples of shared sensor coefficients ($u_{fi} = t u_{ei}$, $t > 0$). For simplex
+       weights $w_e = (w_{ei})_i \in \Delta_k$ ($w_{ei} \ge 0$, $\sum_i w_{ei} = 1$),
+       Theorem~\ref{th:scalar-elim}(2) gives
+       $q_e = c^2 \sum_i w_{ei} u_{ei}\trans G_{eii} u_{ei} - \norm{\sum_i w_{ei} X_{ei} u_{ei}}^2 \le 0$.
+       Writing $u = u_{ei}$, $v = u_{fi}$, $M = G_{eii}$, and $N = G_{fii}$, for any $r, s > 0$
+       with $rs \ge 1$ (enforced by rounding up $1/r$ in rationals),
+       $d_{efi} = u\trans M u + v\trans N v - u\trans(rM + sN)v = 2 - rt - s/t \le 0$. Hence any
+       $\alpha_e, \beta_{efi} \ge 0$ and skew blocks $K_{efi}$ giving
+       $\sum_e \alpha_e q_e + \sum_{i,e<f} \beta_{efi} d_{efi} + 2\sum_{i,e<f} u_{ei}\trans K_{efi} u_{fi} \succ 0$
+       rules out all reusable sensor coefficients under arbitrary per-environment targets.
+ \item \textbf{Higher-dimensional exclusion ($m \ge 2$, D \& anchored $T_e$):} Because
+       per-environment symmetric whitening mixes columns, excluding $m = 1$ does not automatically
+       exclude $m \ge 2$. Setting $M_{ei} = c^2 G_e - G_{e:i} G_{eii}^{-1} G_{ei:}$, any shared
+       $m$-dimensional target subspace obeys $b\trans M_{ei} b \le 0$ for every $b \in \im B$.
+       Finding a single vector $v$ and weights $\lambda_{ei} \ge 0$ with
+       $v v\trans + \sum_{e,i} \lambda_{ei} M_{ei} \succ 0$ (verified via Schur complements without
+       matrix inversion) eliminates every $m \ge 2$ (as any $2$-plane contains a nonzero vector
+       orthogonal to $v$). Without fixing targets, anchoring on view $i$ (EMG) with nonnegative
+       weights $r_j \ge 0$ such that
+       $T_e = c^2(1 + \sum_{j \neq i} r_j) I - \sum_{j \neq i} r_j P_{ej} \succ 0$: for any nonzero
+       $x \in \im A_i$, setting $u = X_{ei}x/\norm{X_{ei}x}$ and matching unit target $h$ gives
+       $\ip{u}{h} \ge c$ and $\norm{P_{ej}h} \ge c$, hence $h\trans T_e h \le c^2$, and weighted
+       Cauchy--Schwarz implies $u\trans T_e^{-1} u \ge 1$, i.e.,
+       $x^* X_{ei}^*(I - T_e^{-1}) X_{ei} x \le 0$ for all $x \in \im A_i$. Finding $24 \times 24$
+       matrices $D_e \prec X_{ei}^*(I - T_e^{-1}) X_{ei}$ and nonnegative weights $w_e \ge 0$ with
+       $v v\trans + \sum_e w_e D_e \succ 0$ extends 20-cell free-target $m \ge 2$ exclusion from
+       $0.45342$ to $0.46500$ (and alternating halves from $0.43665$ to $0.45000$).
+\end{enumerate}
+
+Every strict positive-definiteness test ($238$ total in~\code{007}) is certified purely in integers
+by first verifying symmetry $M = M\trans$ and $s = \max_i M_{ii} > 0$ (in~\code{007/certify.py},
+every diagonal entry $M_{ii} > 0$ is verified directly), then proposing an integer factor $W$ and
+verifying \emph{strictly positive diagonals and strict diagonal dominance}
+($R_{ii} > \sum_{j \neq i} \abs{R_{ij}}$) of $R = 2^{118} M - s W W\trans$ (or of an integer
+congruence $U\trans M U$; verifying $s > 0$ first is essential because otherwise $M = -I$ and
+$W = 2^{60} I$ would make $R = (2^{120}-2^{118})I \succ 0$).
+
+\subsection{Resolution of the 4/40 transfer collapse and complete 1,048,575-subset classification}
+
+Applying these exact certificates resolves the ten-subject gait archive cleanly (Table~\ref{tab:gait-reuse}
+and Figure~\ref{fig:20cells}):
+\begin{itemize}
+ \item \textbf{Decomposing~\code{006}'s $4/40$ directed split-half transfers at $\eps = 0.30$ (Figure~\ref{fig:gait-gap}b):}
+       Across the $40$ overlapping directed transfers, $4$ pass. Among the remaining $36$,
+       \textbf{$18$} admit a shared fixed-sensor and fixed-target solution passing both halves
+       (showing that the original selection failed to transfer, without implying that training-half
+       data alone could identify that shared solution), \textbf{$2$} admit a shared-sensor solution
+       only when freeing the target, and \textbf{$16$} are locally infeasible in at least one half
+       (zero pure sensor conflicts at $0.30$; two appear at $0.40$).
+ \item \textbf{Unique minimal three-cell conflict at $\eps = 0.44$ (free targets, post-hoc localization):}
+       Across combinatorial coverage of all $2^{20} - 1 = 1{,}048{,}575$ nonempty subsets $S$ of the
+       $20$ sequential subject-halves, for every $\eps \in [0.43965, 0.44316]$ (including $\eps = 0.44$):
+       \[
+        S \text{ admits a reusable } (\ge 1)\text{-dim readout}
+        \quad\Longleftrightarrow\quad
+        C = \{\code{o02R},\, \code{o66L},\, \code{o76R}\} \not\subseteq S.
+       \]
+       All $190$ pairs of halves pass; out of $1{,}140$ triples, $C$ is the \emph{unique} failing
+       triple ($D_{\mathrm{sens}}(C) \in [0.44316, 0.44319]$), while dropping any one cell of $C$
+       leaves the remaining $19$ cells simultaneously feasible ($\le 0.43357$, $\le 0.43601$,
+       $\le 0.43965$), and single-cell high-dim certificates exclude $m \ge 2$ through $0.45342$.
+       Thus exactly $131{,}072$ subsets fail and $917{,}503$ pass---even while all three sensor pairs
+       simultaneously pass all $20$ cells with shared sensor coefficients below $0.41018$!
+ \item \textbf{Six minimal six- and seven-cell conflicts at $\eps = 0.46$ (fixed 72-col target, post-hoc localization):}
+       For every $\eps \in [0.45999, 0.46004]$ (including $\eps = 0.46$), every $5$-cell subset
+       passes; a subset fails if and only if it contains one of \textbf{six} minimal conflicts---five
+       $6$-cell sets and one $7$-cell set, all extending $C$ (Figure~\ref{fig:20cells}b)---with
+       $10$ maximal feasible complements certified below $0.45999$ and $m \ge 2$ excluded on $C$
+       through $0.47$. Exactly $45{,}056$ subsets fail and $1{,}003{,}519$ pass. At the matched
+       budget $\eps = 0.45$ (isolating the target model alone), the full $20$ sequential halves have
+       exact dimension $1$ under free targets and $0$ under a fixed target formula (both $1$ at
+       $0.465$; both $1$ at $0.45$ for alternating halves).
+ \item \textbf{Sufficient stability radius under step reweighting:} By Theorem~\ref{th:wielandt},
+       $\pm 0.5\%$ per-step weight perturbations are \emph{sufficient} to preserve the
+       row/column-feasible vs.\ full-grid-infeasible gaps, while pinning every exact minimal subset
+       list is guaranteed within $\pm 0.04\%$ at $0.44$ and $\pm 0.001\%$ at $0.46$ (sufficient
+       radii; exceeding them is not proved to change the list).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Gait grouping (T2, load-confirmed) & $\Dloc$ (cell) & $\Dsens$ (sensors) & $\Dfix$ (fixed target)\\
+\midrule
+Original two pooled splits (fit vs.\ held) & $0.34320\text{--}0.34323$ & $0.34384\text{--}0.34387$ & $0.34488\text{--}0.34491$\\
+Seven subjects feasible at $0.30$ locally & $0.28949\text{--}0.28952$ & $0.31503\text{--}0.31506$ & $0.33713\text{--}0.33716$\\
+All ten subjects individually & $0.41511\text{--}0.41514$ & $0.42782\text{--}0.42785$ & $0.43670\text{--}0.43673$\\
+Twenty alternating halves (odd vs.\ even trials) & $0.39461\text{--}0.39464$ & $0.43194\text{--}0.43197$ & $0.44400\text{--}0.44403$\\
+Twenty sequential halves (first vs.\ second) & $0.40294\text{--}0.40297$ & $0.44543\text{--}0.44546$ & $0.46413\text{--}0.46416$\\
+\bottomrule
+\end{tabular*}
+\caption{Exact integer-certified 1D error intervals across the three reuse tiers on ten-subject
+gait ($24$ columns per view). In the $7$-subject group at $0.31503$, the exclusion relies on just
+four subjects ($03, 15, 87, 90$), every $3$-subject subset of which is feasible below $0.31458$.}
+\label{tab:gait-reuse}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20cells.pdf}
+\caption{Complete 20-cell gait reuse anatomy. \textbf{(a)} Strict separation $\Dloc \le \Dsens \le \Dfix$
+across all five environment groupings (pooled two-group values $0.3432, 0.3439, 0.3449$ staggered
+vertically for readability). \textbf{(b)} Post-hoc combinatorial characterization of all
+$1{,}048{,}575$ nonempty subsets of the $20$ sequential halves: note that comparing $\eps = 0.44$
+(free targets, unique minimal $3$-cell conflict $C = \{\code{o02R},\code{o66L},\code{o76R}\}$, red)
+against $\eps = 0.46$ (fixed 72-column target, six minimal conflicts extending $C$) changes both the
+target model and the budget; the same-budget contrast at $\eps = 0.45$ isolates the target model
+alone ($1$ dim free vs.\ $0$ dims fixed).}
+\label{fig:20cells}
+\end{figure}
+\formal{vol3/lean/reuse/Bounds.lean (simultaneous\_fit\_iff, skew\_zero, rank\_exclusion)}

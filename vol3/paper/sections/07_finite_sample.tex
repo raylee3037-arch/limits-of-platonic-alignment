@@ -1,0 +1,95 @@
+\section{Finite-Sample Unidentifiability and Finite-Resolution Certification}
+\label{sec:finite-sample}
+
+In the gait archive, every single modality's $18{,}081$ raw window vectors are pairwise distinct
+(even separated by two integer linear combinations), so unrestricted lookup tables trivially align
+empirically. Yet an even deeper obstacle exists at the \emph{population} level: even when every
+sensor has an identical known uniform marginal, every individual environment admits exact
+zero-error sharing, and every pair of views shares perfectly across all environments, a fixed
+finite sample size still cannot reliably decide whether three-way reuse exists.
+
+\subsection{Minimax 1/2 finite-sample unidentifiability}
+
+Take $d \ge 1$ independent copies of the $4$-environment, $3$-view binary world from
+Section~\ref{sec:obstruction}: World~$A$ repeats row~$1$ four times (zero-error reusable), while
+World~$B$ retains the rotating private slots (irreducible nonlinear floor $2 - 2\sqrt{5/6}$). Each
+view observes a $6d$-bit word in an alphabet of size $M = 64^d$, then applies a \emph{fixed
+alphabet permutation} $\sigma_i$ shared identically across all four environments (leaving reuse
+feasibility completely unchanged, keeping every per-environment unfolding spectrum identical, and
+keeping every local marginal uniform $1/M$). For $\eps \in [0.13, 0.17]$, both worlds even pass
+the shared-sensor pairwise test ($D_2 \approx 0.1292$) while disagreeing on three-way reuse.
+
+\begin{theorem}[Finite-sample unidentifiability of cross-environment reuse]\label{th:detect-lower}
+Let any detector receive $N$ independent synchronized observations (with any pre-allocated counts
+across the $4$ environments, including environment labels) from either World~$A$ or World~$B$
+under unknown fixed permutations $\sigma = (\sigma_1,\sigma_2,\sigma_3)$, with $M = 64^d \ge N$
+and $0 \le \eps < 2 - 2\sqrt{5/6}$. Even if the detector is randomized and knows $A, B, M, \eps$,
+every marginal, and every single-environment spectrum, there exist a world and fixed permutation
+$\sigma$ on which its error probability is at least
+\begin{equation}\label{eq:detect-lower}
+ \frac{1}{2}\max\Bigl\{0,\; 1 - \frac{3 N(N-1)}{2 M}\Bigr\}.
+\end{equation}
+Furthermore, appending independent continuous uniform jitter $V_i \in [0,1)$ via $(j + V_i)/M$
+places every view on the identical continuous uniform law on $[0,1)$ while preserving both
+\eqref{eq:detect-lower} and the population lower bound $2 - 2\sqrt{5/6}$.
+\end{theorem}
+
+\begin{proof}
+Under either world, each view observes $N$ independent uniform letters in $\{0,\ldots,M-1\}$. By
+a union bound over all $3\binom{N}{2}$ same-view sample pairs, the probability that no view repeats
+a letter is at least $a = \max\{0, 1 - 3\binom{N}{2}/M\}$. Any two collision-free transcripts
+$x, y$ are linked by a permutation $\sigma_i$ on each view, so averaging any randomized decision
+rule $\phi \in [0,1]$ uniformly over all permutations gives a single constant acceptance rate $q$
+on every collision-free transcript. Hence average error is at least $a q$ on $A$ and $a(1-q)$ on
+$B$, summing to at least $a$; consequently some fixed permutation incurs worst-case error $\ge a/2$.
+In the continuous $[0,1)$ extension, decomposing any unit-variance output into its conditional mean
+$g_i$ given the bin plus orthogonal residual $r_i$ ($\sum_i \norm{g_i}^2 = u \le 3$) yields
+$\frac{1}{4}\sum_e \norm{\sum_i F_{ei}}^2 \le \frac{5}{2} u + (3 - u) \le \frac{15}{2}$, preserving
+$D_* = 2 - 2\sqrt{5/6}$.
+\end{proof}
+
+At $N = 1{,}000$ and $d = 5$ ($30$ bits per view, $M = 1{,}073{,}741{,}824$), the guaranteed error
+floor is $0.49930$. Thus the minimax $1/2$ lower bound governs the model class permitting unbounded
+alphabet growth ($d \to \infty$) and arbitrary unknown relabelings at fixed $N$, whereas for any
+fixed $(M, N)$ the finite bound is~\eqref{eq:detect-lower}. Note also that small total variation
+distance does not control reuse: adding a rare shared symbol of probability $\tau$ to three
+independent fair bits flips error from $2 - 2/\sqrt{3}$ to $0$, yet remains unseen with probability
+$(1-\tau)^N$.
+
+\subsection{A positive finite-resolution Chernoff certification theorem}
+
+What extra physical prior restores finite-sample decidability? Fixing the discretization and
+cross-environment label correspondence in advance—so each environment $e$ has a joint discrete
+alphabet of size at most $J_e$ (absorbing group labels when conditionally centered), every positive
+atom has known probability lower bound $p_* > 0$, and each environment supplies $n$ i.i.d.\ draws—gives
+an explicit certification rule.
+
+\begin{prop}[Finite-resolution empirical-to-population transfer]\label{prop:chernoff}
+Put $J = \sum_e J_e$ and let $0 < \delta, \alpha < 1$. Whenever
+\begin{equation}\label{eq:chernoff}
+ n \ge \frac{3}{p_* \delta^2} \log\!\frac{2J}{\alpha},
+\end{equation}
+with probability at least $1 - \alpha$ every positive atom is observed and all empirical atom
+probabilities lie simultaneously within $(1 \pm \delta)$ of their true population values (while
+zero atoms remain zero). On that event, $(1-\delta)G \preceq \widehat{G} \preceq (1+\delta)G$
+gives directly $\widehat{G}/(1+\delta) \preceq G \preceq \widehat{G}/(1-\delta)$, and multiplying
+through by $1-\delta^2 > 0$ yields $(1-\delta)\widehat{G} \preceq (1-\delta^2)G \preceq (1+\delta)\widehat{G}$;
+since angles are invariant under overall positive rescaling, both empirical-to-population and
+population-to-empirical covariance transfers obey~\eqref{eq:cov-perturb} with the exact same ratio
+$\kappa = (1+\delta)/(1-\delta)$: every 1D empirical witness with
+upper bound $U$ satisfying $\Psi_\delta(U) \le \eps$ certifies population feasibility, every 1D
+empirical exclusion with lower bound $L > \Psi_\delta(\eps)$ certifies population infeasibility,
+and when neither certificate triggers the status remains \emph{undetermined}. (Note that overlapping
+gait windows do not directly satisfy the i.i.d.\ draw and known atom-floor hypotheses of this
+proposition.)
+\end{prop}
+
+\begin{proof}
+For each binomial count $C \sim \mathrm{Bin}(n,p)$, Markov's inequality on $\E e^{tC} \le \exp(np(e^t - 1))$
+with $t = \log(1\pm\delta)$ yields upper-tail rate $\ge n p \delta^2 / 3$ and lower-tail rate
+$\ge n p \delta^2 / 2$ (using $\log(1+x) \ge 2x/3$ and $-\log(1-x) \ge x$ on $[0,\delta]$). A union
+bound over all $J$ atoms gives~\eqref{eq:chernoff}, and Theorem~\ref{th:wielandt} transfers scalar
+upper and lower certificates simultaneously on the same sample without assuming candidate
+independence.
+\end{proof}
+\formal{vol3/lean/reuse/Detection.lean (hit\_bound, same\_transcript, average\_risk, complement\_total, detection\_lower)}

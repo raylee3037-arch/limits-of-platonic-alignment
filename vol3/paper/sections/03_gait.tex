@@ -1,0 +1,109 @@
+\section{Physical Audit II: Perturbed Human Gait and Template Stripping}
+\label{sec:gait}
+
+Because tapping recordings mix deterministic timing templates with impact physics, our second
+physical audit moves to randomized treadmill perturbations in the ten-subject human walking archive
+of Dana~L.\ Lorenz and Antonie~J.\ van den Bogert~\cite{lorenz2024gait,lorenz2024gaitdata} ($5$
+development subjects, $5$ held-out subjects). A post-hoc load-confirmation check reduces the full
+cohort from $2{,}026$ triggered steps to $2{,}009$ load-confirmed steps ($-17$ steps overall); on
+the held-out split, $1{,}055$ original steps drop to $1{,}046$ ($-9$ steps, $0.85\%$), where those
+$9$ anomalous $100$ N force crossings had accounted for $33.64\%$ of the original T2 optimal 1D
+target variance (both original and load-confirmed definitions are reported in
+Table~\ref{tab:gait-dims}). Each step yields $9$ overlapping $120$ ms windows with window
+\emph{centers} at $-120$ to $+360$ ms in $60$ ms steps around belt acceleration (corresponding to
+window start times shifted by $-60$ ms in Volume~IV) across three modalities with $24$ deterministic
+columns each: sagittal kinematics ($K$: trunk, hip, knee, ankle angles), bilateral vertical ground
+reaction forces ($F$), and $8$-channel rectified surface EMG envelopes ($E$, shifted $48$ ms per
+hardware spec, zero correlation-maximization alignment).
+
+\subsection{Progressive template control and the persistent pairwise-versus-three-way gap}
+
+We apply progressive orthogonal residualization $Z_i = (I - C)X_i$: \textbf{T0} (global centering
+only), \textbf{T2} (removing subject $\times$ $8$-bin planned stance phase $\times$ $9$ relative
+window times; equivalently recoverable to $< 6.49 \times 10^{-16}$ from $13{,}451$ within-cell step
+differences), \textbf{T3} (also fixing recording trial with $\ge 3$ repeats per cell, $985$ steps),
+and \textbf{T4} (also regressing out $6$ continuous timing covariates per subject and window).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Held-out three-way dimensions & Steps & $\eps=0.10$ & $0.20$ & $0.30$ & $0.40$ & $0.50$ & $0.60$\\
+\midrule
+Original cohort, T2 & $1{,}055$ & $0$ & $0$ & $1$ & $2$ & $3$ & $5$\\
+Load-confirmed, T0 (keeps shared time) & $1{,}046$ & $1$ & $2$ & $4$ & $6$ & $6$ & $8$\\
+Load-confirmed, T2 (subject $\times$ bin $\times$ time) & $1{,}046$ & \key{0} & $0$ & \key{0} & $2$ & $2$ & $4$\\
+Load-confirmed, T3 (+ trial) & $985$ & $0$ & $0$ & $0$ & $1$ & $3$ & $4$\\
+Load-confirmed, T4 (+ $6$ continuous delays) & $985$ & $0$ & $0$ & $0$ & $1$ & $3$ & $4$\\
+\bottomrule
+\end{tabular*}
+\caption{Certified held-out three-way dimensions on perturbed human gait across template controls.
+Before removing T2 templates (T0, $\eps = 0.10$), Proposition~\ref{prop:phasebound} certifies that
+every qualified 1D target has outward-rounded $R_{\text{T2}}^2 \in [84.875\%, 99.423\%]$ (optimal
+target: $94.767\%$); forcing $Ch = 0$ inside T0 raises the minimum 1D error floor to $\ge 0.81969$.}
+\label{tab:gait-dims}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_gait_gap.pdf}
+\caption{Perturbed gait audit and split-half transfer anatomy. \textbf{(a)} Load-confirmed T2
+($1{,}046$ held-out steps): errors rounded to four decimals near $\eps = 0.30$ are $0.2814$ (K--E 1D),
+$0.2996$ (F--E 2D, strictly below $0.30$), $0.3079$ (K--E 2D), and $0.3120$ (3-way 1D), so at
+$\eps = 0.30$ K--F ($3$ dims), F--E ($2$ dims), and K--E ($1$ dim) all pass while three-way
+alignment has $0$ dims; the 2D three-way excess over the hardest pair is integer-certified at
+$[0.08474, 0.08478]$. \textbf{(b)} Cross-environment resolution (Section~\ref{sec:gait20}) of the
+$40$ directed within-subject split-half transfers from~\code{006} at $\eps = 0.30$: $4$ pass; among
+the remaining $36$, $18$ admit a shared fixed-sensor and fixed-target solution, $2$ admit shared
+sensors only when freeing the target, and $16$ are locally infeasible in at least one half.}
+\label{fig:gait-gap}
+\end{figure}
+
+Three quantitative findings anchor the physical benchmark (Table~\ref{tab:gait-dims} and
+Figure~\ref{fig:gait-gap}):
+\begin{enumerate}
+ \item \textbf{Stable physical pairwise-versus-three-way gap:} On load-confirmed held-out T2,
+       minimum 1D errors are $0.1180$ (K--F), $0.2303$ (F--E), $0.2814$ (K--E), versus $0.3120$
+       three-way; in 2D, $0.1307$, $0.2996$, $0.3079$ versus $0.3926$ three-way. The 2D gap
+       $G_2 = D^*_{KFE,2} - \max_{i<j} D^*_{ij,2}$ lies in $[0.08474, 0.08478]$ (T4:
+       $[0.08157, 0.08161]$), is strictly positive individually for all $10/10$ subjects
+       ($0.0425$--$0.1051$), and stays positive in $2{,}000/2{,}000$ subject-block resamples of the
+       five held-out subjects (central $95\%$ resample range $[0.0401, 0.0950]$).
+ \item \textbf{Genuine same-step coupling beyond random orthogonality:} Because three mutually
+       orthogonal subspaces already produce a geometric gap $\sqrt{2} - 2/\sqrt{3} \approx 0.25951$,
+       a positive gap alone does not certify true pairing. Comparing real pairing against $199$
+       within-cell full-step shuffles confirms genuine step coupling: 2D three-way error jumps from
+       $0.3926$ (real) to median $0.5983$ (EMG-only shuffle) and median $0.7653$ (full shuffle); on
+       frozen 1D readouts, $\min(r_{KE}, r_{FE}) = 0.43814$ versus max $0.06876$ across $1{,}999$
+       EMG shuffles (and $0.41551$ vs.\ $0.09853$ under circular T3 shifts). Notably, $1{,}033$
+       matched unperturbed steps yield a close T2 2D point estimate ($0.39241$ vs.\ $0.39237$),
+       which does not establish formal equivalence or isolate perturbation triggers as the sole
+       cause of coupling.
+ \item \textbf{Exploratory post-rhythm controls sharpen separation:} Controlling actual
+       step-specific body rhythm (left heel strike and right toe-off timing via optical or
+       force-plate proxies across $2$ linear regressions and $4$ temporal-binning rules, evaluated
+       on overlapping data rather than six independent cohorts): on the same $1{,}045$ steps the T2
+       one-dimensional error was about $0.3103$, rising to $0.5016$ and $0.5069$ after the two
+       separate regression controls. Four binning analyses used different retained subsets ($508$,
+       $477$, $834$, and $830$ steps). Across all six analyses, every pair admitted at least three
+       directions at the exploratory budget $\eps = 0.45$, while the three-way problem admitted none
+       (widening the window to $240$--$600$ ms or adding squared terms restores $\ge 1$ dim).
+\end{enumerate}
+
+\subsection{Only 4 of 40 directed split-half transfers pass at \texorpdfstring{$\eps = 0.30$}{eps = 0.30}}
+
+Fitting fixed sensor and joint-target coefficients on the $5$ development subjects and testing on
+the $5$ held-out subjects---retaining per-segment calibration, conditional centering, and
+per-environment whitening, with the common target evaluated jointly across all three modalities
+rather than as a single-sensor truth---increases 1D three-way error from $0.3120$ to $0.3702$
+(reverse direction: $0.3432 \to 0.4754$). More strikingly, even \emph{within the same individual},
+splitting each subject's recording chronologically (first vs.\ second half) and alternately (odd
+vs.\ even trials) in both directions yields $40$ overlapping directed within-subject transfer tests.
+Although $7/10$ subjects pass $\eps = 0.30$ on their own pooled records, only \textbf{$4/40$}
+fixed-readout transfers pass at $\eps = 0.30$ (median error $0.3865$; $22/40$ pass at $\eps = 0.40$),
+and no subject passes all four directed tests at $\eps = 0.30$.
+
+A single failed transfer leaves a fundamental ambiguity: \emph{did the training half simply choose
+the wrong coefficients, or does no reusable readout exist across halves at all?} Answering that
+question requires the cross-environment theory developed next.

@@ -1,0 +1,121 @@
+\section{Exact Cross-Environment Nonlinear Obstructions}
+\label{sec:obstruction}
+
+Theorem~\ref{th:gluing} applies to arbitrary $L^2$ local functions, not merely finite feature
+dictionaries. We now construct explicit finite deterministic worlds where dropping \emph{any}
+single environment or \emph{any} single view permits exact zero-error sharing, yet jointly every
+arbitrary nonlinear local encoder suffers a sharp positive error floor.
+
+\subsection{The four-environment, three-view binary world and its \texorpdfstring{$(n,K,r,\ell)$}{(n,K,r,l)} generalization}
+
+Equip each of $K = 3$ sensors with $6$ binary inputs: four slots $S_1,\ldots,S_4$ plus the two
+pairwise slots relevant to that sensor among $\{B_{12}, B_{13}, B_{23}\}$. All underlying symbols
+are independent uniform signs in $\{-1,+1\}$, with no sensor noise or communication; the
+environment index $e \in \{1,2,3,4\}$ is not provided as an input. In environment $e$, slot $S_e$
+reads three independent \emph{private} signs across the three views, while the other three $S$-slots
+and all three pairwise $B$-slots read shared signs (Figure~\ref{fig:obstruction}a).
+
+More generally, fix $n \ge 2$ environments, $K \ge 2$ views, $1 \le r < n$, and $1 \le \ell < K$.
+Introduce type-I bits indexed by $r$-subsets $S \subseteq \{1,\ldots,n\}$ (shared by all $K$ views
+iff $e \in S$, private otherwise) and type-II bits indexed by $\ell$-subsets
+$B \subseteq \{1,\ldots,K\}$ (shared across $B$ in every environment, private otherwise). Any $r$
+environments admit exact zero-error $K$-view sharing, and any $\ell$ views admit exact zero-error
+sharing across all $n$ environments.
+
+\begin{theorem}[Exact nonlinear cross-environment obstruction]\label{th:walsh-obstruct}
+In the $(n, K, r, \ell)$ binary world above, let $L = \max\{\ell,\; 1 + (K-1)r/n\}$. Allowing
+\emph{arbitrary} nonlinear local functions (and even per-environment target selection), the exact
+worst-case error satisfies
+\[
+ \Dsens = \Dfix = 2 - 2\sqrt{\frac{L}{K}},
+\]
+attained by a fixed joint linear target formula. Providing $m$ independent copies of every bit
+yields the exact same worst-direction error in $\R^m$.
+\end{theorem}
+
+\begin{proof}
+Every sensor's input marginal is uniform and identical across all $n$ environments, so a fixed
+local function has identical centering and whitening in every environment. Expand each view's
+centered output in the orthonormal Walsh basis of nonempty subsets of its binary inputs. Across
+any two views and any environment $e$, two Walsh basis products have inner product $1$ iff they
+depend on the exact same set of underlying world signs in environment $e$, and $0$ otherwise.
+Averaging the joint Gram matrix of all $K$ Walsh dictionaries across the $n$ environments:
+\begin{itemize}
+ \item any Walsh product involving at least one type-II bit can match at most $\ell$ views (row sum
+       $\le \ell$);
+ \item any nonempty product of purely type-I bits matches itself ($1$) and matches each of the
+       $K - 1$ other views in at most $r/n$ of the environments (row sum $\le 1 + (K-1)r/n$).
+\end{itemize}
+Since every row of the nonnegative symmetric average Gram matrix has sum at most $L$, its spectral
+norm is bounded by $L$. Because the $K$ whitened unit-variance outputs have total coefficient
+energy $K$, any target achieving correlation $\ge c$ with every view in every environment obeys
+\[
+ K^2 c^2 \le \frac{1}{n}\sum_{e=1}^n \Bigl\lVert \sum_{i=1}^K F_{ei} \Bigr\rVert^2 \le K L
+ \quad\Longrightarrow\quad c \le \sqrt{\frac{L}{K}}.
+\]
+Conversely, summing all type-I bits equally (when $1 + (K-1)r/n \ge \ell$) yields pairwise
+correlation $\binom{n-1}{r-1}/\binom{n}{r} = r/n$ in every environment; summing all incident
+type-II bits equally (when $\ell$ dominates) yields pairwise correlation $(\ell-1)/(K-1)$. In both
+cases the correlation matrix has constant row sum $L$, and normalizing the sum of all $K$ outputs
+attains $c = \sqrt{L/K}$ with a fixed joint formula.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_obstruction.pdf}
+\caption{Cross-environment nonlinear obstruction. \textbf{(a)} Sharing pattern of the $4$-env,
+$3$-view binary world ($r=3, \ell=2$): each environment privatizes one $S$-bit while keeping the
+other three $S$-bits and all pairwise $B$-bits shared. \textbf{(b)} Exact nonlinear error floors:
+every $3$-environment or $2$-view free subproblem has error $0$, shared-sensor pairs have floor
+$D_2 = 2 - 2\sqrt{7/8} \approx 0.1292$, full $4$-env $3$-view has floor
+$D_3 = 2 - 2\sqrt{5/6} \approx 0.1743$, and $(n=K=3, r=\ell=2)$ yields $2 - 2\sqrt{7}/3 \approx 0.2362$.}
+\label{fig:obstruction}
+\end{figure}
+
+For $(n,K,r,\ell) = (4,3,3,2)$, $L = 5/2$ gives $D_* = 2 - 2\sqrt{5/6} \approx 0.17425814$
+(attained by outputting $(S_1 + S_2 + S_3 + S_4)/2$ at every sensor; independently verified by
+exact enumeration over all $512$ states in \code{vol3/lean/reuse/sign\_world.py}). For
+$(n,K,r,\ell) = (3,3,2,2)$, $L = 7/3$ gives $2 - 2\sqrt{7}/3 \approx 0.23616579$.
+
+\head{Per-environment spectral blindness.}
+Compare the $4$-environment changing world ($B$) with a static control world ($A$) repeating row~$1$
+of Figure~\ref{fig:obstruction}a four times (where outputting $S_2$ gives exact error $0$). Taking
+any \emph{single} environment $e$ in isolation, permuting the $S$-bits identically at all three
+views maps world $B$'s joint law to world $A$'s—so every single-environment unfolding spectrum,
+every pairwise normalized singular spectrum, and every single-environment alignment optimum is
+identical across $A$ and $B$. Only the cross-environment correspondence of input slots separates
+them.
+
+\subsection{Shared-sensor \texorpdfstring{$s$}{s}-view subsets and a universal pairwise-to-\texorpdfstring{$K$}{K}-way bound}
+
+Now impose a stricter comparison on the $(n,K,r,\ell)$ world: choose one fixed readout per view
+once, and require every $s$-view subset ($1 \le s \le K$) to align to its own target across all
+$n$ environments using those \emph{same} sensor outputs.
+
+\begin{prop}[Exact $s$-subset floor and universal pairwise bound]\label{prop:s-subset}
+\begin{enumerate}
+ \item In the $(n,K,r,\ell)$ world with shared sensor outputs, the optimal $s$-view worst-case
+       error is
+       \begin{equation}\label{eq:s-subset}
+        D_s = 2 - 2\sqrt{\frac{1 + (s-1)(L-1)/(K-1)}{s}}.
+       \end{equation}
+       At $(4,3,3,2)$, shared-sensor pairs achieve $D_2 = 2 - 2\sqrt{7/8} \approx 0.12917131$ while
+       three-way requires $D_3 \approx 0.17425814$: for any $\eps \in [0.13, 0.17]$, every $3$-env
+       subproblem passes at error $0$ and all three pairs pass simultaneously with shared sensors,
+       yet all three views jointly fail.
+ \item Conversely, for \emph{any} observation model and any fixed scalar sensor readouts whose
+       pairs each achieve target correlation $\ge c > 0$ (so pairwise output inner products satisfy
+       $\ge \rho = 2c^2 - 1$), every environment admits a $K$-way target with correlation at least
+       $\sqrt{[1 + (K-1)\rho]/K}$ whenever $1 + (K-1)\rho > 0$—tight at $\rho = 3/4$ in the
+       four-environment world.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) Averaging $\norm{\sum_{i \in J} u_{ei}}^2$ over uniformly random $s$-subsets $J$ gives
+$s + \frac{s(s-1)}{K(K-1)}(\norm{\sum_{i=1}^K u_{ei}}^2 - K)$, bounded in expectation over $e$ by
+$s[1 + (s-1)(L-1)/(K-1)]$, and attained by the symmetric witness of Theorem~\ref{th:walsh-obstruct}.
+(2) For any simplex vector $w$, $\norm{\sum_i w_i u_i}^2 \ge \rho + (1-\rho)\sum_i w_i^2 \ge [1 + (K-1)\rho]/K$;
+apply Theorem~\ref{th:scalar-elim}(2).
+\end{proof}
+\formal{vol3/lean/reuse/Obstruction.lean (dictionary\_obstruction, normalized\_center, one\_correction)}

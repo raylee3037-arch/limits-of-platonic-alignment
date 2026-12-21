@@ -1,0 +1,69 @@
+\section{Lean 4.34.0 Audit, Scope Boundaries, and Bridges to Volumes IV--VI}
+\label{sec:audit}
+
+\subsection{Lean 4.34.0 and integer certificate audit}
+
+Volume~III pairs selected Lean~4.34.0 theorems (\textbf{7} new modules, \textbf{59} new theorem and
+lemma declarations, pinned to Mathlib \code{5ed29652}, compiled under \code{-DwarningAsError=true},
+relying only on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}) with paper proofs
+and arbitrary-precision integer congruence certificates on the raw sensor feature tables. Lean
+formalizes the stated algebraic, gluing, energy-obstruction, and finite detection steps under their
+given premises; continuous $[0,1)$ extensions, concrete Walsh row-sum evaluations, Chernoff
+sampling bounds, and raw sensor congruence tables rest on the paper proofs and standalone exact-integer
+Python auditors.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.64\textwidth}@{}}
+\toprule
+Verified mathematical component & Lean~4 bundle, modules, and entry points\\
+\midrule
+Template-variance two-sided bounds (\code{005a}, 9 decls) & \file{tapping/PhaseBound.lean}: \code{seen\_iff}, \code{unavoidable}, \code{no\_orthogonal\_target}, \code{bracket}, \code{unavoidable\_residual}, plus 4 rational SENS3 thresholds\\
+General-$m$ polar separation \& compactness (\code{007}, 8 decls) & \file{reuse/proof/Compatible.lean}: \code{cone\_alternative}, \code{polar\_criterion}, \code{shared\_frames\_iff}, \code{compact\_uniform\_iff}\\
+Scalar ray elimination (\code{007}, 8 decls) & \file{reuse/proof/Reuse.lean}: \code{ray\_alternative}, \code{shared\_scalar\_iff}, \code{shared\_system\_iff}\\
+Overlap gluing \& positive-affine maps (\code{007}, 7 decls) & \file{reuse/proof/Overlap.lean}: \code{overlap\_iff}, \code{calibrated\_glue\_iff}\\
+Rank-1 quadratic exclusion \& angle transfer (\code{007}, 14 decls) & \file{reuse/proof/Bounds.lean}: \code{simultaneous\_fit\_iff}, \code{skew\_zero}, \code{rank\_exclusion}, \code{bounded\_angle\_transfer}\\
+Walsh energy obstruction (\code{007}, 8 decls) & \file{reuse/proof/Obstruction.lean}: \code{dictionary\_obstruction}, \code{normalized\_center}, \code{one\_correction}\\
+Finite-sample unidentifiability (\code{007}, 5 decls) & \file{reuse/proof/Detection.lean}: \code{hit\_bound}, \code{same\_transcript}, \code{average\_risk}, \code{complement\_total}, \code{detection\_lower}\\
+\bottomrule
+\end{tabular*}
+\caption{Lean~4.34.0 audit map for Volume~III (7 new modules, 59 verified declarations across
+\file{vol3/lean/tapping/} and \file{vol3/lean/reuse/}). All raw sensor table certificates ($128$
+SENS3 congruences,~\code{006} gait integer bounds, and $238$ strict PD checks in~\code{007}) are
+verified independently by arbitrary-precision Python integer arithmetic.}
+\label{tab:lean-vol3}
+\end{table}
+
+\head{Scope boundaries.}
+Exact integer verification covers the saved feature tables after synchronization, filtering, and
+segment calibration; it does not eliminate instrument calibration error, non-i.i.d.\ step
+dependence, or population extrapolation beyond the sampled subjects. Negative findings on fixed
+$20$-column (tapping) or $24$-column (gait) dictionaries do not exclude nonlinear functions outside
+those spans, nor do they evaluate any specific neural network training dynamics.
+
+\subsection{Bridges to Volumes IV--VI}
+
+Section~\ref{sec:finite-sample} exposes a fundamental split: \emph{whether a physical world allows
+a reusable shared readout} is distinct from \emph{whether finite observations can decide it}. Three
+subsequent volumes investigate the remaining epistemic and dynamic dimensions in explicit models:
+\begin{enumerate}
+ \item \textbf{Passive identifiability and active physical intervention (Volume~IV~\cite{li2026lpa4}):}
+       Formalizes the separation between world feasibility and finite-record certification---characterizing
+       passive physical identifiability (unknown-memory switch intervals, $3$-bin vs.\ $4$-bin
+       divisibility blind spots, missing-edge thresholds, and gait $3$-link temporal consistency)
+       and deriving minimal active interventions, Chebyshev imperfect-reset tradeoffs, lookahead
+       active inference, and a refinement identity linking minimax active testing to SAC residual
+       entropy.
+ \item \textbf{Dynamic partial-observation JEPAs (Volume~V~\cite{li2026lpa5}):}
+       Removes both injectivity and identical positive-pair distributions from the population JEPA
+       alignment criterion across time and environments, constructing the minimal four-state
+       same-spectrum/same-difference-spectrum counterexample and proving the learned-predictor
+       discontinuity cliff ($\eta_n L_n^{2d} \to 0$).
+ \item \textbf{Near-optimal training dynamics and reachability barriers (Volume~VI~\cite{li2026lpa6}):}
+       Replaces Lipschitz assumptions with perturbed optimal-value derivatives (\code{HasDerivAt}),
+       proves an open-set gradient-descent escape basin in Lean~4, exhibits finite-batch SIGReg
+       instability in continuous two-frame training, and establishes single-frame loss barriers
+       ($H_p > 0.02$) and a one-sided remaining-learning-rate exclusion bound from a specified
+       checkpoint under real-arithmetic zero-decay AdamW assumptions.
+\end{enumerate}

@@ -1,0 +1,126 @@
+\section{Physical Audit I: Multisensory Tapping (SENS3)}
+\label{sec:tapping}
+
+Our first physical audit uses the public SENS3 finger-surface tapping database~\cite{balasubramanian2024sens3}:
+all $50$ surface materials, $2$ participants, $100$ side-view recordings, and $400$ taps
+prespecified in a local analysis protocol (taps $2,3$ gentle and $5,6$ forceful in fixed
+instruction order; $30$ materials development, $20$ held out, $160$ held-out taps $\times 9$
+relative contact phases $= 1{,}440$ rows). Modalities are side-view video ($V$, $44$ fps), contact
+audio ($A$: WAV headers report $48$ kHz whereas $95/100$ recordings' strongest high-frequency
+transient spans match $44.1$ kHz better, retaining all $5$ exceptions; the main analysis uses
+$44.1$ kHz together with a separate fixed $50$ ms acoustic lead, whereas the $48$ kHz header
+timebase with zero shift yields $0$ dims at $\eps = 0.10$), and $10$ kHz fingernail acceleration
+($G$), each encoded by $20$ deterministic centered features over an $\approx 114$ ms window without
+pretrained models or added noise.
+
+\subsection{Certified dimensions, sampling-weight flips, and pairwise-versus-three-way gap}
+
+For any candidate target $H_0$ and positive-definite view Gram $G_i = X_i\trans X_i$, strict
+feasibility $H_0\trans P_i H_0 \succ \eta H_0\trans H_0$ holds if and only if the block matrix
+$\bigl(\begin{smallmatrix} G_i & X_i\trans H_0 \\ H_0\trans X_i & \eta H_0\trans H_0 \end{smallmatrix}\bigr)$
+has exactly $m$ negative eigenvalues and zero nullity. Conversely, for any nonnegative simplex
+weights $w_i$ ($\sum_i w_i = 1$), restrict to the positive-weight views ($w_i > 0$), form the
+block cross-Gram $G = [X_i\trans X_j]$ and $D^{-1} = \diag(G_i / w_i)$ over those active views;
+the negative inertia $n_-$ of $\eta D^{-1} - G$ counts eigenvalues of $\sum_i w_i P_i$
+\emph{strictly} exceeding $\eta$, while its nullity $n_0$ counts eigenvalues equal to $\eta$.
+Because feasibility permits equality ($\ge \eta$), excluding dimension $m$ in general requires
+$n_- + n_0 < m$; in all $128$ reported inertia certificates ($69$ main, $37$ pairwise, $10$
+group-variance, $12$ forced-swap), verifying strict diagonal dominance
+$\abs{A_{ii}} > \sum_{j \neq i}\abs{A_{ij}}$ of an integer congruence $U\trans S U$ simultaneously
+establishes $n_0 = 0$ (no zero eigenvalue) alongside exact inertia counts.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Worst-direction target budget $\eps$ & $0.01$ & $0.05$ & $0.10$ & $0.20$ & $0.30$ & $0.40$ & $0.50$ & $0.60$\\
+\midrule
+Held-out impact window (exact max dims) & $0$ & $0$ & \key{2} & $4$ & $5$ & $7$ & $10$ & $11$\\
+Dev-fitted map evaluated on held-out & $0$ & $0$ & \key{2} & $3$ & $4$ & $6$ & $7$ & $9$\\
+Full-recording uniform grid (in-sample) & $0$ & $0$ & \key{0} & $3$ & $4$ & $4\text{--}5$ & $7$ & $9$\\
+\bottomrule
+\end{tabular*}
+\caption{Certified three-way alignable dimensions on SENS3 tapping across budgets ($20$ features
+per modality). At $\eps = 0.10$, the exact minimum held-out errors are $D_1^* \in [0.05892, 0.05893]$,
+$D_2^* \in [0.07273, 0.07348]$, and $D_3^* > 0.12633$ (dev-transferred 2D map: $0.08538$ calibrated,
+$0.08204$ uncalibrated). Direct pairwise alignment at $\eps = 0.10$ yields $0$ dims on every pair
+because first canonical correlations are $0.893, 0.937, 0.943 < 0.95$.}
+\label{tab:tapping}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tapping.pdf}
+\caption{SENS3 physical tapping audit. \textbf{(a)} Certified three-way dimensions across error
+budgets comparing held-out impact windows against uniform full-recording windows. \textbf{(b)} Pure
+reweighting over the \emph{identical} $8{,}000$ grid windows ($r_s = 36(10-t) + 200t\,\ind_{\text{contact}}$):
+dimension flips $0 \to 0 \to 1 \to 2 \to 2$ at $\eps = 0.10$; at $34.4\%$ contact weight, the
+average-projection leading eigenvalue $0.90558$ already exceeds $\eta = 0.9025$ while worst-view
+error remains $\ge 0.1023$ ($0$ dims).}
+\label{fig:tapping}
+\end{figure}
+
+Four empirical findings stand out (Table~\ref{tab:tapping} and Figure~\ref{fig:tapping}):
+\begin{itemize}
+ \item \textbf{Pure sampling reweighting flips capacity from $0$ to $2$:} Fixing all $8{,}000$
+       uniformly gridded windows ($200$ centers $\times 40$ held-out recordings, every row strictly
+       positively weighted) and shifting probability mass onto the $36$ contact-centered windows
+       ($18.0\%, 34.4\%, 42.6\%, 50.8\%, 91.8\%$) yields exact integer-certified $\eps = 0.10$
+       dimensions $0, 0, 1, 2, 2$. At $34.4\%$, $\lambda_1(\tfrac{1}{3}\sum_i P_i) = 0.90558 > 0.9025$,
+       yet worst-view error stays $\ge 0.1023$—proving on real sensor data that counting
+       average-projection eigenvalues above $\eta$ overstates worst-view feasibility.
+ \item \textbf{Physical pairwise-versus-three-way gap:} For $m = 2$, the hardest pair's common-target
+       error is $0.06016$, whereas weighted duals $(0.4, 0.4, 0.2)$ certify three-way error
+       $\ge 0.07273$ (computed lower bound $\approx 0.01258$, conservatively $\ge 0.01257$ held out;
+       positive in $2{,}000/2{,}000$ material-block bootstraps). At the post-hoc display budget
+       $\eps = 0.065$, separate integer checks certify that every pair admits $2$ dimensions while
+       three-way admits only $1$.
+ \item \textbf{Named physical targets are strictly harder than free directions:} At contact instants,
+       a free common direction passes $\eps = 0.10$, whereas predicting standardized log peak normal
+       force yields errors $0.1050$ (video), $0.0392$ (audio), and $0.0129$ (acceleration)---with
+       within-heavy-tap video transfer correlation dropping to $0.092$. Because gentle and forceful
+       instructions were recorded in fixed order, the $18$-cell phase $\times$ force-level variance
+       cannot be attributed exclusively to physical force.
+ \item \textbf{Window nesting, stratified controls, and forced mismatch:} Expanding nested windows
+       ($23 \to 205$ ms) increases capacity monotonically ($0,1,2,3,4$ dims). Global shuffling
+       ($1{,}999$ runs) gives $0$ dims always; intermediate phase-preserving shuffling gives $1$ dim
+       in $1{,}977/1{,}999$ runs and $0$ dims in $22/1{,}999$; and full stratified shuffling
+       preserving material, subject, force level, and phase gives $2$ dims in $1{,}999/1{,}999$ runs.
+       Even forcing every triple to be mismatched across the two repetitions per cell still retains
+       $2$ dims empirically (note that with two repetitions and three modalities, the pigeonhole
+       principle guarantees only that at least one pair remains matched; preserving $2$ dimensions
+       under forced mismatch is an empirical result, not a deduction from pigeonhole alone).
+\end{itemize}
+
+\subsection{Two-sided variance bounds for shared timing templates}
+
+Let $C$ denote the orthogonal projection onto a centered grouping subspace (either the $9$ relative
+contact phases, or the $18$ phase $\times$ force-level cells), and write $R_C^2(h) = \norm{Ch}^2$
+for the fraction of variance of a unit target $h$ explained by group means.
+
+\begin{prop}[Two-sided template-variance bounds]\label{prop:phasebound}
+For every unit target $h$ satisfying $\ip{h}{P_i h} \ge \eta$ for all $i$ and any nonnegative
+weights $a_i \ge 0$,
+\begin{equation}\label{eq:phasebound}
+ \eta \sum_i a_i - \lambda_{\max}\!\Bigl(\sum_i a_i P_i - C\Bigr)
+ \le R_C^2(h)
+ \le \lambda_{\max}\!\Bigl(\sum_i a_i P_i + C\Bigr) - \eta \sum_i a_i.
+\end{equation}
+For any feasible $m$-frame $H$, Ky Fan's inequality similarly bounds average explained variance:
+$\frac{1}{m}\tr(H^* C H) \ge \eta\sum_i a_i - \frac{1}{m}\sum_{j=1}^m \lambda_j(\sum_i a_i P_i - C)$.
+\end{prop}
+
+\begin{proof}
+Multiplying each feasibility inequality $\ip{h}{P_i h} \ge \eta$ by $a_i \ge 0$, summing over $i$,
+and comparing $\ip{h}{(\sum_i a_i P_i \mp C)h}$ against its Rayleigh maximum yields both sides
+of~\eqref{eq:phasebound} immediately.
+\end{proof}
+
+Integer Schur-complement certificates on SENS3 ($\eps = 0.10$) pin every qualified scalar direction
+strictly inside $R_{\text{phase}}^2 \in (32.240\%, 97.107\%)$ and
+$R_{\text{phase}\times\text{force}}^2 \in (80.783\%, 99.823\%)$, with matching feasible witnesses
+approaching all four endpoints; both pure orthogonal targets ($h \perp C$: max $\lambda_1 < 0.74868$
+and $< 0.53388$) and pure template targets ($h \in C$: audio $< 0.81352$, video $< 0.88841$) fail
+$\eta = 0.9025$. Timing templates are neither avoidable nor sufficient alone.
+\formal{vol3/lean/tapping/PhaseBound.lean (9 theorems: seen\_iff, unavoidable, no\_orthogonal\_target, bracket, unavoidable\_residual, and four rational threshold instantiations)}
