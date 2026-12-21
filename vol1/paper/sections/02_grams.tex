@@ -1,0 +1,60 @@
+\section{Matching All Three One-Site Gram Matrices}
+\label{sec:raw}
+
+Write $I = \{0,\ldots,d-1\}$ and let $\{e_i\}_{i \in I}$ denote the standard basis of $\R^d$.
+For a real order-three tensor $X \in \R^{d \times d \times d}$, its site-$A$ unfolding $M_A(X)$ is
+the $d \times d^2$ matrix with row index $a$ and column index $(b,c)$, having entries $X_{abc}$.
+Define the one-site row Gram matrix $G_A(X) = M_A(X) M_A(X)\trans$, and define $M_B, G_B, M_C, G_C$
+analogously. A bipartition cut is unordered: exchanging the two sides transposes its unfolding
+matrix without changing nonzero singular values, and keeping the matrix dimensions fixes the
+multiplicity of zero singular values.
+
+\head{The raw tensor pair.}
+On the same labelled index set $I^3$, define the weighted diagonal tensor $D$ and the little
+Coppersmith--Winograd (CW) tensor $U$ by
+\begin{align}
+ D &= \sqrt{d-1}\, e_0^{\otimes 3} + \sqrt{2}\sum_{i=1}^{d-1} e_i^{\otimes 3}, \label{eq:diag}\\
+ U &= \sum_{i=1}^{d-1} \bigl(
+        e_0 \otimes e_i \otimes e_i
+      + e_i \otimes e_0 \otimes e_i
+      + e_i \otimes e_i \otimes e_0
+      \bigr). \label{eq:cw}
+\end{align}
+Let $w_0 = \sqrt{d-1}$ and $w_a = \sqrt{2}$ for $1 \le a \le d-1$ denote the diagonal weights of $D$.
+The Gram calculation below holds for every $d \ge 2$; the subrank separation in Section~\ref{sec:q}
+uses $d \ge 4$.
+
+\begin{lemma}[Entrywise matching of all three Gram matrices]\label{lem:gram}
+For every $d \ge 2$ and every site $X \in \{A,B,C\}$,
+\[
+ G_X(D) = G_X(U) = \diag(d-1, 2, \ldots, 2).
+\]
+In particular, every unfolding of $D$ and $U$ has rank $d$, common Frobenius norm squared
+$\Frob{D}^2 = \Frob{U}^2 = 3(d-1)$, and Gram characteristic polynomial $(t - (d-1))(t - 2)^{d-1}$.
+\end{lemma}
+
+\begin{proof}
+Consider site $A$. In $M_A(U)$, row $0$ is supported on the $d-1$ pairs $(i,i)$ with $i \ge 1$,
+each with coefficient $1$. For each $i \ge 1$, row $i$ is supported on the two pairs $(0,i)$ and
+$(i,0)$, each with coefficient $1$. All $d$ row supports are pairwise disjoint, so $G_A(U)$ is
+diagonal with diagonal entries $d-1, 2, \ldots, 2$. These equal $w_a^2$, the exact squared row
+norms of the disjointly supported rows of $M_A(D)$, giving $G_A(D) = G_A(U)$. Both $D$ and $U$
+are totally symmetric under permutations of $(A,B,C)$, so the same equality holds at sites $B$
+and $C$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\textwidth]{figures/slices.pdf}
+\caption{The four site-$A$ slices ($a = 0,1,2,3$) of squared entries for $D$ (top) and $U$ (bottom)
+at $d = 4$. Blank cells are zero. From left to right, the total mass of each slice in both rows is
+$3, 2, 2, 2$, and distinct slices have disjoint supports, giving identical diagonal Gram matrices
+$\diag(3,2,2,2)$.}
+\label{fig:slices}
+\end{figure}
+
+\head{Why reweighting is essential.}
+The uniform diagonal $\sum_{i=0}^{d-1} e_i^{\otimes 3}$ in~\cite{openai2026atg} has Gram matrix
+$I_d$, which is trivially separated from $U$ by a single singular spectrum. Applying one invertible
+diagonal scaling $\diag(w_0,\ldots,w_{d-1})$ on a single leg matches all three one-site Gram
+matrices simultaneously without altering linear extraction capacity.

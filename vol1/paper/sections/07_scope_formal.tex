@@ -1,0 +1,110 @@
+\section{Scope, Lean 4 Formalization, and Bridges Across Volumes II--VI}
+\label{sec:scope}
+
+\subsection{Relation to prior work and scope boundaries}
+
+Inverse problems for higher-order singular values and Gram determinants~\cite{seigal2016gram} and
+entanglement polytopes~\cite{walter2013polytopes} characterize which tuples of one-site reductions
+can arise from multipartite arrays. In our normalization, $G_A / \Frob{X}^2$ is precisely the
+one-site reduced density matrix of a normalized real tensor. While the little CW tensor and its
+three-edge bound appear in~\cite{openai2026atg} and the diagonal slice-rank obstruction is due to
+Tao~\cite{tao2016slicerank}, the contribution here is the simultaneous matching construction:
+reweighting the diagonal to match all three Gram matrices entrywise, applying real mutually
+unbiased bases to match all pairwise coordinate marginals with zero mutual information, extending
+the blindness to all seven cuts on four sites, and isolating the straight-line cut obstruction in
+SAC.
+
+\head{What the summary does and does not fix.}
+Complete singular values discard singular vectors, and even entrywise identical one-site Gram
+matrices leave open how column spaces coordinate across sites. Equality of pairwise coordinate
+tables in a fixed basis is strictly stronger than equality of pairwise mutual informations, yet
+does not fix two-site quantum reduced matrices or tripartite conditional distributions.
+For two sites, subrank reduces to matrix rank, and a rank-deficient unfolding always remains a valid
+upper bound on any number of sites. The failure established here is specifically the inability of
+bipartite cut spectra and pairwise marginals to certify \emph{multi-site} extraction capacity.
+
+\subsection{Lean 4.34.0 formalization audit}
+\label{sec:formal}
+
+Selected finite linear-algebraic, marginal, impossibility, and conditional-interface statements of
+this volume are verified in Lean~4.34.0 (namespace \file{Blind}, pinned to Mathlib revision
+\code{5ed29652}), comprising \textbf{93} new theorem and lemma declarations across \textbf{10} new
+modules (accompanied by \textbf{42} reused companion modules under \file{prior/}). Every exported
+declaration is queried with \code{\#print axioms}; all dependencies lie exclusively within the
+standard set \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, with zero
+\code{sorry} placeholders and zero custom axioms.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.35\textwidth}>{\raggedright\arraybackslash}p{.60\textwidth}@{}}
+\toprule
+Verified result & Lean~4 modules and entry points (\code{Blind.*})\\
+\midrule
+Equal Grams, rank $d$, charpoly & \file{Cuts.lean}: \code{equal\_grams}, \code{full\_rank}, \code{reverse\_data}\\
+Subrank $\Q(D)=d$, $\Q(U)=3$ & \file{Sharing.lean}: \code{heavy\_gets}, \code{block\_four}, \code{cw\_three}, \code{capacity}\\
+Real MUBs \& pairwise marginals & \file{Change.lean}, \file{Frames.lean}, \file{Margins.lean}: \code{frames}, \code{indistinguishable}, \code{all\_scales}\\
+Main 3-site gap \& predictor bound & \file{Separation.lean}: \code{all\_zero}, \code{three\_site}, \code{readout\_floor}\\
+4-site 7-cut \& 6-pair lift & \file{Four.lean}, \file{Separation.lean}: \code{seven}, \code{six}, \code{four\_site}\\
+Straight-line splice permutations & \file{Gate.lean}: \code{switch}, \code{line\_data}, \code{profiles}, \code{outside\_fibres}\\
+Planar price gap (given \code{Point}) & \file{Planar.lean}, \file{Separation.lean}: \code{cheap}, \code{envelope\_gap}, \code{planar\_readout}\\
+SAC gate increment (given \code{OneGate}) & \file{Splice.lean}: \code{gate\_separation}, \code{gate\_estimator} (via \code{Rise.half\_gap})\\
+\bottomrule
+\end{tabular*}
+\caption{Audit map of the 10 new Lean~4 modules in \code{vol1/lean/}. Running \code{python -B check.py}
+audits all 93 new declarations plus the 42 reused companion modules under \code{prior/}; running
+\code{python -B check.py {-}{-}core} audits the 9 standalone modules without the link to~\cite{li2026pricing}.}
+\label{tab:lean-vol1}
+\end{table}
+
+\head{Audit boundary.}
+Lean operates on the unscaled arrays $\widehat{T}, \widehat{V}$ to avoid square-root normalizers;
+dividing by $d$ leaves subrank, normalized distributions, and Gram equality unchanged. The
+unconditional claims (Lemma~\ref{lem:gram}, Theorems~\ref{thm:q}, \ref{thm:pair}, \ref{thm:four},
+Corollary~\ref{cor:loss}, and Proposition~\ref{prop:splice}) match their Table~\ref{tab:lean-vol1}
+entry points directly. The conditional propositions of Section~\ref{sec:geom} quantify explicitly
+over the abstract interfaces \code{Point} (complex planar spectral rules) and \code{Rise.OneGate}
+(single-gate SAC bracket); neither the existence of external spectral systems
+in~\cite{openai2026atg} nor the adelic limit in~\cite{openai2026sac} is asserted as a global axiom,
+and the algebraic subrank $\Q(X)$ is an operational linear-synthesis capacity rather than a count of
+independent physical world degrees of freedom.
+
+\subsection{Bridges to Volumes II--VI}
+\label{sec:bridges}
+
+Volume~I leaves open five progressively deeper questions, each resolved by a subsequent volume of
+\emph{Limits of Platonic Alignment}:
+\begin{enumerate}
+ \item \textbf{Does arbitrary nonlinear whitened encoding erase the blind spot? (Volume~II~\cite{li2026lpa2}).}
+       Replacing linear subrank by arbitrary deterministic centered-and-whitened encoders aligned up
+       to one fixed orthogonal matrix $Q_i \in \OO(m)$ per site yields exact and approximate
+       criteria—and reveals two sharp phenomena: on the \emph{exact same} $64$-dimensional $(T,V)$
+       tensors of Theorem~\ref{thm:pair} under shared context, capacity \emph{inverts} from subrank
+       $64\text{ vs.\ }3$ to $126$-dimensional total MSE $126\text{ vs.\ }0$ ($1\text{ vs.\ }0$ per
+       coordinate); meanwhile, purely deterministic nonnegative three-view grids exhibit identical
+       cut Grams and pairwise error $0.0082$ ($n=729$) while simultaneous three-view error splits
+       into $0.0082$ versus $1.0041$.
+ \item \textbf{Do these obstructions appear in real physical sensors and cross-environment reuse? (Volume~III~\cite{li2026lpa3}).}
+       Auditing raw multimodal tapping and ten-subject perturbed gait recordings without pretrained
+       models confirms sampling-weight flips ($0 \to 2$ dimensions), persistent pairwise-versus-three-way
+       gaps, and cross-environment reuse obstructions (including an analytic constructed-world
+       nonlinear reuse floor of $2 - 2\sqrt{5/6}$, alongside empirical minimal three-cell and
+       six-cell conflicts across $1{,}048{,}575$ gait subsets).
+ \item \textbf{Can finite passive or active physical observations decide whether shared readouts exist? (Volume~IV~\cite{li2026lpa4}).}
+       Separates world existence from identifiability, proving finite-alphabet passive convex-hull
+       bounds alongside continuous-distribution obstructions, unknown-memory intervals, Chebyshev
+       imperfect-reset tradeoffs, and an exact identity linking minimax active experimentation to
+       SAC residual entropy.
+ \item \textbf{When do independently trained dynamic JEPAs agree up to one fixed rotation across time and environments? (Volume~V~\cite{li2026lpa5}).}
+       Removes both injectivity and identical positive-pair distributions from the JEPA Platonic
+       theorem, establishes exact labelled-Gram and visible-cutoff criteria, constructs the minimal
+       four-state same-spectrum/same-difference-spectrum counterexample sweeping $[0,2]$, and
+       uncovers the unconstrained learned-predictor cliff governed by the exact Lipschitz scaling
+       $\eta_n L_n^{2d} \to 0$.
+ \item \textbf{Can near-optimal gradient training actually reach the aligned orbit under realistic regularizers? (Volume~VI~\cite{li2026lpa6}).}
+       Removes predictor Lipschitz bounds via perturbed optimal-value derivatives (\code{HasDerivAt}),
+       proves an open-set gradient-descent escape basin in Lean~4, exhibits finite-batch SIGReg
+       instability in continuous two-frame training, and separates exact orthogonal-orbit uniqueness
+       from near-optimal stability, topological loss barriers ($H_p > 0.02$), and one-sided
+       real-arithmetic zero-decay AdamW remaining-learning-rate exclusion bounds.
+\end{enumerate}

@@ -1,0 +1,177 @@
+\section{Conditional Obstructions in ATG and SAC}
+\label{sec:geom}
+
+Sections~\ref{sec:raw}--\ref{sec:four} are completely self-contained finite linear algebra and
+probability. We now connect the same tensors—and a separate binary multiplication gate—to two
+external geometric frameworks: the planar spectral pricing rules of arithmetic tensor geometry
+(ATG)~\cite{openai2026atg} and straight-line cuts in simultaneous adelic comparison
+(SAC)~\cite{openai2026sac}. All external spectral/adelic axioms are isolated as explicit premises
+in both the proofs and the Lean~4 interfaces.
+
+\subsection{The equilateral planar price gap (ATG)}
+\label{sec:planar}
+
+Place the three original sites $A,B,C$ at the vertices of a unit equilateral triangle. Following
+the planar spectral theorem of~\cite[Secs.~1--4]{openai2026atg}, we view each real coefficient
+tensor in $\R^{d\times d\times d}$ as a complex tensor in $\mathbb{C}^{d\times d\times d}$ (while
+Sections~\ref{sec:raw}--\ref{sec:four} retain their real linear-subrank domain over $\R$), and use
+base-$2$ logarithms throughout this subsection. For a nonempty subset $E \subseteq \{A,B,C\}$, let
+$\Delta(E)$ denote half the perimeter of $\conv(E)$ (counting a line segment twice), so edges have
+scale $1$ and the full triangle has scale $3/2$. Under these rules, a shared $m$-state index
+supported on $E$ has spectral price $\Delta(E)\bitlog m$. For each compatible complex planar
+spectral functional $H$, set $S = 2^{H/(3/2)}$ (with $S(0) = 0$). Assume $S$ is monotone under
+local linear maps, additive on block direct sums, and matches the shared-index values on edges and
+the triangle. Let $\mathcal{F}_3$ be a nonempty family of such compatible complex spectral
+functionals on $\{A,B,C\}$, and define the planar price $\PP(X) = \sup_{H \in \mathcal{F}_3} H(X)$.
+
+\begin{prop}[Unbounded planar price gap under identical summaries]\label{prop:price}
+Under the planar spectral rules above, for every integer $d \ge 25$ the raw equal-Gram pair $(D,U)$
+satisfies
+\begin{align}
+ \PP(D) &= \tfrac{3}{2}\bitlog d, &
+ \PP(U) &\le \bitlog(d-1) + \tfrac{3}{2}\bitlog 3, \label{eq:atg}\\
+ \PP(D) - \PP(U) &\ge g(d), &
+ g(d) &= \tfrac{1}{2}\bitlog\!\frac{d^3}{27(d-1)^2} > 0. \label{eq:gap}
+\end{align}
+For every power of four $d = 4^k \ge 64$, the same bounds~\eqref{eq:atg}--\eqref{eq:gap} hold for
+the orthogonalized pair $(T,V)$ of Theorem~\ref{thm:pair}.
+\end{prop}
+
+\begin{proof}
+Because $D$ is locally equivalent to $\dd^{(3)}_d$, monotonicity in both directions gives
+$S(D) = d$ and hence $H(D) = \tfrac{3}{2}\bitlog d$ at every $H \in \mathcal{F}_3$. Decompose
+$U = U_1 + U_2 + U_3$ according to the three summands of~\eqref{eq:cw}. Each $U_i$ carries one
+$(d-1)$-state shared edge and a constant nonzero vector at the third vertex, so
+$H(U_i) = \bitlog(d-1)$ and $S(U_i) = (d-1)^{2/3}$. Mapping each block of
+$U_1 \oplus U_2 \oplus U_3$ back to the common local coordinates yields $U$ by a local linear
+restriction, so for every $H \in \mathcal{F}_3$,
+\[
+ S(U) \le S(U_1 \oplus U_2 \oplus U_3) = \sum_{i=1}^3 S(U_i) = 3(d-1)^{2/3}.
+\]
+Taking the supremum over $\mathcal{F}_3$ and converting to base-$2$ logarithms
+yields~\eqref{eq:atg}--\eqref{eq:gap}. Writing $x = d - 25 \ge 0$, the identity
+$d^3 - 27(d-1)^2 = x^3 + 48x^2 + 579x + 73 > 0$ certifies strict positivity for all $d \ge 25$.
+Invertible basis changes preserve every $H \in \mathcal{F}_3$, transferring the gap to $(T,V)$.
+\end{proof}
+
+The lower bound $g(d) = \tfrac{1}{2}\bitlog d - \tfrac{3}{2}\bitlog 3 - \bitlog(1 - 1/d)$ diverges
+logarithmically ($g(25) \approx 0.00338$, $g(64) \approx 0.64528$, $g(256) \approx 1.62820$,
+$g(1024) \approx 2.62397$). Note the scope distinction: on the raw pair $(D,U)$ ($d \ge 25$),
+\eqref{eq:gap} already yields an error floor $g(d)/2$ for predictors that observe only Gram
+matrices and cut spectra, whereas $(D,U)$ remain distinguishable by pairwise coordinate marginals;
+the full summary-based predictor lower bound $\ge g(d)/2$ (holding when cut spectra, one-site
+Grams, \emph{and} all pairwise marginals coincide) applies to the orthogonalized pair $(T,V)$ along
+$d = 4^k \ge 64$. Attaching the fourth site $D'$ of Section~\ref{sec:four} at a distinct planar
+point and taking the supremum over a four-site family $\mathcal{F}_4$ of compatible complex planar
+spectral functionals whose restriction to three-site tensors recovers $\mathcal{F}_3$, the
+tensor-product law of~\cite{openai2026atg} shifts every $H \in \mathcal{F}_4$ on $W(X)$ by the
+common offset $\dist(A,D')\bitlog d$, preserving the lower bound $g(d)$.
+
+\subsection{A binary multiplication gate invisible to straight-line cuts (SAC)}
+\label{sec:gate}
+
+We also isolate a geometric obstruction specific to \emph{straight-line cuts}, representative of the
+splice construction in~\cite[Thm.~5.5, Eq.~(5.2)]{openai2026sac}. Allowed cuts partition the sites
+into two open half-planes separated by a line avoiding all sites, with the row side oriented away
+from the floor.
+
+Over $\F_2$, take independent input bits $u,v$ and independent witness bits $k,j,l$ for sectors
+$K,J,M$, summing all $32$ assignments with coefficient $1$. The floor records $(u,v,k,l)$; the
+high point records $(j, x + k + j + l)$, where $x = uv$ for the product gate and $x = 0$ for the
+null gate; and each bit is duplicated on its sector's rear points. Input sectors $I_u \subseteq K$
+and $I_v \subseteq M$ induce reversed rear convex inclusions~\cite[Def.~3.8]{openai2026sac}:
+\[
+ D_K \subseteq \conv(D_{I_u}), \qquad D_M \subseteq \conv(D_{I_v}).
+\]
+Because the complementary closed half-plane is convex, whenever the row half-plane meets $D_K$ it
+must meet $D_{I_u}$ (and likewise $D_M$ implies $D_{I_v}$).
+
+\begin{prop}[Straight-line permutation equivalence]\label{prop:splice}
+For every allowed straight-line cut, the unfoldings of the product gate ($x = uv$) and the null
+gate ($x = 0$) agree up to row and column permutations. In particular, their ranks and complete
+singular spectra coincide on every straight-line cut.
+\end{prop}
+
+\begin{proof}
+A local coordinate permutation $(j,y) \mapsto (j, y+j)$ at the high point decouples the independent
+common factor $j$, so the unfolding of either gate factors as the tensor product $M_x \otimes F$ of
+a reduced matrix $M_x$ (recording $(u,v,k,l)$ with high bit $x + k + l$) and a common $j$-factor
+$F$ independent of $x$. The floor side distinguishes every assignment $a = (u,v,k,l)$, so after
+dropping empty columns each column of $M_x$ has a single nonzero entry at its visible row label
+$L_x(a)$. Two cases cover every allowed half-plane:
+\begin{enumerate}
+ \item If the row half-plane omits $k$ (resp.\ omits $l$), relabel columns of $M_x$ by
+       $k \mapsto k + uv$ (resp.\ $l \mapsto l + uv$). This toggles the high term $x + k + l$ when
+       the high point is visible while fixing every other visible row bit.
+ \item If both $k$ and $l$ are visible on the row side, the convex inclusions force both $u$ and
+       $v$ to be visible on the row side as well. Relabel the high row bit by adding $uv$ whenever
+       the high point is visible.
+\end{enumerate}
+Each relabelling is an involution, extends by the identity over the independent common factor $F$,
+and preserves zero-row/column padding. Note that the resulting row and column permutations may
+depend on the chosen straight line; the argument does not supply a single global tuple of local
+site maps acting simultaneously across all lines.
+\end{proof}
+
+By contrast, an \emph{unrestricted} non-straight-line cut placing the high point together with the
+$K,M$ rear copies on the row side (omitting both inputs $u,v$) exposes in the \emph{reduced matrix}
+$M_x$ the visible triple $(k,l,x+k+l)$, which takes $8$ distinct values for the product gate versus
+$4$ for the null gate. Because nonempty rows of $M_x$ have disjoint supports, the reduced-matrix
+unfolding ranks are $8$ versus $4$, while the full unfolding $M_x \otimes F$ has rank
+$8\,\rank(F)$ versus $4\,\rank(F)$ (for example, $16$ versus $8$ if the high point and rear
+$j$-copies are split across the two sides without extra padding, or $8$ versus $4$ if all $j$-copies
+are placed on the same side so $\rank(F) = 1$).
+
+\head{Hypotheses for the SAC single-gate price comparison.}
+Throughout the rest of this subsection we switch to natural logarithms ($\ln$), matching the
+single-gate interface of~\cite[Secs.~3--6, 14]{openai2026sac}. Use the rescaled binary system with
+fresh independent inputs $u,v$ tapped only at height zero (the floor/bottom layer). In the
+coordinates of~\cite[Ex.~14.4]{openai2026sac}, choose $0 < s \le 1/16$ and set
+\[
+ J = [-s^3, s^3], \quad I_u = J - s, \quad I_v = J + s, \quad
+ h = \tfrac{1}{2} - s^2, \quad d\omega(r) = \frac{dr}{2(1+r^2)^{3/2}}, \quad
+ K_s = \omega(I_v)\ln 2.
+\]
+Here $J$ denotes the middle sector (witnessed by $j$ in the finite splice). The output is read at
+height $h$ on $J$ and at height zero (the floor) on the remaining pieces, using identical splice
+placement, positions, and seed convention for the product and null outputs. The quantity $z_s$ is
+the seed-subtracted net increment of this output fragment---distinct from the Shannon entropy of a
+raw Boolean product.
+
+\begin{prop}[SAC single-gate net-increment separation]\label{prop:net}
+Under the preceding sector hypotheses and the finite-field bound of~\cite[Thm.~14.3]{openai2026sac},
+the null gate has seed-subtracted net increment $0$ while the product gate has net increment $z_s$
+satisfying
+\[
+ \frac{31}{64} K_s < z_s < \frac{1}{2} K_s.
+\]
+Consequently, any predictor of net increment using only the straight-line cut profiles of
+Proposition~\ref{prop:splice} incurs worst-case error strictly greater than $31 K_s / 128$.
+\end{prop}
+
+\begin{proof}
+The zero-port reading cancels the seed. The two equal shares $1/2$ cover $J$, and reflection
+symmetry gives harmonic mass $\omega(I_u) = \omega(I_v)$. In any convex decomposition
+$r = \lambda r_u + (1-\lambda)r_v$ with $r \in J$, $r_u \in I_u$, and $r_v \in I_v$, we have
+$\abs{1 - 2\lambda}s \le 2s^3$, so $\sigma = \ln[(1/2+s^2)/(1/2-s^2)]$ bounds the log-share
+oscillation across $J$. By~\cite[Thm.~14.3]{openai2026sac}, the SAC bracket is
+\[
+ h\,\omega(I_v)(\ln 2 - \sigma)_+ \le z_s \le h\,\omega(J)\ln 2.
+\]
+Applying the elementary inequalities formalized as \file{Rise.half\_gap} in our companion
+artifact~\cite{li2026pricing}---namely $h\sigma \le 2s^2$, $\ln 2 > 2/3$, and
+$(1+(s+s^3)^2)^{3/2} \le 1 + \tfrac{8}{5}s^2$ for $s \le 1/16$ (so
+$\omega(J) \le s^3 \le (1 + \tfrac{8}{5}s^2)\omega(I_v)$)---yields
+$\tfrac{1}{2} - 4s^2 < z_s / K_s < \tfrac{1}{2} - s^2/5$, which lies strictly inside $(31/64, 1/2)$.
+Any common prediction $y$ satisfies $\max\{\abs{y}, \abs{y-z_s}\} \ge z_s/2 > 31 K_s/128$.
+\end{proof}
+
+\begin{remark}[Three layers of the SAC gate argument]\label{rem:sac-layers}
+The argument above separates three distinct layers: (i) the finite straight-line permutation
+equivalence of Proposition~\ref{prop:splice} (unconditionally verified in \file{Gate.lean}, taking
+no limit); (ii) the quantitative interval deduction from the bracket $h\,\omega(I_v)(\ln 2 - \sigma)_+
+\le z_s \le h\,\omega(J)\ln 2$ (verified in \file{Splice.lean} via \file{Rise.half\_gap},
+conditional on the abstract interface \code{Rise.OneGate}); and (iii) the external SAC pricing
+interpretation~\cite[Secs.~3--6, 14]{openai2026sac} identifying these finite representatives with
+the sector readings and their net increment $z_s$.
+\end{remark}

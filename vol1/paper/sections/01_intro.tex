@@ -1,0 +1,72 @@
+\section{Which Decision Can a Cut Spectrum Support?}
+\label{sec:intro}
+
+Across multimodal representation learning~\cite{huh2024platonic,balestriero2026jepa}, tensor-network
+compression, and multipartite entanglement theory~\cite{walter2013polytopes}, a recurring practical
+question is whether local summaries—one-site Gram matrices, bipartition singular-value spectra, and
+pairwise joint distributions—suffice to certify genuine multi-site shared structure.
+Suppose a diagnostic procedure receives the complete singular-value spectrum of every matrix
+obtained by partitioning the sites of a real coefficient tensor into two nonempty subsets, together
+with every one-site Gram matrix and every pairwise coordinate marginal distribution of its
+normalized squared entries. It must decide a simple yes-or-no question: \emph{can real local linear
+maps—one per site, with arbitrary signed entries—transform this coefficient tensor exactly into a
+four-valued diagonal tensor $\dd^{(m)}_4$?}
+
+Every individual bipartition must have rank at least four for such linear synthesis to exist. Yet
+even when every unfolding has full rank $d = 64$, every cut spectrum matches identically, every
+one-site Gram matrix agrees entry by entry, and every pairwise mutual information vanishes
+identically, the procedure still cannot answer the four-label decision problem.
+Table~\ref{tab:summary64} previews our explicit $64 \times 64 \times 64$ pair from
+Section~\ref{sec:pair}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Three sites, $d=64$ & Weighted diagonal $T$ & Little CW tensor $V$\\
+\midrule
+Rank of every unfolding & $64$ & $64$\\
+Complete singular values per cut & $\sqrt{63}\;(\times 1),\ \sqrt{2}\;(\times 63)$ & $\sqrt{63}\;(\times 1),\ \sqrt{2}\;(\times 63)$\\
+One-site Gram matrices $G_A,G_B,G_C$ & Entrywise identical & Entrywise identical\\
+Each pairwise mutual information & $0$ bits & $0$ bits\\
+\key{Single-copy common labels $\Q$} & \key{64} & \key{3}\\
+Planar value $\PP$ on unit triangle (Sec.~\ref{sec:geom}) & $9$ & $\le 8.354724$\\
+\bottomrule
+\end{tabular*}
+\caption{Summary comparison of the orthogonalized pair $(T,V)$ at $d = 64$ (Section~\ref{sec:pair}).
+The first five rows are unconditional finite linear-algebra and probability identities verified in
+Lean~4; the last row uses the external planar spectral rules recalled in Section~\ref{sec:geom},
+with the upper bound $8.35472367\ldots$ rounded upward to $8.354724$.}
+\label{tab:summary64}
+\end{table}
+
+The test concerns exact algebraic synthesis of a diagonal coefficient tensor $\dd^{(m)}_r$ by
+applying real local linear combinations—which may include negative coefficients—to the site
+coordinates of the tensor $X$. It should \emph{not} be read as a single-event stochastic decoding
+task in which a tuple $(a,b,c)$ is sampled from $\pi_X$ and each site deterministically outputs a
+common random label from its own coordinate alone: whenever two sites are statistically independent,
+two deterministic functions of their respective coordinates that agree almost surely must be almost
+surely constant. That contrast is precisely why Volume~II~\cite{li2026lpa2} reformulates shared
+representation for stochastic partial views and nonlinear centered-and-whitened encoders. Likewise,
+the single-copy algebraic subrank $\Q(X)$ measures linear-synthesis capacity, not the count of
+independent physical degrees of freedom of a world. The blindness proved here is strictly
+operational: an observer given the full coefficient array can inspect how all three site indices
+align simultaneously, whereas an observer given only the reported cut spectra, Gram matrices, and
+pairwise marginals has lost that multi-site alignment information before making a decision.
+
+\head{Origin and organization.}
+The rank comparison in~\cite[Sec.~1.2, p.~3]{openai2026atg} contrasts a uniform diagonal tensor
+with the little Coppersmith--Winograd tensor~\cite{coppersmith1990cw}. The uniform diagonal is
+immediately separated from the little CW tensor by a single singular spectrum. We first reweight
+the diagonal so that all three one-site Gram matrices match entrywise for every $d \ge 4$
+(Section~\ref{sec:raw}) while preserving the exact $d$-versus-$3$ single-copy subrank gap
+(Section~\ref{sec:q}). We then apply a shared orthogonal change of basis built from real mutually
+unbiased bases for every $d = 4^k$ ($k \ge 1$) so that all three squared-entry pairwise marginals
+become identical and statistically independent (Section~\ref{sec:pair}), yielding sharp predictor
+and decision impossibility lower bounds. Section~\ref{sec:four} lifts the construction to four
+sites across all seven unordered bipartition cuts and all six coordinate pairs. Section~\ref{sec:geom}
+records the conditional planar price separation under arithmetic tensor geometry~\cite{openai2026atg}
+and the straight-line-cut binary multiplication gate under simultaneous adelic
+comparison~\cite{openai2026sac,li2026pricing}. Section~\ref{sec:scope} delineates scope,
+Lean~4 formalization boundaries, and exact bridges into Volumes~II--VI of this series.

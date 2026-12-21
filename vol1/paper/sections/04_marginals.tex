@@ -1,0 +1,139 @@
+\section{Hiding the Gap from All Pairwise Marginals}
+\label{sec:pair}
+
+A cut spectrum and a classical pairwise probability distribution record distinct information.
+For any nonzero real tensor $X$, define its normalized squared-entry distribution in the working
+basis by
+\[
+ \pi_X(a,b,c) = \frac{X_{abc}^2}{\Frob{X}^2}.
+\]
+For the raw diagonal $D$ in~\eqref{eq:diag}, any two sites immediately reveal the shared index,
+so the pairwise marginals of $\pi_D$ still distinguish $D$ from $U$. Applying a single shared
+orthogonal change of basis to both tensors removes this clue completely while preserving both
+Gram equality and subrank.
+
+\begin{theorem}[Simultaneous cut-spectrum and pairwise-marginal blindness]\label{thm:pair}
+For every $d = 4^k$ with $k \ge 1$, there exist real $d \times d \times d$ tensors $T$ and $V$
+such that:
+\begin{enumerate}
+ \item $G_A(T) = G_A(V)$, $G_B(T) = G_B(V)$, and $G_C(T) = G_C(V)$ entry by entry (hence every
+       bipartition unfolding has identical rank $d$ and complete singular spectrum);
+ \item all three corresponding pairwise coordinate marginals of $\pi_T$ and $\pi_V$ coincide entry
+       by entry, and every pair of sites is statistically independent ($0$ bits of pairwise mutual
+       information);
+ \item $\Q(T) = d$ and $\Q(V) = 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Construct $d \times d$ sign matrices $B, C \in \{-1, +1\}^{d \times d}$ whose initial columns are
+all ones ($B_{j0} = C_{k0} = 1$), satisfying $B\trans B = C\trans C = d I_d$ and
+$q_{jk}^2 = d$ for all $j,k$, where $q_{jk} = \sum_{i=0}^{d-1} B_{ji} C_{ki}$. These are scaled
+real mutually unbiased bases~\cite{boykin2005mub}. For $d = 4$, take the Hadamard matrix and one
+flipped column:
+\[
+ B_4 = \begin{pmatrix}
+  1 & 1 & 1 & 1 \\
+  1 & 1 & -1 & -1 \\
+  1 & -1 & 1 & -1 \\
+  1 & -1 & -1 & 1
+ \end{pmatrix}, \qquad
+ C_4 = B_4 \diag(1, 1, 1, -1).
+\]
+Direct inspection shows every cross inner product $q_{jk}$ equals $+2$ or $-2$, so $q_{jk}^2 = 4$.
+Taking $k$-fold Kronecker powers $B = B_4^{\otimes k}$ and $C = C_4^{\otimes k}$ preserves the
+all-ones first column, multiplies column inner products multiplicatively ($B\trans B = C\trans C = d I_d$),
+and gives $q_{jk}^2 = 4^k = d$ for every $(j,k)$.
+
+Set $\widehat{T} = (I \otimes B \otimes C) D$ and $\widehat{V} = (I \otimes B \otimes C) U$,
+and define the orthogonally transformed tensors $T = \widehat{T}/d$ and $V = \widehat{V}/d$.
+Because $B/\sqrt{d}$ and $C/\sqrt{d}$ are orthogonal, common basis changes preserve equality of
+every one-site Gram matrix (by orthogonal conjugation on the row leg and cancellation on the column
+legs), and invertibility preserves single-copy subrank in both directions, giving $\Q(T) = \Q(D) = d$
+and $\Q(V) = \Q(U) = 3$.
+
+Evaluating~\eqref{eq:diag} and~\eqref{eq:cw} explicitly yields
+\begin{equation}\label{eq:entries}
+ \widehat{T}_{ajk} = w_a B_{ja} C_{ka}, \qquad
+ \widehat{V}_{ajk} = \begin{cases}
+  q_{jk} - 1, & a = 0,\\
+  B_{ja} + C_{ka}, & a > 0.
+ \end{cases}
+\end{equation}
+We verify that for either array $Z \in \{\widehat{T}, \widehat{V}\}$, the corresponding pairwise
+mass tables of $\widehat{T}$ and $\widehat{V}$ coincide entry by entry:
+\begin{equation}\label{eq:masses}
+ \sum_k Z_{ajk}^2 = d w_a^2, \qquad
+ \sum_j Z_{ajk}^2 = d w_a^2, \qquad
+ \sum_a Z_{ajk}^2 = 3(d-1).
+\end{equation}
+Notice that the $(A,B)$ and $(A,C)$ tables weight coordinate $a$ by $w_a^2$ (non-uniform across $a$),
+whereas the $(B,C)$ table is constant in $(j,k)$.
+For $\widehat{T}$, every entry of $B$ and $C$ squares to $1$, so all three sums are immediate
+(using $\sum_a w_a^2 = (d-1) + 2(d-1) = 3(d-1)$). For $\widehat{V}$, orthogonality of each
+column $a > 0$ to the all-ones column $0$ implies $\sum_j B_{ja} = \sum_k C_{ka} = 0$, and hence
+$\sum_k q_{jk} = \sum_j q_{jk} = d$. At $a = 0$,
+\[
+ \sum_k (q_{jk} - 1)^2 = \sum_k (d - 2q_{jk} + 1) = d(d+1) - 2d = d(d-1) = d w_0^2,
+\]
+and at $a > 0$,
+\[
+ \sum_k (B_{ja} + C_{ka})^2 = \sum_k (2 + 2 B_{ja} C_{ka}) = 2d = d w_a^2.
+\]
+Symmetry gives the second identity of~\eqref{eq:masses}. For the third identity, using
+$\sum_{a=1}^{d-1} B_{ja} C_{ka} = q_{jk} - 1$ and $q_{jk}^2 = d$,
+\[
+ \sum_{a=0}^{d-1} \widehat{V}_{ajk}^2
+ = (q_{jk} - 1)^2 + \sum_{a=1}^{d-1} (2 + 2 B_{ja} C_{ka})
+ = (q_{jk} - 1)^2 + 2(d-1) + 2(q_{jk} - 1)
+ = q_{jk}^2 + 2d - 3 = 3(d-1).
+\]
+Dividing by total mass $\Frob{\widehat{T}}^2 = \Frob{\widehat{V}}^2 = 3 d^2 (d-1)$ gives the exact
+product of one-site marginals $\pi_A(a) = w_a^2 / [3(d-1)]$ and $\pi_B(j) = \pi_C(k) = 1/d$ on all
+three pairs, so every pairwise mutual information is $0$ bits.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/mixed.pdf}
+\caption{Squared entries of $\widehat{T}$ (top) and $\widehat{V}$ (bottom) from~\eqref{eq:entries}
+at $d = 4$, with blank cells equal to zero. Conditioned on $a = 1$, $\widehat{T}$ is uniform while
+$\widehat{V}$ zeros out half of all $(j,k)$ pairs; yet summing over $a$ (rightmost column) produces
+the constant matrix $9$ in both arrays, making the normalized $(j,k)$ marginal uniform on $16$ points.}
+\label{fig:mixed}
+\end{figure}
+
+\head{Impossibility for summary-based predictors and binary tests.}
+Let $\mathcal{O}$ record the tensor dimensions, the complete singular-value spectra of every
+bipartition, all one-site Gram matrices, and all pairwise marginal tables of $\pi$. Any predictor
+$r$ restricted to $\mathcal{O}$ is a function constant on every fibre of $\mathcal{O}$---allowing
+unbounded compute, arbitrary nonlinear postprocessing of the summaries, and any training or
+auxiliary data that are identical under both candidates (or otherwise cannot leak which candidate
+is being tested). Procedures that retain richer objects---such as full unfolding matrices or their
+singular vectors, labelled joint observation tables across sites, tripartite conditional tables, or
+end-to-end training directly on full multi-site observations---are \emph{not} excluded by this
+counterexample.
+
+\begin{cor}[Sharp estimation and decision lower bounds]\label{cor:loss}
+On the pair $(T,V)$ of Theorem~\ref{thm:pair} ($d = 4^k$), every summary-based scalar predictor $r$
+satisfies
+\[
+ \max\bigl\{\abs{r(T) - d},\ \abs{r(V) - 3}\bigr\} \ge \frac{d-3}{2},
+\]
+with equality attained by the midpoint $(d+3)/2$ (yielding error at least $30.5$ at $d = 64$).
+Moreover, for every threshold $4 \le m \le d$, any deterministic or randomized test deciding
+whether $\Q \ge m$ from $\mathcal{O}$ alone succeeds with probability exactly $1/2$ on the uniform
+mixture of $T$ and $V$.
+\end{cor}
+
+\begin{proof}
+Since $\mathcal{O}(T) = \mathcal{O}(V)$, any summary-based predictor outputs a single value $x$ on
+both inputs, so $d - 3 \le \abs{x - d} + \abs{x - 3} \le 2 \max\{\abs{x-d},\abs{x-3}\}$. Similarly,
+any randomized test has the exact same acceptance probability $p$ on $T$ and $V$, giving average
+success probability $\tfrac{1}{2} p + \tfrac{1}{2}(1-p) = 1/2$.
+\end{proof}
+
+A statistic permitted to condition on $a$ while retaining the joint $(j,k)$ table immediately
+separates the displayed pair (for example, the zero count at $a = 1$ in Figure~\ref{fig:mixed} is
+$0$ versus $8$). That statistic is a tripartite witness for this pair, not a universal subrank
+formula.

@@ -1,0 +1,74 @@
+\section{Four Sites and Every Balanced Two-Against-Two Cut}
+\label{sec:four}
+
+On three sites, every nontrivial bipartition separates one site from the remaining two. To verify
+that the obstruction persists when balanced two-against-two cuts are also observed, we attach an
+independent $d$-state wire between site $A$ and a fourth site $D'$. For any three-site tensor
+$X \in \R^{d \times d \times d}$, define the $d^2 \times d \times d \times d$ tensor $W(X)$ by
+\begin{equation}\label{eq:wire}
+ W(X)_{(a,s),b,c,t} = \ind_{\{s=t\}}\, X_{abc}, \qquad a,b,c,s,t \in \{0,\ldots,d-1\}.
+\end{equation}
+The wire is shared solely between $A$ and $D'$, giving site $D'$ unfolding rank $d$ whenever
+$X \neq 0$.
+
+\begin{theorem}[Four-site seven-cut and six-pair blindness]\label{thm:four}
+For every integer $d \ge 4$, the four-site tensors $W(D)$ and $W(U)$ built from the raw pair of
+Section~\ref{sec:raw} have identical singular-value spectra across all seven unordered nontrivial
+bipartitions and single-copy subranks $\Q(W(D)) = d$ and $\Q(W(U)) = 3$.
+For every power of four $d = 4^k$ ($k \ge 1$), the four-site tensors $W(T)$ and $W(V)$ built from
+the orthogonalized pair of Theorem~\ref{thm:pair} additionally have identical corresponding pairwise
+coordinate distributions across all six site pairs (with $(A,D')$ sharing mutual information
+$\bitlog d$ bits and the other five pairs statistically independent) while preserving
+$\Q(W(T)) = d$ and $\Q(W(V)) = 3$.
+\end{theorem}
+
+\begin{proof}
+Set $u = \sum_{s=0}^{d-1} e_s \otimes e_s \in \R^{d^2}$. Direct summation over the wire indicator
+$\ind_{\{s=t\}}$ yields the row Gram matrix of every unordered nontrivial bipartition for an
+arbitrary three-site tensor $X$ (up to a simultaneous reordering of row indices identical for both
+inputs); the rightmost column evaluates the resulting ranks on full-rank $X \in \{D,U,T,V\}$:
+\begin{center}
+\small
+\begin{tabular*}{.90\textwidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Row side of bipartition & Row Gram matrix for $W(X)$ & Rank for $X = T,V$\\
+\midrule
+$A$ & $G_A(X) \otimes I_d$ & $d^2$\\
+$B$ & $d\, G_B(X)$ & $d$\\
+$C$ & $d\, G_C(X)$ & $d$\\
+$D'$ & $\Frob{X}^2 I_d$ & $d$\\
+$AD'$ & $G_A(X) \otimes u u\trans$ & $d$\\
+$BD'$ & $G_B(X) \otimes I_d$ & $d^2$\\
+$CD'$ & $G_C(X) \otimes I_d$ & $d^2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Every expression in the middle column depends on $X$ solely through $G_A(X)$, $G_B(X)$, $G_C(X)$,
+and $\Frob{X}^2$, which coincide for $D,U$ ($d \ge 4$) by Lemma~\ref{lem:gram} and for $T,V$
+($d = 4^k$) by Theorem~\ref{thm:pair}. Under the squared-entry distribution $\pi_{W(X)}$, one draws
+$(a,b,c) \sim \pi_X$ and an independent uniform $s \in I$, then sets $t = s$. Thus for $(T,V)$
+($d = 4^k$), all six corresponding pairwise coordinate marginals are fixed by the shared one- and
+two-site marginals of $\pi_T$ and $\pi_V$: the wire pair $(A,D')$ shares $s$ and therefore carries
+mutual information $\bitlog d$ bits, while the other five site pairs remain statistically
+independent ($0$ bits).
+
+Finally, we verify $\Q(W(X)) = \Q(X)$ for every nonzero $X$ with $\Q(X) \le d$. Given local maps
+with rows $A_i, B_j, C_k$ extracting $\dd^{(3)}_r$ from $X$ ($r \le d$), choose any injection
+$e : \{1,\ldots,r\} \to I$ and define $A'_i(a,s) = A_i(a)\ind_{\{s=e(i)\}}$ at $A$ and
+$D'_l(t) = \ind_{\{t=e(l)\}}$ at $D'$. Summing over $s = t$ multiplies the three-site coefficient
+by $\ind_{\{e(i)=e(l)\}} = \ind_{\{i=l\}}$, producing $\dd^{(4)}_r$. Conversely, given four-site
+maps with rows $A'_i(a,s), B_j, C_k, D'_l(t)$ extracting $\dd^{(4)}_r$ from $W(X)$, setting
+$A_i(a) = \sum_{s=0}^{d-1} A'_i(a,s) D'_i(s)$ contracts the wire against the $i$-th output of $D'$.
+For all $i,j,k$, taking $l = i$ gives
+\[
+ \sum_{a,b,c} A_i(a) B_j(b) C_k(c) X_{abc}
+ = \sum_{a,b,c,s} A'_i(a,s) B_j(b) C_k(c) D'_i(s) X_{abc}
+ = \ind_{\{i=j=k\}},
+\]
+extracting $\dd^{(3)}_r$ from $X$. Thus $\Q(W(D)) = \Q(W(T)) = d$ and $\Q(W(U)) = \Q(W(V)) = 3$.
+\end{proof}
+
+\head{Why a single-site wire preserves subrank.}
+Holding the joint local index $(a,s)$ allows site $A$ to route any locally extracted label directly
+to site $D'$, while contracting $D'$'s output against $A$'s reverses the routing. Hence balanced
+two-against-two cut ranks can grow to $d^2$ without altering the underlying tripartite bottleneck.

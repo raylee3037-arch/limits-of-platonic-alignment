@@ -1,0 +1,75 @@
+\section{An Exact Test of Common-Label Capacity}
+\label{sec:q}
+
+For an order-$m$ real tensor $X$, define its \emph{single-copy tensor subrank} $\Q(X)$ to be the
+largest integer $r \ge 0$ for which there exist real local linear maps $L_1,\ldots,L_m$ (with
+arbitrary real, possibly negative, entries) satisfying
+\[
+ (L_1 \otimes \cdots \otimes L_m) X = \dd^{(m)}_r, \qquad
+ \dd^{(m)}_r = \sum_{i=1}^r e_i^{\otimes m}.
+\]
+This is the classical real subrank of a single copy of $X$~\cite{christandl2022subrank}.
+Algebraically, the separated sites linearly combine coordinates of the \emph{coefficient tensor} $X$
+so that the transformed array places unit weight on every matched tuple $(i,\ldots,i)$ ($1 \le i \le r$)
+and zero weight on every mismatched tuple; the local maps may use signed cancellations across
+coordinates, distinguishing this operation from deterministic event-by-event readout under a
+classical distribution $\pi_X$ (where pairwise independence forces any shared deterministic function
+of two sites to be constant). Because $(L_1 \otimes \cdots \otimes L_m)X$ multiplies every unfolding on the left and
+right by matrices, $\Q(X)$ is bounded above by every bipartition rank of $X$.
+
+\begin{theorem}[Unbounded subrank gap under identical Gram matrices]\label{thm:q}
+For every integer $d \ge 4$,
+\[
+ \Q(D) = d \qquad\text{and}\qquad \Q(U) = 3.
+\]
+\end{theorem}
+
+\begin{proof}
+For $D$, every diagonal weight $w_a$ is strictly positive. Applying $\diag(w_0^{-1},\ldots,w_{d-1}^{-1})$
+on site $A$ and the identity on sites $B,C$ yields $\dd^{(3)}_d$, so $\Q(D) \ge d$; since the
+unfolding rank is $d$, $\Q(D) = d$.
+
+For $U$, fix three distinct positive indices $p_0, p_1, p_2 \in \{1,\ldots,d-1\}$ (available because
+$d \ge 4$). Restrict each site to three coordinates in the following order:
+\[
+\begin{array}{c|ccc}
+\text{new index} & 0 & 1 & 2 \\ \hline
+A & 0 & p_1 & p_2 \\
+B & p_0 & 0 & p_2 \\
+C & p_0 & p_1 & 0
+\end{array}
+\]
+Every surviving nonzero entry of $U$ must have one $0$ and two equal positive labels. Each
+$p_i$ appears on exactly the two complementary sites at new index $i$, so the restricted $3\times 3\times 3$
+tensor is precisely $\dd^{(3)}_3$, proving $\Q(U) \ge 3$.
+
+To rule out $\Q(U) \ge 4$, observe that in~\eqref{eq:cw}, summing each of the three summands over
+$i \in \{1,\ldots,d-1\}$ produces a tensor with a fixed vector ($e_0$) on one leg. Hence every
+local linear image $(L_1 \otimes L_2 \otimes L_3)U$ has the three-slice form
+\begin{equation}\label{eq:three}
+ \widetilde{T}_{ijk} = a_i X_{jk} + b_j Y_{ik} + c_k Z_{ij}.
+\end{equation}
+This is the three-slice obstruction underlying Tao's diagonal slice-rank bound~\cite{tao2016slicerank};
+we give a completely elementary elimination that translates directly into Lean~4. Suppose
+$\widetilde{T} = \dd^{(3)}_4$ on indices $\{0,1,2,3\}$. Choose pivot indices $p,q \in \{0,1,2,3\}$
+and scalars $u_r, v_r$ such that $a_r = u_r a_p$ and $b_r = v_r b_q$ for every $r \in \{0,1,2,3\}$
+(taking any pivot with all multipliers $0$ if $a$ or $b$ is identically zero). For each $r \notin \{p,q\}$
+and every $k \notin \{p,q\}$, form the linear combination
+\[
+ \widetilde{T}_{rrk} - u_r \widetilde{T}_{prk} - v_r \widetilde{T}_{rqk} + u_r v_r \widetilde{T}_{pqk}.
+\]
+Substituting~\eqref{eq:three}, the first two terms $a_i X_{jk}$ and $b_j Y_{ik}$ cancel identically,
+leaving a scalar multiple of the vector $(c_k)_{k \notin \{p,q\}}$. Substituting $\widetilde{T} = \dd^{(3)}_4$,
+however, yields the $r$-th standard basis vector indexed by $k \notin \{p,q\}$ (since $r \neq p$
+and $r \neq q$, the last three terms vanish whenever $k \notin \{p,q\}$). Because
+$|\{0,1,2,3\} \setminus \{p,q\}| \ge 2$, at least two linearly independent standard basis vectors
+would have to lie in the one-dimensional span of $(c_k)_{k \notin \{p,q\}}$, a contradiction.
+Any extraction of $r \ge 4$ labels restricts to $4$ labels, so $\Q(U) \le 3$.
+\end{proof}
+
+\head{Structural meaning of the gap.}
+In $U$, every varying index $i$ is shared by only \emph{two} sites at a time while the third site
+holds the constant vector $e_0$, rotating which site is frozen across the three summands. In $D$,
+every varying index is shared across all three sites simultaneously. One-site row norms and row
+orthogonality are completely invariant under this rearrangement from tripartite sharing to rotated
+pairwise sharing.
