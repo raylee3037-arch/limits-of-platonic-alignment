@@ -1,0 +1,96 @@
+\section{Exact recognition from separate population laws}\label{sec:identity}
+
+At one end let $\pi(x,y)$ be the joint law of two local positive histories on the same finite alphabet $X$ of size $n$. Take
+\[
+ J=(\pi+\pi\trans)/2,\qquad \nu=J\ind,\qquad D=\diag(\nu),\qquad
+ T=D^{-1/2}JD^{-1/2}\big|_{(\sqrt\nu)^\perp}.
+\]
+We use only histories of positive endpoint mass. The marginal for a directed table is the average of its two endpoint laws. This choice is part of the objective. The squared distance is symmetric and has the same average under $J$ and $\pi$. All ends may have different $n,\nu,J$. The shared output width satisfies $1\le m<n$ in each alphabet. We allow all encoder tables and minimize
+\begin{equation}\label{eq:objective}
+ \ell(f)=\frac1m \sum_{x,y}\pi(x,y)\norm{f(x)-f(y)}^2,
+ \qquad \nu\trans f=0,\qquad f\trans D f=I_m .
+\end{equation}
+The same encoder is used on both sides. The finite alphabet is an assumption about available histories, not a limit on how many times they occur. If an evaluation history lies outside the training support and its encoder value is unconstrained, change its length without affecting training. The exact universal claim fails. Any finite squared-error guarantee giving that history positive weight also fails. Parametric restrictions can change this argument.
+
+\subsection{What is forced, and what remains free}
+
+Write $\alpha=\lambda_m(T)$ with eigenvalues in decreasing order including multiplicity. Choose orthonormal column matrices $U$ and $V$ spanning respectively the eigenspaces strictly above $\alpha$ and equal to $\alpha$. Write $l=\rank U$, $r=\rank V$ and $k=m-l$, so $1\le k\le r$. The cutoff is \emph{split} if $k<r$. Define the pure history selector matrix $\Pi(s,x)=\ind_{\{x(s)=x\}}$ and the normalized evaluation matrix $B=\Pi D^{-1/2}$ acting on normalized native coordinates $Y=D^{1/2}f$:
+\[
+ \Pi(s,x)=\ind_{\{x(s)=x\}},\qquad B(s,x)=\frac{\ind_{\{x(s)=x\}}}{\sqrt{\nu(x)}},
+ \qquad A=BU,\qquad E=BV,
+\]
+so that every raw encoder table $f=D^{-1/2}Y$ has evaluated labelled Gram matrix $K=\Pi ff\trans\Pi\trans=BYY\trans B\trans$. Here $x(s)$ is the history at this end. If $S$ is infinite these are row families with finitely many distinct rows. No evaluation weights enter $\Pi$ or $B$.
+\begin{thm}[Visible cutoff and labelled metric]\label{th:spectrum}
+Under \eqref{eq:objective} the exact kernel family at end $i$ is
+\begin{equation}\label{eq:family}
+ \calK_i=\{A_i A_i\trans+E_i P E_i\trans:
+            P=P\trans=P^2,\ \tr P=k_i,\ P\in\R^{r_i\times r_i}\}.
+\end{equation}
+All independent population optima align by fixed rotations if and only if
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $E_i=0$ at every split cutoff,
+\item $A_i A_i\trans+\ind_{\{k_i=r_i\}} E_i E_i\trans$ is the same labelled matrix for every $i$.
+\end{enumerate}
+If every native history occurs at deployment, (a) means exactly that the leading $m$-plane is unique at each end, equivalently a strict gap below the cutoff or exhaustion of the centered space.
+\end{thm}
+\begin{proof}
+Let $Y=D^{1/2}f$. Its columns are orthonormal and perpendicular to $\sqrt\nu$. Expanding the square gives
+\[
+ \ell(f)=2-\tfrac{2}{m}\tr(Y\trans T Y).
+\]
+For an orthonormal eigenbasis $u_j$ put $w_j=\norm{Y\trans u_j}^2$. Each $0\le w_j\le1$ and $\sum_j w_j=m$. Subtracting the leading trace yields the exact excess
+\begin{equation}\label{eq:deficit}
+ \tfrac m2(\ell(f)-\ell_*)=
+ \sum_{\lambda_j>\alpha}(\lambda_j-\alpha)(1-w_j)
+ +\sum_{\lambda_j<\alpha}(\alpha-\lambda_j)w_j .
+\end{equation}
+It vanishes precisely for an $m$-plane containing $\col U$ and contained in $\col[U,V]$. All such planes have white orthonormal frames, all feasible here. Evaluating them gives \eqref{eq:family}.
+
+If $k=r$ the only $P$ is the identity. At a split, any nonzero row of $E$ belongs to one allowed $k$-plane and is perpendicular to another. The associated diagonal entry varies by the squared row norm. If every row vanishes, the entire term vanishes. This proves (a) and (b) by Theorem~\ref{th:main}. Under full coverage $B$ is injective, so it cannot annihilate a nonempty cutoff space.
+\end{proof}
+
+The eigenfunctions carry their original amplitudes. If one evaluation law pushes forward to $\nu_i$ at every end, each evaluated optimum is white for that law, and equality of evaluated column spans suffices. To see this, apply the common square-root weight to each frame. The weighted Gram is the orthogonal projector onto its weighted span. Without this compatibility of marginals one must test the metric as well.
+
+\begin{example}[Different marginals can agree]\label{ex:success}
+Let the events carry a visible label in $\{1,2,3,4\}$ and a private sign invisible to both ends. Give the labels training probabilities $\nu_1=(4,4,4,4)\trans/16$ and $\nu_2=(5,2,6,3)\trans/16$. Both center and whiten $v=\sqrt{2/5}(-2,-1,1,2)\trans$. For $c_1=1/4,c_2=1/2$, the tables
+$J_i=D_i(\ind\ind\trans+c_i vv\trans)D_i$
+are strictly positive and have $v$ as the unique leading centered direction. The label is recovered faithfully up to sign. The full event is not recovered.
+\end{example}
+
+\begin{example}[Same span, different scale]\label{ex:scale}
+On three matched labels let $\nu_a=(a,1-2a,a)\trans$, $v_a=(-1,0,1)\trans/\sqrt{2a}$ and
+$J_a=\nu_a\nu_a\trans+D_a v_a v_a\trans D_a/8$.
+For $a=1/4$ and $1/8$ these are strictly positive tables, with centered eigenvalues $1/8$ and $0$. Each scalar solution is $\pm v_a$. The spans coincide. Under uniform deployment the best sign error is $2(2-\sqrt2)^2/3$. Whitening again at test time would change the answer.
+\end{example}
+
+\begin{example}[An invisible split]\label{ex:hidden}
+On five uniform labels let $v$ and $w$ be the normalized contrasts on the first and second disjoint pairs, respectively. Thus $v=\sqrt{5/2}(1,-1,0,0,0)\trans$ and $w=\sqrt{5/2}(0,0,1,-1,0)\trans$. Set $u=\sqrt{5/6}(0,0,1,1,-2)\trans$ and
+\[
+ J=(\ind\ind\trans+vv\trans/4+(ww\trans+uu\trans)/8)/25.
+\]
+This positive law at width two forces $v$ and allows any line in $\Span(w,u)$. On the first two histories all kernels coincide. The fifth history alone exposes the split. The restricted target has rank one. If deployment itself must retain $m$ independent directions, a split always fails that stronger requirement, even when invisible.
+\end{example}
+
+\subsection{A test phrased directly in world functions}\label{sec:intertwine}
+
+Under full coverage the following characterization is equivalent and useful when a physical candidate is known. Seek a common table $H$ factoring as $H(s)=h_i(x_i(s))$ for every $i$. This makes $h_i$ well-defined on the whole native alphabet. Require native centering and whitening of each $h_i$. With $M_i=D_i^{-1}J_i$, require a symmetric matrix $S_i$ satisfying
+\begin{equation}\label{eq:sep}
+ M_i h_i=h_i S_i,\qquad
+ \lambda_{\min}(S_i)>
+ \sup_{\substack{u\perp_{\nu_i}(\ind,h_i)\\\norm{u}_{\nu_i}=1}}
+          \ip{u}{M_i u}_{\nu_i},
+\end{equation}
+with empty supremum $-\infty$. The matrices $S_i$ may all differ and need not commute. By self-adjointness in the native metric, \eqref{eq:sep} states precisely that this same set of functions spans the unique leading plane at each end. Theorem~\ref{th:spectrum} proves necessity and sufficiency. For a designated state add \eqref{eq:fibre}. Thus the positives may differ on the nuisance directions \emph{and} on the shared directions. They must select the same functions with compatible normalization.
+
+\begin{cor}[Zero training loss]\label{cor:graph}
+Assume full coverage and attainable zero loss at every end. Join histories when their symmetrized positive mass is positive. The exact universal property holds precisely when every graph has $m+1$ components, their pullbacks give the same partition of $S$, and the corresponding native component masses agree.
+\end{cor}
+\begin{proof}
+Zero loss makes each coordinate constant along every edge. With $c$ components the centered space of these functions has dimension $c-1$. Feasibility gives $c-1\ge m$ and strict excess dimension gives a visible split. For $c=m+1$ the kernel of a full white basis equals
+\[
+ K(s,t)=\frac{\ind_{\{C(s)=C(t)\}}}{\nu(C(s))}-1 .
+\]
+Indeed, normalized component indicators span all component functions, and removing the unit constant subtracts one. The diagonal determines the masses, and two rows coincide exactly within one component.
+\end{proof}
+
+\formal{Spectrum.lean: native\_excess, native\_iff, near\_iff; Visible.lean: forced\_power, scaled\_gram, invisible\_freezes; Exchange.lean: split\_forced\_zero, frozen\_iff, coverage\_iff; Population.lean: population\_exact, population\_common, full\_coverage}

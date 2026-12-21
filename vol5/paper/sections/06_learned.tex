@@ -1,0 +1,115 @@
+\section{When the predictor is learned}\label{sec:learned}
+
+The identity predictor in \cite{balestriero2026jepa} compares positive embeddings directly. We now address a different objective that uses a shared encoder for input and target and learns a prediction function. Conditional spectral methods \cite{wu2020variational,cui2026jepa}, feature selection through predictive information \cite{levy2026closure} and examples of task failure even at global optima \cite{chen2026impossibility} motivate separating access to information from selection by prediction. Our criterion concerns the entire set of minimizers of the following finite squared-loss model.
+
+\subsection{Two futures from the same context}
+
+Work at one end. The target history $Y$ takes values in $X$ with strictly positive marginal $\nu$. The supported contexts $u=(x_u,a_u)$ have probabilities $\rho_u>0$, current histories $x_u\in X$ and side information $a_u$ available to the predictor. This may be an action or a single null symbol. Use one row per distinct pair, with $k_u(y)=\Pr(Y=y\mid u)$. The input marginal can differ from the target marginal. Let $f$ be an arbitrary table centered and white under the target law. Minimize jointly over $f$ and unrestricted prediction values,
+\begin{equation}\label{eq:forecast}
+ \mathcal L(f,g)=\frac1m\sum_{u,y}\rho_u k_u(y)
+        \norm{f(y)-g(f(x_u),a_u)}^2 .
+\end{equation}
+Define the conditional mean $\mu_f(u)=\sum_y k_u(y)f(y)$ and the joint law of two conditionally independent futures
+\[
+ J^\circ(y,y')=\sum_u\rho_u k_u(y)k_u(y'),\qquad
+ \nu(y)=\sum_u\rho_u k_u(y).
+\]
+This is a derived table. Computing it from a known conditional law needs no additional independent recording. Direct substitution gives
+\begin{equation}\label{eq:pyth}
+ \mathcal L(f,g)=\underbrace{\ell_{J^\circ}(f)/2}_{\mathcal L^\circ(f)}
+      +\frac1m\sum_u\rho_u\norm{\mu_f(u)-g(f(x_u),a_u)}^2 .
+\end{equation}
+Indeed each conditional variance equals half the average squared difference of two independent conditional draws. The last term can vanish exactly when
+\begin{equation}\label{eq:compat}
+ a_u=a_v,\quad f(x_u)=f(x_v)\quad\Longrightarrow\quad \mu_f(u)=\mu_f(v).
+\end{equation}
+Call this \emph{compatibility}. It requires equality of the means of the selected functions, which can be weaker than equality of the next-state distributions. In function coordinates the oracle operator is $C^*C$ for $C\phi(u)=\sum_y k_u(y)\phi(y)$ from $L^2(\nu)$ to $L^2(\rho)$, restricted to the centered space.
+
+\begin{lem}[Separating finitely many pairs]\label{le:density}
+Let $U$ be a real subspace of functions on $X$ and $L_0\subseteq U$ with $\dim L_0<m\le\dim U$. Among the $m$-planes in $U$ containing $L_0$, those distinguishing every pair distinguishable in $U$ are dense.
+\end{lem}
+\begin{proof}
+Fix such a plane with an orthonormal basis beginning with a basis of $L_0$. Choose a vector $v\in U$ on which every nonzero evaluation difference on $U$ is nonzero. Finitely many proper hyperplanes cannot cover a real vector space. Subtract the projection of $v$ onto the plane. For any previously collapsed pair the difference is unchanged. Perturb one nonmandatory basis vector by a small nonzero multiple of this residual and normalize it. All other columns remain orthogonal. Any already distinguished pair stays distinguished for sufficiently small perturbations. Rotating a basis back afterwards preserves the conclusion for frames.
+\end{proof}
+
+\begin{thm}[Attainment and exact minimizers]\label{th:prune}
+Apply the leading-space construction of Theorem~\ref{th:spectrum} to $J^\circ$ and pass to ordinary functions by dividing by $\sqrt\nu$. Let $L_0$ denote the mandatory space and $U_0$ the mandatory plus cutoff space. For $j\ge0$ put
+\begin{align}
+ E_j&=\{(u,v): a_u=a_v,\ \phi(x_u)=\phi(x_v)\text{ for every }\phi\in U_j\},\notag\\
+ U_{j+1}&=U_j\cap\bigcap_{(u,v)\in E_j}
+       \ker\!\left(\phi\mapsto\sum_y (k_u(y)-k_v(y))\phi(y)\right).
+ \label{eq:prune}
+\end{align}
+Stop at $U_d=U_{d+1}$, counting only strict decreases. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\inf_{f,g}\mathcal L(f,g)=\min_f\mathcal L^\circ(f)$.
+\item A minimizer exists exactly when $L_0\subseteq U_d$ and $\dim U_d\ge m$.
+\item If it exists, the closure of the optimal encoder planes consists of \emph{all} $m$-planes $P$ with $L_0\subseteq P\subseteq U_d$. The actual minimizers are precisely the compatible frames on those planes, with predictors agreeing with their means on supported inputs.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+On the whole centered space every pair of different histories is distinguishable by a centered indicator. Lemma~\ref{le:density} with no mandatory columns gives injective white encoders arbitrarily close to every white frame. Such encoders achieve compatibility because repeated input-action pairs have already been consolidated. Continuity of the oracle and \eqref{eq:pyth} prove (i), including when the minimum is absent.
+
+Every minimizer must optimize the oracle and be compatible. If its columns lie in $U_j$, the contexts in $E_j$ coincide as predictor inputs. Compatibility places all columns in $U_{j+1}$. Induction and finite dimension give necessity in (ii), with $d\le\dim U_0$. Conversely assume the two conditions. Because the full cutoff level was included at initialization, $\dim L_0<m$. Apply Lemma~\ref{le:density} inside $U_d$. For any separating plane from this dense set, equal inputs with the same action belong to $E_d$. At the fixed point their conditional mean differences vanish on every column. This proves compatibility and attainment. The entire indicated family is closed and all its members are limits of these planes. This proves (iii).
+\end{proof}
+
+\begin{cor}[All trained predictors across ends]\label{cor:learned}
+First perform the existence check at every end. In \eqref{eq:family} now evaluate orthonormal functions of $L_0$ and $U_d\cap L_0^\perp$ in the native metric. Use $k=m-\dim L_0$ and $r=\dim U_d-\dim L_0$. Apply the same frozen-kernel test, pooled support test and simultaneous test. These are necessary and sufficient for all attained minimizers of \eqref{eq:forecast}.
+\end{cor}
+\begin{proof}
+The retained space splits orthogonally because it contains $L_0$. The tests are closed for fixed thresholds. Use Theorem~\ref{th:prune} and the closure argument in Theorem~\ref{th:block}. For \eqref{eq:anchor} first fix the common target and then take closures.
+\end{proof}
+
+
+A failed gap test on the raw oracle can therefore be repaired by training compatibility. Conversely, a strict oracle gap alone does not guarantee a minimizer. This contrasts with the compact white-frame optimization in \eqref{eq:objective}.
+
+\subsection{Three finite checks of attainment}
+
+\begin{example}[No minimizing pair]\label{ex:noattain}
+Use a uniform marginal on three symbols, no side information, $m=1$ and the transition
+\[
+ K=\ind\ind\trans/3+\tfrac16
+    \begin{pmatrix}1&1&-2\\-1&-1&2\\0&0&0\end{pmatrix}.
+\]
+The centered white directions $v=(1,1,-2)\trans/\sqrt2$, $u=\sqrt{3/2}(1,-1,0)\trans$ satisfy $Kv=u/\sqrt3,\ Ku=0$. Thus the unique oracle line is $v$, with infimum $2/3$. The first two inputs coincide under $v$ and require opposite predictions. Its best attained loss is $1$. The injective codes $(v+t u)/\sqrt{1+t^2}$ for sufficiently small $t>0$ have loss $2/3+t^2/[3(1+t^2)]$. No code attains $2/3$. If the predictor is supplied a label that distinguishes the first two contexts, the same line attains the infimum.
+\end{example}
+
+\begin{example}[A proper dense subset]
+For a deterministic cycle on three uniform symbols the oracle is the identity and $m=1$ leaves the entire centered space at the cutoff. No pair is forced to coincide on that space, so \eqref{eq:prune} removes nothing. Every injective code predicts perfectly. The code $v$ of Example~\ref{ex:noattain} merges the first two symbols, has best loss $3/4$, and is a limit of perfect predictors' encoders. Using the whole final space as a list of attained solutions would be incorrect.
+\end{example}
+
+\begin{example}[Exact agreement with unstable limits]\label{ex:jump}
+For four uniform symbols write
+\[
+ v=(1,1,-1,-1)\trans,\quad
+ u=\sqrt2(1,-1,0,0)\trans,\quad w=\sqrt2(0,0,1,-1)\trans,
+ \qquad
+ K=\frac{\ind\ind\trans+\beta(vv\trans+uw\trans)}4
+\]
+with $\beta=1/4$. This transition is strictly positive and doubly stochastic. The three functions are orthonormal under the uniform law. We have $Kv=\beta v$, $Kw=\beta u$ and $Ku=0$. At $m=1$ the leading oracle space is $\Span(v,w)$. The first two inputs coincide for every function there. The means agree there exactly when the coefficient of $w$ vanishes. The retained line is $v$, and the only optimal encoders are $\pm v$ with loss $1-\beta^2=15/16$.
+
+A reference end that sees just $v$ and uses binary scalar whitening necessarily selects $\pm v$. Agreement is exact. Yet for $0<t<1$, $f_t=(w+t u)/\sqrt{1+t^2}$ is injective. The optimal prediction table for it gives
+\begin{equation}\label{eq:jump}
+  \mathcal L(f_t,g_t)-\inf\mathcal L=\frac{\beta^2t^2}{1+t^2},
+       \qquad D_p(f_t,v)=2 .
+\end{equation}
+Every positive tolerance admits a completely perpendicular code, even though all exact minimizers agree. The selected input coordinate carries vanishing amplitude while its effect on the prediction stays finite.
+\end{example}
+
+\subsection{Positive tolerances use the unpruned space}
+
+\begin{thm}[One-sided limit and positive slack]\label{th:slack}
+Let $\mathcal A_\eta$ be the white encoders admitting some $g$ with $\mathcal L(f,g)\le\inf\mathcal L+\eta$ in \eqref{eq:forecast}. For every $\eta>0$,
+\begin{equation}\label{eq:slack}
+ \overline{\mathcal A_\eta}
+ =\{f\text{ white}:\mathcal L^\circ(f)\le\min\mathcal L^\circ+\eta\}.
+\end{equation}
+Consequently $\bigcap_{\eta>0}\overline{\mathcal A_\eta}$ is the whole unpruned oracle family. This need not be $\overline{\mathcal A_0}$. For any positive slack, \eqref{eq:dual} with \eqref{eq:fantope} and \eqref{eq:rank}--\eqref{eq:edges} therefore apply to the oracle at the adjusted threshold.
+\end{thm}
+\begin{proof}
+Equation~\eqref{eq:pyth} and continuity give one inclusion. All strict sublevel points are approximable by compatible frames with the same strict inequality, by Lemma~\ref{le:density}. For a boundary point at positive slack, its oracle plane is suboptimal. Every such plane can increase its trace arbitrarily close by. Indeed, if $P$ does not leave the self-adjoint oracle $T$ invariant, some unit $v$ in the plane and unit $w$ perpendicular to it in the centered space have $\ip{Tv}{w}>0$. Rotate $v$ toward $w$ while fixing the other basis vectors. The trace has positive derivative. For an invariant suboptimal plane there is a lower eigenvector inside and a strictly higher one outside. The same rotation increases the trace by their eigenvalue difference times the squared sine. Rotating the basis back yields a nearby strict-sublevel frame. This proves the reverse inclusion. Intersecting over all positive tolerances gives the asserted limit.
+\end{proof}
+
+With independent ends, the worst continuous alignment error as positive slacks tend to zero equals the worst error over the unpruned oracle families. To see this, take a sequence of nearly maximizing tuples. Compactness of the white frames gives a subsequential limit, necessarily oracle-optimal. Every oracle optimum is approximable at every positive slack, giving the other inequality. The argument extends to a maximum over finitely many groups after minimizing over the compact rotation group. Thus for this predictive model there are \emph{two} exact tests for agreement in the zero-error limit. At exact optimization use the pruned families. For all sequences whose loss tends to the infimum use the unpruned families. For the identity objective these tests coincide by compactness and continuity.
+
+\formal{Conditional.lean; Prune.lean: never\_cut, stable\_at\_rank, consistency\_iff; Perturb.lean; Density.lean; Infimum.lean: spectral\_inf, pred\_optimal\_iff; Limits.lean: limit\_iff; Learned.lean: pred\_exists\_iff, pred\_exact, pred\_approx, pred\_anchor}

@@ -1,0 +1,62 @@
+\section{Same-Spectrum, Same-Gap Alignment Blindness on Four States}\label{sec:same-spectra}
+
+Theorem~2 of Balestriero and LeCun~\cite{balestriero2026jepa} upper-bounds the rotational alignment error between two whitened spectral representations using the mismatch between their positive-pair operators and the leading spectral gap. A natural converse question arises: if an observer is given the \emph{complete spectrum} of both normalized operators \emph{and} every singular value of their difference operator, can those three spectra determine the alignment error? In this section we integrate our sharp negative answer: four visible states already suffice to freeze all three spectra while continuously sweeping the alignment error across the entire range $[0,2]$, and four states is minimal when evaluation uses the common whitening law $p=\nu$ (whereas changing to a shared evaluation distribution $p\neq\nu$ already breaks three-state rigidity).
+
+\subsection{The four-state counterexample and continuous sweep}
+
+\begin{thm}[Same spectra and gap, full {$[0,2]$} error range]\label{th:four-state}
+Consider scalar representations ($m=1$), the identity predictor, exact centering and whitening under a common uniform marginal on four fully covered states, and squared Euclidean error evaluated under the common whitening law $p=\nu=\mathrm{Unif}(4)$. Fix any $0<c<1/6$. There exist a fixed reference positive-pair law $J_\star$ and a one-parameter family of second-end laws $\{J_t\}_{t\in[0,1]}$ such that for every $t\in[0,1]$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both $J_\star$ and $J_t$ are strictly positive symmetric joint probability tables with uniform marginals, and their normalized operators $T_\star,T_t$ share the identical spectrum $(1,2c,c,0)$ and leading centered spectral gap~$c$.
+\item The difference operator $T_\star-T_t$ has constant eigenvalues $(c,0,0,-c)$, constant singular values $(c,c,0,0)$, operator norm $c$, and Frobenius norm $\sqrt{2}\,c$.
+\item Each end has a unique pair of population optima up to sign, yet the optimal fixed-sign alignment error across all events equals $D_p(T_\star,T_t)=2t^2$, sweeping the entire interval $[0,2]$ continuously as $t$ varies over $[0,1]$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Let $Z,A\in\{\pm 1\}$ be independent fair signs (a hidden private sign may be adjoined without changing any visible table). The reference sensor observes $(Z,A)$, while the second sensor sees phase $A$ followed by $Y=ZA$, hence history $(A,Y)$; both ends invertibly determine $Z$. Ordering the four states as $(+,+),(+,-),(-,-),(-,+)$, let $\ind,z,w,a$ denote the functions $1,Z,ZA,A$, which form an orthonormal basis under the uniform inner product. Write $P_v=vv\trans/4$, $B=\diag(1,0,-1)$ in the centered basis $(z,w,a)$, and set $T_\star=P_{\ind}+c(I_{\mathrm{c}}+B)=P_{\ind}+2cP_z+cP_w$.
+
+For $t\in[0,1]$, set $s=\sqrt{1+2t(1-t)}$, $n=(t,s,1-t)\trans$, and $R=I-nn\trans$. Since $n\trans n=2$, $R$ is an orthogonal reflection ($R^2=I$). Define $T_t$ to act as $1$ on $\ind$ and as $c(I_{\mathrm{c}}+RBR)$ on $\Span(z,w,a)$, and put $J_t=T_t/4$.
+\begin{itemize}
+\item \emph{Strict positivity and uniform marginals:} Writing row $j$ as $u_j=(z_j,w_j,a_j)\trans$ ($\norm{u_j}=\sqrt{3}$), each entry is $T_t(j,k)=\frac{1}{4}[1+c(u_j\trans u_k+u_j\trans RBR u_k)]\ge(1-6c)/4>0$ for $c<1/6$, and $\sum_j u_j=0$ implies uniform row and column sums.
+\item \emph{Frozen difference spectrum:} Set $k=2Bn-(n\trans Bn)n$. Direct substitution gives $n\trans k=0$, $k\trans k=2$, and
+\[
+B-RBR=\frac{nk\trans+kn\trans}{2},
+\]
+which exchanges $n$ and $k$ and annihilates $\{n,k\}^\perp$. Thus $n\pm k$ are eigenvectors with eigenvalues $\pm 1$, proving that $T_\star-T_t=c(B-RBR)$ has spectrum $(c,0,0,-c)$ identically for all $t\in[0,1]$.
+\item \emph{Full error range:} Since $T_\star$ and $T_t$ are orthogonally conjugate, both have spectrum $(1,2c,c,0)$ and simple leading centered eigenvector $e_1$ vs.\ $Re_1$. Their inner product is $e_1\trans Re_1=1-t^2\ge 0$, so the optimal fixed-sign alignment error is $D_p=2-2|1-t^2|=2t^2$, attaining any $e\in[0,2]$ at $t=\sqrt{e/2}$.
+\end{itemize}
+\end{proof}
+
+\head{Endpoint contrast and near-optimal divergence.}
+At $t=0$ and $t=1$, $T_t$ specializes to two illuminating endpoints (valid individually up to $c<1/3$):
+\[
+T_{\mathrm A}=P_{\ind}+2cP_z+cP_a,\qquad T_{\mathrm B}=P_{\ind}+2cP_w+cP_z,
+\]
+with mismatches $c(P_w-P_a)$ and $c(P_z-P_w)$, respectively. Both $T_{\mathrm A}$ and $T_{\mathrm B}$ achieve $0$ alignment error inside each phase $A=\pm 1$ individually (since $w=z$ on $A=+1$ and $w=-z$ on $A=-1$). Under a single fixed sign across phases, however, $T_{\mathrm A}$ achieves pooled and worst-group MSE~$0$, whereas $T_{\mathrm B}$ forces pooled MSE~$2$ and worst-group MSE~$4$ (cross-phase inner product flips from $+1$ to $-1$). Allowing training excess $\eta\ge 0$ at the second end gives
+\[
+\calD_{\mathrm A}(\eta)=2-2\sqrt{(1-\eta/(2c))_+},\qquad \calD_{\mathrm B}(\eta)=2.
+\]
+Hence the three spectral lists $(\sigma(T_\star),\sigma(T_t),\sigma(T_\star-T_t))$ cannot even distinguish zero-error exact alignment from maximal orthogonal failure (Figure~\ref{fig:supplements}a); the three spectra alone are insufficient (in this scalar case, knowing the absolute inner product of the two leading unit directions already determines the error without needing the full eigenprojection or operator).
+
+\subsection{Why four visible states is minimal under \texorpdfstring{$p=\nu$}{p = nu} (and why \texorpdfstring{$p\neq\nu$}{p != nu} breaks three-state rigidity)}
+
+\begin{prop}[Three-state spectral rigidity under $p=\nu$]\label{pr:three-rigid}
+The four-state minimum is for scalar hard whitening ($m=1$) with matched finite alphabets and state labels, common full-support marginals $\nu$, full coverage, real symmetric normalized operators, simple leading nonconstant eigenvalues, and evaluation under the common whitening law $p=\nu$. Under these conditions, on three states the three spectral lists $(\sigma(T_1),\sigma(T_2),\sigma(T_1-T_2))$ uniquely determine the optimal sign alignment error $D_\nu=2-2|q|$.
+\end{prop}
+\begin{proof}
+On two states the centered space is one-dimensional, leaving no angular freedom. On three states the centered space is two-dimensional; let the two operators have nonconstant eigenvalues $a>b$ and $d>f$ with leading eigenvectors at cosine $q$ in the common whitening inner product $L^2(\nu)$. Expanding in the first operator's eigenbasis (the constant vector is shared identically) yields
+\begin{equation}\label{eq:three-rigid}
+\norm{T_1-T_2}_F^2=(a-d)^2+(b-f)^2+2(a-b)(d-f)(1-q^2).
+\end{equation}
+Since the left side is fixed by the singular values of $T_1-T_2$ and $(a-b)(d-f)>0$, $|q|$ is uniquely determined; using $p=\nu$ converts $|q|$ directly into the sign alignment error $D_\nu=2-2|q|$.
+\end{proof}
+\formal{supplement/OrbitRange.lean (29 declarations): mirror\_inner, turned\_eigen, difference\_formula, difference\_exchange, difference\_zero, whole\_interval, walsh\_uniform, step\_positive, two\_plane\_formula, three\_states\_rigid}
+
+\begin{example}[Three-state ambiguity when evaluation shifts away from the training marginal ($p\neq\nu$)]\label{ex:three-state-shift}
+The requirement $p=\nu$ in Proposition~\ref{pr:three-rigid} cannot be relaxed merely to ``both ends share the same evaluation law $p$.'' Keep three states, matched labels, full coverage, identical event pairing, common training marginal $\nu=(1/3,1/3,1/3)$, and fixed first-end operator $T(u)$ where
+\[
+u=\sqrt{\tfrac{3}{2}}(1,-1,0)\trans,\qquad v=\tfrac{1}{\sqrt{2}}(1,1,-2)\trans,\qquad
+w_\pm=\tfrac{u\pm v}{\sqrt{2}},\qquad T(h)=\frac{\one\one\trans+0.1\,hh\trans}{3},
+\]
+with positive-pair tables $J=T/3$ (all strictly positive). Comparing $T(u)$ against $T(w_+)$ versus $T(w_-)$, all three normalized operators share the exact spectrum $(1,0.1,0)$ and both difference operators $T(u)-T(w_\pm)$ share the exact singular values $(0.1/\sqrt{2},0.1/\sqrt{2},0)$. Evaluated under $p=\nu$, both pairs yield the identical error $2-\sqrt{2}\approx 0.585786$. Evaluated under the shared skewed deployment law $p=(1/2,1/4,1/4)$ (retaining native training scales), direct evaluation of $\min_{\sigma=\pm 1}\sum_{j=1}^3 p_j(u_j-\sigma w_{\pm,j})^2$ splits into $0.444330$ ($0.4443298754$) for $w_+$ versus $0.623690$ ($0.6236896092$) for $w_-$---connecting Volume~V's same-spectrum blindness directly to Volume~III's sampling-weight sensitivity~\cite{li2026lpa3}.
+\end{example}

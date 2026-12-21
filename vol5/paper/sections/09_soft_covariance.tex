@@ -1,0 +1,81 @@
+\section{General Rotation-Invariant Losses and Soft Covariance Penalties}\label{sec:soft-cov}
+
+Sections~\ref{sec:identity}--\ref{sec:same-spectra} enforce hard whitening $f\trans Df=I_m$. Practical self-supervised objectives---including VICReg, Barlow Twins, and the isotropic regularizers discussed in~\cite{balestriero2026jepa}---replace hard constraints by soft anti-collapse penalties. Here we characterize general rotation-invariant objectives and solve the soft-covariance squared loss completely, exposing a fundamental shrinkage mismatch alongside an exact nonconvex support-function duality.
+
+\subsection{Gram factorization and the universal zero-slack gap criterion}
+
+For any finite history alphabet and output width $m$, two raw encoder tables $f,g$ satisfy $f=gQ$ for some $Q\in\OO(m)$ iff their native Gram matrices $G=ff\trans$ coincide. Consequently, every objective invariant under common output rotations factors through $G\succeq 0$, $\rank G\le m$: for instance, any rotation-invariant pairwise loss plus regularizer takes the form
+\[
+\Psi_i(G)=\sum_{x,y}\pi_i(x,y)\,c_i(G_{xx},G_{yy},G_{xy})+\Omega_i(G).
+\]
+With a learned head, assign each realizable $G$ the infimum loss over compatible heads and record whether that infimum is attained: at threshold $\tau$, retain every realizable $G$ whose infimum is strictly below $\tau$, together with every $G$ whose infimum equals $\tau$ and is actually attained. Pulling back via the pure selector matrix $\Pi_i(s,x)=\ind_{\{x_i(s)=x\}}$ from Section~\ref{sec:identity} (so $K_i=\Pi_i G_i \Pi_i\trans = \Pi_i f_i f_i\trans \Pi_i\trans = B_i Y_i Y_i\trans B_i\trans$, without re-applying $D_i^{-1/2}$ to raw tables) restores the exact singleton criterion (Theorem~\ref{th:main}) and simultaneous block criterion (Theorem~\ref{th:block}).
+
+\begin{prop}[Universal zero-slack gap criterion]\label{pr:gap-general}
+For any multi-end model tuple $\theta=(\theta_i)_i$ with excess loss $e(\theta)=\max_i e_i(\theta_i)$ above each end's population infimum and worst-group simultaneous alignment error $D(\theta)=\min_{(Q_i)\in\OO(m)^M}\max_{i,j,g}\frac{1}{m}\E_{p_g}\norm{F_i Q_i-F_j Q_j}^2$, define $M_\eps(\delta):=\inf_{D(\theta)\ge\eps+\delta} e(\theta)$ (with $\inf\varnothing=+\infty$). Then without any convexity or differentiability assumptions,
+\begin{equation}\label{eq:gap-general}
+\Big(\forall (\theta_n),\; e(\theta_n)\to 0\implies\limsup_{n\to\infty} D(\theta_n)\le\eps\Big)
+\iff
+\Big(\forall\delta>0,\; M_\eps(\delta)>0\Big).
+\end{equation}
+If some positive sublevel set is compact, $e$ is lower semicontinuous, and $D$ is continuous (with global minimizers existing), then~\eqref{eq:gap-general} is equivalent to $D(\theta^*)\le\eps$ for every global population minimizer $\theta^*$. Unbounded learned predictors break compactness even under hard whitening (Example~\ref{ex:jump}).
+\end{prop}
+\begin{proof}
+If $M_\eps(\delta)=0$ for some $\delta>0$, pick $\theta_n$ with $D(\theta_n)\ge\eps+\delta$ and $e(\theta_n)<1/n$, violating the left side; conversely, if some sequence satisfies $e(\theta_n)\to 0$ and $\limsup D(\theta_n)>\eps$, passing to a subsequence with $D(\theta_{n_k})\ge\eps+\delta$ forces $M_\eps(\delta)=0$. Under a compact positive sublevel set, lower semicontinuity of $e$, and continuity of $D$, any bad sequence with $e(\theta_n)\to 0$ and $D(\theta_n)\ge\eps+\delta$ eventually enters the compact sublevel set and admits a convergent subsequence whose limit $\theta^*$ satisfies $e(\theta^*)=0$ and $D(\theta^*)\ge\eps+\delta$.
+\end{proof}
+
+\subsection{Exact solutions and shrinkage mismatch under soft covariance regularization}
+
+Keep exact centering $\nu\trans f=0$ on positive native marginal $\nu>0$ and replace hard whitening in~\eqref{eq:objective} by a quadratic covariance penalty with weight $\lambda>0$:
+\begin{equation}\label{eq:soft-loss}
+\ell_\lambda(f)=\frac{1}{m}\!\left(\sum_{x,y}J_{xy}\norm{f(x)-f(y)}^2+\lambda\norm{f\trans D f-I_m}_F^2\right).
+\end{equation}
+Choose an orthonormal basis $W_i$ of the entire centered space $(\sqrt{\nu_i})^\perp$ (distinct from Section~\ref{sec:identity}'s strictly-above-cutoff basis $U_i$), write $f_i=D_i^{-1/2}W_i Y_i'$ and $X_i=Y_i'(Y_i')\trans\in\calC_m:=\{X\succeq 0:\rank X\le m\}$, so the evaluated kernel is $K_i=N_i X_i N_i\trans=B_i W_i X_i W_i\trans B_i\trans$ with $N_i=\Pi_i D_i^{-1/2}W_i=B_i W_i$. Suppressing the site index $i$ and writing $T$ in the basis $W$, set
+\[
+H=I-(I-T)/\lambda,\qquad q_H(X)=\tr(X^2)-2\tr(HX).
+\]
+Direct expansion gives $\ell_\lambda(f)=\lambda+\frac{\lambda}{m}q_H(X)$ with compact sublevel sets. Let $h_1\ge\cdots\ge h_n$ be the eigenvalues of $H$ ($n=|X_i|-1$) and define $S_m(H):=\sum_{j=1}^{\min(m,n)}(h_j)_+^2$.
+
+\begin{thm}[Closed-form soft-covariance optima and shrinkage mismatch]\label{th:soft-opt}
+The global minimum of~\eqref{eq:soft-loss} is $\min\ell_\lambda=\lambda(1-S_m(H)/m)$. Every optimal Gram matrix $X^*$ occupies exactly $\min(m,\#\{h_j>0\})$ leading strictly positive eigendirections of $H$ scaled by their eigenvalues $h_j>0$ (choosing any fixed-rank orthogonal projector inside a split strictly positive eigenspace, while nonpositive eigenvalues are truncated to~$0$). Consequently, even when two sensors observe the exact same state $z\in\{\pm 1\}$ with identical uniform marginals and identical leading direction $\pm z$, heterogeneous positive-pair strengths break fixed-rotation alignment: if each sensor copies $z$ with correlation $a_i$ (total agreement probability $(1+a_i)/2$) at $m=1,\lambda=1$, then $H_i=a_i$, the optimal soft embedding is $\pm\sqrt{(a_i)_+}\,z$, and taking $a_1=1/4,a_2=3/4$ yields exact alignment error
+\begin{equation}\label{eq:shrinkage}
+D_p=\left(\tfrac{1}{2}-\tfrac{\sqrt{3}}{2}\right)^2=1-\frac{\sqrt{3}}{2}\approx 0.133975,
+\end{equation}
+whereas hard whitening gives $D_p=0$; negative correlation ($a_i\le 0$) collapses that sensor's soft optimum completely to $f_i^*=0$.
+\end{thm}
+\begin{proof}
+For fixed descending eigenvalues $x_1\ge\cdots\ge x_{\min(m,n)}\ge 0$ of $X\in\calC_m$ (padding $x_j=0$ when $m>n$, since $X$ acts on an $n$-dimensional space), expanding $X$ as a sum of nonnegative spectral gaps times prefix projectors maximizes $\tr(HX)$ by aligning descending eigenvectors of $X$ with those of $H$ (von~Neumann eigenvalue sorting), giving $\tr(HX)\le\sum_{j=1}^{\min(m,n)} h_j x_j$ with equality iff each positive gap includes all eigendirections strictly above its cutoff and excludes those strictly below. Minimizing each scalar term $x_j^2-2h_j x_j$ over $x_j\ge 0$ independently gives $x_j=(h_j)_+$, which automatically preserves descending order, fills all $\min(m,\#\{h_j>0\})$ strictly positive directions, and characterizes every equality case. Substituting $H_i=a_i$ on $z\in\{\pm 1\}$ yields~\eqref{eq:shrinkage}.
+\end{proof}
+
+\subsection{Exact nonconvex support-function duality at positive and zero slack}
+
+To evaluate worst-case pairwise error across all near-optimal soft-covariance encoders via Theorem~\ref{th:pooled} \emph{without} dropping the nonconvex constraint $\rank X\le m$, let $\eta\ge 0$ be the allowed per-coordinate training excess and set $b=-S_m(H)+m\eta/\lambda$.
+
+\begin{thm}[Exact rank-$m$ soft-covariance support duality]\label{th:soft-dual}
+For every real symmetric query matrix $C$ and every training slack $\eta\ge 0$,
+\begin{equation}\label{eq:soft-dual}
+\max_{X\in\calC_m,\; q_H(X)\le b}\tr(CX)
+\;=\;
+\inf_{t>0}\,t\!\left[b+S_m\!\left(H+\frac{C}{2t}\right)\right].
+\end{equation}
+\end{thm}
+\begin{proof}
+Let $d(t):=\max_{X\in\calC_m}[\tr(CX)+t(b-q_H(X))]$. By Theorem~\ref{th:soft-opt} applied to $H+C/(2t)$, $d(t)=t[b+S_m(H+C/(2t))]$, which is convex in $t>0$ and upper-bounds the primal maximum. For each fixed $t>0$, the maximizer set $A_t$ is compact and \emph{connected}: by Theorem~\ref{th:soft-opt}, it is either a singleton or the affine image of the fixed-rank orthogonal projectors on the tied positive cutoff eigenspace (the fixed strictly-above-cutoff part plus the tied eigenvalue times any fixed-rank orthogonal projector inside the tied layer, connected via $\SO$). For $\eta>0$, $d(t)\to+\infty$ as $t\to\infty$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $d$ attains its minimum at $t_*>0$, the quadratic term $\tr(X^2)$ keeps $A_t$ locally uniformly bounded in a neighborhood of $t_*$, so sequences $X_n\in A_{t_n}$ with $t_n\to t_*^\pm$ admit convergent subsequences with limits in $A_{t_*}$; hence the right and left derivatives of $d$ at $t_*$ equal $\max_{X\in A_{t_*}}(b-q_H(X))\ge 0$ and $\min_{X\in A_{t_*}}(b-q_H(X))\le 0$. Connectedness of $A_{t_*}$ then yields $X_*\in A_{t_*}$ with $q_H(X_*)=b$, establishing zero duality gap despite the nonconvex rank constraint.
+\item If $\inf_{t>0} d(t)$ is approached as $t\downarrow 0$, then necessarily $C\preceq 0$ (else scaling a rank-1 positive direction sends $d(t)\to\infty$). When $C\preceq 0$, comparing $X=0$ and $\tr(CX)\le 0$ gives $t b\le d(t)\le t[b+S_m(H)]$, so letting $t\downarrow 0$ yields $\inf_{t>0} d(t)=0$. Comparing $X_t\in A_t$ to $0$ shows $q_H(X_t)\le 0$ (bounded) and $0\le d(t)\le t(b-q_H(X_t))$ implies $q_H(X_t)\le b$; any limit point achieves $\tr(CX)=0$.
+\end{enumerate}
+Sending $\eta\downarrow 0$ intersects decreasing compact sets on the left while bounding the right monotonically from above, establishing equality at $\eta=0$ as well without relaxing the rank constraint.
+\end{proof}
+
+\begin{example}[Repeated-eigenvalue mixing at the dual optimum]\label{ex:soft-tie}
+Take $m=1$, $H=\diag(3/4,1/4)$, $C=\diag(0,1)$, and $b=-3/16$. Evaluating only the first axis gives $0$ and the second axis is infeasible; yet at $t=1$, $H+C/(2t)=(3/4)I$ gives dual value $3/8$, attained strictly by the rank-1 mixed matrix $X=\frac{3}{8}\ind\ind\trans$ satisfying $q_H(X)=b$ and $\tr(CX)=3/8$. Numerical solvers returning one default eigendirection miss this attainment completely. Standalone numerical verification in \code{soft.py} over $65{,}536$ unit directions on $5$ boundary and $60$ seeded instances confirms primal--dual agreement within $<1.50\times 10^{-7}$ (observed max $\approx 1.49\times 10^{-7}$ upper; $1.11\times 10^{-16}$ reverse), while exact equality is established by Theorem~\ref{th:soft-dual}.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_supplements.pdf}
+\caption{\textbf{Two boundaries beyond hard-whitened spectral gaps (Sections~\ref{sec:same-spectra}--\ref{sec:soft-cov}).}
+(a)~Four-state Householder family $T_t$ (\code{OrbitRange.lean}): while both operator spectra $(1,2c,c,0)$, leading gap~$c$, and difference spectrum $(c,0,0,-c)$ stay frozen, fixed-sign alignment error $D_p(T_\star,T_t)=2t^2$ sweeps $[0,2]$ continuously.
+(b)~Soft-covariance regularization ($\lambda=1,a_1=1/4$): heterogeneous positive-pair correlation $a_2$ induces norm shrinkage mismatch $D_p=(\frac{1}{2}-\sqrt{(a_2)_+})^2$ ($1-\sqrt{3}/2\approx 0.134$ at $a_2=3/4$). For $a_2\le 0$ the second embedding collapses to zero and the soft-penalty error stays at $1/4$. In this centered binary example, hard whitening gives zero fixed-sign error for every admissible correlation.}
+\label{fig:supplements}
+\end{figure}

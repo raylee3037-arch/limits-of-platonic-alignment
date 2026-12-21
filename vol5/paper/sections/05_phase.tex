@@ -1,0 +1,51 @@
+\section{A past observation can help without forcing agreement}\label{sec:example}
+
+We give a complete finite example with two independent changes. One change grants access to an earlier signal. The other connects different phases in the native positives. No noise or pretrained representation is used.
+
+Let $Z,A$ be independent uniform elements of $\mathbb Z/3$. A private fair sign is never observed and makes the full event non-identifiable even from both ends. At a first instant the second end sees the phase $A$. At the readout instant it sees $Y=Z+A\bmod 3$. Its history is either $Y$ alone or $(A,Y)$. The first end sees $Z$. The named state is $Z$. Define a centered white row
+\[
+ q(z)=\sqrt2\big(\cos(2\pi z/3),\ \sin(2\pi z/3)\big).
+\]
+The first end's positive transition keeps $Z$ with probability $3/5$ and resamples it uniformly otherwise. With $m=2$ its centered space is exhausted, so every optimum is $q(Z)$ up to rotation. For the second end keep $Z$ and resample $A$ uniformly with probability $\rho$, leaving it fixed otherwise. The second endpoint is rendered according to the same history protocol. These two positive laws differ even on $Z$.
+
+\begin{thm}[History, selection and an exact error curve]\label{th:phase}
+With only $Y$, every optimum has pooled alignment error $2$ to the first end, despite zero separate error in each phase. With $(A,Y)$ there always exists an aligned optimum. Every optimum aligns if and only if $\rho>0$. Keeping the first end optimal and permitting training excess $\eta\ge0$ at the second, set $t=2$ for $\rho=0$ and $t=\min(2,\eta/\rho)$ otherwise. The worst pooled alignment error is exactly
+\begin{equation}\label{eq:phase}
+ \calD(\eta,\rho)=
+ \begin{cases}
+  1-\sqrt{1-t},&0\le t\le1,\\
+  2-\sqrt{2-t},&1\le t\le2 .
+ \end{cases}
+\end{equation}
+\end{thm}
+\begin{proof}
+With $Y$ only, the centered space is again exhausted. Independence of $Z$ and $Y$ makes the pooled cross moment zero. Conditional on $A$ the two tables differ by a planar rotation. Their three phase rotations sum to zero. The minimax error is $2$ in $\OO(2)$, since a reflection has zero trace against each planar rotation, and the pooled error is a lower bound. Restricting to proper rotations for these two oriented representatives gives $3$, since the smallest cosine against the three equally spaced angles can be at most $-1/2$, with equality at any one of the angles.
+
+With history, write $P_Z$ for conditional averaging over $A$ at fixed $Z$. The native transition in function coordinates is $(1-\rho)I+\rho P_Z$. On centered functions the range of $P_Z$ has dimension two and the orthogonal complement has dimension six. For $\rho>0$ the unique leading plane is the range. At $\rho=0$ both $q(Z)$ and $q(Y)$ minimize, and their pooled error is $2$.
+
+For any competing white two-plane let $a,b$ be the squared sines of its principal angles to the $Z$-plane. Equations~\eqref{eq:deficit} and~\eqref{eq:proc} give
+\[
+ \ell-\ell_*=\rho(a+b),\qquad
+ D_p=2-\sqrt{1-a}-\sqrt{1-b}.
+\]
+All $a,b\in[0,1]$ are realizable. In each coordinate mix $q_j(Z)$ and $q_j(Y)$ with coefficients $\sqrt{1-a_j},\sqrt{a_j}$ where $(a_1,a_2)=(a,b)$. The four original functions are orthonormal. The maximum uses $a+b=t$ and, by concavity of the square root, an endpoint of that segment in the unit square. This proves \eqref{eq:phase}.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=\linewidth]{phase-figure.pdf}
+ \caption{The same world with three different protocols. In the middle case the two displayed values are attainable extrema. On the right, markers are explicit two-plane witnesses evaluated from the original nine-history law. Horizontal position is the ratio of two losses when $\rho>0$.}\label{fig:phase}
+\end{figure}
+
+The formula is invertible. For $\rho>0$ and $0\le\eps<2$ the all-solutions error is at most $\eps$ precisely when
+\[
+ \eta/\rho\ \le\
+ \begin{cases}
+  1-(1-\eps)^2,&0\le\eps\le1,\\
+  2-(2-\eps)^2,&1\le\eps<2 .
+ \end{cases}
+\]
+No strictly positive lower bound on $\rho$ is required for exact minimizers. At any fixed positive tolerance, an arbitrarily small $\rho$ offers no such guarantee. The example holds the world and measurement process fixed while changing the objective. Merely granting access to a sufficient history resolves the information constraint and can leave a training ambiguity.
+
+\formal{Phase.lean: phase\_budget\_iff, phase\_value}
+
+\FloatBarrier

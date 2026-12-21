@@ -1,0 +1,73 @@
+\section{One choice per model across time and environments}\label{sec:joint}
+
+Let $p_g$ be probability weights on $S$ for deployment groups $g\in\calG$. Groups may overlap, and single events are allowed. Fix per-edge budgets $\eps_{ijg}\ge0$. The simultaneous requirement is
+\begin{equation}\label{eq:joint}
+ \forall(F_i)_i\in\prod_i\calF_i\quad \exists(Q_i)_i\in\OO(m)^M
+ \quad\forall i,j,g,\quad
+ \frac1m \E_{p_g}\norm{F_i(s)Q_i-F_j(s)Q_j}^2\le\eps_{ijg}.
+\end{equation}
+The quantifier over $Q_i$ lies outside \emph{both} the neighbor and the group indices. No cross-time training pairs are presumed.
+
+\begin{thm}[Simultaneous criterion]\label{th:block}
+For finite $S$, \eqref{eq:joint} holds if and only if for every selection of native evaluated kernels $K_i\in\calK_i$ there exists a symmetric matrix $W$ indexed by $(i,s)$ with
+\begin{align}
+ & W\succeq0,\qquad \rank W\le m,\qquad W_{ii}=K_i,\label{eq:rank}\\
+ & \sum_s p_g(s)\{K_i(s,s)+K_j(s,s)-2W_{ij}(s,s)\}
+       \le m\eps_{ijg}\quad\text{for all }i,j,g.\label{eq:edges}
+\end{align}
+Here the blocks use \emph{unweighted} kernels. For the identity objective take \eqref{eq:family}. For training excess replace the native projector by any rank-$m$ centered projector satisfying the score constraint in \eqref{eq:fantope}, evaluated without $W$-weights. Do not convexify the rank condition.
+\end{thm}
+\begin{proof}
+Stack the rotated outputs and take their Gram matrix to obtain \eqref{eq:rank}--\eqref{eq:edges}. Conversely factor $W=YY\trans$ with $m$ columns, appending zeros as needed. Each block $Y_i$ has the same Gram as $F_i$, so a single $Q_i$ takes $F_i$ to $Y_i$. The inequalities now give \eqref{eq:joint}. The set of feasible kernel tuples is closed. For a convergent sequence of tuples the diagonal of $W$ stays bounded. Positive semidefiniteness bounds every other entry, so a subsequence converges. The rank bound and the inequalities persist. Thus replacing each family by its closure preserves the universal test.
+\end{proof}
+For finite, algebraically specified inputs this is a finite system of quantified real polynomial constraints. A factor $Y$ can replace the matrix conditions. This is a decision criterion, with no claim of tractable quantifier elimination. For fixed factors and a worst-direction requirement one can replace each scalar trace inequality by
+$\sum_s p_g(s)\Delta_{ij}(s)\trans\Delta_{ij}(s)\preceq\eps^{\rm dir}_{ijg}I_m$,
+where $\Delta_{ij}=Y_i-Y_j$. This tests every unit output direction. It is stronger than the same per-coordinate average budget.
+
+\subsection{Two kinds of common target}\label{sec:target}
+
+For a fixed admissible class $\calH$ of world functions the closest counterpart of the original common-target statement is
+\begin{equation}\label{eq:anchor}
+ \exists H\in\calH\quad\forall i,\ F\in\calF_i\quad\exists Q\in\OO(m)
+ \quad\forall g,\quad \E_{p_g}\norm{FQ-H}^2\le m\eps_{ig}.
+\end{equation}
+Choose a \emph{single} admissible $K_H$ first. For each $i,K_i$ test \eqref{eq:rank}--\eqref{eq:edges} on the two blocks $K_H,K_i$ with the specified budgets. This is necessary and sufficient. After factorization an overall rotation places the target block on the chosen $H$ without disturbing distances. If only state dependence matters, require $K_H\succeq0$, $\rank K_H\le m$ and \eqref{eq:fibre}. Include any target normalization, faithfulness or downstream requirement explicitly. If a fixed target may be chosen \emph{after} seeing the tuple, include it as an additional block inside the universal selection instead. For unrestricted targets, allowing a zero or arbitrarily shrunken center may give a scientifically weak approximation.
+
+For example, take one edge with perpendicular unit-variance scalar outputs $F,G$. Its direct error is $2$. The best unrestricted common radius in squared error is $1/2$ by the midpoint and the triangle inequality. Requiring a unit-variance centered target raises this radius to $2-\sqrt{2}$, by projecting onto the two orthogonal directions and taking the normalized sum. Numeric error budgets across these questions cannot be interchanged.
+
+For a fixed output $F$ and a single law $p$, there is also an explicit diagnostic for a named state. Let $\bar F=\E_p[F\mid z]$. For any $H=h(z)$,
+\[
+ D_p(F,H)=m^{-1}\E_p\norm{F-\bar F}^2 + D_p(\bar F,H).
+\]
+The residual is orthogonal to all state functions, including rotated targets. This identifies an unavoidable semantic cost even under perfect cross-modal agreement.
+
+\subsection{The cost of changing coordinates between groups}
+
+For two fixed outputs let $C_g=F\trans\diag(p_g)G$, let $\omega_g>0$ sum to one and $p=\sum_g\omega_gp_g$. Cancellation of the energies in \eqref{eq:proc} gives
+\begin{equation}\label{eq:pool}
+ D_p(F,G)-\sum_g\omega_g D_{p_g}(F,G)=
+ \frac{2}{m}\left(\sum_g\omega_g\norm{C_g}_*
+                 -\norm{\sum_g\omega_g C_g}_*\right)\ge0 .
+\end{equation}
+Equality holds exactly when all groups have a common minimizing rotation. At a pooled minimizer the difference is a positively weighted sum of nonnegative group regrets. This compares \emph{averages}. It does not solve a worst-group problem. If a scalar signal equals its counterpart on half of the events and is its negative on the other half, with unit energy in each group, the independent minima, pooled minimum and minimax error are $0,2,4$ respectively. Even maximizing the pooled minimum over mixture weights gives only $2$.
+
+All the evaluation information needed for \eqref{eq:joint} can be reduced to the local second moments and the paired cross moments in each group. For example, set $H_i=[A_i,E_i]$ in \eqref{eq:family}. For any chosen coordinates $F_i=H_i Z_i$, all relevant moments have the form
+\[
+ Z_i\trans H_i\trans\diag(p_g) H_j Z_j .
+\]
+The middle matrices depend only on the matched pair laws of histories. Full higher-order event probabilities need not be known for these quadratic edge budgets. Keeping only each edge's optimal value loses the relative orientations needed around cycles. Tests involving a named state require the corresponding state information as well.
+
+\subsection{A sharp scalar obstruction}
+
+At $m=1$ each constraint $e=(i,j,g)$ has costs $a_e\mp 2c_e$, where $a_e$ is the sum of its two energies and $c_e$ its cross moment. At a common threshold $\eps$, reject if the cheaper cost exceeds $\eps$. An edge with only one affordable choice fixes the sign product $s_i s_j$ to $\operatorname{sign}(c_e)$. The remaining edges impose no condition. A simultaneous choice exists exactly when the product of forced signs is positive on every cycle, including length-two cycles of parallel constraints. Necessity follows by multiplication. For sufficiency assign one root sign in each component and propagate along a spanning tree. The cycle tests verify the other edges. For $m=2$ and \emph{two} fixed models, each determinant class gives costs $c_g+a_g\cos\theta+b_g\sin\theta$. A minimum of their upper envelope occurs at a stationary point of an active curve, an intersection of distinct curves, or an arbitrary point if the envelope is constant. A constant active segment can be tested at its endpoints. The supplied routine checks both determinant classes.
+
+\begin{example}[Three binary sensors]\label{ex:triangle}
+Put uniform mass on the six sign triples other than the two constant triples. Each binary sensor has a fair marginal and under scalar whitening its only possible outputs are its sign and its negative. Identical-copy positives suffice. Every pair has correlation $-1/3$. Each pair separately attains $4/3$, while any common signs leave some edge at $8/3$. Dropping rank one allows three unit vectors at $120^\circ$, yielding $5/3$. This relaxed value is optimal. Each diagonal block has rank one, so a relaxed factor is the sign column times a unit vector at each end. At least one of the three dot products is $\ge-1/2$ by the squared norm of the vector sum.
+\end{example}
+For any three fair signs the gap between simultaneous and maximum separate errors is at most $4/3$. With no frustrated triangle it is zero. Otherwise flip original signs to make all correlations negative. Put $r=\min_{i<j}|c_{ij}|$. The gap is $4r$, since one may leave precisely a weakest edge unsatisfied. The sum of three pair products is at least $-1$ pointwise, so $3r\le1$. Example~\ref{ex:triangle} attains the bound. For general white scalar outputs the sign-product constraint on the observations need not hold.
+
+\subsection{An unlimited horizon}
+
+Fix the outputs, possibly on infinitely many events, and let each test specify a closed subset of $\OO(m)^M$ of allowed rotations. This covers per-event budgets, partial-horizon tests and integrable group losses continuous in the rotations. A single simultaneous choice exists if and only if \emph{every finite subfamily} admits a simultaneous choice, by compactness. Equivalently, failure has a finite witness for some tuple. This gives no fixed sample size for certifying all future events from one observed prefix. With common finite histories the tests can still vary over new group weights.
+
+\formal{Joint.lean: fixed\_block\_iff, all\_block\_iff, anchor\_iff, sign\_triangle; TimeRisk.lean: pooling, charge\_nn, zero\_charge\_iff, scalar\_flip; Horizon.lean: horizon\_iff, pointwise\_iff}

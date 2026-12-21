@@ -1,0 +1,52 @@
+\section{What one fixed rotation means}\label{sec:problem}
+
+The broad Platonic Representation Hypothesis concerns convergence across models \cite{huh2024platonic}. We study its orthogonal, population-level formulation. Theorem~1 of Balestriero and LeCun \cite{balestriero2026jepa} assumes injective views of a finite world, a shared positive-pair law and uniqueness of world minimizers up to rotation. Their Proposition~1 realizes the uniqueness hypothesis with a spectral gap for whitened squared loss. We remove the first two assumptions and make uniqueness on the deployment events part of the conclusion. A frozen reference, as in \cite{balestriero2026reasoning}, and joint alignment of several fitted models, as in \cite{achara2026multiway}, give related questions with different quantifiers.
+
+\subsection{The experiment precedes the comparison}
+
+Let $S$ be the set of matched evaluation events. An event can specify a trajectory, a time, a subject and an environment. Any sensor randomness needed to specify the simultaneous readings is included. End $i$ has a fixed causal history map $x_i:S\to X_i$. Its window, missing observations, earlier actions and accessible clock may differ from those at other ends. A variable available only to the evaluator cannot be used by $x_i$. Each end trains separately. Write
+\[
+ \calF_i=\{F:S\to\R^m\,\mid\, F=f\circ x_i,\ f
+       \text{ is an encoder in some population minimizer at end }i\}.
+\]
+Include all allowed predictions, heads and parameters in taking minimizers, then retain the output actually compared. We require $\calF_i\ne\varnothing$ at every end. There are $M\ge2$ ends and $m\ge1$ coordinates.
+
+Use row vectors throughout. For each tuple of trained outputs one may choose $Q_i\in\OO(m)$ once. Relative maps obey $F_i=F_jQ_jQ_i\trans$ when $F_iQ_i=F_jQ_j$. The maps can depend on the trained outputs. They cannot depend on the event, subject, time, or environment. We permit reflections, as in \cite{balestriero2026jepa}. There is no alignment-time centering, translation, rescaling or whitening. The training normalization is specified separately. A single numerical matrix required to work even after independent retraining is usually impossible. Replacing one nonzero optimum by its negative already defeats that requirement for exact alignment.
+
+\begin{thm}[All independent choices]\label{th:main}
+Write $K_F(s,t)=F(s)F(t)\trans$. For arbitrary nonempty families the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every independent tuple $F_i\in\calF_i$ there exist $Q_i\in\OO(m)$ such that $F_i(s)Q_i=F_j(s)Q_j$ for all $s,i,j$.
+\item For all $i\ne j$, each $F\in\calF_i$ and $G\in\calF_j$ satisfy $F=GR$ for some $R\in\OO(m)$.
+\item The union $\bigcup_i\{K_F:F\in\calF_i\}$ is a singleton.
+\item There exists a single $H:S\to\R^m$ such that for every $i$ and $F\in\calF_i$ there exists $Q$ with $FQ=H$.
+\end{enumerate}
+These equivalences do not require a finite horizon, whitening, full output rank or a common probability measure.
+\end{thm}
+\begin{proof}
+Complete any two choices arbitrarily to get (ii) from (i). Orthogonal maps preserve inner products. To compare two optima at the same end, compare both to one optimum at a different end. This proves (iii). Fix any one output as $H$. Equal kernels imply the map sending $F(s)$ to $H(s)$ preserves the squared norm of every finite linear combination. It therefore defines a linear isometry between the two spans. Extend it on orthogonal complements to obtain (iv). This gives (i).
+\end{proof}
+
+For the weaker claim that \emph{some} tuple agrees, the intersection of the kernel sets need only be nonempty. Comparing two eigenvalue lists, or unlabelled point clouds, does not check either assertion. When a determinant of $+1$ is required, a rank-deficient alignment admits a correcting reflection on the unused complement. At full rank the relative orthogonal map is unique, so its determinant must be tested. Full-rank independent optima closed under all of $\OO(m)$ cannot guarantee the stronger special-orthogonal assertion.
+
+\subsection{An agreement about which world variable?}
+
+Specify a state $z:S\to Z$, taking $Z=z(S)$. The state can itself summarize a history. Define $d_K(s,t)=K(s,s)+K(t,t)-2K(s,t)$. Under Theorem~\ref{th:main}, a common target $H=h\circ z$ exists precisely when
+\begin{equation}\label{eq:fibre}
+ z(s)=z(t)\quad\Longrightarrow\quad d_K(s,t)=0.
+\end{equation}
+For an injective $h$ replace the implication by an equivalence. Indeed, $d_K$ is a squared row distance. If a specific $h_0$ is prescribed, use $K=K_{h_0\circ z}$. If the task only requires decoding $z$ from the representation, use just the reverse implication. These are distinct requirements.
+
+Every possible exact common target is constant along chains of event pairs for which at least one end sees the same history. Conversely the chain-component label can be read by every end, since each local history occurs in a single component. With a common strictly positive finite evaluation law and centering and whitening under it, $c$ components permit exactly $c-1$ independent centered directions. This follows by taking an orthonormal basis of functions of the label after removing constants \cite{li2026lpa2}. It is a capacity test before optimizing any objective. Matching a physical state injectively requires every history to determine that state, even when most of the trajectory is unobservable.
+
+\begin{example}[Missing correspondence]\label{ex:clock}
+Let $z$ and $t$ be independent fair signs. Two binary ends each train with identical copies as positives and scalar whitening. Every optimum is the observed sign up to sign. With histories $(t,t)$ agreement is exact, yet \eqref{eq:fibre} fails for $z$. With $(t,z)$ even the best pooled error is $2$. With $(z,z)$ the target is faithful to $z$. The local training tables in all three experiments are identical. Information linking evaluation events across ends is indispensable in general. A paired training corpus is unnecessary.
+\end{example}
+
+\subsection{What survives changes of loss}
+
+In a finite alphabet, any objective after minimization over heads that is invariant under output rotations factors through the native encoder Gram matrix. Equal Gram matrices are exactly one orbit by the proof of Theorem~\ref{th:main}. A restriction on the encoder class can be imposed by retaining only realizable matrices. If the optimization over heads is an infimum, retain only encoders with a head actually attaining the global value. For each retained native matrix $G$, pull it back as $G(x_i(s),x_i(t))$. This gives an objective-independent exact test, and Section~\ref{sec:joint} gives the corresponding error test. To remove the unknown optimizers from the inputs we now fix the objective.
+
+On probability spaces, equality almost surely is a separate convention. For square-integrable finite-dimensional outputs under one evaluation law, equality of kernels almost everywhere under two independent draws is equivalent to equality of the corresponding finite-rank operators $FF^*$ on $L^2$. Factoring this operator on its finite-dimensional range gives the same orthogonal conclusion almost surely. The exceptional null set may depend on the solution. Pointwise claims on unobserved events require additional information.
+
+\formal{Orbits.lean: gram\_rotation, independent\_iff, common\_iff, semantic\_iff; Interpret.lean: sym\_valid, sym\_cost, faithful\_state\_iff, state\_must\_be\_recoverable}

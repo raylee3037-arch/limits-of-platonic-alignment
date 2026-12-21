@@ -1,0 +1,128 @@
+\section{How predictor sensitivity changes the boundary}\label{sec:stable}
+
+The instability in \eqref{eq:jump} uses arbitrarily steep prediction. Impose an $L$-Lipschitz bound in the embedding argument for each fixed action. This is an additional hypothesis on the learner. The observations and the evaluation metric remain unchanged.
+
+\subsection{An exact finite decision for any fixed bound}
+
+Introduce prediction variables $b_u\in\R^m$. In \eqref{eq:forecast} replace the predictions by $b_u$ and impose
+\begin{equation}\label{eq:lip}
+ \norm{b_u-b_v}^2\le L^2\norm{f(x_u)-f(x_v)}^2
+       \quad\text{whenever }a_u=a_v .
+\end{equation}
+These conditions are necessary and sufficient by the Euclidean Lipschitz extension theorem applied separately at each action \cite{azagra2021kirszbraun}. The finite problem always attains its minimum. The white frames are compact, and on any bounded sublevel each $b_u$ is bounded by \eqref{eq:pyth} and $\rho_u>0$. The constraints are closed. For even greater explicitness, form the Gram matrix of the joint rows $(f(x))_x,(b_u)_u$, impose positive semidefiniteness and rank at most $m$, and denote the native encoder block by $G$. Centering and whitening are equivalent to
+\[
+ G\nu=0,\qquad GDG=G,\qquad \tr(DG)=m .
+\]
+Indeed $D^{1/2}GD^{1/2}$ is a rank-$m$ orthogonal projector killing $\sqrt\nu$. The cost and \eqref{eq:lip} are linear in entries of the joint Gram. Retain all matrices with minimum cost, or within a specified tolerance of it. Their evaluated encoder blocks give the exact criteria of Theorems~\ref{th:main}, \ref{th:pooled} and~\ref{th:block}. If the bound is small it can change the optimum itself.
+
+For a fixed finite instance with an attained unrestricted optimum, some finite Lipschitz bound suffices to retain the oracle value. On the finitely many distinct predictor inputs of one compatible optimum all ratios are finite. For all larger $L$ every bounded-predictor optimum is an unrestricted optimum. Other unrestricted optima may require different bounds.
+
+\subsection{A sharp threshold on four symbols}
+
+\begin{thm}[Price of an orthogonal code]\label{th:four}
+In Example~\ref{ex:jump} let $L\ge3\beta/2$ and measure excess above $1-\beta^2$. Define
+\[
+ r=\frac{2\beta}{\sqrt{L^2+4\beta^2}+L},\qquad
+ \lambda_L=(\beta r)^2 .
+\]
+A white scalar encoder $f$ perpendicular to $v$ is feasible within training excess $\eta$ if and only if $\eta\ge\lambda_L$. In general
+\begin{equation}\label{eq:sharp}
+ D_p(f,v)\le 2-2\sqrt{(1-\eta/\lambda_L)_+}.
+\end{equation}
+Equality holds at $\eta=\lambda_L$ and for sufficiently small positive $\eta$ at each such $L$.
+\end{thm}
+\begin{proof}
+The reference is realized by $g(x)=\beta x$. Write $f=a v+b w+c u$ with $a^2+b^2+c^2=1$. The oracle excess is $\beta^2 c^2$. Let $e$ be the root mean square predictor discrepancy from $Kf$. The first two desired outputs differ by $2\sqrt2\beta b$ while the inputs differ by $2\sqrt2 c$. The difference of the two residuals is bounded by $2\sqrt2 e$. Thus $\beta|b|\le L|c|+e$. Since $Lr=\beta(1-r^2)$,
+\[
+ (\beta r|b|)^2\le\big((1-r^2)\beta|c|+r e\big)^2
+    \le (1-r^2)\beta^2 c^2+e^2 .
+\]
+The second inequality leaves the square $(1-r^2)(e-r\beta|c|)^2$. Hence $\eta\ge\lambda_L(1-a^2)$ and $D_p=2-2|a|$ gives \eqref{eq:sharp}.
+
+Set $b_0=1/\sqrt{1+r^2}$, $c_0=r b_0$. With $a=0$, take $f=b_0w+c_0u$ and predict the table $L c_0 u$. At the inner two inputs $\pm\sqrt2 c_0$ the slope is $L$ and at the outer two $\pm\sqrt2 b_0$ the output is zero. Piecewise linear interpolation is feasible since $r\le1/2$. The excess equals
+$\beta^2 c_0^2+(\beta b_0-Lc_0)^2=\lambda_L$.
+For small $t>0$ set $a=\sqrt{1-t^2}$, $f=a v+t(b_0w+c_0u)$ and predict $\beta a v+tL c_0u$. Within each pair the constraint holds. Across the two pairs the slopes converge to $\beta<L$. The excess is $t^2\lambda_L$, which realizes the bound.
+\end{proof}
+
+\subsection{A general rate and its sharpness}
+
+Use the native $L^2(\nu)$ metric on functions, and root mean squared distance per coordinate between encoder frames. Let $\mathcal M$ be the closure of the unrestricted optimal frames for a fixed finite instance with an attained optimum. Its pruning depth $d$ counts strict steps in \eqref{eq:prune}. Constants in this section can depend on all fixed probabilities, spaces and transition rows.
+
+\begin{thm}[Depth and the rate of alignment]\label{th:depth}
+For \eqref{eq:forecast} with $\Lip(g(\cdot,a))\le L$ at every action and excess at most $\eta$ above the \emph{unrestricted} infimum, there is a finite instance-dependent $C$ such that
+\begin{equation}\label{eq:depth}
+ \dist(f,\mathcal M)\ \le\ C(1+L)^d\sqrt{\eta}.
+\end{equation}
+If all unrestricted optima of finitely many ends agree up to rotations, replace each output by its closest member of $\mathcal M_i$ and compose the resulting alignments. For histories covered at training the root mean squared edge error in any group is at most the sum of the corresponding bounds multiplied by $\sqrt{c_{ig}}$ and $\sqrt{c_{jg}}$, where $c_{ig}=\max_x p_g\{x_i=x\}/\nu_i(x)$.
+\end{thm}
+\begin{proof}
+Regard $F$ as a frame of $m$ columns in native function space. Put $a_j=\norm{(I-P_{U_j})F}_F/\sqrt m$ and let $x$ denote the missing power on $L_0$ as in Proposition~\ref{pr:distance}. By \eqref{eq:deficit} applied to the half-loss,
+$a_0+\sqrt{x/m}\le C_0\sqrt\eta$.
+Empty parts of the spectrum contribute zero. Set $e_u=\mu_f(u)-g(f(x_u),a_u)$, where $a_u$ in this expression denotes side information. Then $\norm{e_u}\le\sqrt{m\eta/\rho_u}$ by \eqref{eq:pyth}.
+
+For $(u,v)\in E_j$, let $R_{uv}$ be the linear functional giving the current evaluation difference and $N_{uv}$ the next-mean difference. Since $R_{uv}$ vanishes on $U_j$,
+\[
+ \frac{\norm{N_{uv}F}}{\sqrt m}
+ \le L\norm{R_{uv}}a_j+
+       (\rho_u^{-1/2}+\rho_v^{-1/2})\sqrt\eta .
+\]
+Stack $I-P_{U_j}$ and all $N_{uv}$ for these pairs into a fixed linear map. Its kernel is $U_{j+1}$. On the orthogonal complement of the kernel, its smallest singular value is positive whenever a strict decrease occurs. Bounding column distances by this inverse singular value gives
+\[
+ a_{j+1}\le C_j'\big((1+L)a_j+\sqrt\eta\big).
+\]
+Iteration over the fixed finite depth gives $a_d\le C'(1+L)^d\sqrt\eta$.
+Because $L_0\subseteq U_d$, the plane completion argument of Proposition~\ref{pr:distance} applies with mandatory space $L_0$, allowed space $U_d$ and outside power $m a_d^2$. It bounds squared distance to $\mathcal M$ by $2x/m+2a_d^2$. This proves \eqref{eq:depth}. The group claim follows by changing measure and using the triangle inequality with the \emph{same} native approximants and rotations for every group.
+\end{proof}
+
+\begin{thm}[Sharp worst-case scaling]\label{th:sharp}
+Fix $d\ge1$, let $L_n\to\infty$ and $\eta_n\ge0$. Consider the following universal statement. For \emph{each fixed} finite collection of problems of depth at most $d$ satisfying Theorem~\ref{th:depth}, with exact all-optima alignment and covered histories, all encoders with prediction bound $L_n$ and excess $\le\eta_n$ above the bounded optimum have simultaneous alignment errors tending to zero. This statement holds if and only if
+\begin{equation}\label{eq:critical}
+                       \eta_n L_n^{2d}\longrightarrow 0 .
+\end{equation}
+The quantifier is pointwise in the fixed problems. A common constant over all probability tables is not asserted.
+\end{thm}
+\begin{proof}
+For sufficiently large $L_n$ the bounded and unrestricted minima coincide on every fixed end. Sufficiency follows from Theorem~\ref{th:depth} and compactness of the finite kernel families. We construct a family showing necessity, including the cost of all cross-context Lipschitz constraints.
+
+For $d=1$ use Theorem~\ref{th:four}, where $\lambda_L\sim\beta^4/L^2$. For $d\ge2$ use $N=2d+1$ equiprobable symbols, in $d$ disjoint pairs and one singleton. Let $v$ be constant $1/\sqrt{N-1}$ on all pairs and $-\sqrt{N-1}$ at the singleton. Let $u_j$ be the normalized contrast on pair $j$, taking values $\pm\sqrt{N/2}$ there and zero elsewhere. Choose a unit function $w$ constant on each pair with distinct nonzero pair values summing to zero and zero on the singleton. One choice has pair values proportional to $1,2,\ldots,d-1,-d(d-1)/2$. These functions and the constant form an orthonormal system under the uniform law.
+
+Write $u_{d+1}=w$ and set
+\begin{equation}\label{eq:chain}
+ K=\frac{1}{N}\left(\ind\ind\trans+\beta\left[vv\trans+
+              \sum_{j=1}^{d}u_j u_{j+1}\trans\right]\right),
+       \qquad 0<\beta<1/(N-1).
+\end{equation}
+This transition is doubly stochastic. Each of the two lists of nonconstant columns in the bracket is orthonormal in the uniform metric. Each row has squared norm at most $N-1$ by centering and Bessel's inequality. Cauchy--Schwarz gives strict positivity of $K$. We have $Kv=\beta v$, $Ku_1=0$, $Ku_{j+1}=\beta u_j$, with zero action on unused centered directions.
+
+Take $m=1$. The oracle space is $\Span(v,u_2,\ldots,u_{d+1})$. Its only initial forced pair is pair one. Equality of its conditional means removes $u_2$, making pair two indistinguishable. As long as $w$ remains, distinct pair centers keep different pairs apart and $v$ separates the singleton. Step $j$ removes $u_{j+1}$ and no further direction. After $d$ steps only $v$ remains and it is compatible. The only optimal encoders are $\pm v$, with loss $1-\beta^2$. Pair this end with a binary reference observing just the two values of $v$, with the induced marginal, identical copies as positives, and scalar whitening. It can also use \eqref{eq:forecast} with deterministic futures. Its optimal encoders are $\pm v$ and its pruning depth is zero.
+
+For a white $f=a v+\sum_{j=1}^{d+1}c_j u_j+\xi$ with $\xi$ orthogonal to these columns, the oracle excess is $\beta^2(c_1^2+\norm{\xi}^2)$. Within each pair, the prediction discrepancy on its contrast must be at least $(\beta|c_{j+1}|-L|c_j|)_+$. Bessel's inequality gives
+\begin{equation}\label{eq:chainloss}
+ \eta\ \ge\ \beta^2\norm{\xi}^2+\beta^2c_1^2+
+            \sum_{j=1}^d(\beta|c_{j+1}|-L|c_j|)_+^2 .
+\end{equation}
+Let $S_-$ be the lower shift of size $d+1$ and $B_L=\beta I-L S_-$. Write $\sigma_L$ for its least singular value. Its inverse is nonnegative entrywise and
+\[
+ B_L^{-1}=\frac1\beta\sum_{j=0}^d(L/\beta)^j S_-^j,
+ \qquad
+ \sigma_L^2\sim\beta^{2d+2}L^{-2d}.
+\]
+The asymptotic follows by dividing the inverse by its last coefficient and taking the operator norm. If $e$ is the nonnegative vector with first entry $\beta|c_1|$ and the remaining positive parts in \eqref{eq:chainloss}, we have $|c|\le B_L^{-1}e$ componentwise. Thus $\eta\ge \sigma_L^2(1-a^2)$, since $\sigma_L\le\beta$.
+
+For attainment, choose a nonnegative unit vector $z$ maximizing $\norm{B_L^{-1}z}$. Taking entrywise absolute values never decreases that norm. Put $c=\sigma_L B_L^{-1}z$. Then $c\ge0$, $\norm c=1$, $B_L c=\sigma_L z\ge0$, and $c\to(0,\ldots,0,1)\trans$ since $L c_j\le\beta c_{j+1}$. Fix $t=1$ or any sufficiently small \emph{fixed} $t>0$, put $a=\sqrt{1-t^2}$, and use the encoder and desired prediction table
+\begin{equation}\label{eq:certificate}
+ f=a v+t\sum_{j=1}^{d+1}c_j u_j,\qquad b=\beta a v+t L\sum_{j=1}^d c_j u_j .
+\end{equation}
+Within each pair the slope constraint holds with equality. Between different pairs the limiting inputs are distinct because of $t w$. The singleton has a different limiting input, by nonzero pair values when $t=1$, and by the separation in $v$ when $t$ is small. Predictions stay bounded since $Lc_j\le\beta$. Hence all cross-pair and singleton constraints hold for sufficiently large $L$. One scalar Lipschitz function realizes this table by linear interpolation. The excess is exactly $t^2\sigma_L^2$ by \eqref{eq:pyth} and $B_L c=\sigma_L z$. The sign error is $2-2\sqrt{1-t^2}$.
+
+If \eqref{eq:critical} fails, on a subsequence $\eta_n L_n^{2d}$ is bounded below by a positive number. Choose a small fixed $t>0$ so that $t^2\sigma_{L_n}^2\le\eta_n$ eventually on this subsequence. Use the exact reference elsewhere. The error stays positive on that subsequence, as required.
+\end{proof}
+
+\begin{figure}[!ht]
+ \centering\includegraphics[width=\linewidth]{depth-figure.pdf}
+ \caption{Sensitivity of the explicit examples. Left, the effective oracle space loses one dimension at each strict step in an example of depth four. Right, the normalized full-error lower bound is $\sigma_L^2/\beta^2$. Filled markers denote a feasible prediction table for $t=1$. Open markers flag a failed cross-pair constraint for that particular table. The lower bound still applies.}\label{fig:depth}
+\end{figure}
+
+The exponent concerns a class of fixed finite problems. For an individual sensor, a discarded direction can be invisible at deployment, and particular positive laws can give better behavior. The exact tests in Sections~\ref{sec:identity}--\ref{sec:learned} remain the criterion for that sensor.
+
+\formal{Sensitivity.lean: gain\_lower, gain\_witness, gain\_obstruction, gain\_rate}

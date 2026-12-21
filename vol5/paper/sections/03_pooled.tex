@@ -1,0 +1,86 @@
+\section{Approximate agreement of every pair of optima}\label{sec:pooled}
+
+For finite $S$ take an evaluation law $p$, $W=\diag(\sqrt p)$ and $\widetilde F=WF$. Zero weights may be removed for this comparison. A tilde on a kernel denotes $WKW$. All errors below are mean \emph{squared} Euclidean discrepancies per coordinate, unless a square root is displayed. For two fixed outputs define
+\begin{align}
+ D_p(F,G)
+ &=\min_{R\in\OO(m)}\frac1m\norm{\widetilde F-\widetilde G R}_{F}^2 \notag\\
+ &=\frac1m\left(\tr\widetilde K_F+\tr\widetilde K_G
+        -2\norm{\widetilde F\trans\widetilde G}_*\right).\label{eq:proc}
+\end{align}
+Here $\norm{\cdot}_*$ is the sum of singular values. To prove the formula expand the square, take the singular value decomposition of the cross moment and use that every diagonal entry of an orthogonal matrix is at most one. The maximizing matrix aligns the singular bases. Under a proper-rotation constraint the last sum loses twice its smallest singular value when the maximizing orientation must be reversed. For white outputs under $p$, \eqref{eq:proc} is $2-2\sum_j\cos\theta_j/m$ in terms of principal angles of the weighted column spans. The general formula retains the two energies.
+
+\subsection{A test without choosing either optimizer}
+
+Let $h_i(C)=\sup_{K\in\calK_i}\tr(C W K W)$ for symmetric $C$. In the identity model define $\topv{k}{B}$ to be the sum of the $k$ largest \emph{algebraic} eigenvalues of a symmetric matrix, including negative ones if needed. By \eqref{eq:family},
+\begin{equation}\label{eq:support}
+ h_i(C)=\tr(\widetilde A_i\trans C\widetilde A_i)
+     +\topv{k_i}{\widetilde E_i\trans C\widetilde E_i}.
+\end{equation}
+Indeed the trace against a rank-$k$ projector places weights in $[0,1]$ of sum $k$ on the eigenvalues, and the leading eigenvectors attain the maximum.
+\begin{thm}[Pooled pair criterion]\label{th:pooled}
+The condition $\forall F\in\calF_i,\ \forall G\in\calF_j,\ D_p(F,G)\le\eps$ holds precisely when
+\begin{equation}\label{eq:dual}
+ \boxed{\qquad h_i(I-Z)+h_j(I-Z^{-1})\ \le\ m\eps
+       \qquad\text{for every real symmetric } Z\succ0 .\qquad}
+\end{equation}
+The supremum of the left side divided by $m$ is the exact worst error. One strict violation suffices. The formula also holds with any nonempty bounded kernel families. With a fixed target $H$, replace one support by $C\mapsto\tr(C W K_H W)$.
+\end{thm}
+\begin{proof}
+For $X=\widetilde F$, $Y=\widetilde G$, $A=XX\trans$, $B=YY\trans$, the trace variational formula \cite{bhatia2019bures} gives
+\begin{equation}\label{eq:fidelity}
+ 2\norm{X\trans Y}_*=\inf_{Z\succ0}\tr(AZ+BZ^{-1}).
+\end{equation}
+Here is a verification including singular matrices. The right side bounds the left from above by applying $2\ip{U}{V}_F\le\norm{U}_F^2+\norm{V}_F^2$ to $Z^{1/2}X$ and $Z^{-1/2}YR$ and maximizing over $R$. Also $\norm{X\trans Y}_*=\tr(A^{1/2}BA^{1/2})^{1/2}$, because the nonzero eigenvalues are those of $Y\trans A Y$ before the square root. For $A,B\succ0$ set
+$Z=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2}$.
+Then $ZAZ=B$ and equality holds. For the singular case apply this choice to $A+\tau I,B+\tau I$. Subtracting the regularizers can only decrease the trace at that choice. Continuity as $\tau\downarrow0$ proves the reverse inequality without assuming attainment of the infimum.
+Insert \eqref{eq:fidelity} into \eqref{eq:proc}. The worst pair is the supremum over $Z,F,G$ in any order. For fixed $Z$, independence of the choices gives the two supports.
+\end{proof}
+Formula \eqref{eq:dual} replaces a search over two families of optimal subspaces by a universal matrix inequality. It does not by itself imply efficient global optimization over $Z$. At a gap, or for two frozen families, \eqref{eq:proc} alone suffices.
+
+\subsection{Exactly accounting for a training tolerance}
+
+A tolerance $\eta_i\ge0$ refers to excess in the native per-coordinate training loss. This is different from the alignment budget $\eps$. Use a fixed orthonormal basis of the whole centered native space, let $T$ denote the operator in that basis and let $N$ evaluate that basis with $B$ and then $W$. Suppress the end index. Write $a=\topv{m}{T}-m\eta/2$.
+\begin{prop}[One training constraint]\label{pr:fantope}
+For every symmetric $C$ the support needed in \eqref{eq:dual} for \emph{all} white outputs with loss $\le\ell_*+\eta$ equals
+\begin{align}
+ h^\eta(C)&=\max\{\tr(N\trans CN P):0\preceq P\preceq I,\ \tr P=m,\ \tr(TP)\ge a\}
+ \label{eq:fantope}\\
+ &=\inf_{\lambda\ge0}\{\topv{m}{N\trans CN+\lambda T}-\lambda a\} .\label{eq:lf}
+\end{align}
+Thus the pair criterion is also exact for near-minimizers. For a problem whose prediction oracle is half of \eqref{eq:objective}, the corresponding threshold is $\topv{m}{T}-m\eta$.
+\end{prop}
+\begin{proof}
+With $P$ an orthogonal projector the first line follows from \eqref{eq:deficit}. To justify relaxing it, consider an extreme point of the indicated slice of the Fantope \cite{vu2013fantope}. A fractional eigenvalue requires at least two by the integer trace. On a fractional eigenspace of total dimension $q\ge2$, symmetric perturbations have dimension $q(q+1)/2>2$. Choose a nonzero perturbation with both trace and $T$-trace zero. Both signs with sufficiently small magnitude stay feasible. This contradicts extremality. Linear maximization on the compact slice thus has a projector solution. This argument uses one extra scalar inequality. It need not apply to the simultaneous constraints below.
+
+For the second line, the Lagrange expression always bounds the maximum from above. When $a<\topv{m}{T}$, take the compact convex set of two traces $(x,y)=(\tr(TP),\tr(N\trans CN P))$ on the unsliced Fantope. Separate it from the open quadrant $x>a,\ y>h^\eta(C)$. The separating normal has nonnegative coordinates, with positive $y$ coordinate because some $x>a$ is feasible. Normalize to $(\lambda,1)$. Maximizing $y+\lambda x$ gives \eqref{eq:lf}. At the upper endpoint take $a_n\uparrow a$ from below. Compactness gives decreasing maxima converging to the endpoint maximum. The infimum at $a$ is no larger than any of these maxima. This proves equality there too.
+\end{proof}
+
+\subsection{How much does nonuniqueness cost?}
+
+\begin{prop}[A sharp penalty for visible ties]\label{pr:tie}
+Assume the evaluation marginal matches training at the split end. Fix any other output white under evaluation. If $q=\min(k,r-k)$, some optimum at the split end has $D_p\ge 2q/m$ to that output. The constant is sharp. In particular a universal budget strictly below $2/m$ forces unsplit cutoffs at all matched white ends.
+\end{prop}
+\begin{proof}
+The evaluation multiplied by $W$ is an isometry on native coordinates. Let $L,D_0$ be the evaluated mandatory and cutoff spaces and let $H$ be the other $m$-plane. In $L\oplus D_0$ the kernel of projection onto $H$ has dimension at least $r-k$. Choose $q$ orthonormal vectors there. Their components in $D_0$ fit into an allowed $k$-plane. The resulting optimum has at least $q$ zero canonical correlations, proving the bound. For equality choose the reference itself from the same family. The two $k$-planes in $D_0$ always intersect in dimension at least $\max(0,2k-r)$, giving at least $m-q$ common directions. The two bounds coincide.
+\end{proof}
+
+For a matched reference this argument also gives a lost direction with squared error $2$ for any rotation when $q>0$. Indeed a unit coefficient vector on the selected side produces a unit function perpendicular to the entire reference. Small average errors can therefore hide individual missing directions.
+
+\begin{prop}[Trace loss to distance]\label{pr:distance}
+For an orthonormal $m$-frame $Y$ in the centered space define $x$ as the total missing power strictly above the cutoff and $y$ as the total retained power strictly below it, using \eqref{eq:deficit}. There exists an optimal frame $Y_*$ with
+\[
+ \min_{R\in\OO(m)}\norm{Y-Y_*R}_F^2\le 2(x+y).
+\]
+Let $\gamma_i$ be the smallest nonzero distance of a centered eigenvalue to the cutoff at end $i$. If the whole centered space is tied, take $1/\gamma_i=0$. Let $c_i=\max_x p\{x_i=x\}/\nu_i(x)$. For the worst pooled pair errors $\calD_{ij}$ under \eqref{eq:objective},
+\begin{equation}\label{eq:distance}
+ \sqrt{\calD_{ij}(\eta_i,\eta_j)}
+ \ \le\ \sqrt{\calD_{ij}(0,0)}
+     +\sqrt{c_i\eta_i/\gamma_i}+\sqrt{c_j\eta_j/\gamma_j}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose $k$ orthonormal vectors in $\col Y$ perpendicular to the mandatory space. Their cutoff projections fit into a $k$-plane and contribute at least $k-y$ overlap with it. The mandatory space contributes $l-x$. Thus the sum of squared canonical correlations with the completed optimum is at least $m-x-y$. Each cosine dominates its square. Apply \eqref{eq:proc} to the frames to get the first claim. Equation~\eqref{eq:deficit} bounds $2(x+y)/m$ by $\eta/\gamma$. Moving to evaluation increases squared errors by at most $c_i$. The triangle inequality after composing orthogonal maps yields \eqref{eq:distance}.
+\end{proof}
+At an unsplit cutoff $y$ counts leakage below the entire leading $m$-plane and the missing power within that plane equals $y$. In this case the usual gap $\lambda_m-\lambda_{m+1}$ can replace $\gamma$ by bounding $2y$ directly. The support test is exact even when these estimates are loose.
+
+\formal{Population.lean: population\_pooled, population\_near}

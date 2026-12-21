@@ -1,0 +1,79 @@
+\section{Verification Ledger, Formal Scope, and Bridge to Volume~VI}\label{sec:checks}
+
+\subsection{Independent finite checks}
+
+All numerical examples evaluate specified population tables rather than estimating frequencies in physical datasets. Transition matrices are converted to joint probabilities before applying~\eqref{eq:objective}; group and pooled errors evaluate the original embeddings directly, with numerical rank tolerance $10^{-9}$. Table~\ref{tab:checks} summarizes the independent finite checks complementing the formal proofs.
+
+\begin{table}[t]\centering
+\caption{\textbf{Independent numerical and symbolic checks of Volume~V derivations.} Sign-law counts refer to a finite mass enumeration; other rows audit specified witnesses and dual bounds.}\label{tab:checks}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{.21\linewidth} >{\raggedright\arraybackslash}p{.31\linewidth} >{\raggedright\arraybackslash}p{.42\linewidth} @{}}
+\toprule
+Quantity & Comparison & Outcome\\
+\midrule
+Phase error & 7 laws, 199 extremizing frames, angle grid & Formula~\eqref{eq:phase} agrees to below $10^{-12}$ on explicit witnesses.\\
+Three signs & 455 laws (units $1/12$ on antipodal pairs) & 52 strict gaps; 4 attain maximum gap $4/3$.\\
+Planar rotation & 80 group problems, both det.\ classes & 4,096-angle grid within $5.53\times 10^{-4}$ of analytic minimum.\\
+Singular Gram & 45 random pairs, $\tau=10^{-4}$ & All dual witnesses valid; max primal--dual gap $<0.00749$.\\
+Bounded pred. & 4 depths, 8 ratios $L/\beta$, 2 amplitudes & 51/64 proposed tables feasible; all 13 failures at $L/\beta\le 4$; $\sigma_L^2/(\beta^2(\beta/L)^{2d})\in[0.99987,0.99989]$ at $L/\beta=128$.\\
+Same spectra & 4-state SymPy audit (\code{same\_spectra.py}) & Exact matrix identities, endpoints $(0,0)$ vs.\ $(2,4)$, and $D_p=2t^2$.\\
+Soft penalty & 65 instances $\times$ 65,536 directions (\code{soft.py}) & Exact symbolic checks; observed max primal--dual diff $<1.50\times 10^{-7}$ ($\approx 1.49\times 10^{-7}$).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Complete Lean~4.34.0 verification inventory}
+
+The bundled \code{vol5/lean/} directory packages all \key{19 new Lean~4.34.0 modules (167 new theorem and lemma declarations)}---18 main modules (138 declarations) under \code{proof/} plus the standalone same-spectrum appendix \code{supplement/OrbitRange.lean} (29 declarations)---together with the 20 dependency-closure modules (131 declarations) carried over from Volume~II under \code{proof/Prior/}. All modules build offline against Mathlib commit \code{5ed29652} with \code{-DwarningAsError=true}, zero \code{sorry}, zero custom axioms, and exclusively standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), as listed in Table~\ref{tab:lean-v}. Lean adopts column-vector conventions and summed coordinate costs (multiply per-coordinate budgets by $m$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Complete Lean~4.34.0 verification inventory for Volume~V.} All 19 new modules (167 new verified declarations, namespace \code{Platonic}) build offline alongside 20 \code{Prior/} modules (131 declarations).}\label{tab:lean-v}
+\small
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Module & Decls & Core machine-checked results \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Main Dynamic JEPA Proofs} (\code{vol5/lean/proof/}, 18 new modules, 138 decls)} \\
+\code{Orbits.lean}      &  9 & Gram equivalence, independent-tuple iff, fixed target, state fibres \\
+\code{Interpret.lean}   &  6 & Directed-law symmetrization, faithful state criterion, recoverability \\
+\code{Spectrum.lean}    & 10 & Native spectral excess \eqref{eq:deficit}, exact and near-optimal iff \\
+\code{Visible.lean}     &  8 & Forced spectral power, scaled Gram, invisible-split sufficiency \\
+\code{Exchange.lean}    &  9 & Cutoff basis exchange, split-zero necessity, full-coverage iff \\
+\code{Population.lean}  & 11 & Heterogeneous exact, common, pooled, approx, near, and anchor tests \\
+\code{Joint.lean}       &  5 & Rank-$m$ block Gram factorization, target block, sign-triangle gap \\
+\code{TimeRisk.lean}    & 14 & Group pooling charge \eqref{eq:pool}, zero-charge iff, scalar flip \\
+\code{Horizon.lean}     &  5 & Compactness reduction for infinite-horizon and pointwise tests \\
+\code{Phase.lean}       &  5 & Exact two-variable maximization yielding phase slack curve \eqref{eq:phase} \\
+\code{Conditional.lean} & 10 & Two-future Pythagorean split \eqref{eq:pyth} and compatibility iff \\
+\code{Prune.lean}       & 10 & Monotone linear pruning \eqref{eq:prune}, rank termination, consistency \\
+\code{Perturb.lean}     &  8 & Finite-pair separating perturbation preserving orthogonality \\
+\code{Density.lean}     &  5 & Density of compatible frames with mandatory columns; closed tests \\
+\code{Infimum.lean}     &  9 & Spectral infimum equality and exact minimizer characterization \\
+\code{Limits.lean}      &  4 & Exact-vs-near-optimal cliff: intersection of positive slacks = unpruned \\
+\code{Learned.lean}     &  6 & Existence, exact, joint approximate, and anchor tests for learned heads \\
+\code{Sensitivity.lean} &  4 & Four-state Lipschitz threshold \eqref{eq:sharp} and depth recurrence \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Same-Spectrum Appendix} (\code{vol5/lean/supplement/}, 1 new module, 29 decls)} \\
+\code{OrbitRange.lean}  & 29 & Householder sweep $[0,2]$, frozen diff spectrum, 3-state rigidity \eqref{eq:three-rigid} \\
+\midrule
+\textbf{Volume~V Total} & \textbf{167} & \textbf{19 new modules (+ 20 \texttt{Prior/} modules / 131 decls; 0 \texttt{sorry})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\head{Explicit proof-boundary ledger.}
+The Bures--Wasserstein variational formula~\eqref{eq:fidelity}, sliced Fantope extremality (Proposition~\ref{pr:fantope}), sharp tie penalty and completion bounds (Propositions~\ref{pr:tie}--\ref{pr:distance}), analytic phase-model reduction (Theorem~\ref{th:phase}), fixed-$\eta$ boundary perturbation (Theorem~\ref{th:slack}), general-depth Markov-chain construction and sharpness exponent (Theorem~\ref{th:sharp}), the three-state evaluation-shift example (Example~\ref{ex:three-state-shift}, analytic review check outside \code{OrbitRange.lean}), and the soft-covariance duality proofs (Section~\ref{sec:soft-cov}) are proved mathematically in the text; numerical eigensolvers and SymPy/Python checks are not imported into Lean.
+
+\subsection{Boundary of population theory and bridge to Volume~VI}
+
+Theorems~\ref{th:phase}, \ref{th:prune}, \ref{th:slack}, \ref{th:sharp}, \ref{th:four-state}, and~\ref{th:soft-opt} separate four distinct phenomena on the very same physical world: (i)~whether a sensor's history contains a state; (ii)~whether the population JEPA objective uniquely selects it; (iii)~whether that selection survives arbitrarily small optimization slack; and (iv)~whether soft regularization preserves the cross-modal metric.
+
+Crucially, every theorem in Volume~V governs \emph{population optima} or $\eta$-sublevel sets of abstract encoder tables. Real self-supervised pipelines---specifically LeJEPA with SIGReg~\cite{balestriero2025lejepa,balestriero2026jepa} trained by finite-step AdamW on neural networks---raise four urgent dynamical questions that population theory alone cannot settle:
+\begin{enumerate}
+\item Under actual finite-sample stochastic optimization, how does a non-zero training excess $\eta$ propagate under realistic SIGReg isotropic penalties, and why does SIGReg suffer near-optimal angular instability?
+\item Do the predicted exact-vs-near-optimal cliffs and spectral-gap failures actually appear when training real neural encoders on paired and continuous two-frame benchmarks?
+\item What happens when the predictor input occasionally sees only a single copied frame (e.g., $1\%$ frame copying, while the regularizers still see the original frames): does it merely add small noise, or does it separate the low-risk region behind a loss barrier?
+\item Finally, given a finite AdamW learning-rate schedule, can gradient descent reach the aligned rotation basin from a given checkpoint or from random initialization, and what exact remaining-learning-rate exclusion bounds apply?
+\end{enumerate}
+\textbf{Volume~VI}~\cite{li2026lpa6} studies these questions in controlled models and gives a sufficient exclusion test from a specified checkpoint---alongside 33 new Lean~4.34.0 modules (253 new declarations) and neural/SIGReg training audits. Reachability from general initial training states remains open.
