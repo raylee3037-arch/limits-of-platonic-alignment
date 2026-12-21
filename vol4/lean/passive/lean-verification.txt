@@ -1,0 +1,83 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+lean -j2 -DwarningAsError=true Boundary.lean
+'PhysicalID.edge_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.tangent_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.edge_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.missing_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Graph.lean
+'PhysicalID.orbit_constant' does not depend on any axioms
+'PhysicalID.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.relative_pose' depends on axioms: [Quot.sound]
+'PhysicalID.pooled_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.orientation_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Moments.lean
+'PhysicalID.odds_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.nested_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.odds_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.nested_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.latch_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.scalar_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.quad_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.corr_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.missing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Observation.lean
+'PhysicalID.record_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.physical_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.calibration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.one_recipe_iff' depends on axioms: [Classical.choice]
+'PhysicalID.recipe_gap' does not depend on any axioms
+'PhysicalID.passive_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.extra_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.reverse_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.second_port_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.hidden_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.passive_common_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Orbit.lean
+'PhysicalID.scaled_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.common_center_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.response_hull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.binary_device_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.apparatus_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Testing.lean
+'PhysicalID.mass_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.mass_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.unit_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.signed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.finite_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Threshold.lean
+'PhysicalID.chain_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.chain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.chain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.chain_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true UnknownMemory.lean
+'PhysicalID.merge_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.mixtures_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.mixtures_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.uniform_reference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.mixture_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Uniform.lean
+'PhysicalID.run_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.run_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.run_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.empirical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.test_needs_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.gap_gives_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Grid.lean
+'PhysicalID.finite_worlds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.paired_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.multiple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.grid_blind_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.stagger_blind_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.grid_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.grid_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalID.stagger_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 70 theorems in 10 files. No external data supplied to Lean.
