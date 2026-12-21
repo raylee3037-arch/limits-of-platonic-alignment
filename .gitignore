@@ -1,0 +1,28 @@
+# LaTeX build artifacts
+**/paper/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Lean build caches
+**/.lake/
+**/.build/
+**/work/
+*.olean
+*.ilean
+*.trace
+
+# Python caches & temporary outputs
+**/__pycache__/
+*.pyc
+*.pyo
+**/tmp/
+**/replay_*/
+.DS_Store
+Thumbs.db
