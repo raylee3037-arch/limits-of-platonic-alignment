@@ -1,0 +1,29 @@
+\section{What can be inferred from an actual training distribution?}\label{sec:scope}
+
+The worst case in \eqref{eq:target} can differ from the law of a training procedure. Suppose independent algorithms produce random deployed matrices $F_{i,k}$ at increasing budgets $k$. If each excess converges to zero in probability and Theorem~\ref{th:main} holds, convergence to the common orbit follows in probability. The converse fails if the optimizer selects only one of several limiting branches.
+
+\begin{prop}[A distributional criterion]\label{prop:distribution}
+For finite deployment tables, let $B_{i,k}=B(F_{i,k})$. The outputs converge in probability to the orbit of one fixed finite $H_\star$ exactly when
+\[
+ \max_i\E\Frob{B_{i,k}-\E B_{i,k}}^2\longrightarrow0,\qquad
+ \E B_{i,k}\longrightarrow M\quad\text{for all }i,\qquad \tr M<1 .
+\]
+If only pairwise agreement at the \emph{same} budget is required and the original output norms are tight in probability, it is enough and necessary that the variances vanish and the differences of the means tend to zero.
+\end{prop}
+\begin{proof}
+The compactified kernels are uniformly bounded. Their convergence in probability to a fixed limit is equivalent to convergence in mean square, which splits into variance and squared bias. The trace condition allows continuous inversion. Positivity and rank at most $m$ pass to the limit. Apply Lemma~\ref{lem:gram}. For the simultaneous-budget version apply \eqref{eq:variance} to $B$ at each $k$ and restrict to a common high-probability ball in the original matrices, where the forward and inverse maps are uniformly continuous. Use independent draws from distinct ends to bound each variance.
+\end{proof}
+
+There is no assertion that the common mean must settle merely because two runs agree at the same budget. It can alternate between different geometries. In the sensor study, the time indices inside a clip, the chronological halves of trials and the number of optimizer steps are three different axes. A fixed map across evaluation rows and a limit as training budget grows should be tested separately.
+
+\subsection{Implications for the Platonic question}
+
+\begin{enumerate}
+\item \key{On the objective.} Uniqueness at an attained minimum needs a stability check. The optimal-value derivatives in Theorem~\ref{th:main} supply a necessary and sufficient one. For identity prediction on a free finite table in dimension at least two with fresh-direction SIGReg, Theorem~\ref{th:sigcompact} already supplies compactness, so equality of all optimal evaluated kernels suffices.
+\item \key{On optimization.} The four-state example admits an open set of gradient trajectories with arbitrarily good loss and maximal sign error. Independently initialized finite MLPs reached a related regime. The grouped law keeps the table bounded yet permits an entire family of incompatible limits. On independent continuous clips, changing only the usable history of a linear head lets every subspace carry a state-dependent reflection. All 32 stochastic two-frame fits showed large error relative to the exact orbit at $10^{-3}$. None reached $10^{-4}$.
+\item \key{On the physical observations.} Even if every end is individually stable, there need not be a common orbit. The quantized gait laws certify this possibility on real observations. Even within a view, a narrow but positive gap can leave room for nearly perpendicular directions at a practical tolerance. The continuous experiment shows a residual cross-view gap under one neural protocol. It does not determine the infimum of those neural objectives, nor exclude useful shared subspaces at smaller width.
+\end{enumerate}
+
+The answer depends on the measured layer, training law, admissible parameters and evaluation events. Under these choices a global value test can distinguish a second limiting geometry from a single stable one. Under an unconstrained optimizer with no global error certificate, successive low-loss checkpoints alone cannot make that distinction.
+
+\sectionstart

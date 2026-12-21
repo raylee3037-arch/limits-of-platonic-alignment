@@ -1,0 +1,128 @@
+\appendix
+\section{Proof of the discrete escape theorem}\label{sec:appendix}\label{sec:descentproof}
+
+We prove Theorem~\ref{th:descent} for both schedules, using Euclidean gradients in the stated coordinates. The discrete proof matters here because the loss becomes increasingly steep in one coordinate.
+
+\subsection{Sublevel margins and descent}
+
+Put $x=(a,c,q,\ell)$, $b=(1-a^2-c^2)^{1/2}$, $e=qc-b$, $A=(q-1)^2+1$. In the open box
+\[
+ |a|<.13,\quad |c|<.22,\quad |\ell|<.35,\quad q>3
+\]
+the two central inputs have magnitudes at most $.13+\sqrt2(.22)<.5$. The two outer inputs have opposite signs and magnitudes greater than $\sqrt2\sqrt{1-.13^2-.22^2}-.13>.95$. Expanding the four residuals gives \eqref{eq:chart}. The gradient is
+\begin{align}
+ g_a&=a(A+2e/b), & g_c&=2c+2e(q+c/b),\nonumber\\
+ g_q&=2ce+(q-1)a^2, &g_\ell&=\ell. \label{eq:gradient}
+\end{align}
+On $h<.04$ we have $|e|<.2$, $|c|<.2$, $|\ell|<\sqrt{.08}$ and $a^2<.08/5$. Thus $b>.97$, $qc>.77$, $c>0$, $q>3.85$. Substituting this improved lower bound for $q$ gives $|a|<.094$. These inequalities keep every such point at least $.02$ from the boundary of the box. In particular $A+2e/b>1$. If the gradient vanished, $a=\ell=0$, $e=0$ and $2c=0$, a contradiction. The same contradiction applies on the closed sublevel $h\le h_0<.04$ in the closure of the smaller box given by these margins.
+
+At these points $\norm g\le 2(q+1)$. For example $|a|A\le\sqrt{.08}\sqrt A$, $(q-1)a^2\le.08/\sqrt A$, and $|c|/b<.21$. On the ball of radius $.02$ around such a point, writing $q$ for its center coordinate, the Hessian norm is at most $8(1+q^2)$. To check this bound, $b>.96$, $\norm{\nabla e}\le q+.5$, $\norm{\nabla^2e}\le 1+b^{-3}<2.2$, and $|e|\le1+.22(q+.02)$. The term $e^2$ contributes at most $2(q+.5)^2+4.4(1+.22(q+.02))$. The $a^2 A/2$ block contributes at most $(q+.02-1)^2+1+2(.13)(q+.02-1)+.13^2$, and the two remaining terms contribute at most three.
+
+Suppose $\alpha_n(1+q_n^2)\le .025$. Then the step length is at most $.05(q_n+1)/(1+q_n^2)<.02$. Taylor's inequality along this step yields
+\begin{equation}\label{eq:decrease}
+ h_{n+1}\le h_n-\tfrac12\alpha_n\norm{g_n}^2.
+\end{equation}
+The adaptive rule meets the premise. For the prescribed rule, if all previous steps satisfy \eqref{eq:decrease}, Cauchy--Schwarz gives
+\[
+ |q_n-q_0|\le\sqrt{2h_0 T_n},\qquad
+ T_n=\sum_{k<n}\alpha_k\le 2\sqrt n/4000 .
+\]
+Consequently $1+q_n^2\le99+.16T_n$ and $\alpha_n(1+q_n^2)<.025$, closing the induction. We have $\sum_n\alpha_n\norm{g_n}^2<.08$ and $T_n\to\infty$. Indeed a finite sum in the adaptive case would bound $q_n$ by the same Cauchy--Schwarz estimate and force a positive lower bound on the steps.
+
+\subsection{Escape and alignment error}
+
+For any fixed $Q>4$, the portion of the closed, inward sublevel with $q\le Q+1$ is compact and contains no critical points. If nonempty it has gradient norm bounded above by $M$ and below by $\kappa>0$. The total step time spent there is at most $.08/\kappa^2$. Its accumulated path length, including steps taken from that region, is at most $M$ times that finite time. Infinitely many returns to $q\le Q$ would require either an infinite tail in the region or infinitely many traversals of a unit interval. Both are impossible. Hence $q_n\to\infty$.
+
+The updates of $a$ and $\ell$ contract their magnitudes by at least a factor of $1-\alpha_n$ in the sense $|a_{n+1}|\le(1-\alpha_n)|a_n|$, and likewise for $\ell$. Indeed $1<A+2e/b<1+q^2$ there. Thus both are $O(\exp(-T_n))$, while $q_n=O(1+\sqrt{T_n})$. Since $qc=b+e$ is bounded, $c_n\to0$ and $b_n\to1$. Now $e_n^2$ converges to the limit of $h_n$. A positive limit would force $|g_c|\to\infty$ by \eqref{eq:gradient}, contradicting \eqref{eq:decrease} and infinite total step time. Thus $h_n\to0$, $q_nc_n\to1$ and $D_n\to2$.
+
+\subsection{Asymptotic rate}
+
+Suppress subscripts and let a superscript $+$ mean the next iterate. Put $s_n=\alpha_n q_n^2$ and $z_n=q_n^2 e_n$. We have $0<s_n\le.025$, $\sum s_n=\infty$, $\norm g=o(q)$ and $qg_q=o(1)$. Expansion of $e$ with its uniformly bounded Hessian gives
+\begin{align*}
+ e^+=e-\alpha\big[
+   &2e(q+c/b)^2+2c(q+c/b)+2c^2 e\\
+   &{}+c(q-1)a^2+a^2(A+2e/b)/b\big]+O(\alpha^2\norm g^2).
+\end{align*}
+Multiplying the remainder by $q^2$ gives $o(s_n)$, since $\alpha\norm g^2=o(1)$. Replacing $q^2$ by $(q^+)^2$ in front of $e^+$ also costs $o(s_n)$. Therefore
+\[
+ z_{n+1}=\big(1-2s_n(1+o(1))\big) z_n -2s_n(1+o(1)).
+\]
+For $u_n=z_n+1$ this reads $u_{n+1}=(1-\lambda_n)u_n+o(\lambda_n)$ where $0<\lambda_n<1$ eventually and $\sum\lambda_n=\infty$. For each $\eps>0$, $(|u_n|-\eps)_+$ eventually contracts by $1-\lambda_n$, so $z_n\to-1$. Now $q^3 g_q\to-2$ by \eqref{eq:gradient} and $(q^+)^4-q^4=8\alpha(1+o(1))$. Summation yields $q_n^4/(8T_n)\to1$. Equation~\eqref{eq:chart} gives $q_n^2 h_n\to1$. With the adaptive schedule the same argument gives $(q^+)^6-q^6\to0.12$.
+
+\input{sections/subbasin}
+
+\section{A strict positivity fact for the spherical kernel}\label{sec:kernelproof}
+
+For completeness we prove the particular translate independence used in Section~\ref{sec:soft}. It is consistent with classical strict positive definiteness of nonconstant radial kernels in dimensions at least two \cite{golinskii2015radial}. For distinct $d_1,\ldots,d_L\in\R^m$ suppose $\sum_j a_j\Omega_t(x+d_j)=0$ everywhere, with real coefficients and $t>0$. Evaluate at $-d_k$, multiply by $a_k$ and sum. Then
+\[
+        \E_r\left|\sum_j a_j\exp(\mathrm i t\, r\trans d_j)\right|^2=0 .
+\]
+The integrand is continuous, so the exponential sum vanishes on the entire sphere. Choose a unit vector $u$ with all $u\trans d_j$ distinct and another unit vector $v$ orthogonal to $u$. On the circle $r=v\cos z+u\sin z$ the entire function of $z$ vanishes for real $z$, hence for complex $z$. Take $z=\mathrm i y$, $y\to+\infty$. Divide by the phase and exponential factor for the smallest $u\trans d_j$. All other terms have magnitude tending to zero, forcing that coefficient to vanish. Repeat. In dimension one there is no such circle.
+
+\section{Continuous evaluation and orientation}\label{sec:hilbert}
+
+\subsection{A countable set of directions with a trace check}
+
+Let each output consist of $m$ columns in a common separable real Hilbert space $\calH$, for example $L^2$ on a labelled trajectory law. Use the Hilbert--Schmidt norm for $F:\R^m\to\calH$. The weighted event list is replaced by this single norm. Lemma~\ref{lem:gram} applies in the finite span of the columns of any two tables. The following is a criterion for agreement in that norm. A uniform-in-time supremum is a different requirement.
+
+Fix an orthonormal basis $(u_j)$ for $\calH$. Query $a$ and all entries $\ip{u_j}{B u_k}$ in \eqref{eq:value}. Then \eqref{eq:target} holds if and only if the derivatives are common and two-sided, with values $\alpha>0$, $M_{jk}$ satisfying
+\begin{equation}\label{eq:trace}
+                       \sum_j M_{jj}=1-\alpha .
+\end{equation}
+The scalar equivalence between a common derivative and uniform convergence of a bounded measurement needs no compactness in parameter space. Apply the one-dimensional version of the argument for \eqref{eq:support} to the bounded scalar itself. Necessity of \eqref{eq:trace} consequently follows once \eqref{eq:target} implies convergence to a fixed orbit. To see this implication, infimizing sequences at one end are Cauchy modulo rotations by comparison through a second end. The quotient is complete. Extract a subsequence of successive distances below $2^{-k}$, recursively rotate it to realize these distances, and take its Hilbert--Schmidt limit. The whole sequence and all other near choices then approach this orbit.
+
+For sufficiency take any sequence with excess tending to zero. Its normalized factors $Z=F/\sqrt{1+\norm F_{\rm HS}^2}$ have bounded norm. The squared norm outside the first $k$ coordinates is
+\[
+              1-a(F)-\sum_{j\le k}\ip{u_j}{B(F)u_j}.
+\]
+Condition \eqref{eq:trace} makes the limsup of this tail arbitrarily small. The finite projections have convergent subsequences, so a diagonal argument gives a strongly convergent subsequence of factors. Since $\alpha>0$ the original factors also converge along it. All such limits have kernel $M/\alpha$, which proves the uniform assertion. The trace condition cannot be dropped. The sequence of single columns $u_j$ converges weakly to zero with constant unit norm. Every fixed kernel entry tends to zero while $1-a=1/2$.
+
+\subsection{An orthogonal map versus a proper rotation}
+
+Throughout, a rotation means $O(m)$, including sign changes when $m=1$. If $SO(m)$ is required, a rank-deficient common limit admits a correcting reflection on the unused complement. At full rank one also needs a common orientation. Choose any $m$ rows of the common limit whose square block is nonsingular. All limiting tables must have the same sign for the determinant of that block. This is necessary and sufficient because a right orthogonal change multiplies the determinant by its own sign. A bounded signed determinant of the normalized factor can be included as one more measurement. Requiring one fixed numerical $R$ for every possible \emph{retraining} is in general even stronger, and is already contradicted by independent sign choices at a nonzero exact optimum.
+
+\clearpage
+\section{Numerical certificates and implementation checks}\label{sec:certificates}
+
+\subsection{Four-state value intervals}
+
+The interval experiment treats the stored binary floating-point measurement coordinates $r$ as exact rationals. For GELU use \eqref{eq:tilt}. For the affine head write $M$ for the symmetric matrix with $M_{11}=1$, $M_{23}=M_{32}=1/2$ and zeros elsewhere. At fixed scaled slope $p$ with intercept optimized, the value is the least eigenvalue of
+\begin{equation}\label{eq:affinetilt}
+       (1+p^2)I-2pM+\tfrac{s}{2}rr\trans .
+\end{equation}
+At the minimum $p=a^2+bc$. Put $u=1-a^2$. The norm of the difference of the two rank-one projectors onto the selected coefficient vector and onto $(1,0,0)$ is $\sqrt u$. Comparing with $v$ in \eqref{eq:sharp} gives $3u/4\le |s|\norm r^2\sqrt u/2$. Consequently $0\le1-p\le3u/2\le s^2$ for the stored $r$, whose squared norm differs from one by less than $10^{-13}$.
+
+Divide this slope interval into 64 equal pieces of length $\Delta$. Subtracting $p^2$ from the least eigenvalue in \eqref{eq:affinetilt} leaves the infimum of affine functions of $p$, which is concave. An endpoint lower bound loses at most $\Delta^2/4$ between endpoints by the chord formula for the quadratic. Each minimum eigenvalue is bracketed by checking positive definiteness of the rational shifted matrix at the lower trial value and failure of positive definiteness at the upper value, using leading principal minors. The eigenvalue solver only proposes the interval. The script \code{intervals.py} records the exact rational brackets. Floating-point training metrics are separate observations.
+
+\subsection{After fitting the gait alphabet}
+
+The symbol assignments are rechecked against the saved centers. Once fixed, the counts and \eqref{eq:T} are rational. A numerical diagonalizer is rounded to a rational matrix $S$ on a $10^{-10}$ grid in function coordinates. Compute $A=S^{-1}TS$ exactly. Let $d_i=A_{ii}$ and $r_i=\sum_{j\ne i}|A_{ij}|$. For every dataset $l=d_1-r_1$ exceeds $u=\max_{i>1}(d_i+r_i)$. The separated-disc theorem gives one eigenvalue in $[l,d_1+r_1]$ and gap at least $l-u$. The matrix is similar to a real symmetric matrix. For a direct eigenvalue-count argument, move the off-diagonal part continuously from zero to its full value. The isolated disc never meets the others, so the number of enclosed roots is constant.
+
+Choose the leading eigenvector in $S$ coordinates with maximum component magnitude one. Its maximum must occur in the first row by the same disc argument. Orient that component to $+1$. Every other coordinate has magnitude at most $r_i/(l-d_i)$. Thus the function before normalization differs from $v=S_{:,1}$ entrywise by at most
+\[
+   \eta=\max_k\sum_{i>1}|S_{ki}|\frac{r_i}{l-d_i}.
+\]
+Writing $\xi=\eta+|\norm v_\nu^2-1|<1$, the normalized error is at most $(\eta+\norm v_\infty \xi)/(1-\xi)$. Subtract twice this bound from the smallest entry spacing. Use outward rational square-root bounds in \eqref{eq:gap} and \eqref{eq:pairgap}. The saved integer count matrices and trial bases make this calculation independent of the choice of eigensolver once the trials are fixed. On the fitting events $d(v_i,v_j)^2=2-2|\ip{v_i}{v_j}|$, giving the signed derivative bounds in Section~\ref{sec:gait}.
+
+\input{sections/intervals}
+
+\subsection{Floating-point controls}
+
+The four-state audit recomputes the 16 probabilities, forward evaluations and sign distances in NumPy/SciPy, including the Gaussian CDF for GELU. Over 868 endpoint records across pilots, restarts and gradient variants, the largest absolute discrepancy in $h$ or $D$ was below $1.1\cdot10^{-14}$. Endpoint records include continuations of the same seeds. Full gradients of the vectorized program were checked against separate seed-wise evaluations and analytic directional derivatives against autograd. A development assertion using a square root at an endpoint was replaced by the equivalent squared inequality after a rounding error far from the near-optimal region. Both logs are retained.
+
+On sensor models we checked the characteristic-function loss and its gradient against direct complex trapezoid quadrature, Jacobian rows against single-window differentiation and a directional finite difference, and the fitted orthogonal maps against the singular-value objective. We verified all held pair distances again from small cross matrices. For each last-layer design in Section~\ref{sec:gait}, pivoted QR proposed 49 training rows. The saved binary floats are dyadic rationals with invertible denominators modulo the prime $1000003$. The determinant of the selected minor is nonzero modulo that prime, proving full column rank of the recorded feature matrix. This check concerns the displayed finite-precision design. It is separate from identifiability of the nonlinear network.
+
+\input{sections/endpoints}
+\input{sections/history_cert}
+
+\subsection{Formal scope and reproducibility}\label{sec:formal}
+
+\paragraph{The finite theorem.}
+In Lean 4.34.0 with pinned mathlib, \code{Study} records achievable pairs of nonnegative excess and evaluated table. It requires arbitrarily small excess and no topology on hidden weights. Theorems \code{architecture\_iff} and \code{derivative\_iff} verify the finite independent-choice equivalences, including the positive remaining scale and actual real derivatives. The Lean metric on a finite function type and the matrix norms used here induce the same convergence. The random-probe argument, explicit matrix constants and infinite-dimensional extension are analytic.
+
+\paragraph{The mechanisms.}
+\code{pair\_iff\_budget} proves both directions of the exact budget in principal coordinates. It uses an arbitrary orthogonal basis change, Birkhoff decomposition and rearrangement. Conversion to those coordinates, the conditional-variance relaxation and neural interpolation are proved in the text. \code{Law}, \code{Gradient}, \code{Training} and \code{OpenTraining} link the sixteen weighted terms to the adaptive gradient path. Further modules check the scalar contrast estimates, affine loss of rank, linear transfer, soft-statistic identities, the deterministic grouped-law argument and the independent scatter decomposition. The modules \code{Gaussian} and \code{History} prove the strict supporting inequality for any finite variance mixture, the eight-term MSE identity and the equivalence and lift in matrix coordinates. The sphere integral, tightness and passage to matrix limits are analytic. The finite integer checks in this appendix use separate Python programs. Stochastic runs are observations.
+
+The main audit covers 226 new results in 31 Lean modules and 22 reused results in four modules. Two companion modules add 27 results. The archive contains dependencies by declaration, weights, scripts and the order of follow-ups in \code{protocol/}. Optimal-value perturbations query an infimum. They were absent from the training runs.
+
+\input{sections/lean_inventory}

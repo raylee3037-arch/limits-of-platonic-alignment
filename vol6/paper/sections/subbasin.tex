@@ -1,0 +1,26 @@
+\subsection{A second route with bounds at every integer step}\label{sec:subbasin}
+
+For the adaptive rule we also give a discrete proof with explicit bounds on a nonempty open region. The formal statements \code{train\_rates} and \code{open\_training} use the \emph{derivatives of the original sixteen-outcome risk}, scaled as in \eqref{eq:h}. In the following inequalities use $s=1/q$, $A_0=q^3 a$, $C_0=qc$, $E_0=q^2(b-qc)$. The subscript denotes a scaled variable at the current step. Impose
+\[
+ 0<s\le .2,\quad |A_0|\le3,\quad .97\le b\le1,\quad
+ .5\le E_0\le1.5,\quad |\ell|\le s.
+\]
+They hold strictly near $(.012,.16,6,.08)$ in the four free coordinates. Put $\kappa=.01/(1+s^2)$ and
+\begin{align*}
+ L&=2C_0E_0-(1-s)s^2A_0^2, &
+ G&=2\{C_0-E_0(1+s^2 C_0/b)\},\\
+ H&=(1-s)^2+s^2-2s^4 E_0/b,&
+ p&=1+\kappa s^6 L,\quad U=C_0-\kappa s^2G .
+\end{align*}
+Then $s^+=s/p$, $A_0^+=p^3 A_0(1-\kappa H)$, $C_0^+=pU$, $\ell^+=(1-\kappa s^2)\ell$, and
+\[
+ E_0^+=p^2\{ E_0+(b^+-b)/s^2+\kappa G-\kappa s^4 L U\}.
+\]
+In particular $0.5\le L\le3$ and $1\le p\le1.000002$. The estimate of $(b^+-b)/s^2$ uses the difference of squares divided by $b+b^+$. The inequalities are invariant under these recurrences. The full rational estimates are in the three source files \code{BasinBounds}, \code{BasinStep} and \code{BasinMove}.
+
+Using $p^6\ge1+6(p-1)$ gives the following finite-time bounds for every $n\ge0$:
+\[
+ q_n^6\ge q_0^6+n/40,\qquad n h_n^3\le 320,\qquad
+ 1.95\le D_n\le2,\qquad n(2-D_n)^2\le1440.
+\]
+Indeed $h\le2s^2$ and $2-D\le6s^3$ throughout. These bounds suffice for the three limits. The larger region, second schedule and sharp asymptotics use the preceding analytic argument.

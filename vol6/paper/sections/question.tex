@@ -1,0 +1,57 @@
+\section{A fixed map for every near-optimal training outcome}\label{sec:question}
+
+Suppose two models trained independently agree after an orthogonal change of coordinates whenever both attain the exact population minimum. What if training ends one part in a thousand above the optimum, measured against the amount of energy that can be predicted? The answer can change discontinuously. Two different inputs may approach the same code while a trained predictor continues to give them different futures. At the limiting code this distinction is impossible.
+
+There are three questions. Does the architecture and objective permit this behavior? Can a gradient method follow it? Does a given training procedure encounter it on a specified distribution? A construction, a dynamical argument and repeated optimization answer different parts of the problem. A further alternative matters on real data. The modalities themselves may prefer different representations even in the limit of perfect optimization.
+
+\subsection{Which JEPA claim is at issue?}
+
+The broad Platonic representation hypothesis concerns convergence across models \cite{huh2024platonic}. The population theorem of Balestriero and LeCun \cite[Sec.~2.1]{balestriero2026jepa} compares positive embeddings with the identity predictor. It uses injective observations, a common positive law and uniqueness up to rotation. Their discussion distinguishes a learned, possibly action-conditioned predictor. Failure for that learner is consistent with their theorem. The preceding study \cite{li2026lpa5} treats unequal laws and partial histories. In its finite, hard-whitened model the entire top spectral family can arise at positive slack even when the exact minimizers form a much smaller set.
+
+Here we keep the quantifier over \emph{every} independently selected solution, allow real training and evaluation programs to differ, and ask for stability as slack vanishes. We use the earlier four-symbol law and the exact Gram criterion. New steps include a criterion in terms of perturbed loss values, explicit tests in the presence of rank loss, an open region of escaping gradient trajectories, and a direct comparison between mathematically controlled and empirically trained models. Predictive feature selection \cite{levy2026closure}, stability of early training \cite{demelocosta2026drive}, and downstream recoverability \cite{chen2026impossibility} have different dependent variables. A representation can preserve a downstream bit and change the inner products studied here.
+
+\subsection{Two pieces of a model must be specified}
+
+Let $i$ index finitely many independently trained ends, with at least two ends. The same objective may be used twice to ask about retraining. At end $i$ fix an admissible set $\Theta_i$, a scalar training risk $L_i$ with finite infimum $l_i$, and an evaluation map. Put
+\[
+       e_i(\theta)=L_i(\theta)-l_i,\qquad
+       F_i(\theta)_{s,:}=\sqrt{w_s}\,f_{i,\theta}(H_i(s))\trans .
+\]
+The evaluation list $S$ is finite for now, $n=|S|$, and $w_s>0$. $H_i(s)$ can be a sensor-specific history of a labelled event including its time, subject and environment. Its length or content need not agree across ends. A scale such as $1/\sqrt m$ can be absorbed into all the row weights. All ends have output width $m$. A training law may assign zero probability to some evaluated histories.
+
+A training risk can average over masks, random directions, window positions and batches. The evaluation map includes the actual feature layer and normalization policy. In a network with running statistics, the admissible state must specify how they are obtained. A fixed teacher, a jointly varied pair, and the states reachable by an exponential moving average define different questions. A nonconservative update rule alone specifies no variational optimum. Our results on scalar risks do not identify its stationary points with global minimizers.
+
+\subsection{The quantifiers distinguish calibration from retraining}
+
+For row matrices write
+\[
+ d(F,G)=\min_{Q\in\OO(m)}\Frob{F-GQ},
+ \qquad K_F=FF\trans .
+\]
+Each orthogonal matrix may include a reflection. There is no test-time translation, scaling, rewhitening or permutation of events. A model is calibrated once for all rows. The matrix may depend on which trained models were selected. A numerical matrix that must survive even a fresh arbitrary coordinate change of one run would impose a stronger requirement.
+
+We call the family \emph{stable} if for every $\eps>0$ there exists $\delta>0$ such that
+\begin{equation}\label{eq:target}
+ \forall(\theta_i)_i \text{ with } e_i(\theta_i)<\delta,\quad
+ \exists H,\ (Q_i)_i\in\OO(m)^I,\quad
+ \max_i\Frob{F_i(\theta_i)-H Q_i}<\eps .
+\end{equation}
+All relative rotations then arise from the same tuple of maps. For two ends the condition is equivalent to uniform vanishing of $d$ across near-optimal pairs. For more ends, vanishing pairwise distances suffice by anchoring to one member. At a \emph{fixed} nonzero tolerance independent pairwise optimizations can disagree about the common rotations. Section~\ref{sec:derivative} gives the appropriate simultaneous test.
+
+\begin{lem}[Geometry on the labelled events]\label{lem:gram}
+For any two such matrices, $d(F,G)=0$ exactly when $K_F=K_G$. In addition,
+\begin{align}
+ d(F,G)^2
+ &=\Frob F^2+\Frob G^2-2\norm{F\trans G}_*,\label{eq:proc}\\
+ d(F,G)^2 &\le \normt{K_F-K_G}
+ \le(\Frob F+\Frob G)d(F,G). \label{eq:ps}
+\end{align}
+Here $\|\cdot\|_*$ and $\|\cdot\|_1$ both denote the sum of the singular values.
+\end{lem}
+\begin{proof}
+Equal labelled inner products give an isometry of the two row spans by matching their generators. Extend the isometry on their orthogonal complements. Expanding the squared error and taking the singular value decomposition gives \eqref{eq:proc}. The upper trace bound follows by factoring the difference after rotating one matrix. For the other bound let $X=\sqrt{K_F}$, $Y=\sqrt{K_G}$. The nonzero singular values of $XY$ and $F\trans G$ agree by singular value decomposition, so $d^2\le\Frob{X-Y}^2$ \cite{bhatia2019bures}. In a basis diagonalizing $X-Y$, with diagonal $\lambda_j$, the diagonal of $X^2-Y^2$ is $\lambda_j(X_{jj}+Y_{jj})$. Its absolute sum is at least $\sum_j\lambda_j^2$ by positivity and at most the trace norm by duality.
+\end{proof}
+
+Equality in distribution or equality of unlabelled eigenvalue lists loses the correspondence of rows. A shared physical interpretation also requires that the common table factor through the specified state. The fixed-rotation question alone cannot identify which common variable the world intended.
+
+\sectionstart

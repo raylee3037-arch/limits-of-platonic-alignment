@@ -1,0 +1,66 @@
+\section{What a finite-frequency Gaussian regularizer controls}\label{sec:soft}
+
+LeJEPA and LeWorldModel motivate studying the actual finite-frequency statistic \cite{balestriero2025lejepa,maes2026lewm,maes2026lecode}. Its behavior can differ from a hard whitening constraint or an exact Gaussian law. At a fixed position in a batch of size $B$ use codes $z_1,\ldots,z_B\in\R^m$ and
+\begin{equation}\label{eq:sig}
+ \sigin = B\sum_{j=1}^{J}w_j\,\E_r\left|
+       B^{-1}\sum_{k=1}^B \exp(\mathrm i\, t_j r\trans z_k)-\varphi_j\right|^2 ,
+ \qquad \varphi_j=\exp(-t_j^2/2).
+\end{equation}
+Here $r$ is uniform on the unit sphere. Averaging finitely many freshly sampled directions has this expectation. We omit the zero-frequency term, which vanishes identically. In the reference configuration $J=16$, $t_j=3j/16$, $w_j=(6/16)\varphi_j$ with the last weight halved. Average over the designated temporal positions, with a separate empirical characteristic function for each. All assertions about this statistic specify whether the directions are fixed or averaged.
+
+\subsection{A bounded regularizer can still prevent escape at the minimum}
+
+Write $\Omega_t(x)=\E_r\cos(t r\trans x)$. For $m\ge2$ the projection onto a fixed axis has an integrable density proportional to $(1-u^2)^{(m-3)/2}$ on $(-1,1)$. Consequently $\Omega_t(x)\to0$ as $\norm x\to\infty$ for every $t>0$. At one frequency the expectation in \eqref{eq:sig}, including its factor $B$, equals
+\begin{equation}\label{eq:omega}
+ \frac1B\sum_{k,l}\Omega_t(z_k-z_l)
+     -2\varphi\sum_k\Omega_t(z_k)+B\varphi^2 .
+\end{equation}
+This formula holds conditionally on a batch with arbitrary dependence.
+
+\begin{thm}[No escape for a free finite table]\label{th:sigcompact}
+Let a finite table of codes $z_i\in\R^m$ be unrestricted, $m\ge2$. Each entry occurs with positive expected multiplicity in the regularized positions. The batch law and position weights are fixed, and the projections are fresh and independent. Assume at least two distinct positive frequencies with positive weights. Consider the objective
+\begin{equation}\label{eq:softrelax}
+  \sum_{i<k} d_{ik}\norm{z_i-z_k}^2
+         +\lambda\,\E_{\rm batch,position}\sigin,\qquad d_{ik}\ge0,\quad\lambda>0.
+\end{equation}
+Every minimizing sequence is bounded, a minimum is attained, and some positive-slack sublevel is compact. There is no connectivity requirement on the graph of the $d_{ik}$.
+\end{thm}
+\begin{proof}
+Suppose along a minimizing sequence a code diverges. Include the fixed origin as an extra point. Pass to a subsequence so that each pairwise difference either converges to a finite vector or diverges in norm. Bounded separation partitions the points into clusters with fixed limiting relative positions. The squared-distance coefficients between distinct clusters must be zero. All nonconstant interactions between clusters in \eqref{eq:omega} tend to zero, with the target interactions treated as interactions with the origin.
+
+Choose a cluster $P$ outside the cluster of the origin. Replace it by its limiting profile translated by a finite vector $x$, leaving all other clusters as they are. The limiting cost changes, up to a positive factor, by
+\begin{equation}\label{eq:interaction}
+ H(x)=\sum_j w_j\sum_d (A_d-\varphi_j C_d)\,\Omega_{t_j}(x+d).
+\end{equation}
+Combine identical offsets $d$. The $A_d$ are the nonnegative cross-pair multiplicities with the bounded cluster, including the $1/B$ weights. The $C_d$ are twice the expected multiplicities of the moved codes at the corresponding offsets relative to the origin. At least one $C_d>0$. Neither coefficient family depends on $j$. All within-cluster costs are unchanged in the limit.
+
+The function $H$ cannot vanish identically. Convolution with a centered Gaussian of covariance $\sigma^2 I$ multiplies each frequency component by $\exp(-\sigma^2 t_j^2/2)$. If $H=0$, letting $\sigma\to\infty$ after dividing by the slowest exponential, and repeating, forces each component to vanish. At a fixed positive frequency, distinct finite translates of $\Omega_t$ are linearly independent for $m\ge2$ (Appendix~\ref{sec:kernelproof}). We would have $A_d=\varphi_j C_d$ for all $j,d$, which contradicts the two different target values.
+
+If $H$ were everywhere nonnegative, its integral against the unnormalized Gaussian $\exp(-\norm x^2/(2\sigma^2))$ would stay positive for large $\sigma$ by positivity on a ball. Yet that integral equals $(2\pi)^{m/2}\sigma^m$ times a finite sum of the decaying exponentials just obtained, and thus tends to zero. Hence $H(x)<0$ somewhere. This produces a competing sequence with a strictly smaller limiting cost. The contradiction proves boundedness. Continuity gives attainment. If every positive sublevel above the minimum were unbounded, one could choose a divergent minimizing sequence.
+\end{proof}
+
+The squared term in \eqref{eq:softrelax} includes identity prediction and the conditional-variance relaxation \eqref{eq:oracle}, by writing a variance as one half of a mean squared difference of independent conditional copies. In the free-table model with dense interpolation, stability therefore reduces to equality of the evaluated kernels at the minima of a continuous, finite-dimensional objective. All its terms can be expressed in the Gram entries. The theorem does not force uniqueness. The cluster replacement also needs admissible independent translations of the codes under investigation. A constrained neural family or a batch-dependent encoder can violate that premise.
+
+\begin{rem}[Fixed directions and dimension one]\label{rem:alias}
+In one dimension, translating all codes by an integer multiple of $2\pi/(3/16)$ leaves every term of the grid statistic unchanged. If the model can absorb the translation at the prediction input and add it to the output, the squared loss is also unchanged. For a finite set of frozen directions in any dimension, there are arbitrarily large translations whose phases tend simultaneously to zero modulo $2\pi$. To see this, take integer multiples of any nonzero displacement in the finite torus of phases. Extract a converging subsequence and take differences of far-separated indices. For a translation-compatible network, near-minimizers can then escape. A finite Monte Carlo average \emph{resampled} at each step defines a different expected objective.
+\end{rem}
+
+\subsection{Pure near-optimal failure with the soft statistic}\label{sec:shear}
+
+The next example rules out the explanation that removing hard whitening necessarily removes the discrepancy. It uses a bounded scalar encoder, with no bound on predictor weights, and the actual $17$-knot statistic including frequency zero.
+
+\begin{prop}[A four-state shear]\label{prop:shear}
+Let $y,z$ be independent fair signs, with deterministic dynamics $(y,z)\mapsto(y,yz)$. A shared scalar table takes values in $[-1/2,1/2]$. Use independent clips, $B=128$, one-step squared prediction by a freely trainable GELU or ReLU head of width at least three, and add $0.09$ times \eqref{eq:sig} averaged over current and future positions. The only exact optimal tables are $\pm y/2$. Near-minimizers can converge to $z/2$.
+\end{prop}
+\begin{proof}
+At each knot write $\E\exp(\mathrm i t f)=x+\mathrm i u$ and $a=\cos(t/2)$. Both positions have the same law. Independence gives the expected contribution, before the knot weight, as $1+(B-1)(x^2+u^2)-2B\varphi x+B\varphi^2$. Its difference from the value at $(a,0)$ equals
+\[
+  (B-1)\{(x-a)^2+u^2\}+2\{(B-1)a-B\varphi\}(x-a).
+\]
+Here $x\ge a$. The coefficient $(B-1)a-B\varphi$ exceeds $0.6726$ at every positive knot. A rational certificate uses the cosine series through its negative degree-14 term as a lower bound and the reciprocal of the degree-19 exponential polynomial at $t^2/2$ as an upper bound on $\varphi$. The file \code{shear\_knots.csv} gives the sixteen fractions. Equality requires balanced signs at the endpoints. The three unoriented partitions are $y,z,yz$. Only the first determines its next code. Its prediction cost can be zero.
+
+For $0<\delta<1/2$ take $f_\delta=z(1/2-\delta\ind_{\{y=-1\}})$. The four values are distinct, so the future code can be predicted exactly. The regularizer tends to its minimum, while $\min_{\pm}4\E(f_\delta\mp y/2)^2\to2$. The necessary outer secant is $(1-\delta)/\delta$. This proof does not use the alias in Remark~\ref{rem:alias}.
+\end{proof}
+\input{sections/grouped}
+\input{sections/history}
+\sectionstart

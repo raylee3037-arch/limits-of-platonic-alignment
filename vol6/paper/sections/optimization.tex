@@ -1,0 +1,102 @@
+\section{Does training reach the unstable region?}\label{sec:actual}
+
+\subsection{An experiment with a known population optimum}
+
+We trained a centered white scalar encoder on \eqref{eq:four}. Three independent normal coefficients are divided by their Euclidean norm and multiplied by the basis. The predictor is affine or a biased one-hidden-layer network with 16 ReLU or exact GELU units. The input weights and biases are uniform on $[-1,1]$, and the output weights and bias are uniform on $[-1/4,1/4]$. Each gradient uses the original 16 squared errors with their true probabilities. Both appearances of the encoder receive gradients. No weight, slope or gradient clipping is used.
+
+After a 12-seed development run we fixed 64 new seeds (12000--12063), 32,000 steps, AdamW with zero decay in the primary arms, and a cosine learning rate from $0.01$ toward $0.00005$. Two further arms test nonzero decay. Our primary event is $h\le10^{-3}$ and $D\ge0.5$, always evaluated at the final step. For this task the absolute MSE allowance is $0.001/16=0.0000625$. Normalizing by the total loss including the constant error floor would make a much weaker test. We also report two adjacent tolerances. The protocols and auxiliary comparisons are recorded in their actual order in \code{protocol/}.
+
+\begin{table}[ht]\centering\small
+\caption{Full-probability training, 64 initializations per row. Each tolerance column reports the count reaching that excess and, after the slash, the subset also far from the exact orbit. The last column is the Wilson 95\% interval for the joint fraction over initializations at $10^{-3}$.}\label{tab:primary}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Predictor & Decay & $10^{-2}$ & $10^{-3}$ & $10^{-4}$ & Joint interval\\\midrule
+Affine &0&42/0&42/0&42/0&$0$--$5.7\%$\\
+ReLU &0&59/19&59/19&40/0&$19.9$--$41.8\%$\\
+GELU &0&62/23&62/23&39/0&$25.3$--$48.2\%$\\
+GELU &0.001&62/23&62/23&39/0&$25.3$--$48.2\%$\\
+GELU &0.01&62/23&61/22&39/0&$23.9$--$46.6\%$\\
+\bottomrule\end{tabular}
+\end{table}
+
+Two trained solutions can also be compared without reference to $v$. Among distinct pairs whose two members reached the primary tolerance in each zero-decay arm, the counts with $d^2\ge0.5$ were $0/861$ (affine), $810/1711$ (ReLU) and $1017/1891$ (GELU). Here $F=f/2$. Pairs reuse models. The counts are certified for the saved weights (Appendix~\ref{sec:weights}). At the same 64 seed indices there were 16 joint failures common to ReLU and GELU, three unique to ReLU and seven unique to GELU. The comparison provides little reason to rank the two activation functions.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{runs-figure.pdf}
+\caption{All primary endpoints. The horizontal axis is the relative excess on a logarithmic scale with a plotting floor. The shaded portion meets both thresholds. Markers at identical values can overlap. Counts in Table~\ref{tab:primary} retain every seed.}\label{fig:runs}
+\end{figure}
+
+\subsection{Continuation and the actual contrast}
+
+At 32,000 steps none of the poorly aligned runs reached $10^{-4}$. We continued all 64 runs in each of the two zero-decay nonlinear arms for 120,000 more steps. The extension restarts the Adam moments, with rate $0.003$ decaying to $0.000015$. It is a follow-up, not an independent replication. At step 152,000 the joint counts at $10^{-4}$ were 11 of 64 for ReLU and 2 of 64 for GELU. All 19 and 23 original primary failures respectively still met the primary joint threshold.
+
+\begin{table}[ht]\centering\small
+\caption{Medians over the fixed subset meeting the primary joint event at 32,000 steps. $\Delta x$ and $\Delta g$ are the first two rows' absolute input and prediction differences. The secant column is the median of the individual ratios.}\label{tab:path}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Head & Step & $10^3h$ & $D$ & $\Delta x$ & $\Delta g$ & Secant\\\midrule
+ReLU & 2,000 &2.902&0.887&0.1263&0.5856&4.67\\
+&32,000&0.231&0.860&0.0430&0.5806&13.52\\
+&152,000&0.092&0.854&0.0271&0.5795&21.36\\
+\addlinespace
+GELU &2,000&1.418&0.880&0.1039&0.5831&5.60\\
+&32,000&0.272&0.861&0.0467&0.5808&12.45\\
+&152,000&0.118&0.856&0.0307&0.5798&18.86\\
+\bottomrule\end{tabular}
+\end{table}
+
+The observable implied by Theorem~\ref{th:contrast} is visible directly. The input differences contract while the output differences remain near $0.58$. The finite points are compatible with the nonvanishing-contrast mechanism. Only the separate gradient theorem establishes an infinite trajectory.
+
+\subsection{Changing the way futures are sampled}\label{sec:sampling}
+
+With 64 fresh initializations (13000--13063), use GELU, AdamW decay $0.001$ and the same 32,000-step budget. We first replaced the full law by independent samples of 256 transitions. Follow-ups used 4,096 transitions, the full gradient at the same initial weights, and two ways of isolating sampling variation. In the first, sample 256 current states but integrate the future conditional on each current state. In the second, allocate exactly 64 future draws to each of the four current states. Both estimators are unbiased for the population gradient. The first uses knowledge of the transition law, so it serves as a mechanism check.
+
+\begin{table}[ht]\centering\small
+\caption{How the tolerance changes the conclusion. The two count columns use all 64 initializations and the same near/far convention. The three right columns follow the 26 specific seeds with a joint event at $10^{-3}$ under full gradients.}\label{tab:sampling}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Gradient & $10^{-2}$ & $10^{-3}$ & Still far & Still joint & Median $10^3h$\\\midrule
+Full law &60/26&60/26&26&26&0.318\\
+IID 256 &60/26&33/0&23&0&5.961\\
+IID 4,096 &60/31&29/0&26&0&2.431\\
+Integrate future &59/28&58/27&24&22&0.450\\
+Fix current counts &59/22&35/0&23&0&6.043\\
+\bottomrule\end{tabular}
+\end{table}
+
+A zero joint count at $10^{-3}$ can result from failure to reach the loss threshold. In the full-gradient subset and IID 256 arm, the median $c^2$ was $0.005742$ and the median normalized predictor residual was $0.000232$. The initial hypothesis that a poor final fit of the conditional mean would explain most of the loss difference was unsupported. The corresponding medians for IID 4,096 were $0.002389$ and $0.000040$.
+
+For a diagnostic of update noise, at each final model we differentiate the loss of each of the 16 transitions along the unit tangent $\dot f=(u-cf)/\sqrt{1-c^2}$. Its scalar derivative is
+\[
+  Z_{ij}=2(f_j-g(f_i))\{\dot f_j-g'(f_i)\dot f_i\}.
+\]
+We decompose its variance under $K_{ij}/4$ into $\E\Var(Z\mid i)$ and $\Var(\E[Z\mid i])$. The median fraction from the first term exceeded $99.9\%$ in each of the five rows of Table~\ref{tab:sampling}, using the same 26 seeds. These variances are evaluated at different final points. The paired intervention supports sensitivity to sampling the future, without establishing a universal regularization effect of SGD.
+
+\subsection{A direction chosen without the correct answer}
+
+For a separate test we drew four independent standard normal coordinates with NumPy seed 2026122012, removed their mean and normalized the vector $q$. The measurement is $(q\trans f/2)^2/2$. It does not use $v$ to choose a direction. In the $(v,w,u)$ basis the coordinates are $r=(-0.09805,0.93324,-0.34562)$ to five decimals. Dense interpolation gives an exact formula for the GELU optimal value
+\begin{equation}\label{eq:tilt}
+ V(s)=\lambda_{\min}\!\left(\diag(0,0,1)+\tfrac{s}{2}rr\trans\right),
+ \qquad W(0^+)=(r_1^2+r_2^2)/2 .
+\end{equation}
+For the affine head the limiting width is zero. With 32 new seeds (18000--18031) shared across signs, train on $L+s b/16$ at $s=0,\pm0.02,\pm0.005$. We use the same initialization rules, 32,000 steps and AdamW decay $0.001$. For each sign take the best final value among all 32 models. We compare with evaluating only the 32 unmodified final models on the auxiliary objectives. All models, including poorly optimized ones, are retained.
+
+\begin{table}[ht]\centering\small
+\caption{Width of the signed response. The two empirical columns are numerical lower estimates using $h_\star=0$. The global intervals use rational definiteness tests on the stored measurement coordinates (Appendix~\ref{sec:certificates}).}\label{tab:tilt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Head & $t$ & Unmodified & Reoptimized & Global $W(t)$ interval & Limit\\\midrule
+Affine &.020&$<10^{-9}$&.00004281&[.0000428054, .0000428065]&0\\
+Affine &.005&$<10^{-9}$&.00001070&[.0000107011, .0000107013]&0\\
+GELU &.020&.32478&.32702&[.4407943595, .4407943597]&.44027\\
+GELU &.005&.28414&.28387&[.4404036415, .4404036417]&.44027\\
+\bottomrule\end{tabular}
+\end{table}
+
+The small affine width is real curvature and shrinks with the step. The GELU width stays large. Reoptimization barely improved the empirical bound in this experiment, and reducing the perturbation made the empirical lower bound worse. Proposition~\ref{prop:squeeze} identifies the source of this sensitivity to finite accuracy.
+
+\subsection{Two additional controls}
+
+On the shear in Proposition~\ref{prop:shear}, we optimized the exact finite-batch expectation from identical initial codes and heads under two parameterizations of the \emph{same} bounded table class. One used a centered hard sigmoid, the other half a sine. We used seeds 17000--17063, 32,000 steps and the same GELU and optimizer settings as in Section~\ref{sec:sampling}. The minimum total loss is approximately $1.54606484$. We divided excess by the optimal predictive energy $1/4$, and used $D=\min_{\pm}4\E(f\mp y/2)^2$. The two arms respectively gave 28 and 29 near solutions at $10^{-3}$. No run was simultaneously near and far, even at $10^{-2}$. The smallest relative excess among far runs was $0.0691$ and $0.0702$. The analytic sequence reaches $1.57\cdot10^{-7}$ at $\delta=10^{-8}$ with $D$ close to two. A soft-objective counterexample does not predict its optimization frequency.
+
+Finally we checked the gradient formulas of Theorem~\ref{th:descent} against automatic differentiation of the full 16-outcome prediction risk. From $(0.012,0.16,6,0.08)$ the adaptive rule ran eight million steps. Relative excess fell from $0.03140$ to $0.00999$, with final $q=9.903$ and $D$ numerically two. The rate diagnostics $q^2 h$ and $q^2(qc-b)$ were $0.980$ and $-0.975$. These numbers illustrate the slow scale in the theorem. The run began inside the specified region and supplies no estimate of its probability under random initialization.
+
+\input{sections/sphere_runs}
+\input{sections/history_runs}
+\sectionstart

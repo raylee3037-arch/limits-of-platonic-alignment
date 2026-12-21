@@ -1,0 +1,30 @@
+\subsection{Three-dimensional training with no bound on either network}\label{sec:grouptraining}
+
+We trained eight free vectors initialized from $N(0,I_3/3)$ and a biased $3$--$32$--$3$ GELU predictor. Each layer of input width $d$ starts with weights and biases uniform on $[-1/\sqrt d,1/\sqrt d]$. Both branches receive gradients with the four-state primary schedule, without clipping, whitening or weight decay.
+
+All rows of Table~\ref{tab:spheretrain} use the same 64 initializations (20000--20063) or their continuations. Each step of the first row averages all sign quadruples and integrates the directions using \eqref{eq:pairenergy}. The second samples one group $(b,h,j)$ and integrates over signs and directions within the group. The third uses that same group draw, 128 fresh signs and 32 fresh sphere directions shared by the two positions. Repeated inputs were combined by their observed counts. A check with the literal 128-row complex characteristic function gave maximum differences below $5\cdot10^{-15}$ in loss and gradient. The three estimates have the same expected gradient, with different costs and variances.
+
+All endpoints were rescored in double precision with the 16 outcomes, binomial counts and the exact directional expectation. Trial losses agreed with separate spherical quadrature within $1.2\cdot10^{-14}$. Appendix~\ref{sec:weights} certifies the counts at the saved weights.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{sphere-figure.pdf}
+\caption{Same soft population objective. Left and middle begin from the same weights. Right continues all the middle endpoints with stochastic gradients after a common restart. The shaded region marks $H\le10^{-3},D\ge0.5$. Positions can coincide.}\label{fig:sphere}
+\end{figure}
+
+The sampled run at 32,000 steps had no far model passing $10^{-3}$. Sixteen were far at $10^{-2}$, with the best of these at $0.001475$ rounded. To distinguish limited accuracy from a persistent avoidance of this branch, we continued \emph{all} sampled endpoints in a paired follow-up. We had retained the weights, so we reset Adam moments in both arms, ran 64,000 more updates at a cosine rate from $0.0008$ to $0.00001$, and compared fresh stochastic gradients to full expectation. This changes schedule and optimizer state along with total training time.
+
+\begin{table}[ht]\centering\small
+\caption{Three-dimensional grouped clips. Entries $a/b$ count qualifying runs and the subset also at normalized squared distance $D\ge0.5$ from the exact orbit. The last column counts pairs with best normalized squared alignment error at least $0.5$ among pairs with both $H\le10^{-3}$.}\label{tab:spheretrain}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Gradient and cumulative steps & $10^{-2}$ & $10^{-3}$ & $10^{-4}$ & Large / pairs\\\midrule
+Expectation, 32k &64/21&64/21&32/0&770 / 2016\\
+Random group, 32k &64/12&58/6&51/0&312 / 1653\\
+Sampled, 32k &64/16&42/0&0/0&0 / 861\\\midrule
+Sampled then sampled, 96k &64/14&64/14&15/0&636 / 2016\\
+Sampled then expectation, 96k &64/10&64/10&55/1&524 / 2016\\
+\bottomrule\end{tabular}
+\end{table}
+
+All fourteen sampled-restart cases were among the sixteen initially far runs. Ten of those fourteen still met the joint threshold after switching to full expectation. Every continuation reached $10^{-3}$, yet only one far continuation met $10^{-4}$, in the expectation arm. These paired trajectories establish finite-budget incidence. They do not give the limiting distribution of the optimizer.
+
+The output contrast of \eqref{eq:IOV} is visible. Among the 21 joint cases in the first row the medians of $I$, $O$ and $V$ were $0.000226$, $0.947$ and $0.948$. In the fourteen sampled-restart cases they were $0.000800$, $0.871$ and $0.872$. The median individual ratios $\sqrt{O/I}$ were $55.75$ and $32.64$. Thus small differences on the specific inputs of \eqref{eq:group} retain large predictive contrasts.

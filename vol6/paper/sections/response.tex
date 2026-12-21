@@ -1,0 +1,96 @@
+\section{A test using only optimal values}\label{sec:derivative}
+
+An objective can have a unique optimal representation and a second geometry accessible only in the limit of diverging weights. We need to detect both. A bounded measurement keeps the auxiliary problem well defined even for architectures whose outputs can diverge.
+
+\subsection{Signed measurements}
+
+For every achievable output define
+\begin{equation}\label{eq:normalize}
+ B(F)=\frac{K_F}{1+\tr K_F},\qquad a(F)=\frac{1}{1+\tr K_F}=1-\tr B(F).
+\end{equation}
+The original metric is unchanged. Whenever $a>0$ the original kernel is $B/a$. For a symmetric test matrix $A$ let $b_A(F)=\tr(AB(F))$. Define
+\begin{align}
+ V_i(s;A)&=\inf_{\theta\in\Theta_i}
+       \{L_i(\theta)+s\, b_A(F_i(\theta))\}-l_i,\label{eq:value}\\
+ V(s;A)&=\min_i V_i(s;A).
+\end{align}
+The centering by $l_i$ is needed for the pooled minimum. One can instead compare derivatives of the individual uncentered optimal values. The test uses the original training program with an extra evaluation term, which may require paired evaluation events. There is no constraint on how rapidly the predictor can vary.
+
+\begin{thm}[Optimal-value characterization]\label{th:main}
+For arbitrary admissible sets, risks and evaluation maps as in Section~\ref{sec:question}, the following statements are equivalent.
+\begin{enumerate}
+\item The independently chosen near-minimizers satisfy \eqref{eq:target}.
+\item There is a single finite matrix $H_\star$ such that for every end
+$\sup_{e_i<\delta} d(F_i,H_\star)\to0$ as $\delta\downarrow0$.
+\item At some positive slack all evaluation tables are bounded. The sets
+\[
+ \mathcal K_i^0=
+ \bigcap_{\delta>0}\overline{\{K_{F_i(\theta)}:e_i(\theta)<\delta\}}
+\]
+are the same singleton.
+\item For every matrix entry of $B$, the optimal values obtained by adding $s$ times this entry have a two-sided derivative at zero, common across ends. The same holds for $a$, and its common derivative is strictly positive.
+\item For $A=qq\trans$ and every $q$, $V(\cdot;A)$ is differentiable at zero. Also $V'_-(0;I_n)<1$.
+\end{enumerate}
+No minimum needs to be attained. If $M$ is the array of entry derivatives in item~4 and $\alpha$ the scale derivative, then $H_\star H_\star\trans=M/\alpha$. In item~5 the coordinate vectors and their pairwise sums suffice. For a fixed family, one independent absolutely continuous random vector suffices almost surely for the uniqueness test, with the scale check retained.
+\end{thm}
+
+\begin{proof}
+Take $\eps=1/2$ in \eqref{eq:target}. Every qualifying table at one end is within distance one of a single fixed qualifying table at another. The infima provide choices for the remaining ends. This bounds all the tables at some positive slack. In finite dimension we can therefore take convergent subsequences. Two limits from distinct ends are related by a rotation by \eqref{eq:target}, the triangle inequality for $d$ and continuity. Compare two limits from the same end through a third choice at a different end. Lemma~\ref{lem:gram} gives item~3. Conversely, boundedness and item~3 imply uniform convergence to the common kernel, since a violating sequence has a convergent subsequence. Factor that kernel using any limiting table. Equation~\eqref{eq:ps} gives item~2 and hence item~1.
+
+For items~4 and~5 let
+\[
+ \mathcal C_i=\bigcap_{\delta>0}\overline{\{B(F_i(\theta)):e_i(\theta)<\delta\}},
+ \qquad \mathcal C=\bigcup_i \mathcal C_i .
+\]
+These sets are nonempty and compact without a boundedness assumption on $F$ because the positive semidefinite matrices of trace at most one form a compact set. For $s>0$, limits of arbitrarily good candidates give $V(s;A)/s\le\min_{B\in\mathcal C}\tr(AB)$. Conversely choose candidates for $V(s;A)$ within $s^2$ of its infimum. The measurement is bounded by $\norm A_{\rm op}$. Thus the original excess is at most $2s\norm A_{\rm op}+s^2$. Every cluster point of the corresponding $B$ belongs to $\mathcal C$, and the original excess is nonnegative. Reversing the sign gives
+\begin{equation}\label{eq:support}
+ V'_+(0;A)=\min_{B\in\mathcal C}\tr(AB),\qquad
+ V'_-(0;A)=\max_{B\in\mathcal C}\tr(AB).
+\end{equation}
+The same proof holds separately at each end and for any continuous function of $B$.
+
+The derivatives in item~4 agree exactly when $\mathcal C$ is a singleton with trace strictly below one. The scale requirement excludes diverging subsequences. On this part of the compactification \eqref{eq:normalize} is continuously invertible, proving equivalence to item~3. Polarization gives the finite test in item~5. If $\mathcal C$ contains distinct $B,C$, then $q\trans(B-C)q$ is a nonzero polynomial. Its zero set has Lebesgue measure zero. This proves the random version for a family fixed before drawing $q$.
+\end{proof}
+
+This argument uses the same variational principle as envelope theorems and strong-minimum criteria for conjugates \cite{bernhard1995danskin,borwein2009differentiability}. The perturbation is applied only to deployed geometry. Unbounded weights, many networks representing the same function and arbitrary changes of feature basis need not destroy differentiability. A random direction gives a qualitative test with exact derivatives. A small numerical signal can be below the accuracy of the auxiliary optimizations.
+
+\subsection{What finite accuracy can certify}
+
+For $0\preceq A\preceq I$ and $t>0$ write
+\[
+ W_A(t)=\frac{-V(t;A)-V(-t;A)}{t}.
+\]
+A corner in the value curve measures a range of attainable limiting geometries. The secant width above tends to the range in \eqref{eq:support} as $t$ tends to zero.
+
+\begin{prop}[Two-sided error control]\label{prop:squeeze}
+For any output with excess at most $\delta$,
+\begin{equation}\label{eq:squeeze}
+ \frac{V(t;A)-\delta}{t}\le b_A(F)\le\frac{\delta-V(-t;A)}{t}.
+\end{equation}
+Conversely for each $\eta>0$ there are two outputs of excess less than $t+\eta$ whose measurement difference exceeds $W_A(t)-2\eta/t$. They may come from the same end.
+\end{prop}
+\begin{proof}
+Insert the candidate at both signs. For the converse take $\eta$-approximate minimizers at the two signs. Use $0\le b_A\le1$, $V(t;A)\le t$ and $V(-t;A)\le0$ to bound their excesses, then subtract their measurement bounds. The lower estimate uses nonnegativity of their unperturbed excesses.
+\end{proof}
+
+A certified lower bound on each perturbed optimum gives an upper bound in \eqref{eq:squeeze} on the possible width. Evaluating two trained networks instead supplies upper bounds on the perturbed optima and therefore a \emph{lower} bound on the width, given a lower bound for the baseline optimum. With uncentered values this lower estimate is $(2L_{\rm low}-U_+-U_-)/t$ at one end. Precision needs to improve faster than $t$ for a zero-width conclusion. An optimizer that follows only one branch can miss a corner.
+
+For an explicit conversion let $b_A$ range over measurements along $e_s$ and $(e_s+e_u)/\sqrt2$, and suppose each interval in \eqref{eq:squeeze} has width at most $w$. Let $\tr B\le\rho<1$ on this sublevel, obtainable with $A=I$. By polarization any two normalized kernels differ by at most $2w$ entrywise. Their difference has rank at most $2m$. Thus
+\begin{equation}\label{eq:finite}
+ d(F,G)^2\le\frac{\normt{B(F)-B(G)}}{(1-\rho)^2}
+ \le\frac{2n\sqrt{2m}\,w}{(1-\rho)^2}.
+\end{equation}
+For the first inequality subtract $B/(1-\tr B)$ and $C/(1-\tr C)$, use $|\tr(B-C)|\le\normt{B-C}$ and apply Lemma~\ref{lem:gram}. The factor depending on $n$ can make this a conservative conversion. The left side of \eqref{eq:ps} also gives an exact two-model test from the singular values in \eqref{eq:proc}.
+
+\subsection{Keeping the tolerance and all the groups fixed}
+
+There is a separate exact decision at any fixed tolerance. Use the \emph{actual} raw Gram families $\calK_i(\delta)$ for $e_i\le\delta$ with the desired evaluation rows. For each independent selection $K_i$ ask if there is a positive semidefinite matrix $W$ of rank at most $m$, indexed by $(i,s)$, with diagonal blocks $K_i$ and
+\begin{equation}\label{eq:block}
+ \sum_s w_{gs}\{W_{is,is}+W_{js,js}-2W_{is,js}\}\le b_{ijg}
+      \qquad\text{for all }i,j,g .
+\end{equation}
+If rows are already weighted, divide the intended group weights by their initial weights. Factoring $W$ supplies jointly positioned rows. Equality of each block to its original kernel gives one orthogonal map per trained model. Conversely stacking jointly rotated rows gives $W$. This is the finite-slack block criterion of \cite{li2026lpa5}. A collection of pairwise singular value tests need not give the same answer because the joint rank constraint couples the maps.
+
+For an infinite evaluation law the Hilbert-space analogue requires control of where the trace goes. Appendix~\ref{sec:hilbert} treats this case and the version that restricts to proper rotations.
+
+\sectionstart
