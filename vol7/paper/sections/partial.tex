@@ -1,0 +1,130 @@
+\section[Partial disclosure]{How much of a binary action should be withheld?}\label{sec:partial}
+
+A bit can occupy one private slot even when the learner can guess it nearly perfectly. To price the remaining uncertainty, take the three-way cycle with independent fair choices $J_i\in\{-1,1\}$ redrawn on each execution. Each learner receives its phase and a record $R_i$ from an arbitrary finite memoryless channel of that choice. One may append an independent positive reversible background with centered score bounded as specified below. Put
+\[
+ h_i=H_2(J_i\mid R_i),\quad v_i=\E[J_i\mid R_i],\quad
+ \alpha_i=\E v_i^2,\qquad \lambda=\rho/2 .
+\]
+The concealed amount $h_i$ is the unit-height conditional increment for asking which branch was taken. Let $D(h,\eta)$ be the minimum $\D_\eta$ over channels with $h_i\le h$ at each device. Thus smaller $h$ requires more disclosure.
+
+\Needspace{5\baselineskip}
+\begin{thm}[Sharp local price of partial disclosure]\label{thm:partial}
+Let $0<h\le3/4$, $a=1-h$. An optional independent background must have centered score at most $\lambda a$. Let $u$ satisfy $B_a(u)=\eta$ for the chosen head, where
+\begin{equation}\label{eq:branchcost}
+\begin{array}{ll}
+\toprule
+ \text{head} & B_a(u)\\
+\midrule
+ \text{identity} & 2\lambda(1-a)u\\
+ \text{linear} & \lambda^2[2(1-a)u-(1-a)^2u^2]\\
+ \text{arbitrary} & \lambda^2(1-a^2)u\\
+\bottomrule
+\end{array}
+\end{equation}
+Whenever $0\le u\le1/64$,
+\begin{equation}\label{eq:partial}
+        \boxed{\displaystyle D(h,\eta)=
+                   2-\tfrac12\left(\sqrt{1-u}-\sqrt{a u}\right)^2.}
+\end{equation}
+Hiding the label entirely with probability $h$ and otherwise showing it attains this optimum. For $h\le1/3$ the formula remains sharp under the weaker total constraint $\sum_i h_i\le3h$.
+\end{thm}
+
+For example, the address parity command with a triple at the first cut has independent background score $3/20$ and $\lambda=3/16$, so the formula applies up to $h=1/5$. This prices the label channel only. The address must still be stored and acted upon. At $h=0$ the label is known, giving $\D_0=2$. Any positive $h$ with sufficiently weak background permits $\D_0=3/2$ by the erasure rule. The infimum of the required hidden entropy at exact optimality is zero and there is no minimum at zero.
+
+\subsection{A direction that every channel admits}
+
+Suppress the site index. Given two records the probability of selecting the same branch is $(1+v(r)v(r'))/2$. Thus on each first harmonic the record factor of the pair operator is
+\[
+                 \lambda(\mathbf1\mathbf1^*+vv^*).
+\]
+The two planes $H$ and $zH$ with $z=v/\sqrt\alpha$ score $\lambda$ and $\lambda\alpha$ respectively when $\alpha>0$. Independent background modes enter by tensor product. Inequality~\eqn{eq:binary} yields $h_i\ge1-\alpha_i$, hence $\alpha_i\ge a$ under the individual constraint. Erasure gives equality. A channel with the same conditional entropy can have a strictly stronger extra direction.
+
+Pick one edge. For each endpoint let $\sigma_i$ be the local sign selecting that shared phase. Choose the two frames
+\begin{equation}\label{eq:badbranch}
+          F_i(Y,R)=(\sqrt{1-u}-\sigma_i\sqrt u\,z_i(R))H(Y).
+\end{equation}
+At the third device use $H$. The displayed outputs are centered white and the exact excesses are $B_{\alpha_i}(u)\le B_a(u)$. For the arbitrary predictor, the prefactor is positive because $|z_i|\le2$ and $u\le1/64$. At positive tilt the output norm recovers $z_i$ and the direction recovers the phase. The full-input prediction bound is therefore attained. At zero tilt the claim is immediate.
+
+Since $\E[z_i\mid J_i=\sigma_i]=\sigma_i\sqrt{\alpha_i}$, the conditional mean on this branch given its phase is $g_iH$, with
+\[
+           0<g_i=\sqrt{1-u}-\sqrt{\alpha_i u}
+              \ \le\ g=\sqrt{1-u}-\sqrt{a u}.
+\]
+Both endpoints select it with probability $1/4$. Their cross matrix is $g_i g_j I/4$, so every calibration gives error at least $2-g^2/2$. The adversarial choices can target the same edge precisely because the guarantee quantifies over all independent combinations.
+
+\subsection{One calibration protects both branches}
+
+We prove the matching upper bound under erasure. The argument must cover arbitrary output functions, including those that spend energy on a higher phase harmonic or a private background mode.
+
+Polar-calibrate $F$ so $A=H^*F$ is positive semidefinite. Write its eigenvalues as $\sqrt{1-x_j}$ for $j=1,2$. In an eigenbasis for the following norm computation,
+\begin{equation}\label{eq:splitcost}
+                        \sum_{j=1}^2 B_a(x_j)\le 2B_a(u).
+\end{equation}
+For identity this is the linear gap bound. For the arbitrary head use the full-input conditional mean. For the linear head apply eigenvalue monotonicity to
+\[
+        0\preceq F^*TF\preceq\lambda a I+\lambda(1-a)A^2
+\]
+and then square the eigenvalues. Write $B_a(x)$ as a positive multiple of $q(x)=2x-dx^2$, with $d=0$ or $1-a$. Since $q(x)\ge x$, each $x_j\le4u\le1/16$.
+
+Let $Y_\sigma$ be the two-column function obtained by averaging the calibrated output conditional on the branch and actual phase and then centering over that phase. We claim that for both signs, with the same calibration,
+\begin{equation}\label{eq:ball}
+                        \norm{Y_\sigma-2gH}_F^2\le 2g^2 .
+\end{equation}
+For a column put $x=x_j$, $A_0=\sqrt a$, and let $b\le\sqrt x$ be the norm of the coefficient vector on $zH$. Evaluation on a branch after conditional averaging acts on the two record basis elements $1,z$ by $(1,\pm A_0)$ and annihilates their orthogonal complement. This follows from the density $1\pm v$ of the record on that branch. Pure log functions disappear on centering. The higher phase orders remain orthogonal to $H$. The squared distance in that column is thus at most
+\[
+            (2g-\sqrt{1-x}+A_0b)^2+(1+a)(x-b^2).
+\]
+It increases for $0\le b\le\sqrt x$ since $A_0(2g-\sqrt{1-x})\ge(2g-1)/2>1/4$. It suffices to bound $\phi(x)=(2g-\sqrt{1-x}+A_0\sqrt x)^2$.
+
+\lead{A tangent in loss coordinates.}
+For $u=0$ the claim follows from $A=I$. Otherwise put $B=\sqrt{1-u}$, $C=\sqrt u$, $s=\sqrt{1-x}-B$ and $t=\sqrt x-C$. Then $|s|\le|t|/4$ by rationalizing the differences, since $\sqrt{x}+\sqrt u\le3/8$ and $\sqrt{1-x}+B\ge2\sqrt{15/16}$. Also $g=B-A_0C>4/5$, $P=g/B\le1$, and $Q=gA_0/C\ge16/5$. Expansion gives
+\[
+ \phi(x)-\phi(u)-(P+Q)(x-u)
+      =(-s+A_0t)^2+Ps^2-Qt^2\le(13/8-Q)t^2 .
+\]
+Replacing the linear term by a multiple of $q(x)-q(u)$ costs $(P+Q)d(x-u)^2/(2-2du)$. This is at most $(1+Q)t^2/10$ since $|x-u|\le |t|/2$ and $d/(2-2du)\le2/5$. The sum of the two bounds is nonpositive. Therefore
+\[
+ \phi(x)\le \phi(u)+\frac{P+Q}{2-2du}\,[q(x)-q(u)] .
+\]
+Sum over the columns and use \eqn{eq:splitcost} and $\phi(u)=g^2$ to prove \eqn{eq:ball}. Diagonalizing $A$ here changes both coordinate bases for the norm calculation. The actual calibration remains the original polar choice.
+
+\lead{All edges at once.}
+On an edge write the two branch means as $Y_i=gH+V_i$, $Y_j=gH+V_j$. Inequality~\eqn{eq:ball} yields $2g\ip{H}{V_i}_F\ge\norm{V_i}_F^2$ and the same for $j$. Consequently
+\[
+                   \ip{Y_i}{Y_j}_F
+               \ge2g^2+\tfrac12\norm{V_i+V_j}_F^2\ge2g^2.
+\]
+Multiplying by the shared selection probability gives trace at least $g^2/2$. This uses a single set of matrices across all three edges and proves the individual-cap formula. The cutoff $1/64$ specifies a proved region of the tangent argument.
+
+\subsection{Pooling the hidden information budget}
+
+To finish Theorem~\ref{thm:partial}, take $\eta>0$, $h\le1/3$. The two smallest hidden amounts $x,y$ satisfy $x+y\le2h$ and both are at most $2/3$. For identity and linear prediction respectively write
+\[
+   u(x)=r/x,\quad
+   r=\eta/(2\lambda)\ \text{or}\ r=1-\sqrt{1-\eta/\lambda^2}.
+\]
+For the arbitrary head set $u(x)=\eta/[\lambda^2x(2-x)]$. A zero denominator allows any tilt. These are the amounts permitted by the conservative competitor $1-x$.
+
+Use \eqn{eq:badbranch} on the edge joining these devices. If $u(x)\ge1/(1+\alpha_i)$, that latter tilt can null the branch mean, giving error at least two. At $\alpha_i=1$ one can directly choose an optimal frame on the other branch. For the arbitrary predictor with coincident outputs one may first reduce a positive tilt slightly, then perturb the finite table to be injective and rewhiten as in Theorem~\ref{thm:near}. These are valid lower bounds on a supremum.
+
+Otherwise both coefficients are positive and bounded above by
+\[
+                     G(x)=\sqrt{1-u(x)}-\sqrt{(1-x)u(x)}
+\]
+and $G(y)$. The function is increasing and concave between these arguments. The first term is increasing concave since $u$ is decreasing convex. The subtracted term is a positive multiple of $\sqrt{(1-x)/x}$ or $\sqrt{(1-x)/(x(2-x))}$. Their second derivatives have the signs of $3-4x$ and $3(1-x)^4+10(1-x)^2-1$ respectively, both positive on $(0,2/3]$. Thus
+\[
+                     G(x)G(y)\le G((x+y)/2)^2\le G(h)^2 .
+\]
+This gives the same lower bound, strict if the total is strictly smaller. Equal erasure achieves it. For $\eta=0$ the incidence floor and the same construction suffice. This completes the theorem.
+
+\subsection{Solving for the minimum hidden amount}
+
+For identity prediction write $r=\eta/(2\lambda)$ and target $3/2+\delta$. Substituting $u=r/h$ in \eqn{eq:partial} gives the inverse
+\begin{equation}\label{eq:inverse}
+ \delta=r/2+\sqrt{(u-r)(1-u)},\quad
+ u=\frac{1+r-\sqrt{(1-r)^2-4(\delta-r/2)^2}}{2},
+ \qquad h_{\min}=r/u .
+\end{equation}
+Here $\eta>0$, $\delta\ge r/2$, and the solution must lie in the proved range with the stated background bound. Even if a smaller hidden amount would leave the tangent range, using this same tilt and its stronger competing direction gives a strict failure. When $\delta\downarrow0$ and $r=o(\delta^2)$ the minimum is asymptotic to $r/\delta^2$. In the total-budget range the minimum combined conditional information is $3h_{\min}$.
+
+At $h=0.1$, $\rho=3/8$ and $\eta=0.000375$ for identity prediction, $u=0.01$. The optimal worst error is $1.5948928$. A binary symmetric reporting error at the same conditional entropy admits a near-optimal tuple with error $1.6351946$. It matters which choices remain ambiguous. The file \code{disclosure.json} records 168 direct finite-law evaluations across the three heads and 4096 additional scalar stress tests per head for the tangent bound.

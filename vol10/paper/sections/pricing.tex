@@ -1,0 +1,90 @@
+\sect{Proof of the three price curves}{Pricing the decisions}{app:pricing}
+
+For a public reply whose conditional support has prior probability at most $m_0$, relative entropy against the prior is at least $-\log m_0$. This follows by conditioning that prior on the support. In the rate formula of \appref{app:storage}, every pair fixes a cell of prior mass $1/16$. Any three answers determine the word. In the cyclic law each atom has mass at most $1/32$. Thus the split rate is at least four and the cyclic rate at least $4+r$ when the fraction completed is $r$. Uniform 16- and 32-word cells attain their respective lower bounds when early decisions are optional, by independently selecting completions. The split solution works even when early answers are required.
+
+\lead{An independent completion coin.}
+For a fixed posterior $v$, a uniform outside question and a subsequent independent coin give mutual information $4(1-\theta)+\theta\hh(v)$. By \thref{th:sign}, the minimum cyclic posterior entropy is $5$ for waiting and $45/8$ for acting. Weighting by the required early fraction gives the first line of \thref{th:curves}.
+
+\lead{The structure after a sign.}
+Translate the leading letter to obtain $y=(x_0+2,a,b,c)$ with sum 2 modulo four. The four letters are either all distinct, three equal with the fourth opposite, or two equal pairs of adjacent values. Exactly one duplicate would replace the missing label in the all-distinct pattern and change the sum. In a fixed pair table there are four equal-value cells with four equally likely completions and twelve unequal-value cells with weights $(1/2,1/4,1/4)$. The missing fourth continuations have the wrong sign.
+
+\lead{Choosing completion times.}
+In one pair cell with normalized weights $p_i$, let $u_i\le p_i$ be the masses left incomplete, summing to $1-s$. Residual entropy is maximized by $u_i=\min(p_i,\lambda)$ with the prescribed sum. Transferring mass between unequal unsaturated entries proves this rule. For the three-word cells the extra information at completion fraction $s$ is
+\[
+ M(s)=\begin{cases}
+ \frac32-(1-s)\hh\big(\frac{1/2-s}{1-s},\frac{1/4}{1-s},\frac{1/4}{1-s}\big)
+       &0\le s\le1/4,\\
+ \frac32-(1-s)\log 3&1/4\le s\le1 .
+ \end{cases}
+\]
+Its derivative increases from 1 to $\log 3$ and stays there, whereas each four-word cell costs two per unit. Fill the three-word cells first. For an early item with overall completion fraction $r$ the result is
+\begin{equation}\label{eq:time}
+ \rt(r)=\begin{cases}
+ (3/4)M(4r/3)&0\le r\le3/4,\\
+ 9/8+2(r-3/4)&3/4\le r\le1.
+ \end{cases}
+\end{equation}
+
+\plate{Choosing the pair after observing the word}{app:choice}
+Within either early sign let $D,A,B$ denote the distinct, three-equal and two-pair classes. Their masses are $3/8,1/4,3/8$. A pair message includes the indices. With the translated letters, its possibilities and incidences are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Type & Messages & Words per message $(D,A,B)$ & Uses per word $(D,A,B)$\\
+\midrule
+Equal $U$ &24&$(0,2,2)$&$(0,3,2)$\\
+Opposite $V$ &24&$(1,2,0)$&$(2,3,0)$\\
+Adjacent $W$ &48&$(1,0,2)$&$(4,0,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, each distinct word has two opposite pairs and four adjacent pairs. Once two positions and values are fixed, the other two sum to a specified residue. Filling the four possibilities gives the middle column.
+
+\lead{An upper bound on what stays hidden.}
+Give the three classes weights $(1,a,b)$ with $0<a,b\le1$. Put $z=\max(2a+2b,1+2a,1+2b)$, $u=1-r$. On each incomplete message compare its posterior with the normalized weights on its row. Nonnegative relative entropy and the upper bounds on available class masses give
+\begin{equation}\label{eq:dual}
+ \hh(X\mid O)\le u\log z-\tfrac14\log a-\tfrac38\log b .
+\end{equation}
+This counts the information carried by the decision to stop. Extra flags or different message orders can only restrict the row further.
+
+\lead{Matching policies.}
+The table gives the total probability of each message type, allocated equally among its concrete messages. On a row, distribute mass in proportion to the word weights. Complete the residual mass of each word by revealing a fixed triple.
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$r$ & $a$ & $b$ & $U$ & $V$ & $W$\\
+\midrule
+$[0,1/4]$ & $1/2$ & $1/2$ & $1/4+r$ & $1/4-r$ & $1/2-r$\\
+$[1/4,3/8]$ & $1/2$ & $\frac{3/8}{2(5/8-r)}$ & $z/4$ & 0 & $z(3/8-r)$\\
+$[3/8,1/2]$ & $\frac{1/4}{u-1/4}$ &1& $u$ &0&0\\
+$[1/2,1]$ &1&1&$u$&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every used row attains $z$. The first two lines leave incomplete masses $(3/8-r,1/4,3/8)$, the third $(0,1/4,u-1/4)$ and the fourth $(0,u/2,u/2)$. Within each class they are uniform by the incidence counts. All completed words have weight 1, so \eqn{eq:dual} is tight. Divide each joint mass by its word probability to obtain the actual randomized encoder. The executable table uses the original, untranslated labels.
+
+\plate{The optimal completion order}{app:order}
+Write $\hb$ for binary entropy. The maximum remaining entropy from \eqn{eq:dual} and the extra price of an early item are
+\begin{align}
+ \Phi(r)&=\begin{cases}
+ u+5/8,&0\le r\le1/4,\\
+ u\hb((3/8)/u)+5/8,&1/4\le r\le3/8,\\
+ u(1+\hb((1/4)/u)),&3/8\le r\le1/2,\\
+ 2u,&1/2\le r\le1 ,
+ \end{cases}\label{eq:phi}\\
+ \rf(r)&=13/8-\Phi(r),\qquad u=1-r.
+\end{align}
+The constant is $\hh(v_s)-4$. The dual represents $\Phi$ as the infimum of affine upper bounds, so $\rf$ is convex. Both active prices have initial right slope one. Any increase in completion among waiting items costs exactly one per unit. By convexity we can average the completion allocations within each group, then move the allocation toward the waiting group until its capacity is exhausted. Increasing the required early fraction cannot decrease the price. This proves $T_\alpha$ and finishes \thref{th:curves}.
+
+\lead{A check on timing.}
+A controller could reveal the distinguishing bit of a 32-word cell by an apparently harmless choice. Fix the first pair to be reported and send its two coordinates in one of two orders, chosen according to which of the two completions is true. The observations determine all five private bits even though no third coordinate has been sent. The formula minimizes information over legal policies. It does not assign the same cost to every policy with the same delivery count.
+
+\subsection{Receiving different projections of the history}\label{app:separate}
+For a fixed number of receivers let each have its own completion quota and any of the three rights in \thref{th:curves}. Share the bank and early decision, and suppose the separate optimal response channels can be implemented jointly. Write $\Delta_d$ for the resulting extra rate at receiver $d$. With a positive whole-sequence tolerance, the minimum cyclic rate is
+\[
+ 4+\max_d\Delta_d.
+\]
+Each receiver supplies its own lower bound. Conversely the same mixtures of early and waiting cells work in every case. Draw a single list with a single true index, sizing it for the largest rate. Apply the guessing bound to each receiver's own prefix. The number of receivers is fixed, so one sublinear margin suffices. The split rate remains four.
+
+This statement applies to individual faithfulness, to testing each interface at two rates against a fixed partner, or to the conditional-correlation test with a uniform gap and retention. The bound for different records in \secref{sec:rotation} also suffices with a fixed positive rate margin for every receiver. Its converse only needs mean deviation tending to zero. Joint physical restrictions on allowed response channels require a joint feasibility check.

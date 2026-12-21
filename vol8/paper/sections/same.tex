@@ -1,0 +1,78 @@
+\section[Same-object training]{What does training on the same object force?}\label{sec:same}
+
+Let $Z_i=Z_i(X)$ be the class selected by request $i=1,2$, each with $m+1$ possible values. Use the full centred class spaces as the two targets. Choose bases $H_i$ in principal coordinates, so $\E[H_1^\top H_2]=C=\diag(s_j)$. For now the encoder knows $i$ and sees its record $Y_i$. The records may be stochastic. The two writers use independent randomness conditional on their underlying objects and requests. The laws can be different at different devices. All required outputs must be faithful on \emph{every} positive-mass record.
+
+Choose the first request fairly. With probability $\alpha>0$, keep this request and its class and resample the rest independently conditional on the class. With probability $\beta=1-\alpha>0$, switch requests and keep exactly the same object. Generate a fresh record at the second endpoint. This sampler operates on training pairs. A deployed controller cannot use the second endpoint to store its old object.
+
+Suppose each $Y_i$ determines $Z_i$, a necessary condition for exact fidelity. On the centred record spaces let $P_i=H_iH_i^*$, and let $K$ average a function of $Y_2$ conditional on $Y_1$ in the same-object branch. The two spaces carry their own probability measures. In their direct sum, with weight $1/2$ on each side, the prediction operator is
+\begin{equation}\label{eq:sameT}
+   T=\begin{pmatrix}\alpha P_1&\beta K\\ \beta K^*&\alpha P_2\end{pmatrix}.
+\end{equation}
+In particular $H_1^*KH_2=C$. Let $s_*=\min_j s_j$ and $\kappa=\|(I-P_1)K(I-P_2)\|_{\op}$.
+
+\begin{thm}[Same object, two legitimate relations]\label{th:two}
+For any of the three predictors in \eqn{eq:heads}, the following are equivalent under within-request whitening.
+\begin{enumerate}
+\item Optima exist. All preserve both within-request Gram tables. Any two optima agree up to one orthogonal matrix across both requests.
+\item The records reveal the current classes and
+\begin{align}
+    (I-P_1)KH_2&=0,\qquad (I-P_2)K^*H_1=0,\label{eq:off}\\
+    s_*&>0,\qquad \alpha+\beta s_*>\beta\kappa.\label{eq:comp}
+\end{align}
+\end{enumerate}
+Then all optima are $F_i=H_i Q$ with one $Q\in\Ogroup(m)$. The same principal frames work across independently trained devices satisfying the test for the same joint class law.
+\end{thm}
+
+\begin{proof}
+Write $\ell_j=\alpha+\beta s_j$. A faithful frame has $F_i=H_i Q_i$. Its identity score is at most $\sum_j\ell_j$. Even a predictor told the current request and class can explain at most $\sum_j\ell_j^2$ using this frame. Indeed the conditional target mean on side $i$ is $H_i(\alpha Q_i+\beta C Q_{3-i})$. Expand the squared norm and bound the cross trace by $\tr C$. Both bounds are attained by the principal frames, using a diagonal predictor for squared fitting.
+
+If \eqn{eq:off} fails in column $j$, rotate that column on the receiving side towards the normalized orthogonal residual. Within-request whitening is preserved. The derivative of the identity score is $\beta$ times the positive residual norm. The derivative of the fitted linear score multiplies this by $2\ell_j>0$, since the original compression is diagonal. Even the best faithful unrestricted predictor is beaten by this linear competitor.
+
+When \eqn{eq:off} holds the active block splits into plus and minus directions of eigenvalues $\alpha\pm\beta s_j$. The remaining block has norm $\beta\kappa$. For each $j$ the total squared projection of all output columns on its plus and minus directions is at most one. This is the average of the two local Bessel bounds. Therefore the identity score is bounded using the signed eigenvalues, and both prediction scores by summing their squares against these same projection weights. Conditions \eqn{eq:comp} make the weight of every plus direction exactly one at equality. This forces the asserted common $Q$.
+
+If $s_*=0$, independently reversing that column on one side preserves the best faithful scores. A higher score would already violate fidelity. If $\beta\kappa$ reaches or exceeds the weakest plus value, replace that column by a pair of top singular vectors from the remaining block. This is feasible on both sides and has eigenvalue $\beta\kappa$. A tie already defeats the all-optima requirement. The same reasoning covers a supremum that is not attained, since existence was required.
+\end{proof}
+
+\lead{What is hidden.}
+If $X=(Z_1,Z_2)$ contains no other variable, \eqn{eq:off} is precisely $Y_i\perp Z_{3-i}\mid Z_i$. Conditional expectations of all class contrasts determine the posterior. The remaining block then vanishes because the record residuals average to zero conditional on the object. The condition $s_*>0$ is full rank of the joint class probability matrix after removing the constant pair, equivalently full rank of the original square matrix. With independent labels, no amount of private storage can fix their relative orientation under this sampling rule. If a further common bit is present and both records reveal it, $\kappa$ can be one even when \eqn{eq:off} holds.
+
+\lead{What agreement can miss.}
+Give both requests access to the complete object. Then $K=I$. When all $s_j>0$, the three heads again have a unique optimal plane and independent models align. Yet each noncoincident direction now rotates towards its counterpart through
+\begin{equation}\label{eq:full}
+  \delta_j=\frac12\arctan\frac{2\beta\sqrt{1-s_j^2}}{\alpha+2\beta s_j}.
+\end{equation}
+All models agree on a biased solution. The derivation and perturbation bounds are in \appref{app:extra}. A larger common linear store can preserve both targets if an external reader is allowed to choose any projection. That change of access removes the need for the training criterion to select the current relation.
+
+\subsection{Keeping the pairs fixed while increasing width to the full input space}\label{sec:sandwich}
+
+Take the apple, elephant and rat in equal proportions. Use the contrasts of \eqn{eq:targets}. Add two independent fair signs $R_1,R_2$, independent of the three-valued object $X$. Think of markings visible on different sides. Device $d$ sees $(X,R_d)$. A mark may be relevant to another question. Only the colour and size splits are requested here.
+
+Use one reversible law for all three experiments below. On switching, keep the object and both marks. On staying, resample the object within its class, and independently flip each mark with probability $1/4$. No device is told the other device's mark. All cross-device errors compare views of the \emph{same} object.
+
+\begin{prop}[A private direction between two shared directions]\label{pr:width}
+Under this law the following conclusions hold for each of the three predictors.
+\begin{enumerate}
+\item Without a request input and with global whitening, the best cross-device squared errors per coordinate at the five possible widths $1,\ldots,5$ are respectively
+\[
+                   0,\qquad 1,\qquad 4/3,\qquad 1,\qquad 6/5.
+\]
+At width one the optimum ties the two candidate distances from the rat.
+\item With known request, scalar output and conditional whitening, full disclosure makes the devices agree exactly up to sign, with a nonzero error relative to each requested relation.
+\item Write a permanent public record $B$ and a private index before the first request, then release $(i,B,Z_i)$ to the encoder. To preserve both relations in all optima with one calibration and permit perfect later switches, the minimum private alphabet is three before release, two after. These are attainable with the same rule.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Write $h_\pm$ for the normalized sum and difference of $H_1,H_2$. On unlabelled inputs the stay operator is the tensor product of the average of the two class projections (now including constants) and the mark transition with eigenvalues $1,1/2$. On the centred space the eigenvalues of the whole operator are $\beta+\alpha a$ with the following values.
+\[
+\begin{array}{c|ccccc}
+  &h_+&R_d&R_d h_+&h_-&R_d h_-\\ \hline
+ a&3/4&1/2&3/8&1/4&1/8 .
+\end{array}
+\]
+The strict positive spectrum forces the first $m$ directions at every width by the bounds on \eqn{eq:heads}. Cross-device inner products vanish on every mark-dependent term. The other singular values are one. If $k$ of the first $m$ terms are shared, the error is $2-2k/m$. At width four both requested contrasts are available to a selective linear reader. Calibration of the full output still fails. Even the first scalar distinguishes three objects for an arbitrary lookup, which illustrates the dependence on the reading rule.
+
+With the request visible, the mark-dependent block has norm at most $\beta+\alpha/2$. The other block is the full-disclosure law in \eqn{eq:full}. Its top eigenvalue $\alpha/2+\sqrt{\alpha^2/4+\beta^2+\alpha\beta/2}$ strictly exceeds the first bound. The tilt persists at every $\alpha,\beta>0$.
+
+For a faithful solution, the stay branch still predicts the target column exactly. The first variation in Theorem~\ref{th:two} therefore still forces $B\perp Z_{3-i}\mid Z_i$ for both requests. This uses the switch branch on the same physical object, including the marks, with independent writer randomness. The law of $B$ must agree at the two grey objects and also at the two small objects. Thus $B\perp X$. The pair of answers determines $X$. Each value of $B$ requires three private indices before release. After release the ambiguous class requires two. Conversely, let $B$ be constant, store the answer pair, release the current class and reindex within it. The writer discards both marks. The reduced law is exactly \eqn{eq:sameT} on the class spaces with $s_*=1/2$. Theorem~\ref{th:two} applies.
+\end{proof}

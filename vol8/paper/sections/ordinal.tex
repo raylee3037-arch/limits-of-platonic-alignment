@@ -1,0 +1,67 @@
+\section[Static geometry]{The exact limits of a single distance table}\label{sec:ordinal}
+
+\subsection{Strict comparisons}
+
+Suppose two dissimilarity tables are given on the same finite stimulus set. Count only anchored comparisons $(x,\{y,z\})$ on which both tables give strict orders. Count each comparison at most once. Let $D$ be the number of opposite answers. A candidate table must break every tie on this list.
+
+\begin{prop}[Ordinal radius]\label{pr:ordinal}
+The smallest possible worst number of errors against either list is $\lceil D/2\rceil$. A Euclidean embedding in at most $N-1$ dimensions suffices for $N$ objects. If a tie counts as half an error and is allowed, the answer is $D/2$.
+\end{prop}
+\begin{proof}
+Each disagreement costs at least one error in total. To attain the bound, order all unordered object pairs twice by increasing distance, refining ties arbitrarily. Pass from the first order to the second by adjacent swaps of inverted pairs, each inverted pair swapped once. Each swap changes at most one included comparison. Exactly $D$ swaps transfer one error from the second list to the first. Stop after $\lfloor D/2\rfloor$ transfers or tie the two entries of the next transfer for a half step.
+
+For the resulting ranks $r_{ij}$, set the diagonal of a Gram matrix to one and its off-diagonal entries to $-\epsilon r_{ij}$. Small $\epsilon>0$ gives strict diagonal dominance and positive definiteness. Squared distances have the required order. Centre the points to reduce the dimension. This argument does not impose hard whitening.
+\end{proof}
+
+For several partial orders, take object pairs as vertices and strict inequalities as directed edges. A group of requests can share a table exactly when its union of inequalities has no directed cycle. Necessity follows from transitivity, sufficiency by a topological sort and the same embedding. Three requests for $e_1<e_2$, $e_2<e_3$ and $e_3<e_1$ show why pairwise compatibility of requests need not suffice.
+
+\subsection{What the public judgment tables require}\label{sec:data}
+
+We applied the comparison test to the released TPIPS test annotations \cite{tpips,tpdata}. Each prompt selects the odd image of three, hence the closest complementary pair. Different image paths are treated as different objects. The 2,000 triples have 6,000 distinct paths. The exact number of errors of the best single table on the strict-majority questions is
+\[
+     \sum_x \bigg(\sum_a n_{xa}-\max_a n_{xa}\bigg)=6{,}082,
+\]
+where $n_{xa}$ counts prompts for triple $x$ with answer $a$ receiving more than half the recorded vote. One real coordinate suffices to attain this bound. Put the designated odd image at 5, the other two at 0 and 1 and translate each triple together. A common centring and rescaling preserves all answers.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact costs on the TPIPS odd-one-out test archive. Conflicts count triples with more than one demanded answer. The last columns give the smallest number of selectable tables for perfect agreement, by what the selector sees besides the prompt.}\label{tab:tables}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Question subset & Questions & Conflicts & Errors & Triple & No triple\\
+\midrule
+Strict majority &17,538&1,887&6,082&3&11\\
+Excluding \emph{overall}&15,711&1,887&5,720&3&10\\
+Unanimous&5,869&834&1,187&3&5\\
+Unanimous, excluding \emph{overall}&5,274&825&1,152&3&4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+If the selector knows the triple, three tables suffice by assigning one answer per table at each triple. In 1,132 triples all three answers occur under strict majorities. If only the literal prompt is available, give each prompt a vertex and join two that prescribe different answers somewhere on the same triple. A selector is exactly a colouring of this graph. Necessity follows from the edge constraints. Each colour is sufficient because its prescribed answers can all be drawn on one line. This is a zero-error side-information problem \cite{zero}. The graph on 7,730 names has 30,238 edges. An 11-clique and an 11-colouring certify the exact answer. Matching certificates also give the other rows of Table~\ref{tab:tables}.
+
+These are finite-table optima with access to the full judgment archive. The numerical statements imply no population majority or prediction on a new image. In particular, unobserved comparisons impose no constraints. \appref{app:behavior} checks fractional votes, the second evaluation protocol and two separate behavioral archives with overlapping objects. It also reports a failed held-out test.
+
+\subsection{Hard whitening and unrestricted dimension are different questions}
+
+Use orthonormal $m$-frames $U,V$ for the two relations in a common real $L^2_0$. Choose principal frames with $U^*V=\diag(s_1,\ldots,s_m)$, $0\le s_j\le1$. Write $P_F=FF^*$ and set
+\[
+ d(F,H)=m^{-1}\min_{Q\in\Ogroup(m)}\|F-HQ\|_F^2,\qquad
+ e(F,H)=m^{-1}\|(I-P_F)H\|_F^2.
+\]
+
+\begin{thm}[Two static radii]\label{th:radii}
+Over all orthonormal $m$-frames $F$,
+\begin{align}
+ \min_F\max_{H=U,V}d(F,H)&=2-\frac2m\sum_j\sqrt{(1+s_j)/2},\label{eq:rot}\\
+ \min_F\max_{H=U,V}e(F,H)&=\frac1{2m}\sum_j(1-s_j).\label{eq:plane}
+\end{align}
+One frame attains both bounds, with columns $(u_j+v_j)/\sqrt{2+2s_j}$. These are lower bounds if the two targets have preassigned relative coordinates.
+\end{thm}
+\begin{proof}
+For the first radius rotate $F$ to its best match to $U$. Even with a separate best rotation of $V$, its $j$th column $w_j$ satisfies $\langle u_j,w_j\rangle\le s_j$. Thus $\langle f_j,u_j+w_j\rangle\le\sqrt{2+2s_j}$. Average the two losses. For the second, the top $m$ eigenvalues of $P_U+P_V$ are $1+s_j$. The trace bound gives the claim. Direct substitution in both average bounds gives equal individual errors at the stated frame.
+\end{proof}
+
+A larger \emph{linear store} with separately chosen projections can retain both planes exactly at dimension $\dim(U+V)$. At intermediate dimension $m+h$, discard from the sum in \eqn{eq:plane} the $h$ largest $1-s_j$. Indeed the next eigenvalues are these $1-s_j$. Retain the corresponding difference directions as well as the sums. This is the exact projection tradeoff with request-specific access. A single unaltered Gram table still has just one answer per comparison, whatever its width.
+
+Equal weighting in training can also lose more than the best static compromise. Train on a positive multiple of $(P_U+P_V)/2$ on the centred space. A sufficiently small multiple is realized by adding the scaled finite kernel to independent sampling. The midpoint is optimal for all three heads. If $b$ principal cosines are zero, the tied block has dimension $2b$ for $b$ places. Taking all $b$ directions from $U$ leaves none of that block for $V$. The worst optimum exceeds the two radii by exactly $\sqrt2\,b/m$ and $b/(2m)$ respectively. No larger increment is possible since the affected block cannot have negative singular values or negative captured energy. For unequal mixture weights the complete calculation is in \appref{app:extra}.

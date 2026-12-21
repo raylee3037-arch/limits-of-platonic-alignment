@@ -1,4 +1,4 @@
-# 004　世界的多端观测何时允许近似旋转对齐
+# Volume II (Part II) · 近似正交对齐与谱 JEPA Lean 4 证明说明
 
 [Volume II Monograph PDF (Part II)](../../paper/main.pdf) · [Lean 入口](Criterion.lean) · [证明审计](verification.txt) · [同谱分离](LawGap.lean) · [JEPA 判据](LocalOptima.lean)
 
@@ -38,7 +38,7 @@ $$
 
 三式相加，平均相关性最多为 $\rho/2$。取两个输入的行对比函数相加后除以 $\sqrt2$ 恰好达到上界。即使允许任意非线性编码，也不能超过这个上界。两组见证都让三条边误差相等，所以在这里，最小化最大边误差也给出表中的三对最优值。
 
-**和 002 的关系。** 002 研究张量子秩。这里研究同一事件上的二次误差，若保留实际各端间所有带标签的两两联合表，就已经能算出任意局部函数之间的内积。两组观测的每张表可各自通过置换对应，但同一端在两条边上要求的置换不一致。只保留奇异值会抹去这项区别。自由共同目标也可限制在各端可见函数空间之和中，因而带标签的两两表仍然充分。若另指定语义目标，就还需它与各端的对应关系。
+**与第一卷的关系。** 第一卷（Vol. I）研究张量子秩。这里研究同一事件上的二次误差，若保留实际各端间所有带标签的两两联合表，就已经能算出任意局部函数之间的内积。两组观测的每张表可各自通过置换对应，但同一端在两条边上要求的置换不一致。只保留奇异值会抹去这项区别。自由共同目标也可限制在各端可见函数空间之和中，因而带标签的两两表仍然充分。若另指定语义目标，就还需它与各端的对应关系。
 
 ## 近似的含义
 
@@ -135,7 +135,7 @@ $$
 
 ## 证明与复核
 
-[审计记录](verification.txt) 覆盖 34 个新增模块的 250 条命名定理与引理，以及从 002、003 取用的 4 个模块的 33 条支撑结果。新增声明都在 `Approx` 命名空间下。Lean 4.34.0，mathlib 版本固定在 [lakefile.toml](lakefile.toml)。用 `-DwarningAsError=true` 编译，逐条检查 `#print axioms`，只允许 `propext`、`Classical.choice`、`Quot.sound`。
+[审计记录](verification.txt) 覆盖 34 个新增模块的 250 条命名定理与引理，以及从第一卷与第二卷上篇（`exact/`）取用的 4 个模块的 33 条支撑结果。新增声明都在 `Approx` 命名空间下。Lean 4.34.0，mathlib 版本固定在 [lakefile.toml](lakefile.toml)。用 `-DwarningAsError=true` 编译，逐条检查 `#print axioms`，只允许 `propext`、`Classical.choice`、`Quot.sound`。
 
 | 需要核对的结论 | 源文件和声明 |
 |---|---|
@@ -161,7 +161,7 @@ python -B jepa.py
 python -B paper/build.py
 ```
 
-- [check.py](check.py) 默认优先读本地 `.lake/packages`，也可用 `ORGANIZATION_PACKAGES` 指定依赖目录。本机复用了 `D:/Lean/dynamic_w_theory-lake/packages`。在新环境安装匹配版本的 Lean 后，先运行 `lake update` 和 `lake exe cache get`。`--resume` 仅供可信的本机增量审计。
+- [check.py](check.py) 默认优先读本地 `.lake/packages`，也可用 `ORGANIZATION_PACKAGES` 指定依赖目录。本机复用了 `<path-to-mathlib-packages>`。在新环境安装匹配版本的 Lean 后，先运行 `lake update` 和 `lake exe cache get`。`--resume` 仅供可信的本机增量审计。
 - [examples.py](examples.py) 使用 Python 3.10 以上和 NumPy、SciPy，遍历 $3\times3$ 网格及六个循环例子，核对同谱构造、白化与误差，输出 [worlds.csv](worlds.csv) 和 [modes.csv](modes.csv)。圆周例子还用 1024 个等距角度做了有限阶正交检验。
 - [jepa.py](jepa.py) 用 NumPy 从全部事件累加条件频数，计算压缩后的正样本算子与局部最优平面，再次逐事件核对旋转误差，输出 [task.csv](task.csv)。两个网格分别有 91,125 和 26,198,073 个事件。没有抽样。
 - [Volume II 论文源码](../../paper/main.tex) 使用 pdfLaTeX。成品已含全部矢量图，重新排版无需生成图。需要改图时运行 [../../paper/figures_approx.py](../../paper/figures_approx.py)。

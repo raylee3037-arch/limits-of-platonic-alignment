@@ -1,0 +1,7 @@
+# Walking Archive (`gait.npz`)
+
+The derived file `gait.npz` originates from Dana L. Lorenz and Antonie J. van den Bogert, *A Comprehensive Dataset on Biomechanics and Motor Control During Human Walking with Discrete Mechanical Perturbations*, [PeerJ 12:e17256](https://doi.org/10.7717/peerj.17256) (2024), Zenodo archive [doi:10.5281/zenodo.10557913](https://doi.org/10.5281/zenodo.10557913). Both the source dataset and this derived subset are distributed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Earlier preprocessing in Volumes III and VI synchronized markers, force plates, electromyography, and perturbation timestamps, interpolated short gaps, filtered and calibrated by trial, computed joint angles, and downsampled envelopes to 100 Hz. The extracted table retains 2,026 events spanning frames `-12` through `35` relative to perturbation, excluding participant/class strata with fewer than two events. The array `raw` holds 14 sensor columns (trunk, hip, knee, and ankle angles; left and right vertical ground reaction forces; eight EMG envelopes), alongside `person`, `trial`, `event`, `kind`, and `fit` metadata.
+
+Volume VII does not modify the archive; it computes fit-only template removal, normalization, principal axes, quantizers, and restricted offline clock-replay queries directly from these arrays. No new human measurements or feedback to participants took place.

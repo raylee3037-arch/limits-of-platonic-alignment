@@ -53,5 +53,5 @@ python -B soft.py
   requires `matplotlib` and `numpy`. Because `../paper/build.py` skips figure generation when the
   output PDF already exists, run `python ../paper/figures.py` explicitly after modifying
   `figures.py`, then run `python ../paper/build.py` (`26 pp.`, `0 warnings`).
-- **Companion Archive (`Fixed-Rotation-JEPA-010.zip`):** Full enumeration runs and extended
-  diagnostic artifacts from source `010` are distributed separately in `Fixed-Rotation-JEPA-010.zip`.
+- **Companion Experiment Bundle:** Full enumeration runs and extended diagnostic artifacts are
+  distributed separately from this lightweight monograph repository.

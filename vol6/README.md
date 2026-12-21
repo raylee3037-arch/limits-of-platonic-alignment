@@ -1,17 +1,17 @@
 # Volume VI: Near-Optimal JEPA Training, SIGReg Instability, and Reachability Barriers
 
-> **Series:** *Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics* (Vol. VI of VI — Final Volume & Epilogue)  
-> **中文卷名：** 《柏拉图对齐的边界·卷六：近优 JEPA 训练、SIGReg 不稳定性与可达性障碍（含全系列尾声）》  
+> **Series:** *Limits of Platonic Alignment* (Vol. VI of X · Part I Finale & Epilogue)  
+> **中文卷名：** 《柏拉图对齐的边界·卷六：近优 JEPA 训练、SIGReg 不稳定性与可达性障碍（上半场终卷）》  
 > **Author:** Guicong Li (李桂聪)  
 > **Compiled PDF:** [`paper/main.pdf`](paper/main.pdf) (51 pp.)  
 > **Formal Verification:** Selected results verified in Lean 4.34.0 + Mathlib `5ed29652` — **33 new modules, 253 new declarations** (+ 4 reused `Prior/` copies / 22 decls; `0 sorry`, `0` custom axioms)  
-> **Series Navigation:** [Series Root](../README.md) · [← Volume V](../vol5/README.md)
+> **Series Navigation:** [Series Root](../README.md) · [← Volume V](../vol5/README.md) · [Interlude →](../INTERLUDE.md) · [Volume VII →](../vol7/README.md)
 
 ---
 
 ## Overview / 卷六导读
 
-Volume VI concludes *Limits of Platonic Alignment* by separating **exact orthogonal-orbit uniqueness**, **near-optimal stability** (without predictor Lipschitz assumptions), and **optimizer reachability** across finite-frequency SIGReg, quantized human walking (Dana L. Lorenz & Antonie J. van den Bogert), single-frame copying obligations, and zero-decay AdamW continuation:
+Volume VI concludes Part I of *Limits of Platonic Alignment* by separating **exact orthogonal-orbit uniqueness**, **near-optimal stability** (without predictor Lipschitz assumptions), and **optimizer reachability** across finite-frequency SIGReg, quantized human walking (Dana L. Lorenz & Antonie J. van den Bogert), single-frame copying obligations, and zero-decay AdamW continuation:
 
 - **Loss-Based Value-Response Criterion (Sections 1–3):** Stability of fixed-rotation alignment (one $Q_i \in \mathrm{O}(m)$ per end, allowing reflections; proper $\mathrm{SO}(m)$ orientation conditions appear in Appendix C.2) across arbitrary architectures is equivalent to common two-sided derivatives of Gram-perturbed optimal values (`HasDerivAt`) plus a positive remaining scale; a single random quadratic probe detects nonuniqueness almost surely. Includes trainable last-layer elimination and sharp two-run error diameters.
 - **Divergent Gradient Trajectories & SIGReg Instability (Sections 4–8):**
@@ -33,7 +33,7 @@ vol6/
 │   ├── main.pdf                  # Compiled Volume VI monograph + Series Epilogue (51 pp., 0 warnings)
 │   ├── main.tex, preamble.tex, macros.tex, refs.bib, build.py
 │   ├── figures/                  # 6 prebuilt vector PDF figures (corner, diameter, history, runs, sphere, transfer)
-│   └── sections/                 # All harmonized 011 sections + Section 10 (masking) + Appendix D.7 ledger + Epilogue
+│   └── sections/                 # All harmonized Volume VI sections + Section 10 (masking) + Appendix D.7 ledger + Epilogue
 └── lean/
     ├── REPRODUCE.md              # Offline Lean 4.34.0 rebuild & companion archive guide
     ├── proof/                    # 31 new modules / 226 decls + 4 reused Prior/ copies / 22 decls + proof/README.md
@@ -53,4 +53,4 @@ python -B check_lean.py
 python -B check_lean.py --mask
 ```
 
-*(Neural training scripts, saved `.pt` weights, and empirical CSV tables—such as `results/exact_history_summary.csv` for the 32-run baseline and `results/mask_models.csv`, `results/mask_bayes_models.csv`, `results/mask_inertia.csv`, `results/mask_uniform.csv` for the 96-endpoint masking sweep—are distributed in the companion archive `Stable-JEPA-011.zip`; see [`lean/REPRODUCE.md`](lean/REPRODUCE.md).)*
+*(Neural training scripts, saved `.pt` weights, and empirical CSV tables—such as `results/exact_history_summary.csv` for the 32-run baseline and `results/mask_models.csv`, `results/mask_bayes_models.csv`, `results/mask_inertia.csv`, `results/mask_uniform.csv` for the 96-endpoint masking sweep—are distributed in the companion Volume VI experiment bundle; see [`lean/REPRODUCE.md`](lean/REPRODUCE.md).)*

@@ -1,0 +1,82 @@
+\section[Retention and randomness]{The two entropy minima and the source alphabet}\label{app:seed}
+
+Use the notation of \appref{app:early}. Given a public symbol, all possible objects must use disjoint private supports. A deterministic index attains $H(S\mid B)=H(X\mid B)$ and $H(B,S\mid X)=H(B\mid X)$ simultaneously for a fixed public write. Optimizing over the public write separates these minima.
+
+\subsection{The least private information}
+
+Write $\E_R$ for the expectation given that the object is the rat. Equation~\eqn{eq:ratvar} gives $\E_R h=3\E h^2=\bar x$. Each mixed symbol involving the rat retains its uncertainty after exactly one of the two class releases. A mixture of apple and elephant retains none. Hence
+\begin{equation}\label{eq:entropychain}
+ H(X\mid B)\ \ge\ \sum_{i=1}^2 H(X\mid B,Z_i)
+ =\tfrac13\E_R[h_2(h)/h]\ \ge\ \tfrac13 g(\bar x).
+\end{equation}
+The function $g$ in \eqn{eq:retention} is decreasing and convex. On the first half its derivative is $\log_2(1-x)/x^2$ and its second derivative has the sign of $-x/(1-x)-2\ln(1-x)$, positive up to $1/2$. The other half is its tangent there. To see $h_2(x)\ge4x(1-x)$, expand $1-h_2((1+t)/2)$ in even powers of $t$. The coefficients $1/[2j(2j-1)\ln2]$ for $j\ge1$ are positive and sum to one. The expansion is at most $t^2$. This gives the minorant needed for Jensen's inequality.
+
+For $x_1=x_2=x\le1/2$, use two mixed symbols each of total probability $1/(6x)$ and rat fraction $x$, one with the apple and one with the elephant. Give each leftover object a pure symbol. For $x\ge1/2$ instead use mixed symbols each of mass $2(1-x)/3$ and rat fraction $1/2$, again separating the remainders. These laws attain both inequalities and equalize the two post-release entropies, proving \eqn{eq:retention}.
+
+For given feasible tolerances with two states let $x$ be the largest feasible $r^2$ of Theorem~\ref{th:early}. At least one device must have $\bar x\le x$. Otherwise both arguments in either of the two discrepancy bounds of \appref{app:early} pass the angle test but exceed the largest feasible strength, contradicting the discrepancy test. Thus $g(x)/3$ and $g(x)/6$ are respectively the minimum worst-device conditional entropy before and the minimum worst-device, worst-request entropy after reindexing. Both are attainable together.
+
+\lead{Unequal strengths.}
+For given $x_1,x_2$ the exact minimum is
+\[
+ 3\min H(S\mid B)=
+ \min_{\substack{m_1+m_2=1\\m_i\ge w_i}}
+       \sum_{i:d_i>0} m_i g(1-d_i/m_i).
+\]
+Here allocate any pure rat mass to either of the two groups when counting $m_i$. Apply \eqn{eq:entropychain} group by group since the mean posterior rat probability under each conditional rat law is $1-d_i/m_i$. For $d_i>0$ and $m_i\le2d_i$, put the rat mass $m_i$ in a single mixed symbol of rat fraction $1-d_i/m_i$. The corresponding conditional mass for the other object is $d_i/(1-d_i/m_i)\le1$. If $m_i>2d_i$ use $2d_i$ from each object and leave the rest pure. A zero $d_i$ needs only pure symbols. If $2(d_1+d_2)\le1$ take both $m_i\ge2d_i$. Otherwise the perspective functions are convex and Jensen gives the unconstrained split $m_1=d_1/(d_1+d_2)$. Clip it to $[w_1,1-w_2]$.
+
+\subsection{The least randomness in a write}
+
+In fact the general answer is
+\[
+              3\min H(B,S\mid X)=H(w_1,w_2,1-w_1-w_2).
+\]
+The construction of \eqn{eq:before} attains it. To prove the converse consider the group $J$ of symbols shared by the rat and elephant. Let $m=\sum_{j\in J}h_j$, $d=d_1$, $w=w_1=d/(1-d)\le m$ and $t_j=h_j/m$ in this group if $m>0$. We claim
+\begin{equation}\label{eq:splitcoin}
+                    H(e)+m H(t)\ \ge\ m h_2(w/m).
+\end{equation}
+For $m=0$ take the terms involving $m$ as zero. If $H(t)\ge1$ we are done. Otherwise its largest atom $1-s$ is greater than $1/2$. Write $b$ for the elephant probability there.
+
+If $b>1/2$ consider the product distribution $e\otimes t$. Its largest atom is $b(1-s)$. If this is at most $1/2$, its entropy is at least one. Otherwise the single term in $d$ gives
+\[
+             w/m\ge\frac{b(1-s)}{b+m(1-b)(1-s)}\ge b(1-s).
+\]
+Thus $h_2(w/m)\le h_2(b(1-s))\le H(e)+H(t)$. In either case multiply by $m\le1$.
+
+If $m/2\le b\le1/2$, $H(e)\ge h_2(b)\ge2b\ge m$. In the remaining case put $q=b/m<1/2$. Bound $1-s$ by one in the largest term. Merge the other terms by concavity and homogeneity and bound their total elephant mass by one. This gives
+\[
+ \frac d m\le\frac q{1+q}+\frac s{1+ms}\le\frac q{1+mq}+\frac s{1+ms}.
+\]
+For $0\le z\le1/(2+m)$ put $\phi(z)=h_2(z/(1-mz))$, then extend by the constant one. It is nondecreasing and concave. For $y=z/(1-mz)<1/2$ the second derivative has the sign of
+$-(1+my)+2my(1-y)\ln((1-y)/y)<0$ by $2y\ln(1/y)\le2/\mathrm e$. The derivative reaches zero at the join. Concavity from zero gives subadditivity, so $h_2(w/m)\le\phi(d/m)\le h_2(q)+h_2(s)$. Finally $m h_2(q)\le h_2(b)\le H(e)$ and $h_2(s)\le H(t)$.
+
+Apply \eqn{eq:splitcoin} also to the apple group. Decomposing $H(h_j:j)$ by group yields
+\[
+ H(a)+H(e)+H(h_j:j)\ \ge\
+ H(m_1,m_2,1-m_1-m_2)+\sum_i m_i h_2(w_i/m_i)
+ \ \ge\ H(w_1,w_2,1-w_1-w_2).
+\]
+The last inequality merges the unused masses. This proves \eqn{eq:draw}.
+
+\subsection{When can both minima be attained?}
+
+For equal squared strength $x$, minimizing write randomness among private-entropy minimizers gives
+\[
+ \frac13
+ \begin{cases}
+  1+2h_2((1-x)/(2x)), &1/3\le x\le1/2,\\
+  H(1-x,1-x,2x-1)+2h_2(1-x),&1/2\le x\le1 .
+ \end{cases}
+\]
+Indeed, equality in \eqn{eq:entropychain} excludes apple-elephant mixtures. Up to $1/2$ the rat fraction at every symbol involving it must be $x$ by strict convexity to the left and the fixed mean. Each group uses half the rat law and $(1-x)/(2x)$ of its other object's law. Above $1/2$ only posterior fractions $1/2$ and one are possible, by strictness of the binary entropy bound in between. Each mixed group uses conditional mass $1-x$ of each of its objects. Merging equal posteriors now minimizes the write entropy.
+
+Only $x=1/3,1$ achieve both separate minima. In the interior each of these groups has $0<m<1$ and the corresponding other object has positive write entropy. Then \eqn{eq:splitcoin} is strict. The cases above have respectively a positive discarded term $(1-m)H(e)$, $h_2(b)>m$, or $h_2(mq)>m h_2(q)$. If $H(t)\ge1$ the positive $H(e)$ suffices.
+
+\lead{Joint budgets.}
+For arbitrary given strengths and upper bounds on both entropies six public symbols suffice whenever feasible. Replace the private write by an index and fix the posterior at every public symbol. Vary only the symbol masses. The three prior equations, two strength equations and one private conditional entropy equation are linear. The remaining write entropy is concave in the masses, so a minimizing vertex needs at most six nonzero entries. A nonnegative weighted sum of the two costs needs at most five since private entropy need not be fixed.
+
+\lead{An independent source of randomness.}
+Let the entire write be a deterministic function of $X$ and an independent source. For $x<1$ a binary source must send the rat to two different symbols, with probabilities $q,p=1-q$, $0<q\le1/2$. The other objects send respective conditional masses $a,b\in\{q,p,1\}$ there. Equal strengths require
+\[
+              (1-x)/2=aq/(a+q)=bp/(b+p).
+\]
+At $q=p$ one obtains $x=1/3$ or $1/2$. For $q<p$ strict monotonicity requires $a>b$. The pair $(p,q)$ gives $x=1-2pq$, covering $(1/2,1)$. The pair $(1,q)$ fails because $1/(1+q)>1-q$. The pair $(1,p)$ gives $2q=p(1+q)$, so $x=q=\sqrt2-1$. These choices are realizable by assigning the remaining masses to pure symbols. The three-outcome construction of \eqn{eq:before} covers the rest.

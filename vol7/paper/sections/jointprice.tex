@@ -1,0 +1,103 @@
+\section[Replacing storage by intervention]{When is it cheaper to change the apparatus?}\label{sec:jointreset}
+
+The controller can protect a shared signal in two ways. It can temporarily withhold distinctions that the actuator needs. It can also change how long an instrument state persists, reducing its value as a predictor. We optimize the two expenditures together. In one range of prices \emph{every} optimal policy must publish the parity of two readings while keeping their individual values unresolved on a prescribed fraction of runs.
+
+\subsection{A control on the positive-pair law}
+
+Use the three-station address field of \eqn{eq:smallgate} with $L=2^d$, now with an independent phase \eqn{eq:phase}. Each device sees $(I,X)$, writes a permanent tag $Y$ and a private symbol $S$, then receives $(J,V)$ and acts. The learner sees $Y$ and the response. There is no setting. The $d$ low bits of $X$ use a fixed bijection with the ordered low digits for purposes of carry. The random transitions of $X$ in different columns are independent. All other input digits are fresh. The bit operations below refer to the physical coordinates of $X$.
+
+Before use, a device selects a distribution on subsets $A\subseteq[d]$. On each transition the apparatus draws $A$ independently of its previous state, the log and earlier choices. It resets those coordinates to independent fair bits. Each remaining bit keeps its value with probability $q\in(0,1)$ and otherwise refreshes independently. The mask of reset operations is internal to the plant. It is not logged. We allow any dependence \emph{between} its coordinates. The price per device is
+\begin{equation}\label{eq:ctotal}
+             h+\beta x,\qquad h=H_2(S\mid Y),\quad x=\E|A| .
+\end{equation}
+Here $\beta>0$ is the number of bits of conditional supply charged for one physical reset. The price is for the intervention itself, whether or not the bit changes value. Both alphabets may be arbitrarily large but finite. Correct actuation is compulsory. The controller starts afresh at each frame. The training pair follows this controlled transition.
+
+For the same reset law both carry worlds retain all the spatial coincidences of Theorem~\ref{thm:cuts}. In the split world $(\sigma=0)$ publishing $I$ alone costs zero. In the carried world both digits must be decoded, so $h\ge H_2(I,X\mid Y)\ge H_2(X\mid Y)$. For any nonempty $T\subseteq[d]$ write $\chi_T(X)=(-1)^{\sum_{j\in T}X_j}$. These orthonormal characters have transition eigenvalues
+\begin{equation}\label{eq:wt}
+          \lambda_T=q^{|T|}\PP(A\cap T=\varnothing).
+\end{equation}
+Consequently the top centered score $k$ of the log is the largest eigenvalue of
+\[
+     G_{TU}=\sqrt{\lambda_T\lambda_U}\,
+      \E\big[\E(\chi_T\mid Y)\E(\chi_U\mid Y)\big].
+\]
+This is the reversal of factors in \eqn{eq:price} for the actual transition. By Theorem~\ref{thm:gate} every independent optimum agrees up to fixed orthogonal maps exactly when each device has $k<\rho$. We first solve the closed constraint $k\le t$. A closed bound also arises directly from a near-optimal training guarantee below.
+
+\subsection{A reduction to the differences a learner must leave unresolved}
+
+\begin{thm}[Optimal delivery with one private bit]\label{thm:mask}
+Fix the reset law, or any positive semidefinite uniform transition diagonal in these characters. For a nonzero bit difference $\delta$, let $T\cdot\delta$ be the sum of its coordinates in $T$ modulo two. Define
+\begin{equation}\label{eq:cover}
+ L_*(t)=\min_{w_\delta\ge0}\left\{\sum_{\delta\ne0} w_\delta:
+       \lambda_T\left(1-\sum_{T\cdot\delta=1}w_\delta\right)\le t
+            \ \text{for every }T\ne\varnothing\right\}.
+\end{equation}
+Every successful release has $h\ge L_*(t)$. If $L_*(t)\le1$ this lower bound is exact, even against arbitrarily many private states. A binary private register is feasible if and only if $L_*(t)\le1$.
+\end{thm}
+\begin{proof}
+Take any policy, including arbitrary mixtures of high and low values. Draw two copies $X,\widetilde X$ independently from the same posterior given $Y$. Put $w_\delta=2\PP(X\oplus\widetilde X=\delta)$ for nonzero $\delta$. Then
+\[
+ \sum_{T\cdot\delta=1}w_\delta=2\PP(\chi_T(X)\ne\chi_T(\widetilde X))
+               =1-\E\big[\E(\chi_T\mid Y)^2\big].
+\]
+Every diagonal entry of $G$ is at most its top eigenvalue, so this is a feasible cover. Its mass is twice the mean posterior probability of inequality. For any probability vector $p$, $H_2(p)\ge2(1-\sum p_j^2)$. To see this, splitting a mass $a+b$ into $a,b>0$ adds $4ab$ on the right. It adds $(a+b)h_2(a/(a+b))\ge4ab/(a+b)$ on the left. The binary inequality $h_2(v)\ge4v(1-v)$ follows, for example, by expanding $1-h_2((1+z)/2)$ in even powers of $z$. The coefficients are positive and sum to one, so this deficit is at most $z^2$, strictly for $0<|z|<1$. The splitting proof also shows that equality requires a point or a balanced pair. Averaging over tags proves the lower bound.
+
+Given a feasible cover of mass at most one, with probability $w_\delta$ publish $I$, $\delta$ and the unordered pair $\{X,X\oplus\delta\}$. Retain the position in a fixed ordering privately. Publish $(I,X)$ directly with the remaining probability, distinguishing the two formats. Every pair is balanced by uniformity. An equivalent construction on a pair publishes a uniformly selected member and privately records whether it was changed. The tag determines the action together with one slot bit, whose conditional entropy equals the total mass. For fixed $\delta$, the conditional character vanishes on reversed signs and otherwise equals its original value. The surviving characters remain orthogonal. Thus $G$ is diagonal and realizes all the tested entries simultaneously. A binary private slot always has $h\le1$, proving necessity too.
+\end{proof}
+
+This proof gives a conversion for any existing policy with $h\le1$. Its posterior differences produce a binary policy preserving every diagonal entry of $G$, eliminating the off-diagonal entries and costing at most the original bill. This conversion can enlarge the public alphabet. It also uses the specific dynamics. The residual constraint in \eqn{eq:deliver} for a coupled payload cannot generally be discarded.
+
+\subsection{A sharp joint price, including the equality policies}
+
+Take $d=2$. Put
+\[
+  a=1-t/q,\qquad b=1-t/q^2,\qquad H_0=a+b/2,\qquad H_b=(2a-b)/(2-b).
+\]
+Assume $0<b<a<1$ and $H_0\le1$. Let $r,s$ be the two marginal reset probabilities and $x=r+s$.
+
+\begin{thm}[Storage and physical intervention]\label{thm:reset}
+For the carried gate the minimum of \eqn{eq:ctotal} at $k\le t$ is
+\begin{equation}\label{eq:tariff}
+               \boxed{\min\{H_0,\ H_b+\beta b,\ 2a\beta\}.}
+\end{equation}
+If the middle term is strictly least, every minimizing policy resets the two coordinates on disjoint occasions with probabilities $b/2,b/2$. The log reveals their parity. On mass $H_b$ the posterior on low digits is uniform on a complementary pair. Elsewhere it is a point. The private state is sufficient to select the input within the cell and has zero residual entropy given the tag and the full input. The infimum for $k<t$ is the same and is never attained.
+\end{thm}
+\begin{proof}
+Let $u,v,w$ be the mean conditional variances of the two signs and their product given the tag. Every nonzero difference reverses exactly two of the three characters. Thus $u,v,w\le h$ and $u+v+w\le2h$ from the necessary part of Theorem~\ref{thm:mask}. Bounding the three diagonal entries of $G$ gives
+\[
+ (1-r)u\ge a-r,\qquad (1-s)v\ge a-s,\qquad (1-x)w\ge b-x .
+\]
+The last inequality uses the chance of no reset being at least $1-x$. Adding the first two inequalities gives $(2-x)h\ge 2a-x$. If $x\le1$ we also have
+\[
+ (2-x)h\ge (1-x)(u+v+w)+su+rv\ge 2a+b-2x .
+\]
+Use the latter bound on $[0,b]$ and the former on $[b,2a]$. After division by $2-x$ each is strictly concave. Adding a linear cost leaves only the endpoints $0,b,2a$ as possible minimizers of these bounds. For $x>2a$ the resets alone already cost more than $2a\beta$.
+
+The following policies attain the three values. We list the weights in \eqn{eq:cover} in the order $10,01,11$.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$x$ & Reset distribution & Weights on differences\\
+\midrule
+$0$ & None & $(b/2,b/2,a-b/2)$\\
+$b$ & Each singleton with probability $b/2$ & $(0,0,H_b)$\\
+$2a$ & Each bit with probability $a$, least overlap & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the middle branch, equality forces $x=b$ and $h=H_b$. The first two constraints now require $r,s\ge b/2$, hence equality and $u=v=h$. Then $w=0$, so parity is determined by the log. Its score is at most $t$ only if resets never overlap. Equality in the entropy proof gives the stated posteriors. Both inequalities in $H_2(S\mid Y)\ge H_2(I,X\mid Y)\ge H_2(X\mid Y)$ are equalities. In particular the high digit is fixed by $X,Y$, and the state is fixed by $I,X,Y$. Conversely the complementary-pair construction meets all these requirements.
+
+Strict score bounds make the first two individual inequalities strict. No endpoint can attain the same bill. Mixing any of the displayed reset laws with an arbitrarily small positive chance of resetting both bits multiplies every nonconstant physical eigenvalue by the same factor below one and approaches the displayed price.
+\end{proof}
+
+\lead{Exactly what to publish.}
+At $q=3/4,t=3/8$ the three prices are $2/3,\,2/5+\beta/3,\,\beta$. For $3/5<\beta<4/5$ the unique optimal reset distribution gives each singleton probability $1/6$. With $M=10$ the smallest public alphabet at this bill has 32 symbols. Of forty equally likely inputs, total mass $3/5$ must be represented as point cells, each of mass at most $1/40$. Complementary pairs have mass at most $2/40$ and must cover the remaining $2/5$. Hence at least 24 point and eight pair symbols are needed. Reveal both digits at six high values. At the other four reveal the high value and parity, and keep one low bit privately. The tag count, the binary private width and the minimum mean bill are attained together. At $\beta=2/3$ either resource alone costs $2/3$ while the joint solution costs $28/45$. With no resets and only parity published, both individual signs would be completely hidden but the parity score $9/16$ would beat the target.
+
+\lead{Operational meaning of the closed bound.}
+For exact training with $\rho=3/8$ the price just computed is an infimum. Set $\rho=7/16$ instead. Require $\D_\eta\le1/2$ with correct actuation, using respectively
+\begin{equation}\label{eq:resetslack}
+   \eta_{\rm id}=7/256,\quad
+   \eta_{\rm lin}=1519/131072,\quad
+   \eta_{\rm any}=91/8192 .
+\end{equation}
+For each head the same bill is now an attained minimum for the largest single-device price, allowing different designs across devices. Indeed, substitute $\lambda=7/16,\ k=3/8$ and tilt $7/16$ in Theorem~\ref{thm:near}. All three sufficient ranges hold. A smaller maximum bill puts every local competitor strictly above $3/8$. If any reaches $\rho$, an independent exact optimum with a private column forces error at least one. Otherwise tilting two different columns at different devices violates the required error. This shows why the distinction between a closed constraint and a strict guarantee changes implementation at the quoted price.

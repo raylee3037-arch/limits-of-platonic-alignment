@@ -1,0 +1,38 @@
+\sect{Counting real projections of complex characters}{The low-gain converse}{app:low}
+
+\begin{proof}[Upper bound in the second line of \eqn{eq:cyc}]
+Select $K\ge\gamma^2 k$ distinct witnesses from \eqn{eq:witness}. Consider a subsequence along which $\log K/n\to r>0$. The ambient dimension gives $r\le2$. Write a cyclic character as
+\[
+ \chi_{a,b}(U,V)=(-1)^{a\cdot U+b\cdot V}\mathrm i^{a\cdot V},
+ \qquad a,b\in\{0,1\}^n ,
+\]
+where the exponent of $\mathrm i$ uses the integer dot product. The factor depending only on $U$ is known at every record. Write $m_a$ for the number of chosen characters with first index $a$. We can pass to further subsequences for either of the following cases.
+
+\lead{Concentrated first indices.}
+Suppose some $a$ accounts for at least $K/n$ witnesses. Holding $a$ fixed, the remaining Walsh coefficients are those of the conditional low-bit law times a unit phase. Parseval bounds their squared sum by $B_m$. The proof in \appref{app:upper} with $K/n$ in place of $K$ therefore gives $r\le c+\beta$ and $r\le c+h/\gamma^2$. Both imply the required bounds.
+
+\lead{Dispersed first indices.}
+Otherwise $\max_a m_a/K<1/n$. Fix $0<\eta<r/2$ and take
+\[
+ E=\{B_m\ge 2^{(r/2-\eta)n}\}.
+\]
+On its complement \eqn{eq:fourphase} and the power mean inequality give a bound uniform in the record,
+\[
+ K^{-1}\sum_{\omega\ \mathrm{chosen}}|\E(\chi_\omega\mid m)|^2
+ \le\left(A_t^n B_m^2/K\right)^{1/t}=o(1),
+\]
+where the integer $t$ is fixed large enough that $\log A_t<\eta$.
+
+On $E$, use conditional Jensen in \eqn{eq:recover}. The phase-adjusted real functions satisfy
+\[
+ f_\omega^2=\tfrac12\left(1+\cos(2\theta_\omega)(-1)^{a\cdot V}\right).
+\]
+After averaging the second term over the $K$ witnesses, its unconditional $L^2$ norm is at most $\tfrac12(\sum_a(m_a/K)^2)^{1/2}\le1/(2\sqrt n)$, including any constant term from $a=0$. This estimate holds before restricting to $E$. Cauchy--Schwarz therefore gives
+\[
+ \gamma^2\le\frac{1}{K}\sum_\omega\E\big[\Ind_E f_\omega^2\big]+o(1)
+    \le\tfrac12\PP(E)+o(1).
+\]
+Insert this mass in \eqn{eq:tail}. The peak bound gives $r/2-\eta\le c+\beta$. The entropy bound gives $h\ge2\gamma^2(r/2-\eta-c)_+$. Let $\eta$ decrease to zero. The resulting bound is $\min(2,2c+2\beta,2c+h/\gamma^2)$, as claimed.
+\end{proof}
+
+The factor $1/2$ in this proof arises because a real projection generally captures only half of the complex energy. Counting complex frequencies as independent real channels would change the entropy slope.

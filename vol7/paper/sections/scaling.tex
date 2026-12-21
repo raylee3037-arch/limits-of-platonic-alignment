@@ -1,0 +1,87 @@
+\section[Many instrument bits]{One suspended bit can protect a long instrument word}\label{sec:many}
+
+Keep the preceding gate and the closed cap $t=3/8$ with $q=3/4$ and $d\ge2$. A log revealing the wrong relation can exceed this cap even if it reveals no single coordinate. Conversely, a register that distinguishes just two possible words can protect a large collection of sensitive relations.
+
+\begin{thm}[Exact price without resets]\label{thm:many}
+Let $\ell=\lfloor(2d+1)/3\rfloor$, $g=(2d+1)/3-\ell$. With no resets the least possible $h$ is
+\begin{equation}\label{eq:many}
+   h_d=\frac{d(3\ell+1-d)}{3\ell(\ell+1)}
+                       \longrightarrow 3/4 .
+\end{equation}
+Every optimal policy leaves only point cells and balanced pairs. The two words in each pair differ in $\ell$ or $\ell+1$ positions. Their respective total probabilities are $d(1-g)/(2\ell)$ and $dg/(2(\ell+1))$. Choosing the differences uniformly within each size works. A binary register is sufficient.
+\end{thm}
+\begin{proof}
+The required weights on reversing the sign of each character of degrees one, two and three are $1/2,1/3,1/9$. Higher degrees satisfy the cap even if completely exposed. A difference of size $k$ reverses a fraction $k/d$ of single signs and $2k(d-k)/(d(d-1))$ of products of two. Set
+\[
+ A=\frac{d(2\ell+1-d)}{\ell(\ell+1)},\qquad B=\frac{d(d-1)}{2\ell(\ell+1)} .
+\]
+Multiplying these two fractions by $A,B$ and adding gives $k(2\ell+1-k)/(\ell(\ell+1))\le1$, since $k$ is an integer. Applying this test to the posterior differences gives $h\ge A/2+B/3=h_d$. Equality forces equality in the entropy comparison, the two sizes and every single and double requirement, since both coefficients are positive. Solving for the two masses gives the stated probabilities. Their sum is below one.
+
+The uniform construction then attains all first and second constraints. For a fixed triple the probability of an odd intersection divided by $k/d$ is
+\[
+      \frac{(k-1)(k-2)+3(d-k)(d-k-1)}{(d-1)(d-2)} .
+\]
+For $d\ge4$ this is at least $1/3$. Three times the numerator minus the denominator is $[3(4k-3d)^2+(d-4)(5d-4)]/4$. Thus the triple gets weight at least $1/6$. At $d=3$ the same weight follows by substitution. Theorem~\ref{thm:mask} now gives the claim.
+\end{proof}
+
+\lead{How many different pairs must be available?}
+For an optimal cover write $z_\delta$ for the zero-one incidence vector of the flipped coordinates. Single and double equality imply
+\[
+             \sum_\delta w_\delta z_\delta z_\delta^\top
+                    =I/6+\mathbf1\mathbf1^\top/3 .
+\]
+Rank requires at least $d$ nonzero differences. A convex combination retaining the first three orders takes at most $1+d+\binom d2+\binom d3$ by Carath\'eodory's theorem. Thus describing the choice of difference in this construction costs $O(\log d)$ additional public bits. The candidate word itself still needs linear width.
+
+For infinitely many lengths the lower support bound is attained. Take $d=(3^n-1)/2$, $n\ge2$, and index coordinates by the one-dimensional subspaces of $\mathbb F_3^n$. For each nonzero linear functional up to scale, reverse the signs on the coordinates where it is nonzero. There are $d$ differences of size $k=3^{n-1}$. Give each weight $1/(2k)$. Each coordinate lies in $k$ such differences and each pair in $2k/3$, giving equality. For a dependent triple of distinct coordinates, rescale representatives so that the third is the sum of the first two. Two of nine possible evaluation pairs have an odd number of nonzero entries among the three. For an independent triple the count is fourteen out of twenty-seven. Dividing by two for the scalar equivalence of nonzero functionals gives respectively $3^{n-2}$ and $7\cdot3^{n-3}$ reversing differences. Both suffice. At $d=121$ this gives price $121/162$ with differences of size 81.
+
+In the sign instrument of \secref{sec:sign} every relevant mode must have zero conditional mean. With no early questions that experiment requires $d$ private bits. Here only the scores of competing modes matter. The same continuation problem consequently admits a policy that stores the position within one pair, even though the two candidate words disagree on most of their coordinates.
+
+\subsection{The large-system price when physical resets are allowed}
+
+Write $r=\E|A|/d$ for the fraction reset and $H_d(r)$ for the least conditional cost at that fraction. The device need not apply the same law to every coordinate. Let $r_0=1-\sqrt{2/3}$.
+
+\begin{thm}[Uniform price curve]\label{thm:curve}
+For all $d\ge2$ and $0\le r\le1$,
+\begin{equation}\label{eq:curve}
+ H(r)=\begin{cases}
+ \dfrac{2(1/2-r)^2}{2/3-r(1-r)} & 0\le r\le r_0,\\[4pt]
+ \dfrac{1/2-r}{1-r} & r_0\le r\le1/2,\\[4pt]
+ 0 & 1/2\le r\le1
+ \end{cases}
+ \qquad 0\le H(r)-H_d(r)\le\frac{3}{5d}.
+\end{equation}
+Equality $H_d(r)=H(r)$ holds for $r\ge r_0$. If the price of resetting all $d$ bits is $c$, so $\beta=c/d$, the limiting minimum of the total price is
+\begin{equation}\label{eq:jointlimit}
+       \min\{3/4,\ 1-\sqrt6/4+c(1-\sqrt{2/3}),\ c/2\}.
+\end{equation}
+The error bound $3/(5d)$ applies to these minima as well.
+\end{thm}
+\begin{proof}
+\lead{An attainable upper bound.}
+Reset each coordinate independently with probability $r$. Let $y=1-r$. For $y\le1/2$ direct disclosure works. Otherwise put $a=1-1/(2y)$, $b=\max(0,1-2/(3y^2))$, $h=2a^2/(2a-b)$ and $\theta=a/h$. With probability $h$ form a difference by flipping each coordinate independently with probability $\theta$. Treat an empty difference as free direct disclosure. Here $h=H(r)$, $1/2\le\theta\le1$, and the reversing weight on degree $j$ is $h[1-(1-2\theta)^j]/2$. For $j=1,2$ these are $a,b$. A triple needs attention only when $y^3>8/9$, in which case its weight is at least $h/2>1/9$. The construction therefore costs $h[1-(1-\theta)^d]\le H(r)$.
+
+\lead{An asymmetric lower bound.}
+Use the necessary weights from Theorem~\ref{thm:mask}, with total mass $m\le h_{\rm actual}$. If $m>1$ the claim follows already. Let $U$ be the coordinates left unreset, $Y_0=|U|/d$, $\E Y_0=y$. Independently integrate differences against their unnormalized weights $w$. Write $Z=|U\cap\delta|/d$ and $z=\E_{U,w}Z$. Summing over singletons, then over ordered distinct pairs, gives
+\begin{align}
+ y-1/2&\le z\le my,\label{eq:actfirst}\\
+ \E Y_0^2-2\E_{U,w}Z(Y_0-Z)&\le 2/3+(y-2/3)/d.\label{eq:actsecond}
+\end{align}
+Indeed there are $d^2Y_0^2-dY_0$ active ordered pairs and $2d^2Z(Y_0-Z)$ whose signs are reversed. The use of independent integration multiplies the physical transition probability and the conditional record variance in each diagonal constraint.
+
+Equation~\eqn{eq:actfirst} already matches the second piece. If $y\ge\sqrt{2/3}$ then $m>0$. Complete a square on the left of \eqn{eq:actsecond} and use Cauchy--Schwarz to lower bound it by
+\[
+                 (1-m/2)y^2+2(z-my/2)^2/m .
+\]
+When $my/2\le y-1/2$, substitute the lower bound for $z$. In the opposite case $m>2(y-1/2)/y$ is already sufficient. Either way
+\[
+        m\ge\frac{2(y-1/2)^2}{2/3-y(1-y)+(y-2/3)/d}.
+\]
+The denominator correction is at most $1/(3d)$, the uncorrected denominator at least $5/12$ and $H(r)\le3/4$. This proves the uniform estimate.
+
+\lead{The price of action.}
+Put $v=\sqrt6/2$. Subtract the line $3/4-(3/4+v)r$ from the first piece of $H$. Over the same denominator the numerator is $(3/4+v)r(r-r_0)^2$. The second piece is strictly concave. Thus a linear reset price leaves the endpoints $0,r_0,1/2$ as candidates. The middle policy is strictly best for $v<c<3/4+v$. Uniform convergence gives the same finite-size bound on the minima.
+\end{proof}
+
+If the price per bit $\beta$ stays fixed instead, large systems can do without resets. A singleton constraint in the dual proof of Theorem~\ref{thm:many} weakens by at most its reset probability. A pair constraint weakens by at most the sum of the two marginal probabilities. Consequently $h\ge h_d-(A+2B)x/d=h_d-2x/(\ell+1)$. No reset is optimal for $\beta\ge2/(\ell+1)$. Neither price convention includes the width of the public transcript.
+
+\chart{tbp}{resets}{The cost of weakening a competing predictor. Left, two instrument bits. Each branch is a feasible joint policy at the closed cap. Right, the large-system cost of storage at a prescribed physical reset fraction. A linear price for action selects a point on the lower convex envelope.}{fig:resets}

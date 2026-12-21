@@ -4,9 +4,9 @@ Volume II contains two standalone, SHA-256-verified Lean 4.34.0 bundles pinned t
 `5ed2965256430c3649e86755f9576b54eca72435` (compiled with `-DwarningAsError=true`, standard axioms
 `propext`, `Classical.choice`, `Quot.sound` only):
 
-1. **`exact/`** (from `003`, namespace `Align`): **26** new modules / **149** new declarations
+1. **`exact/`** (namespace `Align`): **26** new modules / **149** new declarations
    (+ 8 reused `Prior/` copies / 79 declarations). Entry points: `Alignment.lean`, `ContextSharp.lean`.
-2. **`approx/`** (from `004`, namespace `Approx`): **34** new modules / **250** new declarations
+2. **`approx/`** (namespace `Approx`): **34** new modules / **250** new declarations
    (+ 4 reused `Prior/` copies / 33 declarations). Entry points: `Criterion.lean`, `LawGap.lean`, `LocalOptima.lean`.
 
 *(Verification scope: analytic extensions such as Example 4.5's 8-state identical-$\overline{P}$

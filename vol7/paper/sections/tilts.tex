@@ -1,0 +1,149 @@
+\section[Proof of the coupled bounds]{Proof of the sharp bounds for coupled sensors}\label{sec:tilts}
+
+We prove Theorem~\ref{thm:instrument}. In this appendix all operator scores are normalized by $\lambda$ before taking powers. First give all devices the same residual norm $s$. Right-calibrate each frame by polar decomposition so $A=H^*F$ is positive semidefinite. With $U=d_i/s$ for a nonzero residual, write
+\begin{equation}\label{eq:splitF}
+ F=HA+Uu+J+V,\qquad N^*N=I-A^2=u^\top u+J^*J+V^*V.
+\end{equation}
+Here $u$ is a row, $J$ consists of all other phase harmonics, $\E[V\mid W]=0$ and $V$ is orthogonal to $U$. At zero residual take $u=0$. Write $a_1$ for the first row of $A$. Norms are Frobenius norms unless specified. Conditional on $W$, private variables of different devices are independent. The error of this particular simultaneous calibration on an edge is therefore
+\begin{equation}\label{eq:polarerror}
+  2-\tr(A_i A_j)-\ip{J_i}{J_j}_F.
+\end{equation}
+
+\subsection{A comparison for the two square roots}
+
+If $\norm N^2<1/(b+1)$ at both devices, take $N_i$ to stack $(u_i,J_i,V_i,0)$ and $N_j$ to stack $(u_j,-J_j,0,V_j)$. These are comparison matrices, with the first rows placed in the same coordinate. From
+\[
+ A_i(A_i-A_j)+(A_i-A_j)A_j=N_j^*N_j-N_i^*N_i
+\]
+and the eigenbases of $A_i,A_j$ on the two sides, we obtain
+$\norm{A_i-A_j}\le\norm{N_i-N_j}/\sqrt b$. Indeed the sums of the eigenvalues are at least $2\sqrt{b/(b+1)}$, and the right side of the displayed equation has norm at most $2\norm{N_i-N_j}/\sqrt{b+1}$. For $0\le c<\sqrt b$, put $e=u-ca_1$. Moving the row difference contributed by $c$ to the left yields
+\begin{equation}\label{eq:square}
+ \norm{A_i-A_j}^2\le
+ \frac{2\sum_{v=i,j}\norm{e_v}^2+
+       \norm{J_i+J_j}^2+\norm{V_i}^2+\norm{V_j}^2}
+      {(\sqrt b-c)^2}.
+\end{equation}
+
+\subsection{Identity and arbitrary predictors}
+
+Write $h_F$ for the shortfall in the two-column trace score of the normalized $r$th power. Equation~\eqn{eq:heads} gives $h_F\le h$, using the full-input prediction upper bound when $r=2$. From \eqn{eq:normalized},
+\[
+ K\le1/8,\quad L_1\ge1,\quad B\le3/16,\quad
+ \sin\theta\le4/21.
+\]
+The second-to-third spectral gap is at least $7/8$. Projecting onto the best plane, then taking the part orthogonal to $H$, gives
+\[
+           \norm N\le\sin\theta+\sqrt{8h/7}
+             \le4/21+1/\sqrt{28}<2/5 .
+\]
+Only one unit column of the best plane leaves $H$.
+
+For $q\ge2$ set $T_1=L_1-1/q$, $T_2=1-1/q$. Let $\sigma_q$ be the excess of the maximum eigenvalue over $T_1$ after replacing $L_1$ by $T_1$ in $C^r$. Set $c=B/(T_1-K+\sigma_q)\le1/2$ and $e=u-ca_1$. Then
+\begin{align}
+ E_F&=h_F-\norm N^2/q+\sigma_q-\sigma \nonumber\\
+ &= T_2(\norm J^2+\norm V^2)+(T_1-K+\sigma_q)\norm e^2
+          +(L_1-1+\sigma_q)(1-\norm{a_1}^2-\norm u^2) \nonumber\\
+ &\ge T_2(\norm J^2+\norm V^2)+(T_2-K)\norm e^2 .\label{eq:quadform}
+\end{align}
+The identity follows by completing the square using $Bc=\sigma_q$. The matrix stacking $a_1$ and $u$ is a contraction. Its smaller singular value is at most $\norm e$, by taking the trial row $(-c,1)/\sqrt{1+c^2}$. Thus the sum of squared row norms is at most $1+\norm e^2$.
+
+In \eqn{eq:square} use $b=5$ and $(\sqrt5-1/2)^{-2}<3/8$. Since $q(T_2-K)\ge3/4$ and $qT_2\ge1$, we find
+\[
+  \norm{A_i-A_j}^2\le q(E_{F_i}+E_{F_j})+2\ip{J_i}{J_j}_F .
+\]
+Inserting this in \eqn{eq:polarerror} bounds every edge by $q(h+\sigma_q-\sigma)$. To minimize over $q\ge2$ use
+$\sup_x\{x-q\ell(x)\}=q(\sigma_q-\sigma)$, the largest-eigenvalue identity for the modified block. For the maximum in \eqn{eq:nonlinearnear}, either $q=2$ supports the unconstrained point or $q=1/\ell'(x)$ supports the upper endpoint. At zero slack use the limit. Together with the two explicit tilts of \secref{sec:sensorslack} this proves the first formula.
+
+\subsection{Linear prediction}
+
+Write $d_0=1-z$ and $l(x)=m_+-m(x)$. We may suppose $h>0$. Choose a maximizing pair $(x_*,\nu)$ from \eqn{eq:linearnear} with $\nu=1-\sqrt{1-h+m_+^2-m(x_*)^2}$. Put $m_*=m(x_*)$. When $\beta>0$, the derivative of the objective at $x_0$ is positive, so $x_*>x_0$. At an interior maximum or a right endpoint, $t=l'(x_*)$ satisfies
+\[
+  0<w=2m_*t\le1-\nu,\qquad \nu>0\ \Longrightarrow\ w=1-\nu .
+\]
+For $\beta=0$ the objective decreases throughout the feasible interval because $m\ge\sqrt{1-h}$ there. Take $x_*=0$ and $t=(1-\nu)/2$. In both cases define $c=\sqrt{x_* /(1-x_*)}$, $q=\beta c$. Then
+\begin{equation}\label{eq:linearparam}
+   \beta=(d_0-t+q)c,\qquad m_*=1+q-tx_* .
+\end{equation}
+
+For any feasible $F$ let $M$ be the two-column compression of the normalized operator, $x=\norm u^2$, $S=J^*J+V^*V$ and $j=\tr S$. The eigenvalues of $M$ are individually bounded above by $m_+,1$ in descending order. Their squared sum is at least $m_+^2+1-h$. Hence both are at least $\sqrt{1-h}$. Factoring the two differences of squares gives
+\[
+             m_++1-\tr M\le h/(1+\sqrt{1-h})
+                 =1-\sqrt{1-h}<.008 .
+\]
+This applies also to the proposed attaining pair. Now $m_e=1-d_0 x+2\beta a_1u^\top\le m(x)\le m_+$, since $\norm{a_1u^\top}\le\sqrt{x(1-x)}$ by contraction. As $\tr M=m_e+1-j$, we obtain $j,\nu<.008$. The projection estimate for the original operator gives
+\[
+  x+j,\ x_*+\nu\ \le(4/21+\sqrt{.008/(7/8)})^2<1/12.
+\]
+Consequently $c<.302$, $m_*\ge.992$, $t<.505$ and $d_0-t>.370$.
+
+Set $e=u-ca_1$, $E=\norm e$, $P=\sqrt{q\,a_1Sa_1^\top}$, $R=1-\norm{a_1}^2-x$ and $\Delta x=x-x_*$. Equation~\eqn{eq:linearparam} implies
+\begin{equation}\label{eq:linerr}
+ \delta=m_*-m_e-t\Delta x=(d_0-t+q)E^2+qR\ge .370 E^2+P^2 .
+\end{equation}
+Indeed $R\ge-E^2$ by the contraction argument. Also $a_1Sa_1^\top\le\norm{a_1}^2 R+|a_1\wedge u|^2$, by removing the second row of $A$ in $S=I-A^2-u^\top u$. Here the wedge denotes the two-row determinant and its square is at most $\norm{a_1}^2E^2$. Hence $P^2\le q(R+E^2)$.
+
+Put $D=d_0 u^\top u-\beta(a_1^\top u+u^\top a_1)$. We will use
+\begin{align}
+ |\Delta x|&\le .65E+.05P,\qquad m_*+m_e-t\Delta x\ge1.94,\label{eq:linbound}\\
+ 2\tr(DS)&\le .016 E^2+.303 EP+.730 P^2 .\label{eq:DS}
+\end{align}
+For the first bound write
+\[
+ (1+c^2)\Delta x=(\sqrt x-c\norm{a_1})(\sqrt x+c\norm{a_1})-c^2R.
+\]
+The product has absolute value at most $.591 E$. For $R\le0$, $c^2|R|\le.302^2E^2\le.054 E$. For $R>0$, $R=S_{11}-u_2^2$ by \eqn{eq:splitF}. Thus
+\[
+ |A_{12}|=|u_1u_2+S_{12}|/\tr A\le.20\sqrt{S_{11}},
+ \qquad \sqrt{a_1Sa_1^\top}\ge.93\sqrt{S_{11}}.
+\]
+For the first inequality use $\tr A\ge2\sqrt{11/12}$, $|u_1|<.289$ and $\sqrt{S_{22}}<.09$. The second follows by the reverse triangle inequality and $A_{11}\ge\sqrt{11/12}$. Now $c^2/\sqrt q=c/\sqrt{d_0-t+q}<.50$ for $q>0$, giving $c^2R\le.05P$. For $q=0$, $c=0$. The other bound in \eqn{eq:linbound} uses $m_e\ge m_+-.008$. To obtain \eqn{eq:DS}, expand $u=e+ca_1$. Bound the pure $e$ term using $j<.008$, the mixed term using $|d_0c-\beta|=|t-q|c\le.84\sqrt q$ and $\sqrt j<.09$, and the last term by
+\[
+ d_0c^2-2\beta c\le(.875/.370-2)q\le.365q .
+\]
+Here $d_0/(d_0-t+q)\le .875/(.875-.505)$.
+
+Since $M=I-D-S$ and $\det D=-\beta^2|a_1\wedge u|^2$,
+\[
+ \tr M^2\le m_e^2+(1-j)^2+2\beta^2 E^2+2\tr(DS).
+\]
+The preceding bounds give
+\begin{align*}
+ &(m_*+m_e-t\Delta x)\delta
+       -(t^2+1/4)(\Delta x)^2-2\beta^2 E^2-2\tr(DS)\\
+ &\quad\ge 1.94(.370 E^2+P^2)-.506(.65E+.05P)^2
+   -.056 E^2-(.016 E^2+.303 EP+.730 P^2)\ \ge .40 E^2 .
+\end{align*}
+The last inequality is a positive quadratic form after subtraction. Expanding
+$m_*^2-m_e^2=w\Delta x+(m_*+m_e-t\Delta x)\delta-t^2(\Delta x)^2$
+and using $\tr M^2\ge m_*^2+(1-\nu)^2$, we find for $D'=\Delta x+2(j-\nu)$
+\[
+ 0\ge wD'+2(1-\nu-w)(j-\nu)+.40E^2+(\Delta x)^2/4-(j-\nu)^2 .
+\]
+If $w\le.99$ then $\nu=0$ so the second term covers $j^2$. Otherwise use
+$(j-\nu)^2-(\Delta x)^2/4=D'((j-\nu)/2-\Delta x/4)$. The coefficient of $D'$ then lies between $.96$ and $1.03$ and the second term is nonnegative. In either case
+\[
+                         x+2j\le x_*+2\nu-.38 E^2 .
+\]
+Now \eqn{eq:polarerror} equals
+\[
+ \tfrac12\sum_{v=i,j}(x_v+2j_v)+\tfrac12\norm{A_i-A_j}^2
+    -\tfrac12\left(\norm{J_i+J_j}^2+\norm{V_i}^2+\norm{V_j}^2\right).
+\]
+In \eqn{eq:square} take $b=11$ and $(\sqrt{11}-.302)^{-2}<.111$. The saved $.38 E^2$ covers the $.222 E^2$ charge. This proves \eqn{eq:linearnear} simultaneously over all edges.
+
+\subsection{Could asymmetric policies improve the price?}
+
+Use the attaining pair at the minimum $s$ and keep the same first-column expenditure $h'$ at every larger residual. For \eqn{eq:nonlinearnear} we have
+\[
+ g=(1+z)^{r-1}\sqrt{1-10z/9+z^2},\qquad
+ \theta'(z)=
+   \frac{\sqrt{2/9}(1+z)}{2\sqrt z(1-10z/9+z^2)}\ge 2/3
+           \quad(0<z\le1/8).
+\]
+Thus $\partial_z\ln g\le1$. The derivative of $\arcsin\sqrt{h'/g}$ is at least $-1/(2\sqrt{27})$ because $g\ge7/8$ and $h'\le1/32$. The attainable angle $\theta+\arcsin\sqrt{h'/g}$ is strictly increasing and stays below $\pi/2$.
+
+For \eqn{eq:linearnear}, put $h'=m_+^2-m_*^2$, $u'=m_+-\sqrt{m_+^2-h'}$ and $g'=\sqrt{1-10z/9+z^2}$. For $h'>0$,
+$\partial_z\ln u'=-(\partial_z m_+)/\sqrt{m_+^2-h'}\ge-.505$,
+since $\partial_z m_+\le1/2$. Also $\partial_z g'\le0$ and $u'<.008$. It follows that $\theta+\arcsin\sqrt{u'/g'}$ is strictly increasing as well. At $h'=0$ simply use $\theta$.
+
+Keep the opposite second-column tilts. The first cross entry becomes $\sqrt{1-x_i}\sqrt{1-x_j}$. Increasing even one residual strictly decreases that product on an incident edge. The perturbed injective approximation when needed can approach the same strict separation. Thus every device has to minimize its own residual to attain the displayed joint value.

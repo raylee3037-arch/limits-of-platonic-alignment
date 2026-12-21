@@ -1,4 +1,4 @@
-# 010 的 Lean 证明与论文对应
+# Volume V · Lean 4 证明与论文对应
 
 从 [Population.lean](Population.lean) 的 `population_exact` 和 `population_approx` 开始读恒等预测器部分。可学习预测器从 [Infimum.lean](Infimum.lean) 的 `pred_optimal_iff` 开始，接 [Learned.lean](Learned.lean)。所有新增声明都在 `Platonic` 命名空间。完整清单及每项公理依赖见 [lean-verification.txt](../lean-verification.txt)。
 
@@ -12,7 +12,7 @@
 
 ## 主稿逐模块入口
 
-表中的编号对应 [Volume V 英文专著](../../paper/main.pdf)。项目共新增 18 个模块、138 个定理与引理声明。`Prior/` 的 20 个模块、131 个声明为 003 和 004 的既有依赖，另行计数。
+表中的编号对应 [Volume V 英文专著](../../paper/main.pdf)。项目共新增 18 个模块、138 个定理与引理声明。`Prior/` 的 20 个模块、131 个声明为第二卷（Vol. II）的既有依赖，另行计数。
 
 | 文件 | 声明数 | 论文位置 | 主要入口 | Lean 验证的内容 |
 |---|---:|---|---|---|
@@ -48,7 +48,7 @@
 
 ## 复建
 
-在本目录的上一级运行 `python -B check_lean.py`。所需版本为 Lean 4.34.0 与 mathlib 提交 `5ed2965256430c3649e86755f9576b54eca72435`。用 `MATHLIB_PACKAGES` 指向包含 mathlib、其依赖和已编译 olean 的 Lake packages 目录。工具也会查看项目本地 `.lake/packages` 和本机已有的 `D:/Lean/dynamic_w_theory-lake/packages`。使用 elan 时由 [lean-toolchain](../lean-toolchain) 选择版本。
+在本目录的上一级运行 `python -B check_lean.py`。所需版本为 Lean 4.34.0 与 mathlib 提交 `5ed2965256430c3649e86755f9576b54eca72435`。用 `MATHLIB_PACKAGES` 指向包含 mathlib、其依赖和已编译 olean 的 Lake packages 目录。工具也会查看项目本地 `.lake/packages` （请通过环境变量指定预编译 Mathlib packages 目录）。使用 elan 时由 [lean-toolchain](../lean-toolchain) 选择版本。
 
 脚本扫描源文件及导入，按依赖次序写入 `work/lean` 后重建，为每个公开定理与引理附加 `#print axioms`。使用 2 线程，警告视为错误，每模块限 180 秒，整轮限 1800 秒。仅接受 `propext`、`Classical.choice`、`Quot.sound` 这三个标准公理及其子集。无参数执行完整重建并写出审计清单。开发时可用 `python -B check_lean.py --resume Learned Population` 复用源文件和依赖匹配的缓存，这一命令不会替换全量清单。
 

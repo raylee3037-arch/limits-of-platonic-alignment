@@ -1,0 +1,99 @@
+\section[Two independent writers]{Proof of the early-write threshold}\label{app:early}
+
+\subsection{A constraint from the missing third state}
+
+Let $a_j,e_j,h_j$ be the probabilities of writing symbol $j$ given the apple, elephant and rat, respectively. Each symbol is used by at most two objects since a private index must resolve every ambiguity. Conversely such supports suffice. With $0/0=0$ the two-point conditional variance gives
+\[
+ d_1=\frac{1-x_1}{2}=\sum_j\frac{h_j e_j}{h_j+e_j},\qquad
+ d_2=\frac{1-x_2}{2}=\sum_j\frac{h_j a_j}{h_j+a_j}.
+\]
+Let $m_1,m_2$ be the masses under the rat law of symbols shared with the elephant and apple. The two sets are disjoint. By concavity and homogeneity of $uv/(u+v)$, the right sides are at most $m_i/(1+m_i)$. Thus $m_i\ge w_i$ and $w_1+w_2\le1$. This is \eqn{eq:before}, with sufficiency by the construction there. For the posterior rat probability $h=\PP(X=\text{rat}\mid B)$ we also have
+\begin{equation}\label{eq:ratvar}
+ x_1+x_2=\tfrac23+6\Var(h).
+\end{equation}
+Indeed the two fractions within a posterior of support at most two, using posterior masses in place of the conditional writing probabilities, sum to $h(1-h)$. The expectation of this sum is $(2-x_1-x_2)/6$.
+
+\subsection{A peak and a mean bound for the two angles}
+
+Write $r_i=\sqrt{x_i}$, $k=\xi$. Use the signal basis of \appref{app:angles}, omitting a zero residual. Its cross block becomes
+\[
+ K=\begin{pmatrix} c & k t r_2\\ k t r_1&-k c r_1 r_2\end{pmatrix}.
+\]
+Resampling given the classes preserves just the first entry. When $r_1=r_2=r$, the two blocks are $\alpha\diag(1,0)\pm\beta K$. The plus trace is positive and at least the absolute minus trace. The plus eigenvalue separation is strictly greater, so the top eigenvector wins for all three scores. Its angle is $D_\xi(r)$ on both sides and the independent repeat discrepancy is $A_\xi(r)$.
+
+For the converse take $\delta\le D_\xi(1)<\pi/6$. At an actual optimum let $\theta_i=\arccos|\langle F_i,H_i\rangle|$. Relabel the requests temporarily so that $r_1\ge r_2$. With $\bar x=(x_1+x_2)/2$ we claim
+\begin{equation}\label{eq:peakmean}
+ \theta_1\ge\theta_2,\qquad \theta_1\ge D_\xi(r_1),\qquad
+ \frac{\sin^2\theta_1+\sin^2\theta_2}2\ge\sin^2 D_\xi(\sqrt{\bar x}).
+\end{equation}
+The second inequality is strict for unequal strengths.
+
+As in \appref{app:angles}, replace the signal coordinates by $(\cos\theta_i,\sin\theta_i)$ to test optimality. For correlation or its square the negative interaction has the smallest absolute size in the four-term expansion. Using positive coordinates maximizes the absolute cross term, and filling out the second coordinate cannot lower the bound. For unrestricted prediction the matrix of $T^2$ on these coordinates is entrywise nonnegative. The within-side mixed terms are proportional to $r_i(1-k r_j^2)$. Injective approximation applies since at least one side has three or more records and a two-point side has distinct scalar values already. Thus an actual optimum maximizes the prediction norm bound. If the weaker side has only two records, its angle is fixed at zero. The ordering then holds directly and the formal derivative in the absent direction vanishes since $r_2=0$. Extra components at zero strength have no effect on either quadratic form.
+
+Put $a=\alpha/(\beta c)$, $P=\theta_1+\theta_2$, $Q=\theta_1-\theta_2$ and
+\[
+ U=1+k r_1r_2,\quad V=1-k r_1r_2,\quad
+ R=\sqrt3 k(r_1+r_2),\quad S=\sqrt3 k(r_1-r_2).
+\]
+Here $S$ is a scalar coefficient. Up to constants and positive factors the positive-coordinate correlation is
+\[
+ a\cos P\cos Q+U\cos P+V\cos Q+R\sin P+S\sin Q .
+\]
+The prediction norm bound, by squaring the operator divided by $\beta c$, is proportional up to a constant to
+\begin{align*}
+ &(a^2+UV)\cos P\cos Q+RS\sin P\sin Q+
+ RV\sin P\cos Q+SU\cos P\sin Q\\
+ &\hspace{12mm}+2a(\cos P+\cos Q)+a(R\sin P+S\sin Q).
+\end{align*}
+When $S>0$ both prefer $Q\ge0$ under exchanging the angles. Equal strengths were handled above.
+
+For correlation and its square stationarity gives
+$\tan P=R/(a\cos Q+U)$ and $\tan Q=S/(a\cos P+V)$.
+For the prediction norm it gives
+\[
+ \tan P=\frac{R(V\cos Q+a+S\sin Q)}
+ {(a^2+UV)\cos Q+2a+US\sin Q}
+\]
+and the equation exchanging $(P,U,R)$ with $(Q,V,S)$. The denominator minus $U$ times the parenthesis in the numerator is $a^2\cos Q+aV\ge0$. Hence $U\tan P\le R$, $V\tan Q\le S$. Multiplying the same parenthesis by $a+U$ and subtracting the denominator gives
+$a[(a-V)(1-\cos Q)+S\sin Q]\ge0$, since $S\sin Q\ge V(1-\cos Q)$. In all three cases
+\[
+       \tan P\ge R/(a+U),\qquad \tan Q\ge S/(a+V).
+\]
+Sum these bounds and use $\tan(P+Q)\ge\tan P+\tan Q$ and $U,V\le1+k r_1^2$ for the worst angle. For unequal strengths $U<1+k r_1^2$. Also $U,V\le1+k\bar x$, so
+\[
+ (\cos P\cos Q)^{-2}\ge 1+(R^2+S^2)/(a+1+k\bar x)^2
+ =1+\tan^2(2D_\xi(\sqrt{\bar x})).
+\]
+This proves the mean bound, since $\cos P\cos Q=1-\sin^2\theta_1-\sin^2\theta_2$.
+
+\subsection{Opposite biases cannot help}
+
+Restore the common request labels. Put $f_i=\sin^2\theta_i$ and use primes for the second device. By conditional independence and projection onto $(H_i,G_i)$, the absolute inner product on request $i$ is bounded by
+\[
+       \sqrt{(1-f_i)(1-f_i')}+\sqrt{x_i f_i}\sqrt{x'_i f'_i}.
+\]
+This already allows a different sign on each request when deriving a lower bound.
+
+If both devices have their larger strength at request $i$, the sum of conditional variances bounds its squared discrepancy below by
+\[
+  (1-x_i)f_i+(1-x'_i)f'_i
+       \ \ge\ [A_\xi(\sqrt{x_i})+A_\xi(\sqrt{x'_i})]/2 .
+\]
+If the larger strengths occur on opposite requests, \eqn{eq:peakmean} orders the sequences $\sqrt{x_i f_i}$ and $\sqrt{x'_i f'_i}$ oppositely. The mean of the products is at most the product of the means. Each mean is at most $\sqrt{\bar x\bar f}$ or its primed analogue by Cauchy--Schwarz. Apply the arithmetic mean bound to the first term of the inner product. The mean squared discrepancy averaged over the requests is at least
+\[
+ \bar f+\bar f'-2\sqrt{\bar x\bar f\bar x'\bar f'}
+ \ge (1-\bar x)\bar f+(1-\bar x')\bar f'
+ \ge [A_\xi(\sqrt{\bar x})+A_\xi(\sqrt{\bar x'})]/2 .
+\]
+Every argument of $A_\xi$ in the relevant bound belongs to $[r_0,1]$ by \eqn{eq:ratvar} and passes the angle test by \eqn{eq:peakmean}. Thus some common strength meets both tolerances. The symmetric writer above attains that pair of bounds for any number of devices and any combination of heads.
+
+One state forces $B$ to determine the object, hence both strengths are one. Deterministic two-state writing has at most one mixed symbol involving the rat, hence one strength is one. Three states permit constant $B$ and exact release of the active label. This proves Theorem~\ref{th:early}. The two-writer argument also applies when the active label is readable in Theorem~\ref{th:angles}, replacing the lower endpoint by $z$ and taking $k=1$. The result there with blurred labels concerns two independent copies of the same rule.
+
+\lead{The jump.}
+The derivative test in \appref{app:angles} applies with $a=\alpha+\beta c$, $b=\beta k c$ and $j=4\beta^2 k^2t^2$. Thus $D_\xi$ increases and $A_\xi(\sqrt{x})$ is strictly concave. Put $u=b/(3a)$. The derivative at $x=1/3$ is positive exactly if
+\[
+               1+30u^2-224u^3-1407u^4>0 .
+\]
+Indeed, setting $l^2=(1+u)^2+36u^2$ with $l>0$ reduces the test to $(1-u)l>2u+38u^2$, with both sides positive. The polynomial has one positive root, about $0.15761031$. When the derivative is positive, tightening $\tau$ through $A_\xi(r_0)$ causes a discontinuity. With $k=1,\beta=1/2$ the limiting best angle from below is $16.68490^\circ$, versus $15.48188^\circ$ at the threshold $0.095004716$ (rounded).
+
+At a minimum angle in the interior $r_0<r<1$, only the right endpoint of the angle-feasible interval can pass the discrepancy test. Both arguments in the relevant average above must equal that endpoint. Strictness in \eqn{eq:peakmean} forces both strengths at each device to coincide. Two public symbols would then require the rat to split equally between them, giving $r_0$. Three symbols and five reachable public-private pairs suffice and are necessary, since four reachable pairs would be exhausted by the two mixed symbols alone. At $r_0$ two public symbols suffice. At $r=1$ put the rat alone and the other objects together. Together with the released current class this reveals the whole object.

@@ -1,0 +1,72 @@
+\section[Different training pairs]{When each model learns the right relations in different coordinates}\label{sec:different}
+
+Can two devices learn both measurements perfectly and still disagree about the change of coordinates? Yes, even if the entire training spectra agree. We first give an exact test and then ask how robust it is when only a small fraction of the pairs refer to the same physical object.
+
+\subsection{The relative orientations selected by two experiments}
+
+Let the object be its answer pair $X=(Z_1,Z_2)$ with law $\mu$. Use the same two fixed, whitened class bases $H_1,H_2$ on every device. They need not be in principal coordinates. Keep the stay branch of \secref{sec:same}. Device $d$ may have its own $\alpha_d,\beta_d>0$. On a switch from 1 to 2, with probability $\xi_d$ keep the same object. Otherwise draw two class names from a coupling $\pi_d$ with the correct marginals and independently draw the endpoint objects given those classes. Reverse the pairing on switches from 2 to 1. Records are written independently given their own objects and requests, without access to the pairing decision. Set
+\begin{equation}\label{eq:polar}
+ C_d=\xi_d\E_\mu[H_1^\top H_2]+(1-\xi_d)\E_{\pi_d}[H_1^\top H_2],
+ \qquad C_d=U_d\Sigma_d V_d^\top,\qquad P_d=U_dV_d^\top .
+\end{equation}
+For invertible $C_d$ the orthogonal polar factor $P_d$ is unique. The reader still knows the request. Different devices may use different predictors from \eqn{eq:heads}.
+
+\begin{thm}[One calibration under different pairing laws]\label{th:different}
+Require actual population optima, both prescribed within-request Gram tables and mutual alignment by one fixed matrix per model for every independent choice of optima. The following conditions together are necessary and sufficient.
+\begin{enumerate}
+\item Each $Y_{di}$ reveals $Z_i$. At every device with $\xi_d>0$ it also satisfies $Y_{di}\perp Z_{3-i}\mid Z_i$.
+\item Every $C_d$ is invertible and all $P_d$ are equal.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In \eqn{eq:sameT} use the conditional operator of the new switch. Its compression to the two class spaces is $C_d$. In the bases $H_1U_d,H_2V_d$ the proof of Theorem~\ref{th:two} applies. Independent resampling given the two class names gives zero coupling to the residual spaces. The same-object part of \eqn{eq:off} tests all conditional label contrasts, with factor $\xi_d$. When these tests vanish the entire residual block vanishes since the two answers constitute the object. Thus all successful individual solutions are $(H_1 U_d Q_d,H_2 V_d Q_d)$. Fixing the first frame to $H_1$ leaves the second at $H_2P_d^\top$. Whitening gives full column rank and hence the polar-factor test.
+\end{proof}
+
+For a minimal example take independent uniform signs as the two answers. Let $\xi_1=\xi_2=1/2$. One device pairs equal names in its other branch and one pairs opposite names. With only the current label released the centred operators have spectra $\{\alpha+\beta/2,\alpha-\beta/2\}$ in both devices. Including the constants for each request adds $1,\alpha-\beta$ to each spectrum. The polar factors are $1$ and $-1$. The two squared errors after any fixed sign are $0,4$ in some order. Separate signs make both errors zero.
+
+\subsection{A single reflection changes the worst error}
+
+Suppose the local conditions hold, including invertibility. For two devices put $A=P_dP_e^\top$. Their best common calibration reduces to approximating $I,A$ by one $R\in\Ogroup(m)$, with squared Frobenius errors divided by $m$. Write $e^{\mathrm i\theta_j}$ for the eigenvalues of $A$ with multiplicity, $k$ for the multiplicity of $-1$ and
+\[
+ b_j(u)=\sqrt{1-4u(1-u)\sin^2(\theta_j/2)},\qquad B_*=\sum_j b_j(1/2).
+\]
+
+\begin{prop}[Exact disagreement between otherwise faithful devices]\label{pr:polar}
+The minimum average squared error over the two requests is $2-2B_*/m$. The minimum of the larger squared error is $2-2D_*/m$, where
+\[
+ D_*=\begin{cases}
+ B_* & k\ne 1,\\
+ \displaystyle\min_{0\le u\le1/2}
+    \left[2u-1+\sum_{j:e^{\mathrm i\theta_j}\ne-1} b_j(u)\right] & k=1 .
+ \end{cases}
+\]
+Only for $k=1$ is the second error strictly greater. For one reflection fixing an $(m-1)$-plane the errors are $2/m$ and $4/m$.
+\end{prop}
+
+The minimization in Proposition~\ref{pr:polar} is one-dimensional and convex. The issue is whether the two traces can be balanced in the singular subspace of $I+A$. \appref{app:different} gives the proof and shows that the obstruction survives small errors in the learned representations.
+
+\subsection{How much must survive before either question is known?}
+
+Write $(B,S)$ before the request. No raw data survive. The controller can use both variables, but the trainer receives only $(i,B,Z_i)$, with $Z_i$ computed from $(B,S)$. Require exact answers to both possible future questions. Suppose at least one device using this write has $\xi_d>0$, and the second condition in Theorem~\ref{th:different} holds. Form a bipartite graph with the two sets of classes as vertices and each positive-mass object as an edge. Let $L$ be the connected component of the object and $n_l$ the number of edges in component $l$.
+
+\begin{thm}[Write before knowing the request]\label{th:bank}
+With at most $b$ public symbols the exact minimum number of private states before release is
+\begin{equation}\label{eq:pack}
+            M_*(b)=\min_{f:L\to[b]}\max_j\ \sum_{l:f(l)=j} n_l .
+\end{equation}
+Here $f$ is defined on the component labels. Randomization cannot lower this price. With unlimited public capacity it is $\max_l n_l$. After releasing a current answer that remains available to the controller, the minimum peak count is the maximum vertex degree. The minimum conditional entropies with unlimited public capacity are $H(X\mid L)$ before and $H(X\mid Z_i)$ after release of request $i$.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{th:different}, each conditional probability $\PP(B=y\mid X=x)$ is constant on edges with a common vertex on either side. This is the double Markov argument of \cite[Lemma A.1]{double}. It is thus constant on each component. Every value used by a component must fit all its edges. Assign each component to just one such value. The peak load can only decrease. Conversely, implement the assignment and keep the index of the actual edge within its public cell. After a vertex is revealed all its incident edges are possible, and those suffice. Revealing the component itself and storing an index attains the entropy bounds because $B\perp X\mid L$. For bounded $b$, the separate entropy optimum before release is $H(X)-\max_f H(f(L))$. To see this, reveal the independent randomness selecting a deterministic map. This can only increase information about $X$.
+\end{proof}
+
+\chart{ht}{component}{Left, the three-object example has one component and three edges. A single vertex can have degree two. Right, full public disclosure with the class-pair law held fixed. Only the fraction of switches preserving the same individual changes. The lines use the exact paired distributions.}{fig:component}
+
+If every $\xi_d=0$ the whole answer vector can safely be public. With $b$ public symbols the price then drops to $\lceil|\supp\mu|/b\rceil$. Thus an arbitrarily small same-object fraction can change the exact price without changing the joint distribution of the paired class names.
+
+\begin{cor}[What the jump costs in accuracy]\label{cor:mix}
+Take the apple, elephant and rat, set $\pi=\mu$ and fix $\alpha,\beta>0$. With one or two private states before release and exact future recovery, the smallest possible root-mean-square component outside the two current class spaces is $\Theta(\xi)$ as $\xi\downarrow0$, for all three predictors. The lower bound holds even for scores within $o(\xi^2)$ of the supremum. Three private states reduce the optimal error to zero.
+\end{cor}
+
+Indeed complete disclosure attains the order with angle
+$\tfrac12\arctan[2\beta\xi t/(\alpha+\beta c(1+\xi))]$, $c=1/2$, $t=\sqrt3/2$. The converse follows from a general lower bound in \appref{app:different}. This distinguishes the existence of a memory requirement from the precision needed to observe it.

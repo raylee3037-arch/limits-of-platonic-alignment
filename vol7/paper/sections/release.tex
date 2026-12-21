@@ -1,0 +1,66 @@
+\section[Choosing the common representation]{Choosing the common representation as part of the design}\label{sec:select}
+
+The tests so far have two limitations. The path criterion quantifies over trained outputs and the cell test starts with a proposed common frame. In a finite physical model one can remove both unknowns for the exact problem.
+
+\subsection{A finite list of possible answers}
+
+Suppose an event $\omega\in\Omega$ specifies a physical situation, including external disturbances and the responses that would follow the different admissible actions. It need not specify what a device will do. A policy obtains only its actual observations. Given $\omega$, all additional device draws are independent across devices. They are also refreshed independently at the two endpoints of a training pair. There is no unrecorded communication. Each device draws its raw pair from a fixed positive semidefinite reversible transition $T_i$ on $\Omega$ with full-support marginal $p_i$. The marginals and transitions may differ. The deployment groups cover every event and every positive conditional choice. Actions may change the physical readings, terminate a path or destroy future opportunities. This reduction assumes the raw pair law on the array of potential responses is fixed. Policy-dependent sampling of the raw pairs themselves is covered by Theorem~\ref{thm:master}.
+
+Write $R_i$ for the complete local learner record, including responses. For one device let $C:L^2(p)\to L^2(R)$ be the conditional expectation $Cf=\E[f(\omega)\mid R]$. Then $C^*g=\E[g(R)\mid\omega]$. The observed pair operator is $CTC^*$ since the two additional draws are conditionally independent. All adjoints below use the native probabilities.
+
+\begin{thm}[Selection by event partitions]\label{thm:selection}
+For any of the three heads in \eqn{eq:heads} the following search is exact.
+\begin{enumerate}
+\item Enumerate partitions $P$ of $\Omega$. For each device solve its compressed training problem with $P$ alone as input. Require a unique optimal $m$-plane, different rows on different classes, and the same event-by-event row Gram matrix at every device. Retain only partitions passing this test. Choose a common representative $H$ of each retained partition by orthogonal registration.
+\item For a retained $P$ use the following terminal conditions at each device. The record $R$ determines $P$. Put
+\begin{align}
+ B&=H^*TH,\qquad \lambda=\lambda_{\min}(B),\qquad D=TH-HB,\label{eq:rawD}\\
+ A&=I-\Pi_{\{1,H\}},\qquad ATA=ZZ^*,\qquad
+ G=(CZ)^*CZ .\label{eq:rawG}
+\end{align}
+Here $Z$ has the positive eigenfunctions scaled by the square roots of their eigenvalues as its columns. Require
+\[
+                     CD=0,\qquad G\prec \lambda I
+\]
+when $\lambda>0$. With $\lambda=0$ require the record to have precisely $m+1$ distinct positive-mass values.
+\end{enumerate}
+A policy succeeds if and only if one retained partition passes at all devices under that policy. The lowest price is the minimum over this finite list of the corresponding policy infima.
+\end{thm}
+\begin{proof}
+Choose any tuple of optimal frames of a successful policy and align them. Conditional independence makes their common value a function $H$ of the physical event alone. Indeed, any positive conditional draw at one device can be held fixed while all the draws at another are varied. Let $P$ be the partition into equal rows of $H$. Every record then determines $P$.
+
+Coarsen the learner input to $P$. The chosen plane remains feasible with the same loss. Any competing optimum at this coarser input would also be optimal on the full record. Compare it to the fixed solution at another device. The all-tuples requirement forces the same row Gram, hence the same plane. This proves the first test. It gives a useful pruning rule. Events that must generate a common available input at any one device cannot be put in different classes.
+
+For the second test, the function $H$ is readable on $R$ and $C^*CH=H$. Thus the compressed block on $H$ is $B$ and its off-diagonal component is $CD$. On the centered complement of $H$ the competing block is $CATA C^*$. This operator kills constants and $H$ and has the same positive eigenvalues as $G$, by reversing the two factors of $(CZ)(CZ)^*$. Apply Theorem~\ref{thm:face}. For $\lambda=0$ positivity precludes strict dominance over even one extra dimension. If the whole centered space has dimension $m$, there is only one white plane and invariance follows. This proves necessity and sufficiency, including the zero case. The finite union of feasible designs gives the price statement.
+\end{proof}
+
+A proposed common table can therefore be discovered before constructing a policy that actually acquires it. At this step $P$ is a mathematical index. Giving it to the controller without charging for acquisition would invalidate the result.
+
+\subsection{A one-cut problem with bounded public and private alphabets}
+
+Fix a physical path on success. A device sees $X(\omega)$ now. It writes a public tag $Y$ and a private symbol $S$. It may later receive other readings before having to act. The final learner record is $(R_0(\omega),Y)$, where $R_0$ may contain future responses that the encoder cannot see. Hard continuation tasks and allowed side inputs are specified by finite tables. A required public action may be included in $R_0$ when fixed by the successful physical path. If different successful actions have different responses, first fix an admissible response rule or use the full path test.
+
+\begin{cor}[Finite union of convex tests]\label{cor:convex}
+With these hypotheses, for fixed alphabets, each positive-threshold branch of Theorem~\ref{thm:selection} reduces to linear constraints and one matrix inequality with a strict margin per device. The zero-threshold branches use only support and linear feasibility.
+\end{cor}
+\begin{proof}
+Enumerate the decoder of $P$ from $(R_0,Y)$ and the allowed continuation rules. For a hard task, fixing one successful continuation in the support at each reachable input suffices. Remove any triple $(x,y,s)$ that violates the decoder or a required action on any compatible physical event. The remaining variables are rows $w(y,s\mid x)$ of a stochastic matrix. In particular one cannot choose different rows for still indistinguishable future responses.
+
+For each released cell $z=(r_0,y)$, form its mass $d_z$ and the columns
+\[
+ v_z=\E[\1_{\{(R_0,Y)=z\}}Z^\top],\qquad
+ u_z=\E[\1_{\{(R_0,Y)=z\}}D^\top].
+\]
+All these entries are linear in $w$. Require $u_z=0$ for every cell. For $V=[v_z]_z$ impose
+\begin{equation}\label{eq:lmi}
+ \exists \delta>0,\qquad
+ \begin{pmatrix}(\lambda-\delta)I & V\\ V^\top & \diag(d_z)\end{pmatrix}\succeq0 .
+\end{equation}
+Zero-mass columns are zero and can be dropped. The Schur complement is
+$(\lambda-\delta)I-\sum_{z:d_z>0}v_zv_z^\top/d_z=(\lambda-\delta)I-G$.
+This proves the claim. At a zero threshold enumerate the positive support and count its cells.
+\end{proof}
+
+For a fixed branch, expected linear costs can be minimized over this set, possibly only as an infimum. For algebraic inputs the strict tests admit exact real-algebraic decision. A small positive margin returned by a numerical solver is a candidate for verification. Enumerating partitions, decoders and supports can be expensive.
+
+When $R_0$ is already visible at the cut, $(X,R_0)$ determines $P$ and there is no later action restriction, a retained partition $P$ can be implemented by sending its local index within each $R_0$ cell if the input $(R_0,P)$ itself passes the tests. This gives the sharp extra tag count $\max_r|\supp(P\mid R_0=r)|$ and increment $H_2(P\mid R_0)$. Necessity is by decoding and sufficiency by sending the index. If $R_0$ is still in the future, even this simple argument can fail. The time at which it becomes available is the essential resource in \secref{sec:sign}.

@@ -1,0 +1,50 @@
+\section[Slack with coupled sensors]{Near-optima when records and signals interact}\label{sec:sensorslack}
+
+In the two instruments of Sections~\ref{sec:sign} and \ref{sec:indicator} a private column is weak on its own yet coupled to one signal column. The range of Theorem~\ref{thm:near} does not cover these operators. Both instruments admit an exact solution including the profiled linear head.
+
+Assume three devices with equal resource limits and require correct action. They may choose different policies. Write $s$ for the smallest attainable residual norm per device. In particular use \eqn{eq:sharpS} for signs or \eqn{eq:inds} for keys with unrestricted public labels. For the best design normalize the pair operator by $\lambda$ and put
+\begin{equation}\label{eq:normalized}
+  z=\xi s^2/\lambda,\qquad \beta=as/\lambda,\qquad
+  0\le z\le1/8,\qquad \beta^2=2z/9,\qquad
+  C=\begin{pmatrix}1&\beta\\\beta&z\end{pmatrix}.
+\end{equation}
+Only $H_2$ and the block on $H_1$ and the normalized private predictor are active. At $s=0$ omit the latter predictor or use a zero-score placeholder. Let $\theta$ be the angle in \eqn{eq:rotation} and $x_0=\sin^2\theta$.
+
+\begin{thm}[The sharp cost of training slack]\label{thm:instrument}
+Minimizing $s_i$ separately at every device is optimal for the following three ranges of per-coordinate excess $\eta$. Any increase of a residual strictly worsens the guarantee.
+
+\emph{Identity and arbitrary prediction.}
+Use $(r,h)=(1,\eta/\lambda)$ for identity or $(2,2\eta/\lambda^2)$ for arbitrary prediction. Write
+\[
+ C^r=\begin{pmatrix}L_1&B\\B&K\end{pmatrix},\quad
+ g=\sqrt{(L_1-K)^2+4B^2},\quad
+ \sigma=\lambda_{\max}(C^r)-L_1,\quad
+ \ell(x)=\sigma+(L_1-K)x-2B\sqrt{x(1-x)} .
+\]
+For $0\le h\le1/32$,
+\begin{equation}\label{eq:nonlinearnear}
+ \boxed{\quad
+ \min_\pi\D_\eta(\pi)=
+       \max_{\substack{0\le x\le1\\ \ell(x)\le h}}
+          \{x+2(h-\ell(x))\}.\quad}
+\end{equation}
+Put $x_c=\sin^2(\tfrac12\arctan(2B/(L_1-K-1/2)))$.
+Use $x=\sin^2(\theta+\arcsin\sqrt{h/g})$ if $h<\ell(x_c)$ and $x=x_c$ otherwise.
+
+\emph{Linear prediction.}
+Set $h=2\eta/\lambda^2$, $d_0=1-z$, $m(x)=1-d_0x+2\beta\sqrt{x(1-x)}$ and $m_+=m(x_0)$. For $0\le h\le1/64$,
+\begin{equation}\label{eq:linearnear}
+ \boxed{\quad
+ \min_\pi\D_\eta(\pi)=
+ \max_{\substack{x_0\le x\le1\\ m_+^2-m(x)^2\le h}}
+       \left\{x+2\left(1-\sqrt{1-h+m_+^2-m(x)^2}\right)\right\}.\quad}
+\end{equation}
+\end{thm}
+
+\lead{Why the second term has coefficient two.}
+Tilt the first column toward the private predictor with squared sine $x$. The other column can turn into any extra unit phase harmonic orthogonal to $H$. Give two devices opposite signs of that harmonic and the same squared sine $j$. Their cross matrix is $\diag(1-x,1-2j)$. Both entries are nonnegative in the stated ranges. No calibration can improve their sum. Their error is $x+2j$ even though the second harmonic spends no private bits. The third device may use an exact optimum.
+
+For identity prediction the normalized spent score is $\ell(x)+j$. Indeed $\ell(x)=g\sin^2(\arcsin\sqrt{x}-\theta)$. For arbitrary prediction the squared operator gives the same expression as an upper allowance, attained as a supremum by perturbing toward injective finite tables as in Theorem~\ref{thm:near}. Take a slightly smaller allowance before the perturbation. At zero allowance use the exact optimum. The profiled linear head instead scores $m(x)^2+(1-j)^2$. Spending the full permitted loss gives the second term in each formula. The maximizing $x$ for the first formula follows from concavity of $x-2\ell(x)$ and its unconstrained maximum $x_c$. The full upper bounds, including frames that mix both columns and devices using different policies, are proved in \appref{sec:tilts}.
+
+\lead{What to buy.}
+At $s=0$ the three respective values reduce to $2h$ in \eqn{eq:nonlinearnear} and $2(1-\sqrt{1-h})$ in \eqn{eq:linearnear}. Thus even an ideal discharge of the predictive residual cannot eliminate the error of all near-optimal fits. To attain this lowest possible value in the stated range, the exact private capacities of Theorems~\ref{thm:sign} and \ref{thm:ind} remain necessary. For a more permissive error, substitute the residual as a function of the integer hardware choices. Take the cheapest choice whose corresponding expression fits the budget. The resource prices and the training tolerances enter separately.

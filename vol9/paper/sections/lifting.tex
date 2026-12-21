@@ -1,0 +1,28 @@
+\sect{The finite test and the supply of directions}{White lift and supply}{app:lifting}
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+On centered past-record functions let $Lf=\E[u(A)f(M)]$. Its adjoint is $L^*a=a^\top z_M$ where $z_M=\E[u(A)\mid M]$. Thus $LL^*=G$. To lift a proposed cross-moment matrix $X$, the minimum-norm solution is $L^*G^+X$, which exists exactly when $GG^+X=X$. Its column Gram is $X^\top G^+X$. Every other solution adds columns in $\kerop L$, orthogonal to the minimum-norm lift. A Gram matrix $E$ can be realized in that kernel exactly when it is positive semidefinite with rank at most $d_M-\rank G$. This proves \eqn{eq:lift} in both directions.
+
+Write $\phi_r$ for the lifted columns. The Markov condition $M-A-(B,C)$ gives $\E[\phi_r\mid A]=u^\top X_r$. Contracting the other two legs yields $Z_{rst}$. Pairwise independence and completeness of the centered bases give $\E[\eta_t\mid A,B]=u^\top M_t v$, hence $\E[\eta_t\mid M,B]=z_M^\top M_t v$. The two inputs are independent. The squared norm of this conditional mean is $\tr(M_t^\top G M_t)$ and its projection on $\phi_t\psi_t$ is $c_t\phi_t\psi_t$. Subtraction proves the conditional-mean test.
+\end{proof}
+
+\lead{Additional tasks and arbitrary laws.}
+To preserve a deterministic answer for every allowable cue, forbid two past values with a common possible cue and different answers from sharing an occupied record. For a general correlated law the lift and moment contraction are unchanged. For prediction retain the actual kernel completion. Set $f=\phi_t(M)\psi_t(B)$, $g=\E[\eta_t\mid M,B]$. If $\norm f>0$ the optimal event MSE is $1-c_t^2/\norm f^2$ and the conditional residual is $\norm g^2-c_t^2/\norm f^2$. These norms are evaluated under the induced joint law. The sign classification below uses pairwise independence.
+
+\lead{A matrix form used in Lean.}
+Take $J$ to synthesize the record's centered orthonormal basis and use the raw source rows $L=KJ$. The same lift works with $X=LF$ in raw coordinates. Given an orthonormal kernel basis with $r$ columns, an equivalent test searches for $D$ and an $r$-row factor $V$ with $(LL^\top)D=X$ and $V^\top V=I-D^\top X$. The formal result \code{joint_test} accepts any predicate of the resulting moment tensor, so one may select a new tolerance without changing the proof.
+
+\lead{Finite public records.}
+For tests depending only on the source mixture, $G$, public posterior moments and conditional entropy, an unrestricted finite public alphabet can be reduced. Retain up to $k+\dim u+1$ occupied record cells by fixing their public messages and weights. For the rest apply affine elimination to those moments with each public posterior and its at most $b$ private subcells as one atom. This retains enough dimensions for \eqn{eq:lift}. An arbitrary training functional may require more data.
+
+\lead{What the price measures.}
+In the scalar sector of SAC~\cite{sac,controller}, the extra cost of supplying $S$ over $Y$ at thickness $l$ is $\kappa_{\rm h}lH(S\mid Y)$. For several layers use $\kappa_{\rm h}\sum_j l_j H(S_{1:j}\mid Y_{1:j})$ when those prefixes are exactly the records present in each layer. This convention uses conditional type lifts on a rational equal-weight base, extended by continuity. It prices a recorded history. The decoder still has only its designated wires.
+
+With an independent auxiliary draw form a probe having conditional success probability $(1+t a^\top u(A))/2$ for small $t$. Direct differentiation in nats gives
+\[
+ -\left.\frac{d^2}{dt^2}H_{\rm nat}(\mathrm{probe}\mid M)\right|_{0}=a^\top G a .
+\]
+Polarization recovers $G$. Subtracting the public probe recovers $G-G_Y$. Equal scalar prices alone need not supply equal directions. This use of SAC does not invoke its finite-field multiplication theorem.
+
+\lead{Energy in \eqn{eq:jointbound}.}
+By Bessel on the past and Cauchy--Schwarz on the other legs, $\sum_i c_i^2\le\E\norm{\E[f(A)\mid M]}^2$. In a public cell $y$, let $D_y$ be the diameter of the feasible $f(a)$ and let $p$ denote the private law. The added energy is half the expected squared distance between two independent private posterior means. Both lie in the same convex hull and coincide when the private draws agree. Hence the increment is at most $D_y^2(1-\sum p_s^2)/2$. Use $\sum p_s^2\ge1/b$ and the entropy inequality in \appref{app:attain}, then average.

@@ -1,0 +1,65 @@
+\sect{Paying for completed intervals}{The calendar construction}{app:slots}
+
+Let $d_j$ be the longest path from boundary 0 to boundary $j$ in \thref{th:calendar}. In deadline order compute
+\[
+ d_0=0,\qquad d_j=\max\big\{d_{j-1},\ \max_{(a,j,w)}(d_a+w)\big\}.
+\]
+The public log is cumulative. An observable answer to a raw coordinate earlier than its last probe would violate conditional uniformity at the later probe. The schedule theorem concerns deadlines placed after the required comparison.
+
+\lead{Writing the bits.}
+Publish each object's minimum-cell label. In the cyclic law use the high bit of $a+2b+3c\bmod4$. Every specified pair has two words in each cell. The first four bits within a cell can thus be taken to be the two announced values in the stated order. In the cyclic law add one bit to distinguish the two remaining possibilities. Let $m$ be the full cell cost. Assign item $i$ to private positions
+\[
+ d_{s_i-1}+1,\ldots,d_{s_i-1}+m .
+\]
+At each position keep one of its assigned bits privately and publish the differences of the other bits from it, modulo two. Conditional on the public data the representative bits remain independent and fair because the assigned bits were so in their respective cells. Every position is used, by an edge responsible for an increase of $d_j$.
+
+Only release answers as their deadlines arrive. After slot $j$, the messages depend on at most the first $d_j$ private positions, the public bank and fresh outside questions. An unpredictable pair is budgeted at the full item price. Thus every item still awaiting its last probe retains a uniform cell, including at any earlier scheduled probes. The construction uses a total of $6n$ source bits split between the public and private records.
+
+\lead{A lower bound on disjoint intervals.}
+Follow a longest path. The information gained about the entire source during each segment is the mean relative entropy of the final posterior against the initial one. One or two delivered values restrict the item to prior mass $1/4$ or $1/16$. Full delivery gives at most $1/16$ in the split law and $1/32$ in the cyclic law. The bound counts the choice of coordinates even when selected from the source. At the terminal boundary one may append every unrequested true word, since no later probe is affected. These charges prove the lower bound when no unpredictable pairs are required, and also in the split law.
+
+For the immediate-pair experiment with free scheduling, sum the $4$-bit charges on the first $n-1$ objects and add the probability of immediate completion on each of those stages in the cyclic law. The final object costs five. Scheduling exactly $k$ of the first $n-1$ completions without delay and using the construction above attains the bound.
+
+\plate{Why a fresh pair can cost five bits}{app:witness}
+On the cyclic table set
+\[
+ K=\begin{pmatrix}8&-4&-2&1\\-4&8&1&-2\\-2&1&0&0\\1&-2&0&0\end{pmatrix}.
+\]
+For a target word $z$ and random edge $E=(i,j)$ use $J_E=4K(x_i-z_i,x_j-z_j)$ with differences modulo four. On every flat pair its mean is 1 and $|J_E|\le32$. For fixed $x$, averaging over the six edges yields
+\[
+ \E_E J_E=32(\1_{x=z}+\1_{x=z+\mathbf1}).
+\]
+The sum of the six entries is 48 at the two constant differences 0 and 1, zero at the remaining 62 differences. This is the cyclic witness of~\cite{prior}.
+
+For each edge of the path with positive weight fix an arbitrary target. Use the actual outside edge for an unpredictable pair, the averaged witness for full recovery, and $2^w$ times the target indicator for a fixed partial reply of weight $w$. At the end of each interval its test is observable. Conditional on the archive at the start of that interval its mean is 1. The product therefore has expectation 1 given the bank. Now integrate over the independent outside indices at fixed words. Only at this step are all factors nonnegative and at least $2^w$ times the target indicators. Each simultaneous target has mass at most $2^{-d_T}$, bounding every atom of the conditional sequence. This proves \thref{th:calendar} for both costs. The test uses only the sampled pair when the external question is fresh. It never assumes that all six pairs were observed.
+
+\lead{Small deviations.}
+For a posterior $v$ the sum over the six edges of $16\|v_{ij}\|_2^2-1$ is at most $30\Xi(v)$. Indeed an oriented pair term is
+\[
+ 4\|v_i\|_2^2-1+4\sum_a v_i(a)^2
+ \left(4\sum_b v(b\mid a)^2-1\right).
+\]
+Bound the first part by the reverse conditional deviation using Jensen, and the second by four times the forward deviation. Average over orientations. Thus every table has $\ell^1$ distance from uniform at most $\sqrt{30\Xi(v)}$. This proves the Parseval bound in \appref{app:lock} as well, because each excluded frequency occurs on at least one pair.
+
+For a fixed partial or complete obligation the prior support estimate becomes $2^{-w}(1+32\sqrt{30\Xi(v)})$. With no fresh outside pairs and $\sum_i\E\Xi_i\le C$ over the final probes, summing logarithmic penalties costs $O(\sqrt{nC})$ by Cauchy--Schwarz. In particular the adaptive completion count in \tabref{tab:lag} can depend on the contents.
+
+\plate{Accumulated obligations under a positive tolerance}{app:backlog}
+With fresh outside pairs, group consecutive positive-weight edges on the path into blocks of at most $L$. There are $m\le\lceil n/L\rceil$ blocks as the path uses each item at most once. Write $\mathcal H$ for a block's starting history and $\mathcal H_j$ for the history at the probe corresponding to its $j$th test. The exact identity is replaced by
+\[
+ \E\left[\prod_j J_j\mid\mathcal H\right]-1=
+ \sum_j \E\left[J_1\cdots J_{j-1}
+   \big(\E[J_j\mid\mathcal H_j]-1\big)\mid\mathcal H\right].
+\]
+Its absolute value is bounded by
+$\Delta=\sqrt{30}\,32^L\sum_j\E[\sqrt{\Xi_j}\mid\mathcal H]$,
+uniformly in the fixed target. Independence from future outside choices given the starting history and words allows the same nonnegative averaging as before. The mass bound for one target becomes $2^{-\sum w_j}(1+\Delta)$.
+
+Suppose at most $B_*$ of the fresh-pair items in a block have not yet been fully disclosed at its end. Each leaves at most four possible words. Thus any actual block message restricts the source to a set with prior mass at most $4^{B_*}2^{-\sum w_j}(1+\Delta)$. Sum relative entropy over the blocks. With $R_{\rm tot}$ either private price, obtain
+\[
+ R_{\rm tot}\ge d_T-2B_*m-
+ \frac{\sqrt{30}}{\ln2}\,32^L\sqrt{nC},\qquad C=\sum_i\E\Xi_i .
+\]
+Here final probes are sampled with probabilities bounded below by a constant times $1/n$. Under fixed-rate tests giving $C=O(1)$, choose $L=\max(1,\lfloor(\log n)/12\rfloor)$. The penalty is sublinear whenever $B_*=o(\log n)$. This includes the one-slot grace period in \tabref{tab:lag}. A test giving only $C=o(n)$ still suffices for a bounded backlog by letting $L$ grow sufficiently slowly.
+
+\lead{Longer delays.}
+Require an immediate fresh pair at each probe, but let the full answer wait $D_n$ slots. If $D_n/\log n\to\infty$, split the sequence into groups of length at most $D_n+1$, publishing each group at its end. In a group of size $s$ draw an independent list of $M=\lceil16^s n^3\rceil$ rows from the original law. After $t-1$ pairs the matching row count has law $1+{\rm Bin}(M-1,16^{-(t-1)})$. Integrating its reciprocal gives a mean maximum weight at most $16^{t-1}/M$. Hence the sum of the deviations vanishes. The private cost is at most $4n+O(\lceil n/(D_n+1)\rceil\log n)$. The per-pair lower bound gives the matching first-order rate in both worlds.

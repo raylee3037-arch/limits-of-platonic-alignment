@@ -1,0 +1,61 @@
+\section[When the current class can be blurred]{Removing the current-label constraint}\label{app:blur}
+
+Write $\widehat H_i=\E[H_i\mid Y_i]$, $\widehat G_i=\E[G_i\mid Y_i]$, $G_i^+=\E[G_i\mid Y_i,Z_i]$ and $s_i=\|G_i^+\|$. Even giving the current label to the future reader leaves its error at least $(1-s_i)/3$. Consequently $s_i\ge z$. Also
+\begin{equation}\label{eq:gsine}
+    |\langle F_i,G_i\rangle|\le s_i\sin x_i,\qquad
+    x_i=\arccos|\langle F_i,H_i\rangle|,
+\end{equation}
+by projecting onto the orthogonal directions $H_i,G_i^+$ on the enlarged record. In \eqn{eq:sameT} replace each $P_i$ by $\widehat H_i\widehat H_i^*$. Cross prediction now uses
+\[
+    K=(\widehat H_1,\widehat G_1) J_0(\widehat H_2,\widehat G_2)^*.
+\]
+The operators $\widehat H_i\widehat H_i^*$ need not be projections.
+
+\subsection{A geometric bound on conditional means}
+
+Suppress $i$. Put $u=H-\widehat H$, $v=G^+-\widehat G$. Conditional on a record there are at most two values of $H$. The singleton class has $G^+=0$ and the other class has $|G^+|\le\sqrt{3/2}$. The difference of the two $H$ values is $3/\sqrt2$ in absolute value. Hence $\|v\|^2\le\|u\|^2/3$. For $0\le q\le\sqrt3$, $\sigma=\pm1$ and $L=\widehat H+\sigma q\widehat G\ne0$ we claim
+\begin{equation}\label{eq:cone}
+      \frac{\langle H,L\rangle^2}{\|L\|^2}\le\frac1{1+q^2s_i^2}.
+\end{equation}
+Put $N=1+q^2s_i^2$, $l=\|u\|^2$. If $1-l\le1/N$, use projection onto the record. Otherwise let $w=u+\sigma qv$ and $h=\langle u,w\rangle$. Then $\|w\|^2\le2h$ and $0\le h\le2l<2(1-1/N)$. Therefore
+\[
+  N\langle H,L\rangle^2=N(1-h)^2\le N-2h\le N-\|w\|^2=\|L\|^2.
+\]
+
+If $s_i>0$, $\tan x_i/s_i<\sqrt3$ and $F_i$ is parallel to a nonzero $A\widehat H_i+B\widehat G_i$, it follows that $s_i|B|\le |A|\tan x_i$. To see why larger coefficient ratios are covered, write the Gram matrix of the two columns as $\left(\begin{smallmatrix}h&d\\d&k\end{smallmatrix}\right)$. The largest squared correlation at absolute ratio $q$ is
+\[
+       h-\frac{q^2(hk-d^2)}{h+2q|d|+q^2 k}.
+\]
+This is nonincreasing in $q$, including the limiting case $A=0$. Apply \eqn{eq:cone} at an intermediate ratio. In the dependent case choose the noncancelling sign at $q=\sqrt3$. Even the best correlation is too small for such $x_i$. Thus the two columns are independent whenever that angle restriction holds.
+
+\subsection{Identity and linear fitting}
+
+Suppose both angles are strictly smaller than $x_*=\Delta(s)$, $s=\max_i s_i>0$. Choose $i$ with $s_i=s$, $j=3-i$. Let $a_i=|\langle F_i,H_i\rangle|$ and $w_i=\langle F_i,G_i\rangle/\langle F_i,H_i\rangle$. By \eqn{eq:gsine}, $|w_i|\le s_i\tan x_i$. At an extremum of correlation or absolute correlation, unit-sphere stationarity forces $F_i$ parallel to $A\widehat H_i+B\widehat G_i$ with
+\[
+  |A|\le\alpha a_i+\beta a_j(c+ts\tan x_*),\qquad
+  |B|\ge\beta a_j(t-cs\tan x_*)>0 .
+\]
+If the maximal absolute score is zero, the correlation is identically zero and is stationary as well. Now $\tan x_i\,a_i/a_j<\tan x_*$ and
+\[
+ |A|\tan x_i
+ <a_j\tan x_*[\alpha+\beta(c+ts\tan x_*)]
+ =s\beta a_j(t-cs\tan x_*)\le s|B|.
+\]
+The equality is the double-angle formula. Since $\tan x_*/s<t/c=\sqrt3$, this contradicts \eqn{eq:cone} and its consequence. The replica lower bound follows from \eqn{eq:gsine}. The symmetric readable writer still attains both bounds.
+
+\subsection{Unrestricted prediction and actual maximizers}
+
+For the unrestricted head suppose again that both angles at an actual optimum are less than $\theta=\Delta(s)$. Assume $z>0$ since otherwise there is nothing to prove. Relabel the sides so that $s=s_1$. Both $h_i=\|\widehat H_i\|^2$ exceed $\cos^2\theta>3/4$. Since $\tan\theta/s<\sqrt3$, \eqn{eq:cone} and its consequence imply that $\widehat H_1,\widehat G_1$ are independent. That side has at least three positive-mass symbols. The density argument of \appref{app:angles} still holds when the second side has only two. A two-point centred unit function separates its own two points and the other sphere can avoid collisions with them. In particular an actual maximizer must maximize the continuous upper objective $\|TF\|^2$. This use of the supremum does not assume that every maximizer of the upper objective is attainable.
+
+Write $S_i=\operatorname{span}(\widehat H_i,\widehat G_i)$. Every maximizer of $\|TF\|^2$ lies in $S_1\oplus S_2$. Otherwise the projection on some side lies in the interior of its unit ball. Perturb positively and negatively along $\widehat H_i$, adjusting the unused length in $S_i^\perp$. Since $T$ is nonzero on the perturbing direction the mean score strictly increases. On $S_1\oplus S_2$ take $Q=T^2$, $J=\diag(I,-I)$, now with the unweighted direct-sum norm. The exact upper optimum is
+\begin{equation}\label{eq:dual}
+  \max_{\|f_i\|=1}\tfrac12\langle f,Q f\rangle
+      =\min_{d\in\R}\lambda_{\max}(Q+dJ).
+\end{equation}
+The upper bound uses $\langle f,Jf\rangle=0$. The right side is coercive. In the top eigenspace $W$ at a minimizer, the quadratic form of $J$ takes both a nonnegative and a nonpositive value on the unit sphere. Otherwise a small perturbation decreases the largest eigenvalue by compactness. Take a zero and normalize to length $\sqrt2$. All maximizers are exactly the balanced vectors in this same $W$, with this normalization.
+
+Consequently there are numbers $\lambda_i$ such that $W=\diag(\lambda_1 I,\lambda_2 I)$ satisfies
+\begin{equation}\label{eq:slack}
+              S=W-T^2\succeq0,\qquad SF=0 .
+\end{equation}
+If a signal space has dimension one, add a second coordinate on which $T$ vanishes. Equation~\eqn{eq:slack} remains valid since $\lambda_i\ge0$. The next proof uses this one global test. Stationarity at just one of the two records does not supply it.

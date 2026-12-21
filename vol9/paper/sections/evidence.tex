@@ -1,0 +1,35 @@
+\clearpage
+\linespread{1.02}\selectfont
+\sect{Finite checks and formal proof coverage}{Evidence}{app:evidence}
+
+The checks below use finite probability laws, integer identities, rational enumeration and numerical evaluations.
+
+\subsection{Independent calculations}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.68\linewidth}@{}}\toprule
+Check & Observed result\\\midrule
+Four-site spectra & Integer matrix products on all seven cuts verified the two 64-word laws and the 192 versus 256 support control. All one-word triple marginals agree.\\
+Cyclic certificate & All 64 kernel values and 16 Fourier coefficients checked exactly. The collision bound was also evaluated on 153 posteriors, including sparse mixtures.\\
+Prefix disclosure & In a 512-word cell of the two-copy sign construction of~\cite{prev}, the batch discrepancy was $1/36$. The first marginal had zero discrepancy. Revealing that word raised the next discrepancy to $1/6$.\\
+Unequal list weights & Direct and weighted calculations on 1,024 configurations with asymmetric binary disclosure agreed at $10309/16800$. The best row-guess probability was $13/30$ versus $1/3$ under the reference.\\
+Four-state law & For 84 random writers the maximum difference of free equal-weight losses was $4.45\cdot10^{-16}$ or smaller. A separate 100-writer check of the conditional Grams gave residual below $7\cdot10^{-17}$.\\
+Critical cross-talk & Six raw-table writes reproduced the threshold. At gain $1/8$ and zero public deviation the measured cross-talk was $.79879358$ and the conditional price $.42244383$ bits. The Schur test was also checked on 258 feasible and two infeasible matrices.\\
+Real channels & Twelve group constructions through $n=3$ checked whitening, every off-diagonal entry, gains and the high-bit answer. At $n=3,\gamma=.9$, the split and cyclic constructions gave 63 and 7 channels with the entire low-bit string available on the scheduled draws.\\
+\bottomrule\end{tabular}
+\end{center}
+
+A separate asymmetric source uses $(a,b,a\oplus b,c)$ for independent fair bits. Only the first triple is constrained. With two list positions, $p=1/64$ and 1,536 equally weighted underlying states, the common table operator has 14 states. Its leading centered eigenvector lifted to the original experiment gave the following results.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Switch & $\Xi$ & $\dist$ & Maximum eigen-equation residual\\\midrule
+Same list & .75 & .01374416 & $2.11\cdot10^{-15}$\\
+Independent rewrite & .75 & .01374286 & $1.34\cdot10^{-15}$\\\bottomrule\end{tabular}
+\end{center}
+
+\subsection{What was checked in Lean}
+
+The Lean 4.34.0 dependency report lists every named result and its foundational axioms. The proofs include weighted contrasts, the likelihood split, the cyclic collision certificate for arbitrary posteriors, entropy aggregation, the joint moment test with an explicit kernel basis, calibrated projection bounds, the sharp three-row inequality, the private variance and channel energy bounds, price thresholds and finite counting inequalities.
+
+The graph operator arguments, the information-rate limit, singular-value optimization, tight-support theorem, product estimates and asymptotic constructions have mathematical proofs in this text or the cited sources. They are outside the scope of the machine audit. The file \code{Lean.md} maps the results to individual modules.

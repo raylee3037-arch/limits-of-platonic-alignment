@@ -1,0 +1,28 @@
+\section[Joint compression]{Proof of Theorem~\ref{th:product}}\label{app:product}
+
+A bank posterior must be jointly uniform on the $2n$ letters selected by choosing two different indices in each group. Indeed a positive hint forces conditional uniformity in both directions of every edge. This forces uniformity of the two single requests too. Conversely joint uniformity on each edge suffices. Every underlying letter can be requested, so recovery must determine the whole word.
+
+\subsection{A bound allowing arbitrary dependence among groups}
+
+Fix a legal full word $z$. On each group $g$ take the indicator of agreement with $z$ on the first two indices in that group. Its expectation under the prior is $16^{-|g|}$. For a cyclic singleton group only, replace its indicator by the indicator of agreement with either $z$ or $z+\mathbf1$ in that group. Its expectation is $1/32$. By the six-pair matrix in \appref{app:four} this last function is itself a sum of functions of two indices on the legal support.
+
+The product of the indicators dominates the indicator of the full word $z$. When expanded, every term uses two indices per group. Its posterior expectation must equal its prior expectation. The groups are independent under the prior. Therefore every posterior atom is bounded by $16^{-n}$ in the split case and by $16^{-n}2^{-s}$ in the cyclic case. This proves both the support and the entropy lower bounds, without factoring the posterior. Conditioning on a uniformly distributed request answer multiplies the atom caps by $4^n$.
+
+\subsection{Why a group of size at least two saves a bit per observation}
+
+Use the split 16-word partition independently at every split site quadruple and the cyclic 32-word partition on singleton cyclic groups. In a cyclic group of size $l\ge2$ put $G=(\Z/4)^l$. Choose a block diagonal matrix $A$ with blocks
+\[
+  A_2=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+  A_3=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+Every such $l$ is a sum of twos and threes. Both $A$ and $I+A$ are invertible modulo two, hence modulo four by their odd determinants. Put $D=A+I$. From two independent uniform $a,b\in G$ form
+\[
+           (a,\ b,\ Aa+Db,\ -(I+A)a-(I+D)b).
+\]
+Any two entries determine $a,b$. For one early and one late entry use invertibility of $A,D,I+A,I+D$. The last two give $a+b$ and $Aa+Db$, and $D-A=I$. Thus a subgroup of $16^l$ words gives uniform pairs of vector answers. Its cosets partition the group support. Combining partitions realizes all bounds simultaneously. After release each section has exactly the indicated size. As a separate control, if rewriting is allowed and there are no singleton groups, a translated triple in a cyclic group can use the subgroup $(a,Aa,-(I+A)a)$. Both worlds then need just $4^n$ private states after release.
+
+\subsection{Spectra of the underlying and the request-indexed tables}
+
+Each flattening on the original $4n$ coordinates is, up to indexing, a tensor product of the single-observation flattenings, allowing all four letters on the same side. The separate row and column permutations therefore persist. For the joint table of all possible request answers, an underlying coordinate may occur many times on one or both sides. Rows or columns that contradict themselves are zero. Within one observation, coordinates occurring on both sides must agree. Group the consistent entries by these shared values.
+
+In each such block the remaining equation is that the two sums of exclusive coordinates add to a specified group element. With exclusive coordinates on both sides, match four equal-sized sum classes. With exclusive coordinates on only one side, the number of valid completions depends only on their count. With all four coordinates shared, match the 64 legal diagonal entries and the remaining zero rows and columns. These permutations can be made independently in each observation. Hence every request cut matches as well. Any three requests have the same joint law, since they inspect at most three distinct sites per observation. With $n>1$ larger proper marginals can already distinguish a complete quadruple.

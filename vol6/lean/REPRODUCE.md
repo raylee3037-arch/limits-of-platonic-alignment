@@ -47,11 +47,11 @@ Volume VI ships prebuilt vector PDFs under `../paper/figures/` and does not incl
 figure-generation script. Run `python ../paper/build.py` (requires `pdflatex` and `bibtex`) to
 rebuild `../paper/main.pdf` (`51 pp.`, `0 warnings`).
 
-## 3. Companion Archive (`Stable-JEPA-011.zip`) & Raw Gait Dataset
+## 3. Companion Archive (`the companion Volume VI experiment bundle`) & Raw Gait Dataset
 
 `vol6/lean/` contains only the Lean 4.34.0 verification entry points. Neural training scripts,
 saved model checkpoints, directional-integral verifiers, and empirical audit CSVs are distributed
-separately in **`Stable-JEPA-011.zip`** (Python 3.12+, PyTorch, NumPy, SciPy):
+separately in **`the companion Volume VI experiment bundle`** (Python 3.12+, PyTorch, NumPy, SciPy):
 
 - **32-run baseline & pairwise audits (`p = 0` independent 2-frame Gaussian fits, `366/496` pairs, `12/16` disjoint):**
   - Tables: `results/exact_history_models.csv`, `results/exact_history_pairs.csv`, `results/exact_history_summary.csv`, `results/exact_history_conditional.csv` (and `results/history_models.csv`, `results/history_pairs.csv`, `results/history_planes_summary.csv`).

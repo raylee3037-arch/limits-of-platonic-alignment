@@ -1,0 +1,28 @@
+\sect{Five interfaces and a robust obstruction}{Event and moment channels}{app:event}
+
+For a fixed write and pairwise independent legs the maximum exact counts with nonzero gains obey
+\[
+ Q_{\rm ev}\le Q_{\rm mean}\le Q_{\rm w}\le Q_0\le Q_{\R}.
+\]
+Here $Q_\R$ is real subrank. Local matrices transform the actual probability tensor to a diagonal precisely when their rows supply the corresponding moment identity. Nonzero entries can be scaled to one. $Q_0$ adds centering, $Q_{\rm w}$ adds whitening, $Q_{\rm mean}$ requires $\E[\eta_t\mid M,B]=c_t\phi_t\psi_t$, and $Q_{\rm ev}$ requires equality with $\eta_t$ almost surely. Orthogonality of the past and cue products proves the middle implication. Squaring a coefficient table to form a probability law generally changes these counts.
+
+\subsection{A closed formula for perfect events}
+
+Modulo constant sign flips, let $L_0$ be the binary vector space of sign triples satisfying $f(A)g(B)=r(C)$ on the support. For $V\le L_0$ let $F_V$ be the vector of past signs in a basis. The maximum perfect event count is $2^{r_*}-1$, where
+\begin{equation}\label{eq:sign}
+ r_*=\max\big\{\dim V:\ \exists K_Y\in\mathcal A,\ 
+ \max_y|\supp(F_V\mid y)|\le b,\quad H(F_V\mid Y)\le h\big\}.
+\end{equation}
+Assume at least one admissible public write.
+
+Indeed a white equality $\eta=c\phi\psi$ has $|c|=1$ by independence. Conditioning its square on each input gives unit absolute values there, hence on the output. For each $a$ all possible written states give the same past sign because the writer cannot condition on the other two legs. A nonconstant sign triple is balanced on every leg. For example $\E[r\mid A]=f(A)\E g$ must be constant, and a constant leg forces all three to be constant by pairwise independence. Distinct classes are therefore orthogonal on each leg by multiplication. Basis signs are jointly uniform since every nonempty product is balanced. Any feasible family supplies its span through $M$, proving necessity. Conversely store the basis pattern by its local index in each public cell, and read all nontrivial products. This proves sufficiency.
+
+\subsection{From slices to a measured tolerance}
+
+A slice is a single vector on one leg times a matrix on the other two. Suppose the moment tensor before local restrictions is a sum of $s$ slices. Restriction and row normalization preserve this upper bound. On each leg project away the span of the corresponding slice vectors. The tensor product $P$ of these projections kills $\widehat Z$. Since $I-P$ is bounded above by the sum of the three complementary projections acting on their own legs, $\norm{(I-P)\pdiag}_F^2\le s$. Each one-leg Gram of $\pdiag$ is the identity. The measured diagonal gives
+\[
+ k^2=\ip{\widehat Z}{(I-P)\pdiag}^2
+ \le s\,\norm{\widehat Z}_F^2=s\,(k+\norm{\widehat Z-\pdiag}_F^2),
+ \qquad k\le s(1+\varepsilon^2).
+\]
+For an externally prescribed reference diagonal the projection alone yields $k(1-\varepsilon^2)\le s$. Neither argument requires a bound on the local operator norms. Both concern relative Frobenius error. Neither equates this error to squared prediction loss.

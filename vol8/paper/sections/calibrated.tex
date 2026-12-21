@@ -1,0 +1,55 @@
+\section[Projection error and attainment]{From posterior discrepancy to all training optima}\label{app:calibrated}
+
+We now work with the product graph and a fully revealing hint. Its normalized adjacency is a tensor product of copies of the loopless four-point averaging matrix. The eigenvalues are $(-1/3)^l$ with $l$ the number of nonconstant factors. Thus the normalized Laplacian gap is at least $8/9$. Both the original law and the fixed switching rate control use $0<p\le1/64$. Write $\lambda=1-p$ and continue using $x=p\sigma$, $y=p\sqrt V$.
+
+\subsection{Why matching new examples is a distinct control}
+
+Under the control a same-object switch has mass $p$. A switch to a fresh example constrained to match the active class name has mass $\gamma=16p^2$. Both switches reverse the directed edge. The remaining mass resamples the same request and class with a fresh hint. Each branch is reversible by uniformity of the labels and the edge law. In \appref{app:hint} the identities become
+\[
+   TH=\lambda H+pD,\qquad
+   (Tg)_i=\lambda g_i+e_i,\qquad
+   e_i=pD_i A_j+\gamma H_i(A_j-A_i).
+\]
+Thus $\langle g,e\rangle=-\gamma V$, $\|TU\|\le(p+\gamma)\|U\|$ and $T\ge-(p+\gamma)I$. The stay part kills $U$ and each of the other two conditional averages is a contraction. Conditioning faithful predictions on the current request and class gives the bound $\lambda$ on their root explained energy. The proof of Theorem~\ref{th:hint}, including its constants, applies. The control holds comparison frequency fixed even as the label vocabulary grows. It requires a sampler that can deliberately find matching labels.
+
+\subsection{A uniform leading constant}
+
+With a fully informative hint we can write the error $e_i$ of the original experiment as
+\[
+ e_i=pD_i A_j+
+     p\,\E[\1_{Z_i=Z_j}H_i(A_j-A_i)\mid i,Y_i,j].
+\]
+The second term has squared norm at most $2y^2/q$ by edge independence. For the control the corresponding bound is $2(\gamma/p)^2 y^2$. In either case $\|e\|\le x+d y$ with $d^2\le32p$. Indeed $2/q=32p$ for the original law and $512p^2\le32p$ for the control. The tilt in \appref{app:hint} gains at least $(1-2p)x^2$ in correlation, hence at least $(2-6p)x^2$ on the squared comparison scale. Retain the first line of \eqn{eq:coarse} with $b=x+d y$ and compare at deficit $\eta$. This gives
+\begin{align*}
+ (r-x)^2+(32-32p-d^2)y^2
+ &\le(2p+15p^2)r^2+6px^2+6pxr\\
+ &\quad+2d y[x+(1+3p)r]+\eta .
+\end{align*}
+Bound the last product by $15y^2+(32p/15)[x+(1+3p)r]^2$. With $2xr\le x^2+r^2$, the right side after moving $15y^2$ is at most $14p(x^2+r^2)+\eta$ and the left coefficient of $y^2$ is at least 16. Using $r^2\le2x^2+2(r-x)^2$ yields
+\begin{equation}\label{eq:sharp}
+             (r-x)^2+16y^2\le80p x^2+2\eta .
+\end{equation}
+For the original law $p\to0$, so every optimizing limit with $x>0$ has $r=(1+O(\sqrt p))p\sigma$ uniformly in the bank. Combining with \eqn{eq:firstbit} proves the lower bound and the asymptotic value for optimizing limits in \eqn{eq:sharpR}. The next argument, and the deterministic construction in \appref{app:closed}, supply actual maximizers. A gap $o(p^2/(m6^n))$ still preserves this leading value at the one-bit scale.
+
+\subsection{A strict spectral separation independent of the writer}
+
+Use the ordinary scalar population norm in this subsection. Let $\cC$ be the space of functions centred separately by request, $\cG=\bigoplus_i L^2_0(Z_i)$ the class subspace and $\cH\subset\cG$ the $m$-dimensional subspace with common coefficients in the simplex bases. Denote by $\adj$ the normalized graph adjacency acting on those coefficients. Then
+\[
+       P_{\cG}T|_{\cG}=\lambda I-16p^2(I-\adj).
+\]
+This follows by averaging over hints and independent neighbouring labels, with the match bonus contributing $p/q=16p^2$ in the original law. On $\cG\ominus\cH$ the compression has norm at most $b=\lambda-(128/9)p^2$. Its eigenvalues are positive. The part of $Tg$ outside $\cG$ has norm at most $2p\|g\|$ for all scalar $g\in\cG$. Indeed in the preceding expansion the first term has norm at most $p\|g\|$. The second contributes at most $2p\|g\|/\sqrt q$ in the original experiment and $2\gamma\|g\|$ in the control.
+
+For $g+u\in\cC\ominus\cH$ with $g\in\cG$ and $u\perp\cG$, the squared norm of $T(g+u)$ is bounded by the quadratic form on $(\|g\|,\|u\|)$ of
+\[
+      \begin{pmatrix}
+       b^2+4p^2&2p(1+4p)\\
+       2p(1+4p)&16p^2
+      \end{pmatrix}.
+\]
+For the mixed term apply self-adjointness to the part of $Tg$ in $\cG$ and use $\|Tu\|\le4p\|u\|$ for the remaining part. Subtract this matrix from $\lambda^2 I$. The diagonals are at least $22p^2$ and $9/10$, and the off-diagonal magnitude is at most $9p/4$. The difference is positive definite. Thus the compression of $T^2$ to $\cC$ has at most $m$ eigenvalues at or above $\lambda^2$. The use of the compression matters because $T$ need not preserve $\cC$ on arbitrary inputs.
+
+\subsection{Ensuring attainment by a symmetric writer}
+
+The following sufficient condition works for both laws. Suppose the experiment has a finite group of symmetries transitive on requests and preserving label names. The invariant globally centred space then lies in $\cC$, contains $\cH$ and is invariant under $T$. On $\cH$ the compression of $T$ is $\lambda I$. Inside the invariant space there are therefore $m$ eigenvectors with eigenvalues at least $\lambda$. By the preceding separation they exhaust the available top squared eigenvectors. Any orthonormal basis of this plane is centred and whitened on every request by transitivity. An eigenbasis with a diagonal linear predictor attains both squared upper bounds and the optimal correlation. Conversely any maximizer must belong to this plane by the strict separation and the trace bound. This proves actual attainment, uniqueness up to one common matrix and the same conclusion for optimizing limits.
+
+Any bank can be symmetrized for this purpose. At each write choose an independent uniform permutation of the four positions in each group, common within that group. Apply the bank to the permuted object and append the permutation to the public message. The inverse allows exact answering. Simultaneous relabelling of positions and requests acts on the stored permutation by inverse composition and leaves current answer values unchanged. The world law and the training rule are invariant. The private size and mean discrepancy are preserved by averaging over edges. This proof may enlarge the public alphabet. It guarantees the required plane on a fixed record space. For independent realized records one still uses \eqn{eq:meanA} and the triangle inequality.

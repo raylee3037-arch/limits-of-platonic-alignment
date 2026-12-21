@@ -1,0 +1,77 @@
+\thispagestyle{start}
+\pdfbookmark[0]{What must the controller keep?}{title}
+\noindent{\sffamily\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\;\textperiodcentered\;VOLUME VII}
+\hfill{\sffamily\color{slate}Guicong Li\;\textperiodcentered\;December 2026}
+\par\vspace{11pt}
+\noindent{\fontsize{27}{31}\selectfont\bfseries\color{ink}What must the controller keep?\par}
+\vspace{2pt}
+\noindent{\fontsize{17}{21}\selectfont\color{ink}Active observation and the price of a fixed JEPA alignment\par}
+\vspace{8pt}
+\divider
+\vspace{3pt}
+
+\noindent\textbf{\color{teal}Abstract.}
+A sensor may need a bit to select the right measurement. If the training log reveals the bit, a learner may predict the instrument more easily than the object. We design the observation policy before independent joint-embedding predictive architectures (JEPAs) select their population optima. We require one orthogonal map per trained device, fixed across time, environments and actions, for \emph{every} tuple of optima.
+
+For finite worlds with positive semidefinite reversible pair laws, a search over partitions finds candidate common representations. A released record must determine the candidate, cancel its predictive residual in every cell and keep all competitors strictly below its weakest score. With public recall a posterior recursion prices which measurements to take.
+
+We construct two laws with identical histories on every proper subset of sites and identical singular values across every spatial cut. In one a public address suffices. In the other a controller reading $d$ low bits, with $p$ early questions and $r$ private bits, can act correctly and force alignment exactly when $r2^p\ge d$, given enough public capacity. We also find the best residual below threshold and the exact expected cost. One question reduces peak width from $d$ to $\lceil d/2\rceil$ and can reduce mean cost to $\log_2 d+O(1)$ bits.
+
+If the instrument competes without driving the source, one private bit can protect arbitrarily long words. We solve a joint intervention and disclosure problem in which every minimizer must reset on $21/62$ of transitions and leave $3/32$ bits unresolved. Feedback can achieve an exact reset in five moves where every finite prearranged sequence fails. A tag safe on departure can then defeat alignment on arrival. The infimum is about $0.12617$ bits per transition.
+
+On a cycle every pair can align in isolation. The sharp three-device error is $3/2$ with independent choices. An optimal randomized report improves on both silence and full reporting under a common schedule. A persistent schedule can even force perfect agreement about the apparatus alone. We test the theory with independent network fits and a walking archive. In a controlled replay, separating the sampling clocks changes error from zero to two with recorded motion fixed.
+
+\vspace{5pt}
+\noindent\includegraphics[width=\linewidth]{flow.pdf}
+\par\smallskip
+{\small\noindent\textcolor{slate}{The solid path controls the physical action. The learner sees the published sequence and the response. A private state may still become inferable from later releases.}\par}
+\clearpage
+\markboth{Reading guide}{Reading guide}
+\pdfbookmark[1]{Reading guide}{guide}
+\section*{Where the two questions meet}
+\noindent Volumes~I--VI analyzed Platonic alignment under passively given observation histories. Here Part~II turns right, bringing the observation and disclosure policy itself into the problem---and putting Volume~I's multi-site cut-blindness obstruction to operational work. A sensor can keep a bit long enough to choose the correct aperture. If its training log identifies that bit, a model may spend a feature on the sensor. If the bit never survives to the actuator, there may be no signal to learn. The problem is to control both flows at once.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.52\linewidth}r@{}}
+\toprule
+\textbf{Question} & \textbf{Decisive test or example} & \textbf{Page}\\
+\midrule
+Which histories work? & Local implementability and simultaneous registration & \pageref{sec:setting}\\
+Which records to show? & Predictive residuals and conditional extensions & \pageref{sec:flow}\\
+What should they learn? & Common partitions and bounded release channels & \pageref{sec:select}\\
+How many states? & Two indistinguishable families of spatial cuts & \pageref{sec:gate}\\
+When does probing help? & A physical threshold and an explicit policy & \pageref{sec:sign}\\
+Which cost is lowest? & Expected price for arbitrary randomized channels & \pageref{sec:avg}\\
+Must a release be random? & An instrument with no deterministic solution at low width & \pageref{sec:indicator}\\
+Which action to take? & A posterior recursion with directional prices & \pageref{sec:belief}\\
+How much slack? & Exact worst pairs near a population optimum & \pageref{sec:near}\\
+What if signals interact? & Sharp guarantees for three prediction heads & \pageref{sec:sensorslack}\\
+When should the sensor reset? & A minimum over disclosure and physical action & \pageref{sec:jointreset}\\
+How does the price scale? & One private bit for arbitrarily long inputs & \pageref{sec:many}\\
+Which resets are sufficient? & Three registers with identical spatial cut spectra & \pageref{sec:localreset}\\
+When to publish a tag? & Feedback, exact renewal and delayed prediction & \pageref{sec:fresh}\\
+Can one bit be reused? & Bounded and growing information costs & \pageref{sec:time}\\
+What if time is costly? & Sharp peak capacity and a three-time obstruction & \pageref{sec:switch}\\
+What can all devices see? & The incidence bound and the three-way cycle & \pageref{sec:triangle}\\
+When must a choice be made? & Queued instructions versus late randomization & \pageref{sec:commands}\\
+How much to withhold? & Sharp local disclosure and iteration thresholds & \pageref{sec:partial}\\
+Who sees the instruction? & Optimal partial reporting of a shared schedule & \pageref{sec:coordinated}\\
+Can a clock win? & When to redraw the controller state & \pageref{sec:clock}\\
+What does training find? & Independent fits and alternative exact optima & \pageref{sec:training}\\
+What survives on data? & The walking archive and matched controls & \pageref{sec:replay}\\
+What did they align to? & Forcing and detecting agreement with a clock & \pageref{sec:clockdata}\\
+What can be checked? & Formal theorems and empirical certificates & \pageref{sec:checking}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Three different guarantees.}
+Physical readability requires one successful tuple. A training guarantee requires all tuples at a stated loss. A convergence guarantee needs an update law and an initial condition. Throughout, $O(m)$ permits reflections. For two coordinates the error is the expected squared Euclidean distance divided by two. Exact agreement means zero. Independent centered white outputs have error two. The triangle's $3/2$ is weak agreement.
+
+\lead{Three different prices.}
+A one-shot state count pays for distinguishable configurations. The logarithm of the count is an ideal width. Conditional entropy measures the extra asymptotic information in a specified hidden trajectory given the published trajectory. Physical input queries have their own cost. We give componentwise bounds and state when the same controller attains them together.
+
+\lead{How to check a claim.}
+Two examples have direct Lean proofs from the population loss, including the quantifier over independent optima. Other results combine analytic arguments, selected formal steps and integer witnesses. \appref{sec:checking} separates their scopes. The accompanying source bundle includes full tables, observations, frozen training outputs and verification code.
+\clearpage

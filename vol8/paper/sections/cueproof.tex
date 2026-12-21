@@ -1,0 +1,45 @@
+\section[The posterior of the request]{Proof of the information bounds}\label{app:cues}
+
+Code the two requests as $C=\pm1$ and put $\zeta=\E[C\mid X,L]$. The posterior second moment $u_x=\E[\zeta^2\mid X=x]$ satisfies
+\[
+       B\ge I(C;L\mid X)=\E k(\zeta^2)\ge\E k(u_X).
+\]
+Indeed $k'(u)=\mathrm{atanh}(\sqrt u)/(2\ln(2)\sqrt u)$ increases strictly from $1/(2\ln 2)$ to infinity. Conditional on any object, a binary symmetric channel with crossover probability $(1-\sqrt{u_x})/2$ attains the second inequality with equality. Its two posterior means are $\pm\sqrt{u_x}$ with equal probabilities.
+
+\subsection{Sender without the object}
+
+Here $u_x=u\le u_B$. Align the first target to principal coordinates. In the second, even after an arbitrary rotation, column $v'_j$ has inner product at most $s_j$ with the first column $u_j$ of the pair in question. The posterior mean of the target column is
+\[
+   \tfrac12(u_j+v'_j)+\tfrac12\zeta(u_j-v'_j).
+\]
+Its squared norm is at most $(1+s_j+(1-s_j)u_B)/2$ since $\zeta$ is independent of the object. Cauchy--Schwarz with the unit-norm reading bounds the mean correlation. The worse of the two losses is at least their average. For equality take principal columns without the extra rotation and the binary channel of strength $u_B$. Normalize each displayed column by its norm. At either posterior sign these columns are orthonormal on the object distribution and centred. The two request correlations coincide. This proves \eqn{eq:blind}.
+
+\subsection{Sender with the object}
+
+Let $U=H_1$ and $V=\pm H_2$ in \eqn{eq:targets}. Set $M=(U+V)/2$, $d=(U-V)/2$. A centred reading $F$ satisfies $\E F=\E[\zeta F]=0$. For every constant $b$,
+\[
+  \E[F(M+Cd)]=\E[F(M+\zeta(d-b))]
+         \le \sqrt{\E M^2+\E[u_X(d-b)^2]} .
+\]
+Here $\E[\zeta\mid X]=0$ and $\E F^2=1$. Minimize the squared bound over $b$. The result is a concave function of the three posterior second moments, being the infimum of affine functions. It is invariant under exchange of apple and elephant. Averaging their moments can only improve the bound and reduces or preserves information cost. Call the common value $u$ and the third value $v$.
+
+On the plus branch $M=(3,-3,0)/(2\sqrt2)$ and $d=(1,1,-2)/(2\sqrt2)$. The minimum weighted variance term is $3uv/[4(2u+v)]$. On the minus branch $M$ and $d$ exchange places. The optimal $b$ is zero and one can set $v=0$. These are exactly the squared bounds in \eqn{eq:sign}.
+
+For equality use the object-dependent symmetric channels above and normalize $M+\zeta(d-b)$ to unit unconditional variance, with $b$ the minimizing weighted mean or zero at zero weight. This reading has $\E[\zeta F]=0$ by the choice of $b$. Also $\E[\zeta F^2]=0$ by symmetry of the posterior signs and $\E[M u_X(d-b)]=0$ by exchange of the first two objects. Thus centring and whitening hold separately. The same exchange and $\E[Md]=0$ give $\E[CF(M+Cd)]=0$. The correlations coincide and the bound is attained.
+
+\subsection{Only one interior change of sign}
+
+In $0<B<1$ the plus optimum is interior. Zero in either argument gives no gain. At one the marginal cost is infinite while the other argument can still gain. Using the full budget gives
+\[
+    2k(u)+k(v)=3B,\qquad v^2 k'(v)=4u^2 k'(u).
+\]
+The second equation defines $v$ as a strictly increasing function of $u$ with $u<v<2u$, so the solution is unique. At small budgets plus is better. At $2/3\le B<1$ minus is better. At an interior crossing put $w=k^{-1}(3B/2)$. Then
+\[
+ w=\tfrac23+\frac{uv}{2u+v},\qquad
+ A_+'=\frac{9v^2}{8(2u+v)^2 k'(u)},\qquad A_-'=\frac9{8k'(w)} .
+\]
+We have $u<w$ by the budget equation and $1-w\ge(1-u)/9$ using $v\le1$. Write $L(u)=2\ln(2)k'(u)\ge1$. Differentiation gives
+\[
+   (1-u)L'(u)=\frac{1-(1-u)L(u)}{2u}\le\frac12 .
+\]
+Hence $L(w)\le L(u)+\ln 3<3L(u)$ while $(2u+v)^2/v^2>4$. Every interior crossing has $A_-'>A_+'$, proving uniqueness. Numerically $(u,v,w)\simeq(0.539704,0.890655,0.910664)$ there. Both signs also attain exact recovery at one bit.

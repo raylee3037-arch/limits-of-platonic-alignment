@@ -1,0 +1,72 @@
+\section[No extra public bits]{Deterministic training at the one-bit boundary}\label{app:closed}
+
+We can do better than appending a permutation in the one-bit example. For a legal quadruple $(a,b,c,d)$ define $N=\lfloor((b+2c+3d)\bmod4)/2\rfloor$ and write $S(x)=\sin(\pi x/2)$, $C_0(x)=\cos(\pi x/2)$. Use
+\begin{equation}\label{eq:signword}
+ f(a,b,c,d)=
+ \begin{cases}
+     S(b-a)+C_0(d-c),&N=0,\\
+     C_0(b-a)+S(d-c),&N=1 .
+ \end{cases}
+\end{equation}
+The two differences have the same parity. Exactly one term is nonzero and the value is a sign. On $N=0$ the positive words are precisely the 16 in \appref{app:fourier}. On $N=1$ we interchange the roles of the two pairs. The rotation by two positions preserves the residue, since the four letters sum to zero. Translation of all four letters by one interchanges the two cells while keeping both differences. These operations justify use of the same sign calculation. In a fixed cell the mean conditional on a single position is zero. Given a pair it is the corresponding summand of \eqn{eq:signword} for $12$ or $34$, zero otherwise. One can also check this by averaging the two completions of each ordered pair within the cell.
+
+Publish $N$ for each observation and the sign $\xi=\prod f$. This still gives $C=6^{-n}$, with public capacity $n+1$ and private capacity $5n-1$. No random choice is recorded. The total $6n$ bits are necessary since every legal word must be recoverable.
+
+\subsection{Which output directions move?}
+
+Let $s$ stand for the request $i$, the revealed neighbour $j$ and the bank message. Let $\bar s$ interchange $i,j$. At each $s$ the current answer $x$ is uniform. Since the conditional joint density depends only on differences, for any nonzero frequency $a\in(\Z/4)^n$,
+\[
+     \E[\chi_a(Z_j)\mid s,Z_i=x]=r_s\chi_a(x),
+                 \qquad r_{\bar s}=\overline{r_s}.
+\]
+Write $d_s=p\,\PP(Z_j=Z_i\mid s,Z_i=x)$ for the match contribution in the original law. For a nonzero frequency with any even component $r_s=0$ and this character is already an eigenfunction of eigenvalue $\lambda$. Indeed each perturbing term is a product of first harmonics. Only the $2^n$ all-odd frequencies can move.
+
+For any such frequency put $u=2^{-n}$ and $\kappa=3^{-n}$. To see a nonzero conditional mean, $j$ must be the partner of $i$ in every observation under the matching $12,34$. This occurs with probability $\kappa$. Conditional on this event the $N$ bits choose sine and cosine independently with equal probabilities. Each cosine contributes $1/2$ and each sine contributes $\pm\mathrm i/2$ with a phase determined by orientation and frequency. The additional public sign is fair. Thus at \emph{every} $i$ the following table is the distribution of $(r_s,d_s)$. Both signs in a row have equal probabilities.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mass & $r_s$ & $d_s$\\
+\midrule
+$1-\kappa$ &0&$p/q$\\
+$\kappa 2^{-n}$ &$\xi u$&$(p/q)(1+\xi)$\\
+$\kappa(1/2-2^{-n})$ &$\pm u$&$p/q$\\
+$\kappa/2$ &$\pm\mathrm i u$&$p/q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the all-cosine event changes the probability of equality because a sine vanishes at zero difference.
+
+\subsection{Solving the actual training operator}
+
+Consider a column $l_s\chi_a(x)$. In the original law set $v_s=\lambda-d_s$ and $a_s=d_s+p r_s$. The coefficient transforms as
+\[
+       (Tl)_s=v_s\frac{\E[v l\mid i]}{\E[v\mid i]}+a_s l_{\bar s}.
+\]
+The weighting is exactly the conditional resampling of the stay branch. Choose the root $\theta>\lambda$ satisfying
+\begin{equation}\label{eq:secular}
+   \E\frac{v_s^2(\theta+a_s)}{\theta^2-|a_s|^2}=\E v_s,
+   \qquad l_s=\frac{v_s(\theta+a_s)}{\theta^2-|a_s|^2}.
+\end{equation}
+The expectation on the left is real and strictly decreasing to zero, since each real part after division by $v_s^2$ is a convex combination of $1/(\theta\pm |a_s|)$. At $\theta=\lambda$, subtract $v_s$ from the real integrand. For real $r_s$ the result is $p r_s+p^2 r_s^2/(v_s-p r_s)$. For imaginary $r_s$ it is $v_s p^2 |r_s|^2/(\lambda^2-d_s^2-p^2|r_s|^2)$. The linear terms cancel and the mean is positive. Hence the root exists and is unique. Since $v_{\bar s}=v_s$ and $a_{\bar s}=\overline{a_s}$, substitution proves the eigenvalue equation.
+
+In the fixed-rate control, normalize $\E[l\mid i]=1$. The fresh matched sample uses the average coefficient over messages on the reverse edge. With $\gamma=16p^2$ one obtains
+\begin{align}
+ 1&=(\lambda-\gamma)\left[
+       \frac{1-\kappa}{\theta-\gamma}
+       +\frac{\kappa\theta}{\theta^2-\gamma\theta-p^2/q}\right],
+ \qquad
+ l_s=\frac{(\lambda-\gamma)(\theta+p r_s)}
+           {\theta^2-\gamma\theta-p^2|r_s|^2} .\label{eq:fixedroot}
+\end{align}
+For verification, $|r_s|$ is fixed conditional on the edge, and its complex mean there is zero. Thus the reverse-edge average is $(\lambda-\gamma)\theta/(\theta^2-\gamma\theta-p^2|r_s|^2)$. The three branches give $(\lambda-\gamma)+\gamma\E[l\mid\text{reverse edge}]+p r_s l_{\bar s}=\theta l_s$. The right side of the scalar equation decreases strictly from a value above one at $\lambda$ to zero at infinity.
+
+\subsection{Local whitening and the total error}
+
+For either law divide each all-odd column by $(\E|l_s|^2)^{1/2}$. The same factor works at every request. Orthogonality follows by averaging distinct characters over the uniform $x$ at fixed $s$. Conjugate pairs yield real orthonormal columns. Together with the unchanged characters these $m$ columns meet every whitening constraint and exhaust the available leading space by the strict separation in \appref{app:calibrated}. This gives actual optima for all heads. In particular \eqn{eq:sharpR} holds even for deterministic banks with the smallest possible total capacity.
+
+Put $\omega=\E l_s/(\E|l_s|^2)^{1/2}$. It is real and positive. The two error measures for this writer are exactly
+\[
+          r^2=\frac{2^n}{m}(1-\omega^2),\qquad
+          E^2=\frac{2^{n+1}}m(1-\omega).
+\]
+In the fixed-rate control \eqn{eq:fixedroot} gives $\theta-\lambda=O(p^2\kappa/q)$ by substitution at $\lambda$ and the derivative bound near it. On partner edges $l_s=1+(p/\lambda)r_s+O(p^2/q)$ and elsewhere $l_s=1+O(p^2\kappa/q)$. Thus $\Var(l_s)\sim(p/\lambda)^2\kappa/q$ at fixed $p$, using squared complex modulus. For this writer $\sqrt m E\sim(p/\lambda)6^{-n/2}$. The matching general statement at fixed rate in Theorem~\ref{th:rates} concerns the order.

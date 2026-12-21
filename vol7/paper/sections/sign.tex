@@ -1,0 +1,106 @@
+\section[Probes and private bits]{When probing selects the bits that must remain private}\label{sec:sign}
+
+We now put the spatial obstruction, an active choice of what to observe and the training guarantee into one physical law. The instrument contributes to the next state of the common signal. A weak private predictor can then change the learned plane even if it would lose a direct comparison of scores.
+
+\subsection{A gate with a sensor that influences the next frame}
+
+Use three stations, hence two remote inputs per address column in \eqn{eq:gate}. Write these inputs as $(I,X)$ and $(J,V)$, with high alphabet $\Z_M$ and low alphabet of size $L$. In one column the latch is
+\begin{equation}\label{eq:smallgate}
+       A=I+J+\sigma\lfloor(X+V)/L\rfloor\bmod M,\qquad
+       w=X+V\bmod L .
+\end{equation}
+Each device $i$ has its own setting $U_i$ at the destination. At a single time, the four input digits per column, the settings and the common phase $W$ are mutually independent and uniform. The latches are functions of the inputs. A centered unit-variance instrument response $D_i=D(U_i,X_i)$ has mean zero over $X_i$ at every setting.
+
+Replace the temporal law of \secref{sec:gate}. The joint density of two successive frames relative to independent copies of the single-frame law is
+\begin{equation}\label{eq:endogenous}
+ 1+\lambda H\cdot H'+\xi\sum_{i=1}^3 D_iD_i'
+             +a\sum_{i=1}^3(H_1D_i'+D_iH'_1).
+\end{equation}
+Here $H=H(W)$ is the two-column harmonic of \eqn{eq:phase}. We choose parameters so the density is strictly positive, $0<\xi<\lambda$, $a>0$ and $\lambda>3a^2/\xi$. The orthonormal columns $H_1,H_2,D_1,D_2,D_3$ show by a Schur complement that this is a positive semidefinite reversible chain. In particular
+$\E[H'_1\mid\omega]=\lambda H_1+a\sum_iD_i$. The signs below can influence tomorrow's phase without any dependence on today's phase.
+
+The two values of $\sigma$ still agree on all proper raw spatial histories and all spatial cut spectra, including multiplicities. The proof of Theorem~\ref{thm:cuts} applies because the permutations only change fresh high digits. Conditional on the low histories, settings and phases the highs are independent uniform. When a missing station removes a setting, marginalize it after this argument. Even if the phase is included as an additional available coordinate of the raw field for this comparison, every stated equality persists. Operational access to it still requires opening the gate.
+
+\lead{How the controller obtains its input.}
+Before the first reading, ask at most $p$ binary membership questions about the local setting. An adaptive tree is allowed. All questions and answers are recorded. Its leaf $g$ gives a group of still possible settings. On seeing $(I,X)$ write one public tag $Y$ with at most $e$ values per leaf and one private state $S$ with at most $b$ values. Only then does the actuator receive the full setting and $(J,V)$. From the tag, the state and these readings it guesses $A$. A hit gives $W$, a miss a blank. The learner sees the full setting, the questions, the tag and the response. On perfect hits logging $A$ additionally has no effect, since $J$ is fresh uniform at both times. Logging both the command and its operands requires a different test. The widths here are charged at the cut after the first reading. Probe depth is a separate price.
+
+\begin{prop}[An observable angle]\label{prop:angle}
+Assume correct action. For device $i$ let $R_i$ denote the public record other than the phase, $d_i=\E[D_i\mid R_i]$ and $s_i^2=\E d_i^2$. For all three heads the optimal plane is unique. The exact all-optima deployment error with a single calibration over all settings is
+\begin{equation}\label{eq:rotation}
+ \theta_i=\tfrac12\arctan\frac{2a s_i}{\lambda-\xi s_i^2},\qquad
+ \boxed{\quad \D_0=\max_{i<j}(1-\cos\theta_i\cos\theta_j).\quad}
+\end{equation}
+In particular exact alignment requires and suffices that $s_i=0$ for every device. Even if perfect hits are not imposed, zero error forces them.
+\end{prop}
+\begin{proof}
+A possible blank would force constancy by the product-support argument of Theorem~\ref{thm:gate}. On hits each learner observes $W$ and the record, independent at a single time. Average \eqn{eq:endogenous} over the two local conditional laws at the two endpoints. Every other device term vanishes. Each occurrence of $D_i$ is replaced by $d_i$ because releases use independent draws. The column $H_2$ has eigenvalue $\lambda$. When $s_i>0$ the remaining nonzero centered block in the basis $(H_1,d_i/s_i)$ is
+\[
+ \begin{pmatrix}\lambda & a s_i\\ a s_i & \xi s_i^2\end{pmatrix}.
+\]
+Its high eigenvector has angle $\theta_i$ and its smaller eigenvalue is below $\lambda$. At zero residual use $H_1$ directly. Lemma~\ref{lem:heads} gives all fits. The private columns are independent and centered at deployment. Aligning each basis once to the indicated two columns gives cross matrices $\diag(\cos\theta_i\cos\theta_j,1)$. Their traces are simultaneously maximal, which proves the formula.
+\end{proof}
+
+Setting $a=0$ preserves every single-time observation and the separate two-time marginals of the phase and each instrument. It makes full disclosure harmless on correct actions. In the coupled system, the obstruction comes from $CD$ in \eqn{eq:rawD} even though the isolated record score is at most $\xi<\lambda$.
+
+\subsection{An exact substitution between measurements and private width}
+
+Take $L=2^d$, $d\ge1$, and represent $X$ by $d$ binary coordinates. The latch still uses the usual integer carry. A setting $m$ is a uniform nonzero vector of $\mathbb F_2^d$. Choose
+\begin{equation}\label{eq:walsh}
+ D(m,X)=(-1)^{m\cdot X},\qquad
+ \lambda=1/8,\qquad \xi=1/64,\qquad a=1/48 .
+\end{equation}
+The density is at least $1-2\lambda-3\xi-6\sqrt2 a>0$ and $\lambda-3a^2/\xi=1/24$. All these parameters are independent of $d$. A mode is a specified physical sign contrast that affects the future of the common phase. The mathematics of hiding parity tests also occurs in parity-oblivious multiplexing \cite{spekkens}. The conditions here are selected by a dynamic prediction law, and the actuator must still read the whole address.
+
+\begin{thm}[The active carry threshold]\label{thm:sign}
+Let $r$ be an integer in $[0,d]$, let $b=2^r$ and allow $p$ questions. At the carried gate $\sigma=1$ the sharp residual, with correct actions, is
+\begin{equation}\label{eq:sharpS}
+ \boxed{\quad \min s_i^2=\frac{2^{(d-r2^p)_+}-1}{2^d-1},\qquad
+        \text{exact alignment is possible}\quad\Longleftrightarrow\quad
+        r\,2^p\ge d.\quad}
+\end{equation}
+The lower bound holds for arbitrary public width, stochastic releases and mixing of high and low digits. The upper bound needs only $e=M2^{d-r}$ labels per leaf, attaining the minimum live capacity $eb=ML$. At the split gate $\sigma=0$, $p=r=0$ and $e=M$ suffice, with minimum total capacity $M$.
+\end{thm}
+\begin{proof}
+For the carried gate distinct $(I,X)$ require distinct continuation rows as functions of $V$. Set $V=0$ to distinguish high digits. For equal highs set $V$ to make the larger of two distinct lows just carry. Within a public cell all supported input pairs must therefore use disjoint private states. Conversely these pairs can be numbered privately. The total and cell capacities follow. At the split gate publish $I$ alone. The setting and $I$ have zero conditional mean for every sign.
+
+For each probe leaf $g$ draw a tag from its true conditional distribution. Write $q_g$ for the posterior on $X$ in that tag. It has at most $2^r$ atoms. It is the same for every setting in $g$, because questions precede the reading. Make these draws independently across leaves for the proof. Only one leaf is visited in an actual execution. For $\widehat q_g(m)=\sum_xq_g(x)(-1)^{m\cdot x}$ and $g(m)$ the mode's leaf, if there are $t\le 2^p$ leaves then
+\begin{align}
+ (L-1)s_i^2
+ &=\sum_{m\ne0}\E|\widehat q_{g(m)}(m)|^2
+ \ \ge\ \E\sum_{m\ne0}\prod_g|\widehat q_g(m)|^2 \nonumber\\
+ &=L\,\E\|q_1*\cdots*q_t\|_2^2-1
+ \ \ge\ L\,2^{-rt}-1 . \label{eq:convolution}
+\end{align}
+The first inequality uses that every coefficient is bounded by one. The convolution is for coordinatewise addition over $\mathbb F_2$. Its Fourier coefficients are the products. Squaring and summing over $m$ removes terms at unequal binary sums by character orthogonality. At $m=0$ the term is one. The last bound follows by Cauchy--Schwarz on at most $2^{rt}$ atoms. Also $s_i^2\ge0$.
+
+Choose $2^p$ sets of $r$ coordinates whose union has size $\min(d,r2^p)$. Use disjoint blocks until the last block needs padding, then overlap them as needed. Give each mode the first block that intersects its support, or any block if none intersects. Its index can be found by $p$ membership questions. Publish $I$ and the coordinates of $X$ outside the block. Retain the block privately. Every command is now computable. For a covered mode at least one independent fair coordinate remains in its sign, so the posterior mean vanishes. The $2^{(d-r2^p)_+}-1$ remaining modes are read perfectly by the log. This gives equality. Use Proposition~\ref{prop:angle} independently at each device.
+\end{proof}
+
+For any $r>0$ the minimum depth is the smallest $p$ with $r2^p\ge d$. At $r=0$ no depth works. If queries cost $\alpha$ each on the worst path and private bits have surcharge $\beta$, the minimum at the carried gate under a charge for total width is
+\begin{equation}\label{eq:bitcost}
+ \lb(ML)+\min_{0\le p\le \lceil\lb d\rceil}
+  \left\{\alpha p+\beta\left\lceil d/2^p\right\rceil\right\}
+\end{equation}
+for nonnegative prices, in the binary-register convention. For a tolerated error use the same integer search with \eqn{eq:rotation} and \eqn{eq:sharpS}. Devices with different raw positive-pair laws obtained by diluting their transitions with independent resets by different positive retention factors have unchanged exact optima. Their nonconstant eigenvalues are scaled, so their training tolerances must be converted separately.
+
+\lead{What equality forces.}
+At zero error each nonzero coefficient in \eqn{eq:convolution} is killed by some leaf, so the convolution is uniform for \emph{every} tuple of live cells. Thus
+\[
+               d\le \sum_g H_2(q_g)\le tr.
+\]
+If $tr=d$ each posterior must be uniform on $2^r$ distinct low values. From every tuple of these supports, the map adding one value from each is a bijection onto all $2^d$ words. These are necessary conditions on the distinctions that survive privately. The construction uses coordinate sets, while the lower bound requires no linear form of the encoder. The sum above involves counterfactual leaves. It does not give the expected cost of the single leaf actually visited.
+
+\lead{The same question can help or hurt.}
+At $d=4,r=p=1$ ask whether the setting contains coordinate one. When it does, suspend that coordinate. Otherwise suspend coordinate two. The squared residual is $3/15$. Exchanging the two instructions gives $11/15$. Waiting until after writing the tag gives $7/15$ if coordinate one was kept. All three can supply the learner with the identical setting information and tag alphabet. A binary probe independent of the mode with exactly the same answer entropy also gives $7/15$. The distinction is the ability to use its answer to control which contrast is left unresolved.
+
+\subsection{What if the sensor writes its own question?}\label{sec:asklater}
+
+The lower bound admits a stronger controller. Give it the first input before the questions. Allow it to retain that input without charge while choosing arbitrary adaptive questions about the setting. Require both the questions and their answers to appear in the learner's transcript. Access to the full setting still comes only after committing the tag and private slot.
+
+Fix the input and all independent draws to obtain a potential decision tree $T$ independent of the setting. A realized question transcript $u$ determines its entire compatible set of settings. An input and seed that give $u$ at one compatible setting give that same transcript and subsequent release at every compatible setting. This follows by induction along the questions. Thus conditional on a transcript, the remaining setting is uniform in its compatible set and independent of the other inputs and draws. The posterior $q_{u,Y}$ given the transcript and tag is common to that set. Even granting the actuator recall of $u$, at most $b$ input pairs can occur in such a cell. Fix any compatible setting and use the continuation argument.
+
+Put $F(m,u)=\E[|\widehat q_{u,Y}(m)|^2\mid u]$. The true residual is
+\[
+         s_i^2=\E_T\frac1{L-1}\sum_{m\ne0}F(m,u(T,m)).
+\]
+For each fixed tree apply \eqn{eq:convolution} to its leaves, drawing tags from the actual law conditional on $u$, \emph{without} additionally conditioning the posteriors on $T$. Average the bound over trees. Hence even this relaxation does not improve \eqn{eq:sharpS}. If questions themselves can convey part of the input at no cost, the ordinary public capacity lower bound must count those wires as well. Private question contents can change the conditional independence on which the proof relies.

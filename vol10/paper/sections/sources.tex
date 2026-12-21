@@ -1,0 +1,28 @@
+\nextpage
+\phantomsection
+\pdfbookmark[1]{References and scope}{references}
+\markboth{References and scope}{References and scope}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{huh} M. Huh, B. Cheung, T. Wang and P. Isola.
+\href{https://arxiv.org/abs/2405.07987}{The Platonic Representation Hypothesis}. 2024.
+\bibitem{bl} R. Balestriero and Y. LeCun.
+\href{https://arxiv.org/abs/2610.39302}{Proving and Improving the Platonic Representation Hypothesis with JEPAs}. 2026. See the finite injective setup and the extension with nuisance variables.
+\bibitem{relations} G. Li. \emph{Limits of Platonic Alignment, Volume~VIII: When similarity changes. One orthogonal alignment across multiple relations}. 2026. The motivation from competing similarity judgments, four-site examples and training protocol precede this volume.
+\bibitem{policy} G. Li. \emph{Limits of Platonic Alignment, Volume~VII: What must the controller keep? Active observation and the price of a fixed JEPA alignment}. 2026. See the distinction between action and training information.
+\bibitem{prior} G. Li. \emph{Limits of Platonic Alignment, Volume~IX: Private memory and three-way reactivation}. 2026. The fixed-channel history formula, cyclic witness, candidate lists and single-rate training bounds are the technical starting points.
+\bibitem{yu} L. Yu. \href{https://arxiv.org/abs/1811.03918}{On Conditional Correlations}. 2018. Conditional maximal correlation and its use in comparing observations.
+\bibitem{privacy} B. Rassouli, F. E. Rosas and D. G\"und\"uz.
+\href{https://arxiv.org/abs/1904.01711}{Data Disclosure under Perfect Sample Privacy}. 2019. Posterior constraints for releasing collective properties.
+\bibitem{causal} C. Schieler and P. Cuff.
+\href{https://arxiv.org/abs/1305.3905}{Rate-Distortion Theory for Secrecy Systems}. 2013. Related information prices under causal side information.
+\bibitem{hyper} I. Newman and A. Wigderson.
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/HNW96/entropy.pdf}{Lower Bounds on Formula Size of Boolean Functions using Hypergraph-Entropy}. Manuscript dated 2002. See the distributional formulation in Definition 2.
+\end{thebibliography}
+
+\divider
+\lead{Relation to prior methods.}
+The posterior splitting in \secref{sec:control} is related to disclosure with protected marginals~\cite{privacy}. The allowed replies in \appref{app:choice} form sets containing the true word, as in the set formulation of hypergraph entropy~\cite{hyper}. Here singleton replies have a service quota. The causal information calculation~\cite{causal} must also retain enough private state for every future answer. Its operational meaning depends on which records reach the trainer~\cite{policy}.
+
+\lead{Limits.}
+The rate test varies one specified family of population objectives. The hypotheses include a common label convention, the coupled physical reversal, matched deployment support and hard whitening. The results do not estimate how often these hold in natural sensor data. They concern the existence and cost of the representation, leaving computation and the dynamics of learning separate.

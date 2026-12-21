@@ -9,10 +9,10 @@ Volume III ships two SHA-256-verified Lean 4.34.0 bundles pinned to Mathlib revi
 `5ed2965256430c3649e86755f9576b54eca72435` (compiled with `-DwarningAsError=true`, standard axioms
 `propext`, `Classical.choice`, `Quot.sound` only; **7 new modules, 59 new declarations**):
 
-1. **`tapping/`** (from `005a`): **1** module (`PhaseBound.lean`) / **9** declarations covering the
+1. **`tapping/`**: **1** module (`PhaseBound.lean`) / **9** declarations covering the
    general template-variance two-sided bounds and rational SENS3 thresholds. Ships `lakefile.toml`
    and audit log [`tapping/verification.txt`](tapping/verification.txt).
-2. **`reuse/`** (from `007`, namespace `StableViews`): **6** modules under `proof/`
+2. **`reuse/`** (namespace `StableViews`): **6** modules under `proof/`
    (`Compatible.lean`, `Reuse.lean`, `Overlap.lean`, `Bounds.lean`, `Obstruction.lean`,
    `Detection.lean`) / **50** declarations, plus `sign_world.py` (verifies the constructed 3-env and
    4-env binary sign worlds via exact enumeration of 256 and 512 states). Audit log:
@@ -44,11 +44,11 @@ Full empirical covariance tables, 128 SENS3 integer congruence certificates, gai
 and the 238 strict integer positive-definite certificates / $1{,}048{,}575$-subset 20-cell gait
 enumeration are distributed via the companion release archives:
 
-- **`SENS3-Alignment-005a.zip`**: derived 8,000-window / 1,440-row SENS3 feature tables and the 128
+- **SENS3 Derived Bundle:** derived 8,000-window / 1,440-row SENS3 feature tables and the 128
   integer congruence checks. *(Does **not** contain raw SENS3 video/audio/acceleration files.)*
-- **`Gait-Alignment-006.zip`**: derived 2,009-step perturbed-gait feature tables (`T0`–`T4`),
+- **Perturbed-Gait Derived Bundle:** derived 2,009-step perturbed-gait feature tables (`T0`–`T4`),
   post-rhythm controls, and integer-certified bounds. *(Does **not** contain `RawData.zip`.)*
-- **`Stable-Readouts-007.zip`**: cross-environment reuse verifiers, 238 strict integer PD
+- **Cross-Environment Reuse Bundle:** cross-environment reuse verifiers, 238 strict integer PD
   certificates, the 4/40 transfer decomposition (`4 + (18 + 2 + 16)`), and the exhaustive
   $1{,}048{,}575$-subset 20-cell conflict classification.
 

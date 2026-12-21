@@ -1,0 +1,57 @@
+{
+  "laws": [
+    {
+      "cuts": 7,
+      "supports": [
+        64,
+        64
+      ]
+    },
+    {
+      "cuts": 7,
+      "supports": [
+        192,
+        256
+      ]
+    }
+  ],
+  "bins": [
+    [
+      16,
+      16,
+      16,
+      16
+    ],
+    [
+      32,
+      32
+    ]
+  ],
+  "history": {
+    "tested_posteriors": 153,
+    "half_cell_size": 512,
+    "batch": 0.027777777777777776,
+    "first": 0.0,
+    "after_first": 0.16666666666666666
+  },
+  "list_chain": [
+    {
+      "fresh": false,
+      "states": 1536,
+      "table_states": 14,
+      "C": 0.75,
+      "RMS": 0.013744162642989798,
+      "eigenvalue": 0.9845609884768325,
+      "residual": 2.1094237467877974e-15
+    },
+    {
+      "fresh": true,
+      "states": 1536,
+      "table_states": 14,
+      "C": 0.75,
+      "RMS": 0.01374286494927574,
+      "eigenvalue": 0.9845609767683982,
+      "residual": 1.3322676295501878e-15
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+\section[Private storage]{Minimum private storage with exact reactivation}\label{sec:price}
+
+\subsection{The information that must survive}
+
+Suppose every future question can be asked after the same write and has a definite answer. Identify objects that agree on all those answers. Write $Z$ for this answer vector and $\mu$ for its law. A later question supplies no hidden information about the object. Two distinct vectors compatible with the same public symbol must have disjoint private supports. Otherwise a future question distinguishing them would have no correct decoding. Conversely, an index within the public cell suffices. Recovering $Z$ before each rewrite permits arbitrarily many subsequent switches under these rules.
+
+This is the continuation test used in \cite{prior}. If legal future observations depend on the prefix, the disjointness test applies only to common continuations. If the trainer can retrieve an earlier answer, include that answer in the effective public input. In the independent-label model with a positive hint, exposing even one exact dormant answer in this way makes the corresponding uniformity test impossible, whatever the private capacity.
+
+\subsection{A finite, necessary and sufficient price test}
+
+Assume all constraints concern $Z$. For a rewrite at known request $i$ and current class $z$, let $\mu_z$ be the law of $Z$ on this fibre. Suppose the training test requires $\E[f_t(Z)\mid Y]=0$ for specified real functions. For example, with a positive hint take $f_{j,a}=\1_{Z_j=a}-1/q$ for every neighbouring request. Without a hint use their averages. In \secref{sec:same}, when the two labels comprise the object, subtract the conditional probability given the active label and check the independent full-rank requirement.
+
+\begin{thm}[Posterior support price]\label{th:posterior}
+Let $\mathcal V_z$ be the set of probability vectors $v$ on the fibre satisfying $\langle v,f_t\rangle=0$ for all tests. A randomized writer can meet all training tests and answer all future questions without error using at most $M$ private states exactly if, in every fibre,
+\begin{equation}\label{eq:post}
+  \mu_z\in\operatorname{conv}\{v\in\mathcal V_z:|\supp v|\le M\}.
+\end{equation}
+The minimum private conditional entropy is obtained by minimizing the mean of $H(v)$ over these decompositions. In both tests it suffices to use vertices of $\mathcal V_z$. A deterministic writer instead requires an actual partition of the prior.
+\end{thm}
+\begin{proof}
+Posterior laws at public symbols mix to the prior. Disjoint private supports require at least $|\supp v|$ states and at least $H(v)$ conditional entropy. Conversely, for a decomposition $\mu_z=\sum_y t_y v_y$ write $y$ with probability $t_y v_y(Z)/\mu_z(Z)$ and keep the index of $Z$ in the corresponding support. This recovers the exact posterior and attains its entropy. Refining a posterior into vertices preserves all of its zero entries and cannot increase average entropy, by concavity.
+\end{proof}
+
+With two labels and full conditional tests the only posterior in the fibre is the prior itself. Thus the peak price is the maximum number of possible other labels given the current one. Its average information price for request $i$ is $H(Z_{3-i}\mid Z_i)$. In a single private layer of the conditional supply convention of \cite{prior,sac}, the extra price over a specified public background is this entropy times the layer thickness and its per-bit height coefficient. General posterior splitting uses no arithmetic comparison theorem. We use the supply convention only where the background and the admissible conditional extensions have been fixed.
+
+\lead{Before the request is known.}
+A permanent public bank $B$ is written \emph{before} any request, together with the private state. From $(B,S)$ the controller must answer every question. It then releases only $(B,Z_i)$ to the encoder along with the allowed request and hint. Apply \eqn{eq:post} on the whole support with tests $\1_{Z_i=z}f_{i,t}$ for all $i,z,t$. The pre-request price counts the entire posterior support. After release one may keep $B$ unchanged and reindex the private state within each $Z_i$ section. These are two different prices for the same bank. The formulas allow a large public alphabet. A budget on its size restricts the number of mixture components.
+
+\subsection{Two worlds that agree at every cut}
+
+Let four labels each take the values $0,1,2,3$. Draw uniformly among the 64 words
+\[
+              z_1+z_2+z_3+z_4=0 .
+\]
+In the split world use addition in $(\Z/2)^2$. In the cyclic world use addition in $\Z/4$. Every proper marginal is uniform. In any spatial flattening, group rows and columns by the sums on their sides. The four equal-size groups on one side pair with the four opposite sums on the other. The entire matrices match after row and column permutations that may depend on the cut. In particular all ranks and singular values agree. Use the complete graph and exactly the sampler of \secref{sec:hint} in both worlds.
+
+\begin{thm}[Exact storage prices]\label{th:table}
+The minimum peak private state counts for faithful, fixed alignment of all population optima and perfect reactivation are as follows. Bank entries give before and after the current label is released, respectively. Both minima in a bank entry are simultaneously attainable.
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Rewrite at known request} & \multicolumn{2}{c}{Permanent bank}\\
+World & Hint & Random & Deterministic & Random & Deterministic\\
+\midrule
+Split & none &4&4&16 / 4&16 / 4\\
+Split & positive &4&4&16 / 4&16 / 4\\
+Cyclic & none &4&8&22 / 6&32 / 8\\
+Cyclic & positive &7&8&32 / 8&32 / 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+Each randomized optimum attains the minimum entropy too. Put $h_0=2-(3/16)\log_2 3$. In row order the rewrite costs in bits are $h_0,2,h_0,11/4$, and the pre-request bank costs are $2+h_0,4,35/8,5$. In each bank row, subtract two bits after release. Deterministic costs are the base-two logarithms of the displayed state counts.
+
+The integer seven comes from a constraint invisible to marginal entropy alone. Conditional on the current answer, the other three labels form a Latin square. A four-state posterior with uniform individual labels would be a transversal. The cyclic square has none. Even five or six weighted words cannot work. Seven do. In a permanent bank a stronger obstruction appears. Every feasible cyclic posterior under a positive hint satisfies
+\begin{equation}\label{eq:pairatom}
+       v(z)+v(z+\mathbf1)=1/32
+\end{equation}
+on every legal word. This identity will control the cost of a single bit across many observations. Proofs, including the cases without hints, are in Appendices~\ref{app:four} and~\ref{app:library}.
+
+\lead{How a strict jump can have a small effect.}
+For a cyclic rewrite with $M=4,5,6$ states, the minimum $\sigma_1^2$ is respectively $1/21,1/41,1/81$. Without a hint four states suffice. By \eqn{eq:interpolation} the minimum $\sigma_\rho$ at each of these budgets lies between $\rho\min\sigma_1$ and $\rho$. Equation~\eqn{eq:sigma} turns this into an order-$p\rho$ root-mean-square projection bias for limits of optimizing sequences. Exact enumeration and independent uniform-label benchmarks appear in \appref{app:near}.

@@ -1,0 +1,52 @@
+\section[Prediction with two visible requests]{Static mixtures, disclosure and a stability bound}\label{app:extra}
+
+\subsection{Unequal weights on a static pair of targets}
+
+For $pP_U+(1-p)P_V$, $0<p<1$, the two eigenvalues in a noncoincident principal plane are
+\[
+    \frac{1\pm\sqrt{1-4p(1-p)(1-s_j^2)}}2 .
+\]
+This follows from trace one and determinant $p(1-p)(1-s_j^2)$. A coincident line contributes only one eigenvalue, one. All three heads choose a top $m$-space. For $p\ne 1/2$ each largest eigenvalue exceeds $1/2$. Write $\theta_j=\arccos s_j$. The maximizing line makes angle
+\[
+    a_j=\tfrac12\arg\big(p+(1-p)e^{2\mathrm i\theta_j}\big)
+\]
+from the first towards the second line, with argument in $[0,\pi]$. Indeed the score of angle $a$ is $p\cos^2 a+(1-p)\cos^2(\theta_j-a)$. Errors against the first target are averages of $2-2\cos a_j$ and $\sin^2 a_j$ for the two criteria, with $\theta_j-a_j$ for the second. The equal-weight orthogonal degeneracy discussed after Theorem~\ref{th:radii} is exactly the case of a zero complex number in this formula.
+
+\subsection{A change of whitening rule}
+
+For \eqn{eq:sameT} keep request-wise centring and impose only global whitening. Under \eqn{eq:off} the individual Bessel budgets used in Theorem~\ref{th:two} are lost. For identity training \eqn{eq:comp} remains necessary and sufficient. For both fitted heads add
+\[
+                  \alpha+\beta s_*>\beta\max_j s_j-\alpha .
+\]
+Indeed the largest absolute eigenvalue of a minus direction can otherwise equal or exceed the weakest plus eigenvalue. Under global centring as well, include the request contrast with eigenvalue $\alpha-\beta$ among competitors. Compare signed values for identity training and absolute values for fitting. In each case an eigenframe attains the spectral bound. A missing plus column or a tie prevents the all-optima conclusion. If \eqn{eq:off} fails the original within-request perturbation is still feasible.
+
+\subsection{Derivation of the tilt in \eqn{eq:full}}
+
+For $K=I$, in each noncoincident principal plane let $J$ interchange the two unit vectors $u_j,v_j$ by reflection. The spaces $(z,Jz)$ and $(z,-Jz)$ reduce the operator to $\alpha P_{u_j}+\beta J$ and $\alpha P_{u_j}-\beta J$. In a basis starting at $u_j$ and turning towards $v_j$ the plus matrix is
+\[
+ \begin{pmatrix}
+    \alpha+\beta s_j&\beta\sqrt{1-s_j^2}\\
+    \beta\sqrt{1-s_j^2}&-\beta s_j
+ \end{pmatrix}.
+\]
+The top eigenvector has angle \eqn{eq:full}. Its eigenvalue is $L(s_j)=\alpha/2+\sqrt{\alpha^2/4+\beta^2+\alpha\beta s_j}$. The minus block has top value $L(-s_j)$. A coincident line gives $\alpha\pm\beta$. Outside all planes the possible values are $\pm\beta$. All negative eigenvalues have magnitude at most $\beta$. Thus if every $s_j>0$ the first $m$ directions are strictly selected for every head. The eigenframe is whitened within both requests. Each side rotates symmetrically towards the other. A single well-defined relative calibration can coexist with systematic bias.
+
+\subsection{When the two off-diagonal tests are small}
+
+Let $T_0$ have the same two diagonal sectors (active and residual) as $T$, with couplings between these sectors zeroed. Let
+\[
+    \nu=\max\big\{\|(I-P_1)KH_2\|_{\op},\|(I-P_2)K^*H_1\|_{\op}\big\}.
+\]
+Then $\|T-T_0\|_{\op}=\beta\nu$. Let $H$ stack the plus columns and put $d=1-\|H^*F\|_F^2/m$. The globally averaged Procrustes error is at most $2d$ since the singular values of $H^*F$ are at most one. Under \eqn{eq:comp} define
+\[
+\begin{aligned}
+ g_1&=\min\{\alpha+\beta s_*-\beta\kappa,\,2\beta s_*\},\\
+ g_2&=\min\{(\alpha+\beta s_*)^2-(\beta\kappa)^2,\,4\alpha\beta s_*\}.
+\end{aligned}
+\]
+For per-coordinate score deficit at most $\eta$ to the actual supremum,
+\begin{align*}
+ g_1 d&\le \eta+2\beta\nu\sqrt d &&\text{for identity training},\\
+ g_2 d&\le \eta+4\beta\nu\sqrt d+\beta^2\nu^2 &&\text{for either fitted head}.
+\end{align*}
+For $T_0$ the per-direction budgets in Theorem~\ref{th:two} charge a minus component at the plus-minus gap for that direction. A missing component is charged at least the smallest plus-to-residual gap. This gives $g_1 d$ for correlation and $g_2 d$ for the bound $\|T_0 F\|_F^2/m$. The reference scores of $H$ for identity and fitted linear prediction are unchanged by the coupling. In the perturbation cross terms, one factor must come from the residual sector, of norm at most $\sqrt{md}$. The diagonal blocks of $T_0$ are contractions. Cauchy--Schwarz gives the first two perturbation terms, and the squared perturbation gives the last. In particular the root-mean-square alignment error is $O(\nu+\sqrt{\eta})$ at fixed positive gaps.

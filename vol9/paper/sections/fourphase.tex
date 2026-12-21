@@ -1,0 +1,37 @@
+\sect{A finite bound and a fourth-root Fourier estimate}{Finite prices and phases}{app:phase}
+
+\subsection{The sharp entropy bound at zero public exposure}
+
+For the cyclic high-gain case add the constant to the $k$ witnesses, $K=k+1$. Let $w_m$ be their mean squared posterior coefficient, $\bar w=\E w_m$. Then
+\[
+ 0\le w_m\le \min(1,B_m/K),\qquad
+ \bar w\ge(1+k\gamma^2)/K,\qquad \E[p_s w_m]\le L/K .
+\]
+Cauchy--Schwarz and Jensen with measure proportional to $w_m$ give
+\begin{equation}\label{eq:sharp}
+ b\ge K\bar w^2/L,\qquad H(S\mid Y)\ge\bar w\log(K\bar w/L).
+\end{equation}
+If $L=1$, the low bits remain uniform given $Y$. Each posterior mass is at most $1/(Np_s)$, whence $B_m\le1/p_s$. Thus $b\ge1+k\gamma^2$. When $K>1$, the secant line for the exponential function on $[0,\log K]$ gives
+\[
+ w_m\le\min(1,1/(Kp_s))
+ \le K^{-1}+(1-K^{-1})\frac{\log(1/p_s)}{\log K}.
+\]
+Taking expectations gives $H(S\mid Y)\ge\gamma^2\log K$. For $K$ a power of two the construction in \appref{app:construct} attains this entropy bound with $K$ private states.
+
+\subsection{A bound needed below the threshold}
+
+Let $\nu$ be any probability law on $\{0,1\}^n$, and let $\widehat\nu(\omega)=\sum_v\nu(v)\mathrm i^{\omega\cdot v}$ for $\omega\in\Z_4^n$. For every integer $t\ge2$ there is $A_t$ independent of $n$ such that
+\begin{equation}\label{eq:fourphase}
+ \sum_{\omega}|\widehat\nu(\omega)|^{2t}\le
+ A_t^n\left(2^n\textstyle\sum_v\nu(v)^2\right)^2,\qquad A_t\longrightarrow1 .
+\end{equation}
+
+\begin{proof}
+Set $p'=t/(t-1)$. On one bit consider $(x,y)\mapsto ((x+\mathrm i^j y)/2)_{j=0}^3$ from uniform $L^{p'}$ to counting $\ell^{2t}$. For fixed magnitudes the output power sum is largest at equal phase. Expanding the squared magnitudes to power $t$ cancels odd powers, and $\cos^{2l}\theta+\sin^{2l}\theta\le1$ for $l\ge1$. Normalize the magnitudes to $1+u,1-u$ for $0\le u\le1$. The output power sum is
+\[
+ 1+u^{2t}+2[(1+u^2)/2]^t.
+\]
+Let $A_t$ be the maximum of this expression divided by the input norm to power $2t$. The denominator is at least $2^{2(1-H_{\rm bin}((1-u)/2))}$ by Jensen applied to the logarithm of the power mean. Along a maximizing subsequence with limit $u<1$ the numerator tends to one. For limit $u=1$ the numerator is at most four and the denominator has lower limit four. Taking $u=0$ proves $A_t\to1$.
+
+Minkowski exchanges the outer $\ell^{2t}$ with the inner $L^{p'}$ since $p'\le2t$. Thus the one-bit norm bound tensorizes. Apply it to the density $2^n\nu$ and interpolate $L^{p'}$ between $L^1$ and $L^2$ with weight $2/t$ on $L^2$. Raising to power $2t$ gives \eqn{eq:fourphase}.
+\end{proof}

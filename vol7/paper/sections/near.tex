@@ -1,0 +1,73 @@
+\section[Training slack]{How much training error can the policy tolerate?}\label{sec:near}
+
+An exact spectral win can be arbitrarily fragile. We calculate the worst independently chosen near-optima for a range that includes the main instance. First record a useful fact about joint calibration.
+
+\begin{lem}[Three planes]\label{lem:angles}
+For three centered white two-column outputs on the same probability space, $d(F)\le2$. The exact value can be determined from four circular feasibility tests.
+\end{lem}
+\begin{proof}
+Orient the three edges in a cycle. Write each orthogonal matrix as a fixed reflection choice followed by a rotation. Fix the first reflection to be the identity by a global right transformation. For either choice at each remaining device, the calibrated trace of an edge cross matrix is a linear combination of the cosine and sine of the angle difference. Write it as $r_e\cos(\theta_e-\phi_e)$, $r_e\ge0$. The differences must sum to zero modulo $2\pi$. Wrap the sum of offsets into $[-\pi,\pi]$ and subtract one third of it on each edge. This achieves nonnegative traces, hence error at most two, even using rotations alone.
+
+For a common trace floor $z\in[0,\min_e r_e]$ with all $r_e>0$, the allowable deviations have half widths $\arccos(z/r_e)$. Their sum must reach the absolute wrapped offset. This is sufficient by interval addition. A zero amplitude forces floor zero. Maximize $z$ over the four cases. Then $d(F)=2-z$. This computation uses an orthogonal synchronization constraint \cite{singer} and retains the actual edge phases.
+\end{proof}
+
+For the moment give every device the same payload $W$ and an independent record. Suppose the centered pair operator is positive, with score $\lambda$ on the first harmonic plane $H$, zero on the other pure phase harmonics, and norm at most $k<\lambda$ on the orthogonal remainder with mean zero given $W$. A pure private eigenvector at $k$ is allowed. Write $\Delta=\lambda-k$ and define the cost of tilting one column by squared sine $x$ before averaging over two columns,
+\begin{equation}\label{eq:tiltcost}
+\begin{array}{lcc}
+\toprule
+ \text{head} & P(x) & \text{sufficient range used below}\\
+\midrule
+ \text{identity} & 2\Delta x & k\ge \Delta\\
+ \text{linear}   & 2\lambda\Delta x-\Delta^2 x^2 & k^2\ge 2\lambda\Delta\\
+ \text{arbitrary}&(\lambda^2-k^2)x & k^2\ge \lambda^2-k^2\\
+\bottomrule
+\end{array}
+\end{equation}
+Set $t=1$ if $2\eta\ge P(1)$, otherwise solve $P(t)=2\eta$ in $[0,1)$. Put $f(x)=1-\sqrt{1-x}$.
+
+\begin{thm}[Worst near-optimal pair]\label{thm:near}
+For three devices in the stated range,
+\[
+                 \D_\eta\le 2f(t).
+\]
+Equality holds if two devices have private eigenvectors at $k$. More generally for $K\ge2$ with possibly different $k_i$ and $\lambda_i$, the bound is the sum of the two largest $f(t_i)$ when $2\eta\le P_i(1)$ for all devices. It is sharp if those two devices have the specified private directions.
+\end{thm}
+\begin{proof}
+Right-calibrate each frame once so $A=H^*F$ is positive semidefinite by polar decomposition. Write
+\[
+ F=HA+J+G,\qquad \E[G\mid W]=0,\qquad
+ J=\E[F\mid W]-HA,\qquad x=\tr(I-A^2),\quad h=\norm J_F^2 .
+\]
+Here $J$ consists of the other phase harmonics. Put $X=I-A^2$, $Y=J^*J$. We have $0\preceq Y\preceq X\preceq I$. We claim that if $2\eta<P(1)$ then $x+h\le t$. The same holds at equality when $k>0$.
+
+For identity prediction the unaveraged excess is at least $2\Delta x+2kh$. For the arbitrary predictor, conditioning on all of the current input bounds its explained energy above by $\tr F^*T^2F$, so excess is at least $(\lambda^2-k^2)x+k^2h$. The indicated ranges prove the claim.
+
+For the linear head, $0\preceq F^*TF\preceq D-kY$ with $D=\lambda I-\Delta X\succeq k I$. Taking traces of squares gives excess at least
+\[
+  \sum_{a=1}^2 P(x_a)+2k\tr(DY)-k^2\tr(Y^2)
+     \ \ge\ \sum_a P(x_a)+k^2h ,
+\]
+where $x_a$ are the eigenvalues of $X$. At fixed sum, the concave $P$ gives the smallest sum by filling one coordinate first. Thus $x\le1$ when excess is at most $P(1)$, and the bound is at least $P(x)+k^2h$. Since $P'\le2\lambda\Delta\le k^2$, we get $x+h\le t$.
+
+On $[0,1]$ the convex $f$ has derivative at least $1/2$ and is superadditive for sums at most one. Thus $\tr(I-A)+h/2\le f(t)$. For two devices the cross terms of the $G$ components vanish by conditional independence. Also
+\[
+ \tr(A_i A_j)\ge 2-\tr(I-A_i)-\tr(I-A_j),\qquad
+ \ip{J_i}{J_j}_F\ge -(h_i+h_j)/2 .
+\]
+The first inequality follows by taking the trace of the product of two positive semidefinite deficits. The sum gives the bound simultaneously on all edges. For three identical caps beyond the endpoint use Lemma~\ref{lem:angles}.
+
+Tilt the first column of one device and the second column of another toward their respective top private eigenvectors, leaving all other columns in $H$. The two singular values of their cross matrix are $\sqrt{1-t_i},\sqrt{1-t_j}$. No relative orthogonal map can improve their sum. The costs are exact for the first two heads. For the arbitrary predictor an injective finite table reaches the full-input conditional-mean bound. Tilt slightly less, approximate by an injective table, then recenter and whiten. Full-rank whitening preserves injectivity. Continuity of the full-input bound and of the deployment error proves sharpness as a supremum. At zero tilt $H$ itself attains the optimum.
+\end{proof}
+
+For a common cap attained on two devices, a requested error $e<2$ is guaranteed exactly when $2\eta\le P(e-e^2/4)$. A larger cap may also be used conservatively if the real competitor is weaker. In particular define
+\begin{equation}\label{eq:epsilon}
+ e_0=10^{-3},\quad \eta_0=(3/40)(e_0-e_0^2/4),\quad
+ \tau_0=2/5 .
+\end{equation}
+At the main values, for full-hit devices using copies of one policy and identity prediction,
+\[
+                 \D_{\eta_0}\le e_0
+                 \quad\Longleftrightarrow\quad
+                 \Lambda\le\tau_0 .
+\]
+Indeed $s\tau_0=3/10$ supplies the cap for sufficiency. Above it two tilts disprove the guarantee until $\kappa\ge\rho$, where even an exact optimum can use a private column. Such a column has zero cross correlation at the other device, giving error at least one. With different policies, two violations already suffice to fail. If each private register is at most binary, Lemma~\ref{lem:trace} forces every $\kappa_i\ge3/10$. Hence a single strict violation paired with any other device suffices in that case. The exact equivalence for arbitrary unequal devices uses the two individual budgets in Theorem~\ref{thm:near}, within its range.

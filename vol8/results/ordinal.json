@@ -1,0 +1,77 @@
+{
+  "exploratory_single_contrasts": [
+    {
+      "first": "Movement",
+      "second": "Goal",
+      "rank": 210,
+      "names": [
+        "aerobics_aerobics",
+        "soccer_playingsoccer",
+        "weights_weights"
+      ],
+      "adjusted": "3/64",
+      "votes": [
+        15,
+        15,
+        16,
+        16
+      ]
+    }
+  ],
+  "actions_Visual_Movement": {
+    "count": 102660,
+    "opposite": 34229,
+    "attained": [
+      17114,
+      17115
+    ]
+  },
+  "actions_Visual_Goal": {
+    "count": 102660,
+    "opposite": 36650,
+    "attained": [
+      18325,
+      18325
+    ]
+  },
+  "actions_Movement_Goal": {
+    "count": 102660,
+    "opposite": 36157,
+    "attained": [
+      18078,
+      18079
+    ]
+  },
+  "Animate_Semantic_Visual": {
+    "count": 87375,
+    "opposite": 21325,
+    "attained": [
+      10662,
+      10663
+    ]
+  },
+  "Inanimate_Semantic_Visual": {
+    "count": 75817,
+    "opposite": 24864,
+    "attained": [
+      12432,
+      12432
+    ]
+  },
+  "Indoor_Semantic_Visual": {
+    "count": 87773,
+    "opposite": 41629,
+    "attained": [
+      20814,
+      20815
+    ]
+  },
+  "Outdoor_Semantic_Visual": {
+    "count": 84693,
+    "opposite": 22803,
+    "attained": [
+      11401,
+      11402
+    ]
+  }
+}

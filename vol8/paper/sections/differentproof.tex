@@ -1,0 +1,150 @@
+\section[Different pairing laws]{Polar factors, prior support and near-optimal training}\label{app:different}
+
+\subsection{The two radii in Proposition~\ref{pr:polar}}
+
+After normalizing both outputs to the first class frame, the second frames are $H_2P_d^\top,H_2P_e^\top$. Multiplying the first device on the right by $R$ gives errors $\|R-I\|_F^2/m$ and $\|R-A\|_F^2/m$ with $A=P_dP_e^\top$. The average trace optimum is the nuclear norm of $(I+A)/2$, equal to $B_*$. To minimize the larger error, maximize the smaller of $\ip RI,\ip RA$ in the Frobenius inner product.
+
+Outside the $-1$ eigenspace, take the half-angle rotation in each real two-plane and the identity on fixed directions. The traces there agree. On the $-1$ eigenspace, if $k\ge2$, one can take an orthogonal matrix with trace zero. Use quarter turns in even dimension. In odd dimension start with a fixed direction and a $120$-degree rotation, then use quarter turns. This attains $B_*$ for $k=0$ or $k\ge2$.
+
+For $k=1$ the rule $R\mapsto A R^\top$ exchanges the traces and flips the determinant. Restrict to $\det R=1$. For the weighted matrix $uI+(1-u)A$ take $+1$ on the negative axis and its polar factor elsewhere. The singular value $|2u-1|$ on this axis is smallest. When an orientation correction is needed, its minimum trace cost is twice this singular value \cite{proper}. Indeed in singular coordinates a matrix of negative determinant has trace at most $m-2$ and all its diagonal entries are at most one. The stated choice pays just this cost. At the singular point the same argument works with cost zero.
+
+Thus the best weighted trace is $f(u)=2u-1+\sum_{\rm other}b_j(u)$. This convex function has derivative two at $1/2$. Its minimum is strictly smaller than $B_*$ and is attained to the left. On this interval the displayed optimizer varies continuously. Differentiating the maximum gives the difference of the two traces, as is also seen by differentiating each rotation block. At an interior minimum the traces are equal. At zero the right derivative is nonnegative, so the second trace is the smaller one and equals $f(0)$. This proves attainment of the weighted upper bound.
+
+\subsection{A quantitative storage obstruction}
+
+We work at one device in Theorem~\ref{th:different}. Assume $\xi>0$, the object consists of the two labels, and the record is $(i,B,Z_i)$ with $B$ written before either question. Write $\mu_*$ for the smallest positive object mass. Let $P_i^X$ be conditional expectation on $Z_i$ in the object space, including the constants, and $P_L^X$ conditional expectation on the graph component. The kernel of $2I-P_1^X-P_2^X$ consists exactly of functions constant on each component. Let $g>0$ be the smallest eigenvalue on the orthogonal complement, taking $g=1$ for an empty complement. Let $a_l(M)$ be the mass of the $M$ most probable objects in component $l$ under its own conditional law, or one if all fit.
+
+Define the two discrepancies and their effect on the transition by
+\[
+ D_i=\E\left\|\E[H_{3-i}\mid B,Z_i]-\E[H_{3-i}\mid Z_i]\right\|^2,\qquad
+             x^2=\frac{(\beta\xi)^2}{2m}(D_1+D_2).
+\]
+\begin{prop}[A price of insufficient storage]\label{pr:insufficient}
+With at most $M$ private states and exact recovery of the two answers,
+\begin{equation}\label{eq:insufficient}
+ x^2\ge\frac{(\beta\xi)^2\mu_* g}{2m}
+     \sum_l\mu(l)[a_l(M)^{-1}-1].
+\end{equation}
+If the assignment in \eqn{eq:pack} is impossible with the available public and private alphabets, the bound also holds with the sum replaced by $\mu_*$.
+\end{prop}
+\begin{proof}
+At each positive-mass public message let $v$ be its posterior and put $f=v/\mu$ on the support. The private state distinguishes all objects in $\supp v$, so $|\supp v|\le M$. The class contrasts together with the constant form a complete orthonormal basis of label functions. By Parseval the conditional contribution to $D_1$ is
+\[
+  \sum_{a:v_1(a)>0}\ \sum_{b:\mu_{ab}>0}
+    \frac{\mu_{ab}^2}{v_1(a)\mu_2(b)}(f_{ab}-(P_1^X f)_a)^2
+    \ \ge\ \mu_* \|(I-P_1^X) f\|^2 .
+\]
+On rows with $v_1(a)=0$ both functions vanish. Adding the reverse estimate gives at least $\mu_*g\|f-P_L^X f\|^2$. Within each component Cauchy--Schwarz gives
+\[
+   \|f-P_L^X f\|^2\ge
+       \sum_l \frac{v(l)^2}{\mu(l)}[a_l(M)^{-1}-1].
+\]
+Average and use $\E_B v(l)=\mu(l)$. If \eqn{eq:pack} is infeasible, some component has no public message containing it in full. Otherwise select one such message for each component. For this omitted component the mass covered in each message is at most $1-\mu_*/\mu(l)$. Substituting this for $a_l(M)$ in the proof gives the second bound.
+\end{proof}
+
+\subsection{A training lower bound for any of the three heads}
+
+Take principal coordinates for this device. Write $r$ for the norm of $F$ outside the two current class spaces, using the mean over requests and columns. Let $\ell_j=\alpha+\beta s_j$, $\ell=\min_j\ell_j$, and measure per-column score deficits $\eta$ to the actual supremum in \eqn{eq:heads}. These are signed correlation for identity prediction and explained energy for the two fitted predictors.
+
+\begin{thm}[Every near-optimal fit pays for leakage]\label{th:every}
+In the preceding experiment, even for singular $C_d$,
+\begin{equation}\label{eq:leak}
+   4xr+r^2+\eta\ \ge\ c_0x^2,\qquad
+   c_0=\max\left\{\frac{(\ell-\beta\xi)_+^2}{4},\
+                        \frac{\alpha^8\mu_*^2}{65536 m^3}\right\}.
+\end{equation}
+In particular $r\ge(\sqrt{4+c_0}-2)x$ at every optimum and at every limit of optimizing sequences. The constants $1/4$ for identity and $\ell^2/2$ for linear fitting can replace $c_0$ for the respective heads.
+\end{thm}
+
+\lead{Three upper estimates.}
+Normalize stack norms by the number of columns as well as the two requests. Write $H$ for the stack of principal frames and decompose the transition into active class and residual sectors,
+\[
+ T=\begin{pmatrix}D&A^*\\ A&R\end{pmatrix},\quad
+ D H=H\Lambda,\quad \Lambda=\diag(\ell_j),\quad U=AH,\quad \|U\|=x .
+\]
+Only the same-object branch couples to the residual sector. Both $A$ and $R$ act across requests, and $\|R\|_{\op}\le\beta\xi$. These statements and the formula for $x$ follow by applying conditional expectation to the class bases. Put $S_1=\tr\Lambda/m$, $S_2=\tr\Lambda^2/m$. Write $F=G+N$ in the two sectors. Each $G_i=H_i B_i$ with $B_i$ a contraction. The two sides of $DG$ have the same property by convexity. Thus $\|AG\|,\|ADG\|\le x$ and $\|N\|=r$.
+
+The three scores per column are bounded above respectively by
+\begin{equation}\label{eq:threeuppers}
+  S_1+2xr+r^2,\qquad S_2+4xr+r^2,\qquad S_2+x^2+4xr+r^2 .
+\end{equation}
+The identity estimate follows by expansion and the local Bessel bounds in Theorem~\ref{th:two}. For linear fitting compare $F^*TF$ and $F^*(D\oplus R)F$. Their sum has operator norm at most two and their difference is $(AG)^*N+N^*(AG)$. The change of squared norm divided by $m$ is at most $4xr$. For the unperturbed expression use $\|(D\oplus R)F\|^2\le S_2+r^2$. Finally $\|TG\|^2\le S_2+x^2$ and $\|TN\|\le r$. In the cross terms of $\|TF\|^2$ use the bounds on $AG$ and $ADG$.
+
+\lead{A feasible perturbation.}
+For $J_i$ orthogonal to the active space with operator norm at most $\sqrt2$, put
+\[
+ F_i(t)=(H_i+tJ_i)(I+t^2J_i^*J_i)^{-1/2},\qquad B=F(t)-H.
+\]
+Then $\|B\|^2\le t^2\|J\|^2$ and $\ip BJ\ge t\|J\|^2/\sqrt{1+2t^2}$ for $t\ge0$, by diagonalization. If a symmetric contraction $T'$ satisfies $(T'H)_i=H_i L_i+J_i$ with $0\preceq L_i\preceq I$, each local $H_i^*B_i$ is negative semidefinite. Thus the change in correlation for $T'$ is at least
+\[
+           (2t/\sqrt{1+2t^2}-2t^2)\|J\|^2 .
+\]
+One negative term charges the loss of projection on $H$ and one bounds $\ip B{T'B}$. At $t=1/4$ the coefficient exceeds $1/4$. Taking $T'=T$ proves the identity bound. For linear fitting use the fixed predictor $\Lambda$. Its explanation equals twice the $\Lambda$-weighted correlation minus $S_2$. The positive cross term gains at least a factor $\ell$ and the two negative bounds still apply. Taking $t=\ell/4$ gives at least $S_2+\ell^2 x^2/2$.
+
+\lead{The unrestricted predictor.}
+Take $x>0$. At least one side has more than $m+1$ positive records. On that side, perturbing a column and rotating its orthogonal completion avoids any fixed scalar coincidence on a dense set. On the other side, if there are only $m+1$ records, the whitened class basis separates all of them. Thus jointly injective outputs are dense, including across requests. A lookup then attains the continuous upper objective. Its maximum is the actual supremum, even when no lookup attains that supremum.
+
+Use $T'=T^2$. Its active and residual actions on $H$ are
+\[
+      (T^2 H)_i=H_i(\Lambda^2+U_{3-i}^*U_{3-i})+V_i,\qquad
+      V=U\Lambda+RU.
+\]
+The local $U_i$ use the opposite source request. By switch contraction $U_i^*U_i\preceq\beta^2(I-\Sigma^2)$, and $\Lambda^2\preceq\alpha I+\beta\Sigma^2$. Each active coefficient is a positive contraction. Each $V_i$ has operator norm at most $\sqrt2$ by the global contraction. The feasible perturbation gives a supremum at least
+\begin{equation}\label{eq:twosteps}
+             S_2+x^2+\tfrac14\|V\|^2 .
+\end{equation}
+Since $\|V\|\ge(\ell-\beta\xi)_+x$, this proves the first constant in \eqn{eq:leak}.
+
+\subsection{When the two contributions to the derivative cancel}
+
+We now prove the second constant in \eqn{eq:leak}. First,
+\[
+                    \|R\|_{\op}\le\sqrt{m/\mu_*}\,x .
+\]
+Indeed let $N_i$ send a class residual on a record to its conditional mean on the object. Its squared Hilbert--Schmidt norm is
+\[
+ \E_{B,Z_i}\sum_{b:\mu(b\mid Z_i)>0}
+ \frac{[\PP(Z_{3-i}=b\mid B,Z_i)-\mu(b\mid Z_i)]^2}{\mu(b\mid Z_i)}
+                 \le D_i/\mu_* .
+\]
+This follows by expanding the adjoint in an orthonormal basis of functions conditional on each current class, omitting its constant. Compare the denominator with the unconditional label probabilities in $D_i$. The cross block of $R$ is $\beta\xi N_1^*N_2$. Its norm is bounded by $\beta\xi$ and by $mx^2/(\mu_*\beta\xi)$. Take their geometric mean. Consequently if $x\le d_0=(\alpha/2)\sqrt{\mu_*/m}$, then $\|V\|\ge\alpha x/2$ and \eqn{eq:twosteps} suffices.
+
+Suppose $x>d_0$. Take a column of $U$ with norm $a\ge x$, averaging over its two sides. Let its two local norms be $p,q$, so $2a^2=p^2+q^2$. Write $L=\ell_j$ for this column and $v$ for the norm of the corresponding column of $V$. If $v\ge\alpha^2a^3/32$, \eqn{eq:twosteps} gains at least $\alpha^4 x^6/(4096m)$ over $S_2+x^2$.
+
+Otherwise both $p,q$ are positive, since a zero would give $v\ge La$. Normalize the local residuals to $e_1,e_2$ and put $h=-\ip{e_1}{R_{12}e_2}$. Projecting the two residual derivatives onto these directions gives
+\[
+        v^2\ge (L-h)^2(p+q)^2/4+(L+h)^2(p-q)^2/4 .
+\]
+Thus $|L-h|\le\sqrt2 v/a\le\alpha^2a^2/16$, $L+h\ge\alpha$, and $w=(p+q)/2$ satisfies $w^2\ge a^2-(v/\alpha)^2\ge (1-\alpha/1024)a^2$.
+
+Keep all other plus columns fixed. In place of this one choose a unit vector in the plane spanned by $(H_{1j},-H_{2j})$ and $(e_1,-e_2)$. Every such choice is locally white. The compression of $T$ is
+\[
+               \begin{pmatrix}2\alpha-L&-w\\-w&h\end{pmatrix}.
+\]
+Let $u=\sqrt{L^2+(1+\alpha/8)a^2}$. We have $L^2+a^2\le1$ by contraction, hence $u+L\le3$. It follows that
+\[
+   (u-2\alpha+L)(u-h)
+      \le (1+\alpha/8)a^2(1-2\alpha/3)+3\alpha^2a^2/16 < w^2.
+\]
+The larger eigenvalue exceeds $u$. The squared prediction norm of this column improves by more than $\alpha a^2/8$. Other columns keep their individual energies. Injective approximation then gives a gain over $S_2+x^2$ of at least $\alpha a^2/(8m)$ in the supremum. In all cases the gain is at least $\alpha^4 d_0^4 x^2/(4096m)$. Comparison with \eqn{eq:threeuppers} proves Theorem~\ref{th:every}.
+
+\lead{A case of exact cancellation.}
+Take uniform binary signs of correlation $c=3/4$ and $\beta=4/5$, $\xi=1/2$. Use anchor probabilities $(1,3,3,1)/8$ in order $00,01,10,11$. The paired-class correlation is $1/8$. Under full disclosure, with $t=\sqrt{1-c^2}$, the symmetric and antisymmetric blocks on the two label contrasts are respectively
+\[
+ \begin{pmatrix}3/10&2t/5\\2t/5&-3/10\end{pmatrix},\qquad
+ \begin{pmatrix}1/10&-2t/5\\-2t/5&3/10\end{pmatrix}.
+\]
+Other centred eigenvalues have magnitude at most $2/5$. The first block squares to $4I/25$, so $V=0$ despite $U\ne0$. At the symmetric active frame the actual explained energy is $9/100$. An arbitrarily small nonzero tilt into the symmetric second contrast separates the four possible sign pairs. Equal outputs across requests have the same predicted value by symmetry. The energy reaches $4/25$. The opposite block achieves the larger optimum $(1+\sqrt2)^2/25$. Testing only the derivative at the intended frame misses it.
+
+\subsection{Conclusions for the two devices and the three objects}
+
+For each device let $z_d^2=\|H_1^*F_1-H_2^*F_2\|_F^2/(4m)$ in its own principal coordinates. Put $g_d=2\beta s_*$ for identity training and $g_d=4\alpha\beta s_*$ for fitting. Keeping the antisymmetric part of the Bessel estimate in \eqn{eq:threeuppers} and comparing with the feasible class frames gives
+\[
+ g_d z_d^2\le x^2+4xr+r^2+\eta,\qquad
+ x\le\frac{2+\sqrt{4+c_0}}{c_0}r+\sqrt{\eta/c_0}.
+\]
+The second inequality solves \eqn{eq:leak}. The mean squared distance to the principal family after one orthogonal fit is at most $2(r^2+z_d^2)$ by comparing singular values to their squares. Put $b_d=\sqrt{r^2+z_d^2}$. The best mean and worst-request root-mean-square errors between devices differ from the square roots in Proposition~\ref{pr:polar} by at most $\sqrt2(b_d+b_e)$ and $2(b_d+b_e)$, respectively. Use the triangle inequality before minimizing over the common calibration, in both directions. Consequently a fixed polar mismatch persists as class errors and optimization deficits go to zero at fixed full-rank laws.
+
+This conclusion needs a gap. In the two-sign example of \secref{sec:different} take $\beta=.4$ and mix each anchor with independent labels, keeping a fraction $s>0$ of the original comparison. Exact optimal orientations still disagree. Forcing them to agree costs just $.4s$ in identity correlation or $.48s$ in either explained energy at one device, by subtracting the two eigenvalues or their squares.
+
+Finally in Corollary~\ref{cor:mix} the graph consists of one connected component of three edges. Equations \eqn{eq:insufficient} and \eqn{eq:leak} force $r=\Omega(\xi)$ even for $\eta=o(\xi^2)$ when $M<3$. Under full disclosure the plus block on the two object contrasts has diagonal $\alpha+\beta c,-\beta\xi c$ and off-diagonal $\beta\xi t$. Reverse all switch terms for the minus block. The plus trace is positive and dominates the absolute minus trace. The plus eigenvalue gap is strictly greater. Its leading eigenvector therefore wins for every head, with the angle stated after the corollary. This proves the upper order with one private value. Theorem~\ref{th:bank} gives zero with three.

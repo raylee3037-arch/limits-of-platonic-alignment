@@ -1,0 +1,136 @@
+\section[Shared scheduling]{A shared instruction can change what should be delivered}\label{sec:coordinated}
+
+We relax the independence of the \emph{controllers}. The training problems remain independent. Label the three devices cyclically by $i\in\Z_3$. Edge $i$ carries phase $W_i$ and joins $i$ to $i+1$. Device $i$ must sample either $i$ (forward) or $i-1$ (backward). A fresh common signal $S$ is available before action, independent of all phases. Conditional on it, the devices have only independent fresh coins. Two successive executions also receive independent instructions and coins. Each edge has the physical phase transition \eqn{eq:phase}.
+
+\subsection{How much common randomness is worth buying?}
+
+First deliver only the response. All optima use its harmonic plane by Lemma~\ref{lem:heads} since the local score is $\rho\sum_j p_{ij}^2>0$. The normalized cross traces after registration equal the probabilities that each edge is jointly selected. Write $t$ for a required lower bound on those three probabilities. One run can select at most one edge jointly. Thus $t\le1/3$. Independent fair choices attain $t=1/4$.
+
+\begin{thm}[A price for hidden coordination]\label{thm:coord}
+For $1/4\le t\le1/3$ the minimum entropy of a common instruction guaranteeing $\D_0\le2-2t$ is
+\begin{equation}\label{eq:seed}
+       h_2\left(\frac{4t^2}{5t-1}\right)
+\end{equation}
+where $h_2$ is binary entropy in bits. Two values of the instruction suffice. The price is zero for $t\le1/4$.
+\end{thm}
+\begin{proof}
+On any one instruction, if the three probabilities of going forward are $x,y,z$, the edge probabilities are $a=x(1-y)$, $b=y(1-z)$, $c=z(1-x)$. They satisfy
+\[
+  (1-a-b-c)^2-4abc=[xyz-(1-x)(1-y)(1-z)]^2\ge0 .
+\]
+Clipping $a,b,c$ from above at $q\ge0$ preserves the inequality and the bound $a+b+c\le1$. Use the same letters for the clipped values. Then
+$abc\ge q^2(a+b+c-2q)$ since the difference is $a(q-b)(q-c)+q(q-a)(2q-b-c)$. It follows that
+\[
+                      a+b+c\le 2q+(1-2q)^2.
+\]
+For $q\le1/2$, exceeding this sum would make the square less than $4q^2(1-2q)^2$ while $4abc$ would be at least that value. For $q>1/2$ use the sum bound.
+
+Let $\alpha$ be the largest instruction probability and $q=t/\alpha$. Clipping on this instruction preserves the targets, since the clipped contribution on an affected edge already equals $t$. All other instructions can supply at most $1-\alpha$ in total. Thus
+\[
+ 3t\le\alpha[2q+(1-2q)^2]+1-\alpha,\qquad
+ \alpha\le A=4t^2/(5t-1).
+\]
+Since $2/3\le A\le1$, $(A,1-A)$ majorizes every feasible law. Concavity and symmetry of entropy give the bound. Take $\alpha=A$. On the first instruction choose forward probabilities $(2q,1/2,1-2q)$ and on the other $(0,1/2,1)$. Each edge now has probability $t$.
+\end{proof}
+
+This one-execution resource is related to the common entropy for exact distributed generation \cite{kumar}. Here a threshold constrains the generated law and we optimize over all such laws. The best hidden schedule costs $h_2(1/3)\simeq0.918296$ shared bits on average and one binary register. It reaches error $4/3$. We next keep the actions fixed and improve that error by releasing \emph{part} of a different instruction.
+
+\subsection{A schedule whose optimal release is unique up to splitting labels}
+
+Take $S$ uniform on the three edges. On $S=i$ both ends sample edge $i$ and the remaining device goes forward. Relative to each device the three outcomes are
+\[
+     A=\text{forward and paired},\qquad
+     B=\text{backward and paired},\qquad
+     C=\text{forward and alone}.
+\]
+\chart{tbp}{relay}{A single outcome of the cyclic scheduler, with devices named by their roles. At the optimum, the paired device going backward is the only role that must sometimes change its message. All three actions are the same as under full disclosure.}{fig:relay}
+
+Each device can write an arbitrary finite stochastic tag $R$ conditional on its role, before the response. Tags are drawn independently across devices given $S$. The learner sees its own tag and response. A private symbol can be used with the tag to execute the specified choice. Branches have to be sampled as prescribed. We charge the private increment at this cut.
+
+\begin{thm}[Partial reporting on the cycle]\label{thm:relay}
+Define
+\begin{align*}
+ P(u)&=17u^4-34u^3-3u^2+20u+8,\qquad N(u)=u^3-5u^2+2u+2,\\
+ F(u)&=\frac{u+N(u)/\sqrt{P(u)}}{2(1+u)},\qquad 0\le u\le1/2.
+\end{align*}
+There is a unique maximizer $u_*$, with $0.0825503754<u_*<0.0825503755$. The minimum over all three possibly different channels is
+\begin{equation}\label{eq:relay}
+     \boxed{\qquad\min\D_0=2-2F(u_*)=1.288642289977\ldots\ .\qquad}
+\end{equation}
+Every minimizing channel at every device has the following form, up to renaming or subdividing each label without revealing more about the role. Send $1$ on $A$, $0$ on $C$, and $1$ with probability $u_*$ on $B$. A binary private symbol is necessary and sufficient at each device. Its least conditional increment in bits is
+\begin{equation}\label{eq:relaymean}
+  H_2(S\mid R)=\frac{(1+u_*)h_2(u_* /(1+u_*))+(2-u_*)h_2((1-u_*)/(2-u_*))}{3}.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+\emph{The population plane.}
+Let $\pi(r)=\PP(B\mid R=r)$, $a=\E[\pi\mid A]$, $c=\E[\pi\mid C]$ and
+$T=a+c=3\E[\pi(1-\pi)]$. Consequently $0\le T\le2/3$. The unscaled repeat-branch operator on the log has kernel $(1-\pi(r))(1-\pi(r'))+\pi(r)\pi(r')$ relative to the log marginal. Its nonzero eigenvalues are those of
+\[
+ G=\E
+ \begin{pmatrix}1-\pi\\\pi\end{pmatrix}
+ \begin{pmatrix}1-\pi&\pi\end{pmatrix}
+   =\tfrac13\begin{pmatrix}2-T&T\\T&1-T\end{pmatrix}.
+\]
+Denote the simple leading eigenvalue by $\mu$ and the corresponding unit vector by $(1,k)/\sqrt{1+k^2}$. Then $T(1-k^2)=k$ with $0\le k<1$. There is no pure log score. The two phase blocks are both multiplied by $\rho$, so every optimal output equals the measured harmonic times
+\[
+               f(r)=\frac{1-(1-k)\pi(r)}{\sqrt{\mu(1+k^2)}}
+\]
+up to one fixed orthogonal matrix. This follows by mapping the eigenvector through the two columns of branch probabilities. Its normalization makes the mean square of $f$ one.
+
+Put $x=\E[f\mid A]$, $y=\E[f\mid B]=3k\sqrt{\mu/(1+k^2)}$. The maximum normalized trace on edge $i$ is $x_i y_{i+1}/3$, simultaneously on all edges. Only the event $S=i$ contributes, with independent tag draws. Multiplying all three traces bounds their minimum by the geometric mean of the local values $x_i y_i/3$. Identical channels attain their common value. It remains to maximize
+\begin{equation}\label{eq:localrelay}
+ V(T,a)=\frac{xy}{3}=\frac{k(1-(1-k)a)}{1+k^2}
+  =\tfrac12\left[a+\frac{2T(1-a)-a}{\sqrt{1+4T^2}}\right].
+\end{equation}
+
+\emph{Which posterior pairs are possible?}
+The odds of the backward branch satisfy
+\[
+ \frac{a}{1-a}+\frac{c}{1-c}
+ \le\E\left[\frac{\pi}{1-\pi}\,\middle|\,A\right]
+   +\E\left[\frac{\pi}{1-\pi}\,\middle|\,C\right]\le1 .
+\]
+The first inequality is Jensen's. In the second, the forward likelihoods multiplied by the odds sum to the probability under $B$ of all labels with some forward mass. Equivalently $1-2T+3ac\ge0$.
+
+At fixed $T>0$, $V$ decreases strictly in $a$. For $T\le1/2$ it is at most $V(1/2,0)$. For $1/2\le T\le2/3$ use $0\le u\le1/2$ such that
+\[
+ T=\frac{1+2u-2u^2}{2+u-u^2},\qquad
+ a_0=\frac{u}{1+u},\qquad c_0=\frac{1-u}{2-u}.
+\]
+$a_0+c_0=T$, with $a_0\le c_0$ and equality in the odds bound. Thus $a\ge a_0$ since $a(T-a)\ge a_0(T-a_0)$. The proposed two-symbol rule at probability $u$ attains these posterior means. Substitution gives $V(T,a_0)=F(u)$. When $0<u<1/2$, equality forces a single posterior on all labels supported under $A$ and another on those supported under $C$, by strict convexity of the odds. The two sets are disjoint. No pure $B$ label is possible at equality. These conditions force exactly the stated subdivisions.
+
+\emph{The maximum and the cost.}
+Set $B_0=[(1+u)N'-N]P-(1+u)NP'/2$ and $C_0=(B_0^2-P^3)/(4(1+u)^2)$. Then
+\[
+  F'(u)=\frac{1+B_0/P^{3/2}}{2(1+u)^2}.
+\]
+On the stated interval $P>0$, $B_0<0$ and $C_0$ is a strictly increasing polynomial of degree ten. Here is a short positivity certificate. For each of $P,-B_0,C_0'$ of degree $n$, expand in $u^j(1-2u)^{n-j}$, $j=0,\ldots,n$. The coefficient lists are respectively
+\begin{align*}
+ &(8,84,309,450,225),\\
+ &(20,354,2412,8163,14535,13095,4725),\\
+ &(236,6786,74448,431640,1495260,3260520,4510890,3831300,1814400,364500).
+\end{align*}
+Direct substitution gives opposite signs for $C_0$ at the stated rational endpoints, negative first. Thus $F'$ changes from positive to negative exactly once. Since all three local factors must maximize \eqn{eq:localrelay}, the equality characterization applies separately to all devices.
+
+Within each label both actions remain possible. Knowing the action and label determines the role. Hence a binary state is necessary and sufficient, and the least conditional information is the entropy of the role given the tag, yielding \eqn{eq:relaymean}.
+\end{proof}
+
+The best deterministic report sends a pulse only on $A$. It has $u=0$ and gives error $2-1/\sqrt2=1.292893\ldots$. To see optimality, the five partitions are silence, full revelation and isolating each of the three events. The cases isolating $B$ and revealing the whole schedule both make $k=0$. Isolating $C$ gives the same $T$ as isolating $A$ but larger $a$. Silence gives $4/3$. By the product argument heterogeneous deterministic choices cannot improve the best one. With full revelation every local optimum uses the majority branch, which differs across the three stations, and the error is two.
+
+\lead{What each group can recover.}
+The possible tag triples, ignoring subdivisions, are the cyclic permutations of $(1,0,0)$ and $(1,1,0)$. Each identifies the scheduled pair. For any two tags exactly one combination is ambiguous, with probability $1/3$ and conditional probabilities $u_*,1-u_*$. On it the two phase readings agree certainly in the more probable case and with probability $1/6$ in the other. Thus the remaining unit-height costs of supplying $S$ are
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Background & Conditional cost, $u=u_*$ & Bits\\
+\midrule
+One local tag & \eqn{eq:relaymean} & 0.778610\\
+Any two tags & $h_2(u)/3$ & 0.137034\\
+Two tags and their responses & $(1-5u/6)h_2(u/(6-5u))/3$ & 0.034454\\
+All three tags & $0$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra subdivisions are conditionally uninformative given these binary tags. The prices apply to every optimal report. Pooling the three tags at each learner would disclose the whole schedule and raise the error back to two. A set of agents can thus collectively supply an instruction that every one of their training interfaces must leave uncertain.

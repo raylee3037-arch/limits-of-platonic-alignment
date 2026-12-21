@@ -1,4 +1,4 @@
-# 011 的 Lean 证明从哪条读起
+# Volume VI · Lean 4 证明导读
 
 [卷六总入口](../../README.md) · [卷六英文专著与尾声 PDF](../../paper/main.pdf) · [主文核验](../lean-verification.txt) · [续注核验](../mask-verification.txt)
 
@@ -12,7 +12,7 @@
 2. [RemainingRate.lean](RemainingRate.lean) 的 `rate_prefix_exclusion` 处理有限步。`remaining_rate_margin` 与 `remaining_rate_no_hit` 用 `Summable` 明确要求未来学习率可求和，给出统一距离下界和无限期排除。发散时不能把 Lean 的实数无穷和默认值当作剩余预算。
 3. [RotationBudget.lean](RotationBudget.lean) 中 `encoder_block_rms` 和 `adam_encoder_step` 核对 36 个坐标的四块均方根度量。`adam_encoder_distance` 即式 (46)（推论 24），`adam_encoder_no_hit` 是一般目标集的不可达结论。`adam_orbit_prefix`、`adam_orbit_tail` 和 `adam_fixed_window` 给出 0.05052 和 25,260 步的数值实例。
 
-`adam_loss_prefix`、`adam_loss_tail` 接受 $H\le0.001\Rightarrow D\le4H$ 这一显式前提。它来自 [Volume VI §10 与 Epilogue](../../paper/main.pdf)。$0.98443\le q\le0.98444$ 与起点 $D\ge0.5$ 也都是实例前提，分别见高斯方差引理和原归档 `011` 中的 `results/mask_inertia.csv`。对应的浮点训练过程没有在 Lean 中执行。
+`adam_loss_prefix`、`adam_loss_tail` 接受 $H\le0.001\Rightarrow D\le4H$ 这一显式前提。它来自 [Volume VI §10 与 Epilogue](../../paper/main.pdf)。$0.98443\le q\le0.98444$ 与起点 $D\ge0.5$ 也都是实例前提，分别见高斯方差引理和伴随实验归档中的 `results/mask_inertia.csv`。对应的浮点训练过程没有在 Lean 中执行。
 
 ## 先读四条
 
@@ -25,7 +25,7 @@
 
 | 环节 | 模块 | 核验的内容 |
 |---|---|---|
-| 前作 | [Rigid](Prior/Rigid.lean) · [Orbits](Prior/Orbits.lean) · [Joint](Prior/Joint.lean) · [Horizon](Prior/Horizon.lean) | 004、010 的等距延拓、独立选解、共同分块内积和有限检测。依赖已随包提供 |
+| 前作 | [Rigid](Prior/Rigid.lean) · [Orbits](Prior/Orbits.lean) · [Joint](Prior/Joint.lean) · [Horizon](Prior/Horizon.lean) | 第二卷与第五卷的等距延拓、独立选解、共同分块内积和有限检测。依赖已随包提供 |
 | 从近优极限到固定轨道 | [Closure](Closure.lean) · [StableOrbit](StableOrbit.lean) · [AllNear](AllNear.lean) · [Arbitrary](Arbitrary.lean) | 紧闭包上零集判据、正交轨道、独立联合配准、统一参考表、有界性及一般架构判据 |
 | 从风险值到几何 | [Response](Response.lean) · [Probes](Probes.lean) · [LossOnly](LossOnly.lean) · [Differential](Differential.lean) | 有界标量扰动、下确界、正尺度、全部归一化内积、导数形式 |
 | 线性块和部署 | [Readout](Readout.lean) · [RankDrop](RankDrop.lean) · [Transfer](Transfer.lean) | 投影消元、仿射降秩例、核包含、中心和相对增益的充要条件。最后一条要求偏差变量满足指定线性与二次形式 |
@@ -48,7 +48,7 @@ Lean 的有限表使用最大行范数。有限正权的 Frobenius 范数与它�
 在 `vol6/lean/` 目录（本目录不含 `lakefile.toml`，请先在外部准备 Lean 4.34.0 + mathlib `5ed2965256430c3649e86755f9576b54eca72435` 的 Lake 工作区）并将 `MATHLIB_PACKAGES` 指向已构建的 Lake 包父目录，内含 `mathlib/.lake/build/lib/lean` 和依赖包。例如在作者本机可使用：
 
 ```powershell
-$env:MATHLIB_PACKAGES = 'D:/Lean/dynamic_w_theory-lake/packages'
+$env:MATHLIB_PACKAGES = '<path-to-mathlib-packages>'
 python -B check_lean.py
 python -B check_lean.py --mask
 ```

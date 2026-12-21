@@ -1,0 +1,2689 @@
+{
+  "small": [
+    {
+      "d": 1,
+      "settings": 1,
+      "subsets": 1,
+      "supports_with_origin": 2,
+      "partitions": 1,
+      "vertices_with_origin": 1,
+      "largest_denominator": 2,
+      "results": [
+        {
+          "d": 1,
+          "r": 0,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 0,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        },
+        {
+          "d": 1,
+          "r": 1,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "1"
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "settings": 3,
+      "subsets": 7,
+      "supports_with_origin": 41,
+      "partitions": 5,
+      "vertices_with_origin": 10,
+      "largest_denominator": 4,
+      "results": [
+        {
+          "d": 2,
+          "r": 0,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "3",
+          "count_partitions": 4,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "3",
+          "count_partitions": 4,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "3",
+          "count_partitions": 4,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "3",
+          "count_partitions": 4,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "3",
+          "count_partitions": 4,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "1"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "6/5"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "3/2"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "3"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "6"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "1"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "6/5"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "3/2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 4,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "3",
+          "count_partitions": 5,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "3",
+          "count_partitions": 5,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "3",
+          "count_partitions": 5,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "3",
+          "count_partitions": 5,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 0,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "3",
+          "count_partitions": 5,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "1"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "6/5"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "3/2"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "3"
+        },
+        {
+          "d": 2,
+          "r": 1,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "6"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "1"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "6/5"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "3/2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "2"
+        },
+        {
+          "d": 2,
+          "r": 2,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 5,
+          "optimum": "2"
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "settings": 7,
+      "subsets": 127,
+      "supports_with_origin": 9907,
+      "partitions": 877,
+      "vertices_with_origin": 323,
+      "largest_denominator": 8,
+      "results": [
+        {
+          "d": 3,
+          "r": 0,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "7",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "7",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "7",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "7",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "7",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "3",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "1",
+          "count_partitions": 1,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 0,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 0,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 0,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 0,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 0,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 1,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "7",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "7",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "7",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "7",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "7",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "1",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "1",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "1",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "1",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "1",
+          "count_partitions": 64,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "10/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "57/35"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "27/14"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "24/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "45/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 1,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "10/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 1,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "57/35"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 1,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "27/14"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 1,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 1,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 64,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "7",
+          "count_partitions": 715,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "7",
+          "count_partitions": 715,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "7",
+          "count_partitions": 715,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "7",
+          "count_partitions": 715,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "7",
+          "count_partitions": 715,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "27/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "57/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "24/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "45/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 2,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 2,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 2,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 2,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 2,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 715,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 3,
+          "alpha": "0",
+          "numerator": "7",
+          "count_partitions": 877,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 3,
+          "alpha": "1/5",
+          "numerator": "7",
+          "count_partitions": 877,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 3,
+          "alpha": "1/2",
+          "numerator": "7",
+          "count_partitions": 877,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 3,
+          "alpha": "2",
+          "numerator": "7",
+          "count_partitions": 877,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 0,
+          "p": 3,
+          "alpha": "5",
+          "numerator": "7",
+          "count_partitions": 877,
+          "optimum": "infeasible"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 3,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 3,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 3,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 3,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "27/7"
+        },
+        {
+          "d": 3,
+          "r": 1,
+          "p": 3,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "57/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 3,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 3,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 3,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 3,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "24/7"
+        },
+        {
+          "d": 3,
+          "r": 2,
+          "p": 3,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "45/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 3,
+          "alpha": "0",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "1"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 3,
+          "alpha": "1/5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "9/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 3,
+          "alpha": "1/2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "12/7"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 3,
+          "alpha": "2",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "3"
+        },
+        {
+          "d": 3,
+          "r": 3,
+          "p": 3,
+          "alpha": "5",
+          "numerator": "0",
+          "count_partitions": 877,
+          "optimum": "3"
+        }
+      ]
+    }
+  ],
+  "tree_comparisons": 756,
+  "costs": [
+    {
+      "p": 0,
+      "cap": 64,
+      "d": 64,
+      "alpha": "0",
+      "exact": "64",
+      "mean_storage": 64.0,
+      "mean_probes": 0.0,
+      "pattern": [
+        [
+          64,
+          0,
+          18446744073709551615
+        ]
+      ]
+    },
+    {
+      "p": 0,
+      "cap": 64,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "64",
+      "mean_storage": 64.0,
+      "mean_probes": 0.0,
+      "pattern": [
+        [
+          64,
+          0,
+          18446744073709551615
+        ]
+      ]
+    },
+    {
+      "p": 0,
+      "cap": 64,
+      "d": 64,
+      "alpha": "4",
+      "exact": "64",
+      "mean_storage": 64.0,
+      "mean_probes": 0.0,
+      "pattern": [
+        [
+          64,
+          0,
+          18446744073709551615
+        ]
+      ]
+    },
+    {
+      "p": 0,
+      "cap": 64,
+      "d": 64,
+      "alpha": "10",
+      "exact": "64",
+      "mean_storage": 64.0,
+      "mean_probes": 0.0,
+      "pattern": [
+        [
+          64,
+          0,
+          18446744073709551615
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 32,
+      "d": 64,
+      "alpha": "0",
+      "exact": "32",
+      "mean_storage": 32.0,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          32,
+          1,
+          18446744069414584320
+        ],
+        [
+          32,
+          1,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 32,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "65/2",
+      "mean_storage": 32.0,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          32,
+          1,
+          18446744069414584320
+        ],
+        [
+          32,
+          1,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 32,
+      "d": 64,
+      "alpha": "4",
+      "exact": "36",
+      "mean_storage": 32.0,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          32,
+          1,
+          18446744069414584320
+        ],
+        [
+          32,
+          1,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 32,
+      "d": 64,
+      "alpha": "10",
+      "exact": "42",
+      "mean_storage": 32.0,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          32,
+          1,
+          18446744069414584320
+        ],
+        [
+          32,
+          1,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 64,
+      "d": 64,
+      "alpha": "0",
+      "exact": "41120866997644208791/6148914691236517205",
+      "mean_storage": 6.6875,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          5,
+          1,
+          17870283321406128128
+        ],
+        [
+          59,
+          1,
+          576460752303423487
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 64,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "88390648686524934787/12297829382473034410",
+      "mean_storage": 6.6875,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          5,
+          1,
+          17870283321406128128
+        ],
+        [
+          59,
+          1,
+          576460752303423487
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 64,
+      "d": 64,
+      "alpha": "4",
+      "exact": "65716525762590277611/6148914691236517205",
+      "mean_storage": 6.6875,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          5,
+          1,
+          17870283321406128128
+        ],
+        [
+          59,
+          1,
+          576460752303423487
+        ]
+      ]
+    },
+    {
+      "p": 1,
+      "cap": 64,
+      "d": 64,
+      "alpha": "10",
+      "exact": "102610013910009380841/6148914691236517205",
+      "mean_storage": 6.6875,
+      "mean_probes": 1.0,
+      "pattern": [
+        [
+          5,
+          1,
+          17870283321406128128
+        ],
+        [
+          59,
+          1,
+          576460752303423487
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 16,
+      "d": 64,
+      "alpha": "0",
+      "exact": "16",
+      "mean_storage": 16.0,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          16,
+          2,
+          18446462598732840960
+        ],
+        [
+          16,
+          2,
+          281470681743360
+        ],
+        [
+          16,
+          2,
+          4294901760
+        ],
+        [
+          16,
+          2,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 16,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "17",
+      "mean_storage": 16.0,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          16,
+          2,
+          18446462598732840960
+        ],
+        [
+          16,
+          2,
+          281470681743360
+        ],
+        [
+          16,
+          2,
+          4294901760
+        ],
+        [
+          16,
+          2,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 16,
+      "d": 64,
+      "alpha": "4",
+      "exact": "24",
+      "mean_storage": 16.0,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          16,
+          2,
+          18446462598732840960
+        ],
+        [
+          16,
+          2,
+          281470681743360
+        ],
+        [
+          16,
+          2,
+          4294901760
+        ],
+        [
+          16,
+          2,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 16,
+      "d": 64,
+      "alpha": "10",
+      "exact": "36",
+      "mean_storage": 16.0,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          16,
+          2,
+          18446462598732840960
+        ],
+        [
+          16,
+          2,
+          281470681743360
+        ],
+        [
+          16,
+          2,
+          4294901760
+        ],
+        [
+          16,
+          2,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 32,
+      "d": 64,
+      "alpha": "0",
+      "exact": "17485976161793780384/6148914691236517205",
+      "mean_storage": 2.843750001396984,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          2,
+          2,
+          13835058055282163712
+        ],
+        [
+          4,
+          2,
+          4323455642275676160
+        ],
+        [
+          26,
+          2,
+          288230371856744448
+        ],
+        [
+          32,
+          2,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 32,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "23634890853030297589/6148914691236517205",
+      "mean_storage": 2.843750001396984,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          2,
+          2,
+          13835058055282163712
+        ],
+        [
+          4,
+          2,
+          4323455642275676160
+        ],
+        [
+          26,
+          2,
+          288230371856744448
+        ],
+        [
+          32,
+          2,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 32,
+      "d": 64,
+      "alpha": "4",
+      "exact": "11990383649056533160/1229782938247303441",
+      "mean_storage": 5.500000000931323,
+      "mean_probes": 1.0625,
+      "pattern": [
+        [
+          4,
+          1,
+          17293822569102704640
+        ],
+        [
+          28,
+          2,
+          1152921500311879680
+        ],
+        [
+          32,
+          2,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 32,
+      "d": 64,
+      "alpha": "10",
+      "exact": "295147905200827662284/18446744073709551615",
+      "mean_storage": 5.687500001164153,
+      "mean_probes": 1.03125,
+      "pattern": [
+        [
+          5,
+          1,
+          17870283321406128128
+        ],
+        [
+          27,
+          2,
+          576460748008456192
+        ],
+        [
+          32,
+          2,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 64,
+      "d": 64,
+      "alpha": "0",
+      "exact": "7652516486827946792/3689348814741910323",
+      "mean_storage": 2.07421875,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          1,
+          2,
+          9223372036854775808
+        ],
+        [
+          2,
+          2,
+          6917529027641081856
+        ],
+        [
+          5,
+          2,
+          2233785415175766016
+        ],
+        [
+          56,
+          2,
+          72057594037927935
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 64,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "11341865301569857115/3689348814741910323",
+      "mean_storage": 2.07421875,
+      "mean_probes": 2.0,
+      "pattern": [
+        [
+          1,
+          2,
+          9223372036854775808
+        ],
+        [
+          2,
+          2,
+          6917529027641081856
+        ],
+        [
+          5,
+          2,
+          2233785415175766016
+        ],
+        [
+          56,
+          2,
+          72057594037927935
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 64,
+      "d": 64,
+      "alpha": "4",
+      "exact": "48879067955727783232/6148914691236517205",
+      "mean_storage": 3.44921875,
+      "mean_probes": 1.125,
+      "pattern": [
+        [
+          3,
+          1,
+          16140901064495857664
+        ],
+        [
+          5,
+          2,
+          2233785415175766016
+        ],
+        [
+          56,
+          2,
+          72057594037927935
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "cap": 64,
+      "d": 64,
+      "alpha": "10",
+      "exact": "90384242121574274364/6148914691236517205",
+      "mean_storage": 3.44921875,
+      "mean_probes": 1.125,
+      "pattern": [
+        [
+          3,
+          1,
+          16140901064495857664
+        ],
+        [
+          5,
+          2,
+          2233785415175766016
+        ],
+        [
+          56,
+          2,
+          72057594037927935
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 8,
+      "d": 64,
+      "alpha": "0",
+      "exact": "8",
+      "mean_storage": 8.0,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          8,
+          3,
+          18374686479671623680
+        ],
+        [
+          8,
+          3,
+          71776119061217280
+        ],
+        [
+          8,
+          3,
+          280375465082880
+        ],
+        [
+          8,
+          3,
+          1095216660480
+        ],
+        [
+          8,
+          3,
+          4278190080
+        ],
+        [
+          8,
+          3,
+          16711680
+        ],
+        [
+          8,
+          3,
+          65280
+        ],
+        [
+          8,
+          3,
+          255
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 8,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "19/2",
+      "mean_storage": 8.0,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          8,
+          3,
+          18374686479671623680
+        ],
+        [
+          8,
+          3,
+          71776119061217280
+        ],
+        [
+          8,
+          3,
+          280375465082880
+        ],
+        [
+          8,
+          3,
+          1095216660480
+        ],
+        [
+          8,
+          3,
+          4278190080
+        ],
+        [
+          8,
+          3,
+          16711680
+        ],
+        [
+          8,
+          3,
+          65280
+        ],
+        [
+          8,
+          3,
+          255
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 8,
+      "d": 64,
+      "alpha": "4",
+      "exact": "20",
+      "mean_storage": 8.0,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          8,
+          3,
+          18374686479671623680
+        ],
+        [
+          8,
+          3,
+          71776119061217280
+        ],
+        [
+          8,
+          3,
+          280375465082880
+        ],
+        [
+          8,
+          3,
+          1095216660480
+        ],
+        [
+          8,
+          3,
+          4278190080
+        ],
+        [
+          8,
+          3,
+          16711680
+        ],
+        [
+          8,
+          3,
+          65280
+        ],
+        [
+          8,
+          3,
+          255
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 8,
+      "d": 64,
+      "alpha": "10",
+      "exact": "38",
+      "mean_storage": 8.0,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          8,
+          3,
+          18374686479671623680
+        ],
+        [
+          8,
+          3,
+          71776119061217280
+        ],
+        [
+          8,
+          3,
+          280375465082880
+        ],
+        [
+          8,
+          3,
+          1095216660480
+        ],
+        [
+          8,
+          3,
+          4278190080
+        ],
+        [
+          8,
+          3,
+          16711680
+        ],
+        [
+          8,
+          3,
+          65280
+        ],
+        [
+          8,
+          3,
+          255
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 16,
+      "d": 64,
+      "alpha": "0",
+      "exact": "25077731575059185648/18446744073709551615",
+      "mean_storage": 1.359466552734375,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          1,
+          3,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          3,
+          3,
+          2017612633061982208
+        ],
+        [
+          10,
+          3,
+          287948901175001088
+        ],
+        [
+          16,
+          3,
+          281470681743360
+        ],
+        [
+          16,
+          3,
+          4294901760
+        ],
+        [
+          16,
+          3,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 16,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "105495695371247026141/36893488147419103230",
+      "mean_storage": 1.359466552734375,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          1,
+          3,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          3,
+          3,
+          2017612633061982208
+        ],
+        [
+          10,
+          3,
+          287948901175001088
+        ],
+        [
+          16,
+          3,
+          281470681743360
+        ],
+        [
+          16,
+          3,
+          4294901760
+        ],
+        [
+          16,
+          3,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 16,
+      "d": 64,
+      "alpha": "4",
+      "exact": "11068121504219520476/1229782938247303441",
+      "mean_storage": 4.50006103515625,
+      "mean_probes": 1.125,
+      "pattern": [
+        [
+          4,
+          1,
+          17293822569102704640
+        ],
+        [
+          12,
+          3,
+          1152640029630136320
+        ],
+        [
+          16,
+          3,
+          281470681743360
+        ],
+        [
+          16,
+          3,
+          4294901760
+        ],
+        [
+          16,
+          3,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 16,
+      "d": 64,
+      "alpha": "10",
+      "exact": "19369156337388818702/1229782938247303441",
+      "mean_storage": 4.50006103515625,
+      "mean_probes": 1.125,
+      "pattern": [
+        [
+          4,
+          1,
+          17293822569102704640
+        ],
+        [
+          12,
+          3,
+          1152640029630136320
+        ],
+        [
+          16,
+          3,
+          281470681743360
+        ],
+        [
+          16,
+          3,
+          4294901760
+        ],
+        [
+          16,
+          3,
+          65535
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 32,
+      "d": 64,
+      "alpha": "0",
+      "exact": "1366692369782678048/1229782938247303441",
+      "mean_storage": 1.1113281273283064,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          1,
+          3,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          1,
+          3,
+          1152921504606846976
+        ],
+        [
+          2,
+          3,
+          864691128455135232
+        ],
+        [
+          4,
+          3,
+          270215977642229760
+        ],
+        [
+          22,
+          3,
+          18014394214514688
+        ],
+        [
+          32,
+          3,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 32,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "30432323907788035391/12297829382473034410",
+      "mean_storage": 1.2246093770954758,
+      "mean_probes": 2.5,
+      "pattern": [
+        [
+          1,
+          2,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          2,
+          3,
+          1729382256910270464
+        ],
+        [
+          4,
+          3,
+          540431955284459520
+        ],
+        [
+          23,
+          3,
+          36028792723996672
+        ],
+        [
+          32,
+          3,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 32,
+      "d": 64,
+      "alpha": "4",
+      "exact": "9617286886266433260/1229782938247303441",
+      "mean_storage": 3.2890625016298145,
+      "mean_probes": 1.1328125,
+      "pattern": [
+        [
+          3,
+          1,
+          16140901064495857664
+        ],
+        [
+          4,
+          2,
+          2161727821137838080
+        ],
+        [
+          25,
+          3,
+          144115183780888576
+        ],
+        [
+          32,
+          3,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 32,
+      "d": 64,
+      "alpha": "10",
+      "exact": "89855819776749382294/6148914691236517205",
+      "mean_storage": 3.324218751862645,
+      "mean_probes": 1.12890625,
+      "pattern": [
+        [
+          3,
+          1,
+          16140901064495857664
+        ],
+        [
+          5,
+          2,
+          2233785415175766016
+        ],
+        [
+          24,
+          3,
+          72057589742960640
+        ],
+        [
+          32,
+          3,
+          4294967295
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 64,
+      "d": 64,
+      "alpha": "0",
+      "exact": "3933443914545391196/3689348814741910323",
+      "mean_storage": 1.066162109375,
+      "mean_probes": 3.0,
+      "pattern": [
+        [
+          1,
+          3,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          1,
+          3,
+          1152921504606846976
+        ],
+        [
+          1,
+          3,
+          576460752303423488
+        ],
+        [
+          2,
+          3,
+          432345564227567616
+        ],
+        [
+          5,
+          3,
+          139611588448485376
+        ],
+        [
+          52,
+          3,
+          4503599627370495
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 64,
+      "d": 64,
+      "alpha": "1/2",
+      "exact": "87910264726272081811/36893488147419103230",
+      "mean_storage": 1.1328125,
+      "mean_probes": 2.5,
+      "pattern": [
+        [
+          1,
+          2,
+          9223372036854775808
+        ],
+        [
+          1,
+          3,
+          4611686018427387904
+        ],
+        [
+          1,
+          3,
+          2305843009213693952
+        ],
+        [
+          1,
+          3,
+          1152921504606846976
+        ],
+        [
+          2,
+          3,
+          864691128455135232
+        ],
+        [
+          5,
+          3,
+          279223176896970752
+        ],
+        [
+          53,
+          3,
+          9007199254740991
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 64,
+      "d": 64,
+      "alpha": "4",
+      "exact": "46026788191726469098/6148914691236517205",
+      "mean_storage": 2.3603515625,
+      "mean_probes": 1.28125,
+      "pattern": [
+        [
+          2,
+          1,
+          13835058055282163712
+        ],
+        [
+          3,
+          2,
+          4035225266123964416
+        ],
+        [
+          5,
+          3,
+          558446353793941504
+        ],
+        [
+          54,
+          3,
+          18014398509481983
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "cap": 64,
+      "d": 64,
+      "alpha": "10",
+      "exact": "266757213128409218989/18446744073709551615",
+      "mean_storage": 3.0546875,
+      "mean_probes": 1.140625,
+      "pattern": [
+        [
+          3,
+          1,
+          16140901064495857664
+        ],
+        [
+          3,
+          2,
+          2017612633061982208
+        ],
+        [
+          5,
+          3,
+          279223176896970752
+        ],
+        [
+          53,
+          3,
+          9007199254740991
+        ]
+      ]
+    },
+    {
+      "d": 8,
+      "p": 1,
+      "cap": 8,
+      "alpha": "0",
+      "exact": "254/85",
+      "first": 2
+    },
+    {
+      "d": 16,
+      "p": 1,
+      "cap": 16,
+      "alpha": "0",
+      "exact": "55703/13107",
+      "first": 3
+    },
+    {
+      "d": 32,
+      "p": 1,
+      "cap": 32,
+      "alpha": "0",
+      "exact": "1574821340/286331153",
+      "first": 4
+    },
+    {
+      "d": 64,
+      "p": 1,
+      "cap": 64,
+      "alpha": "0",
+      "exact": "41120866997644208791/6148914691236517205",
+      "first": 5
+    },
+    {
+      "d": 100,
+      "p": 1,
+      "cap": 100,
+      "alpha": "0",
+      "exact": "283300702323733085940551095138/38413654552370587924142521375",
+      "first": 6
+    },
+    {
+      "d": 128,
+      "p": 1,
+      "cap": 128,
+      "alpha": "0",
+      "exact": "886151997189943915269204706853563050626/113427455640312821154458202477256070485",
+      "first": 6
+    },
+    {
+      "d": 256,
+      "p": 1,
+      "cap": 256,
+      "alpha": "0",
+      "exact": "1029464043375514299937685788592865930757978457417960639663302582820352668204807/115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "first": 7
+    },
+    {
+      "d": 1024,
+      "p": 1,
+      "cap": 1024,
+      "alpha": "0",
+      "exact": "1971142433421297169139124871306559541900648976519943183462961866444357894476723451224658968140617006294078748674996098261516495629148701013036807569550796355970290925170302410822579415705850727317596890025400824973158941270840989485536226958156648651240331576139194293591921559958252201826847051629903113878537/179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137215",
+      "first": 9
+    }
+  ]
+}

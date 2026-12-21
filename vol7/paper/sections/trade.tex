@@ -1,0 +1,56 @@
+\section[Trading actions for storage]{A joint lower bound for the three registers}\label{sec:trade}
+
+\subsection{Why more storage does not lower the minimum bill}
+
+We finish Theorem~\ref{thm:localpair}. At $h=\alpha$ the second part of that theorem follows from the construction in \secref{sec:localreset}. A policy with greater entropy might in principle save more by operating less. We rule this out for the stated range of prices, without assuming a symmetric choice of pulses or a balanced release.
+
+Use $D,O,f,G,L,p,q$ from \eqn{eq:lap} and put
+\[
+  s=7/8,\quad \gamma=1/8,\quad \alpha=3/32,\quad
+  e_0=1/32,\quad d_0=3/31,\quad z=p-\alpha .
+\]
+If $x\ge x_0=21/62$ the claim follows from $h\ge\alpha$. Otherwise $M\succeq(1-x)I$ allows inversion. On the centered space,
+\[
+  0\preceq L-B\preceq s M^{-1}\preceq (4/3)I,\qquad B=I-sM^{-1}.
+\]
+Since $Bf=\gamma f$ and $\ip f{Lf}=4p/3$,
+\begin{equation}\label{eq:smallf}
+        \norm{(L-B)f}^2\le (4/3)\ip f{(L-B)f}=16z/9 .
+\end{equation}
+
+\lead{Five directions on the twelve states.}
+Use the two low and three high directions supported on $O$ in the earlier argument. Choose a unit physical eigenvector $g$ of loss $d$ in one of these sectors. Write $\ip g{Lg}=v+w$ for the contribution from cross-class pairs and from pairs within $O$. For the three high directions choose sign characters on the high states, giving $v=p/3$ for each. The two low directions have $v_1+v_2=2p/3$ and satisfy
+\begin{equation}\label{eq:disp}
+         \sum_{j=1}^2(v_j-e_0)^2\le 2z/3 .
+\end{equation}
+Indeed, on $O$ write a low direction as $2\psi/\sqrt3$, with $\psi$ centered of unit variance on three equiprobable points. Then $\E\psi^4=3/2$, by squaring the relation that the three values sum to zero and using their sum of squares. Replacing $\psi$ by $\sqrt2(\psi^2-1)$ gives a unit centered $g'$ also supported on $O$. By \eqn{eq:lap},
+\[
+             (v-p/3)^2=\ip{g'}{(L-B)f}^2/8\le 2z/9 .
+\]
+Only cross-class pairs enter the inner product. Add over the two directions and use $0\le z\le1$, since $p$ is four times the mean posterior variance of $\1_D$. This proves \eqn{eq:disp}.
+
+The sum of within-class contributions $w$ is at most $2q$ on the low directions and $8q/3$ on the high directions. Indeed the squared difference of the two evaluation rows is at most 8 for the two low functions together, and $32/3$ for the three high functions. Both are multiplied by $1/4$ in \eqn{eq:lap}.
+
+\lead{The spectral price of an unbalanced pair.}
+Each direction satisfies $(1-d)(1-v-w)\le s$. For $0\le u\le1$ the smallest nonnegative $d$ satisfying $(1-d)(1-u)\le s$ equals $(\gamma-u)_+/(1-u)$, with value zero at one. This function is $8/7$-Lipschitz. Its Taylor expansion at $e_0$ up to the linear term has remainder $-s(v-e_0)^2/[(1-e_0)^2(1-v)]$ on $v\le\gamma$. Consequently
+\[
+ d\ge d_0-\frac{896}{961}(v-e_0)-\frac{1024}{961}(v-e_0)^2-\frac87w .
+\]
+For $v>\gamma$ the right side is already nonpositive. On the high directions the simpler bound $d\ge d_0-(8/7)(v-e_0+w)$ holds since $v\ge e_0$. Sum over the two low and three high directions, using \eqn{eq:disp} and the trace contributions of each operation. We obtain
+\[
+       x_L\ge6/31-(17/12)z-(16/7)q,\qquad
+       x_H\ge9/62-(4/7)z-(32/21)q .
+\]
+Thus $x\ge x_0-(80/21)(h-\alpha)$, because $z+q\le h-\alpha$. For $0<\beta\le1/4$ any increase in $h$ above $\alpha$ strictly increases this lower bound on $h+\beta x$. This proves joint optimality. At $\beta=1/4$ the answer is $177/992$.
+
+\subsection{A broader matrix formulation for a fixed intervention}
+
+The posterior pair conversion has an application beyond the example. Let a register have $n$ equally likely states, full recovery from tag and private slot, and centered positive transition proportional to $M$, with $0\preceq M\preceq I$. Suppose a permutation group commutes with this transition and has smallest orbit size $b$. For a required cap $s\in[0,1]$ in the same normalization consider
+\begin{equation}\label{eq:lapopt}
+       \frac2n\min_L\tr L,\qquad
+       L\mathbf1=0,\quad L=L^\top,\quad L_{ij}\le0\ (i\ne j),\quad
+       M^{1/2}(I-L)M^{1/2}\preceq sI
+\end{equation}
+with the matrix inequality on centered functions. This is a lower bound on the minimum private entropy. It is exact with a binary slot if $(1-s)(n-1)\le b/2$.
+
+Indeed $I-C^*C$ has these Laplacian constraints. Equation~\eqn{eq:lap} holds with trace coefficient $n/2$, proving the lower bound. The candidate $(1-s)(I-\Pi_{\mathbf1})$ is feasible. A minimizer exists by restricting to its trace sublevel, since graph Laplacians there are bounded. Average a minimizer over the group. Every diagonal entry is now at most $(1-s)(n-1)/b\le1/2$. Emit a balanced pair $\{i,j\}$ with total probability $-4L_{ij}/n$ and a singleton $i$ with probability $(1-2L_{ii})/n$. These nonnegative masses give the uniform prior, the prescribed conditional form and entropy $2\tr L/n$. This also explains why the particular 16-state example has an exact finite matrix formulation for each operation law. Translation of the two input high bits, with the prescribed corresponding change to the output high, commutes with every allowed reset and gives orbits of size four. Here $(1-s)(n-1)=15/8<2$. The symmetry requirement applies to the fixed transition. A policy using state-dependent intervention choices requires a separate check.

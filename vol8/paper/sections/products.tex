@@ -1,0 +1,62 @@
+\section[Many observations]{What can be compressed across observations?}\label{sec:products}
+
+Take $n$ independent observations of either four-site world. They share a single permanent bank and one private state. Partition the observations into groups. A request chooses one coordinate index per group and uses that index in every observation in that group. Its answer $Z_i$ consists of $n$ letters. Different groups may be addressed independently. Let $s$ count the groups containing just one observation. Two requests are adjacent if they differ in every group. Use \secref{sec:hint} on this graph, $q=4^n$, with any positive hint. Edge labels are independent. The graph is connected since any two vertices have a common neighbour.
+
+\begin{thm}[The set of future questions determines the rate]\label{th:product}
+The exact minimum pre-request private capacities, in bits, are
+\[
+        4n\quad\text{in the split world},\qquad
+        4n+s\quad\text{in the cyclic world}.
+\]
+These are both logarithms of minimum alphabet sizes and minimum conditional entropies. Deterministic writing attains them. Reindexing after the current release saves $2n$ bits in both worlds. All cuts of the underlying $4n$ coordinates still have matching spectra. This remains true for the joint table indexed instead by \emph{all possible requests}.
+\end{thm}
+
+The proof in \appref{app:product} allows a joint posterior with arbitrary dependence across groups. It multiplies a sum of two-coordinate tests, one sum per independently addressable group. For two or more observations with a common request, an explicit linear change of variables over $\Z/4$ attains the smaller price. Thus asking the questions separately or together changes the cost even when no distribution of physical observations has changed.
+
+\subsection{The price of removing a single bit}
+
+Now allow all $n$ indices to be chosen separately, so $s=n$. Use the fully revealing candidate hint $\rho=1$. Keep future recovery exact. For one bank posterior $v$ define its mean conditional Pearson discrepancy by
+\begin{equation}\label{eq:pearson}
+ C(v)=\E_{i\sim j}\sum_{a:v_i(a)>0}v_i(a)
+   \left[q\sum_b v_{j\mid i=a}(b)^2-1\right].
+\end{equation}
+This is the discrepancy \emph{before} averaging over the $m=q-1$ output coordinates. Indeed $\E_B C(v_B)=m\sigma_1^2$. Arbitrary bank messages may change the single-request distributions $v_i$.
+
+\begin{thm}[One bit short]\label{th:onebit}
+In the cyclic world let $M=32^n/2$. Over all joint writers with at most $M$ private states,
+\begin{equation}\label{eq:firstbit}
+   \frac{6^{-n}}{1+6^{-n}+(23/27)^{n/2}}
+       \le \inf\E_B C(v_B) \le 6^{-n}.
+\end{equation}
+If every $v_i$ is uniform in every bank cell, the exact answer is $6^{-n}$, attained deterministically. For each of the three predictors the infimum of the worst optimal projection error $r$ of Theorem~\ref{th:hint} is
+\begin{equation}\label{eq:sharpR}
+      (1+o(1))\frac{p}{\sqrt{(q-1)6^n}},\qquad p=\frac1{16q}.
+\end{equation}
+This holds both for nonempty sets of actual optima and for all limits of optimizing sequences.
+\end{thm}
+
+In one optimal 32-word cell there is a balanced sign whose conditional mean is zero given any single coordinate. Its conditional mean squared, averaged over the six coordinate pairs, is $1/6$. Publish the product of these signs over the observations. This halves every private cell and leaks exactly $(1/6)^n$ by independence. The matching lower bound uses a Fourier expansion of \eqn{eq:pairatom}. In particular it still applies when a writer tries to conceal dependence by concentrating mass on rare current labels. See \appref{app:fourier}.
+
+\subsection{A fixed tolerance is a different limit}
+
+Equation~\eqn{eq:sharpR} has three decreasing factors. The switching rate falls, the number of outputs increases and the posterior effect shrinks. To distinguish these, fix $p=1/64$ and $\gamma=16p^2$. Switch on the same object with probability $p$. With probability $\gamma$, draw an example at the neighbouring request independently conditional on the \emph{same class name}, reversing the hint. Otherwise resample at the original request conditional on the active class with a fresh hint. The calibration branch now has a fixed probability. It requires access to matching classes in the sampler. This experiment is a separate control.
+
+Write
+\[
+ E^2=\min_{Q\in\Ogroup(m)}\frac1{Km}\sum_i\|F_i-H_iQ\|_F^2.
+\]
+We measure alignment to one specified family of frames. This controls two-model discrepancy by the triangle inequality and also charges common bias. The total root-mean-square error $\sqrt m E$ bounds the error in every unit output direction, averaged over events.
+
+\begin{thm}[Two limits at a fixed switching rate]\label{th:rates}
+Use the fixed-rate control, require exact future recovery and impose the error budget on every optimal output. Optima must exist. The statements also hold when all optimizing limits are tested.
+\begin{enumerate}
+\item Saving one private bit in the cyclic world costs $\Theta(6^{-n/2})$ in the best possible total error $\sqrt m E$.
+\item At any fixed positive tolerance $\epsilon$ on $\sqrt m E$, the two worlds both require $4n+O_\epsilon(1)$ pre-request bits. At zero tolerance they require $4n$ and $5n$.
+\item At tolerance $c\,2^{-a n}$ on the per-coordinate error $E$, for fixed $c>0$ and $0\le a\le1$, both costs are $4an+O_c(1)$.
+\end{enumerate}
+All upper bounds can be attained in order by deterministic writers with exactly $6n$ bits of combined public and private capacity.
+\end{thm}
+
+\chart{ht}{bit}{On the left, singleton requests each cost one extra bit in the cyclic world. Seven singletons are impossible in a partition of eight items. On the right, a feasible cost at $\bar C\le1/16$ is $\min(5n,4n+4)$ by \eqn{eq:designcost}. Its limiting rate agrees with the optimum at fixed positive total error.}{fig:bit}
+
+Appendices~\ref{app:calibrated}--\ref{app:rates} prove actual attainment for all three heads. In the one-bit construction even a deterministic writer with exactly $6n$ public and private bits combined suffices. Under the original, decreasing switching rate, even disclosing all labels with no private bit makes the total error tend to zero. Holding the rate fixed prevents this accidental simplification. The converse bounds allow arbitrarily large public storage. The deterministic constructions attain the stated rates while storing only the information needed for exact future recovery.

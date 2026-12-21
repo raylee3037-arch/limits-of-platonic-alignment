@@ -1,0 +1,74 @@
+\section[Construction on five sites]{Equal cut matrices up to permutations, equal full training spectra}\label{app:five}
+
+We prove Theorem~\ref{th:iso}. The extra local term used to match the training spectra is displayed explicitly. Omitting it gives a simpler companion experiment with equal cut spectra only.
+
+\subsection{A raw joint law with a hidden active edge}
+
+Index sites and edges modulo five, edge $i$ joining $i$ to $i+1$. Use the two lists $k^+=(0,1,2,3,4)$ and $k^-=(0,1,2,3,2)$. For $w=+,-$ let $\bar w$ denote the other choice. Define
+\[
+ \theta_i^w=k_i^w\pi/6,\qquad
+ u_i^w=(\cos\theta_i^w,\sin\theta_i^w)^\top,\qquad
+ c_i^w=\cos(\theta_i^w-\theta_{i-1}^w).
+\]
+The first list of cosines is $(-1/2,\sqrt3/2,\sqrt3/2,\sqrt3/2,\sqrt3/2)$. The second changes only the first sign.
+
+Sample $A,B,J$ independently uniformly in $\mathbb F_5$. The condition reading at site $i$ is $b_i=A+iB+i^2J$. Any two readings are independent uniform conditional on $J$, and any three determine $J$ by interpolation. Each site also reports one of six phases $x=0,\ldots,5$. Put
+\[
+     h(x)=\sqrt2(\cos(x\pi/3),\sin(x\pi/3)),\quad
+     a_i^w(x)=h(x)u_i^w,\quad R(x)=(-1)^x.
+\]
+The columns of $h$ and the scalar $R$ are centred orthonormal under uniform phase. Conditional on the condition readings the phase density relative to independent uniform phases in world $w$ is
+\begin{equation}\label{eq:rawfive}
+     1+\rho\big[a_J^w(x_J)a_J^w(x_{J+1})
+              +c_{J+2}^{\bar w} R(x_J)R(x_{J+1})\big],
+       \qquad \rho=1/4.
+\end{equation}
+The density is at least $1/4$, integrates to one and is nonconstant only on the active pair. The coefficients from the other list are fixed numerical choices made when specifying the law. Each table has $125\cdot6^5=972{,}000$ positive cells among $30^5$ possible ones. Each site is uniform on 30 states.
+
+\subsection{What a cut can do that five separate sites cannot}
+
+Apply the phase changes $(-x,x,x,x,3-x)$ at sites zero through four respectively. We keep all condition readings unchanged. Each first-harmonic direction at a site matches its counterpart up to a sign. Direct substitution gives the following signs along edges zero through four.
+\[
+\begin{array}{l|rrrrr}
+\text{first-harmonic endpoint product}&+&+&+&+&-\\
+\text{third-harmonic endpoint product}&+&+&+&-&-\\
+\text{relative third-harmonic coefficient}&+&+&+&-&+
+\end{array}
+\]
+Thus the unmatched sign is the same for both terms in \eqn{eq:rawfive}. Adding three to one phase flips both harmonics at that site. On any forest one may choose these additional signs recursively so that all retained edges match. For a proper subset of sites, any active pair missing an endpoint integrates out. Its induced subgraph is a forest, so one collection of local permutations matches the marginal, including the result of summing over the missing conditions.
+
+In any nontrivial cut let the side with at least three sites be $S$ and the other $T$. First fix permutations on $T$ matching its internal edges. The condition values on $S$ identify $J$. In each such block only one edge needs to match. An internal edge of $T$ is already matched. For a crossing edge choose the additional sign at the $S$ endpoint accordingly. For an edge inside $S$ choose its two signs together. There is no further constraint. Rows with inconsistent condition readings are zero. This gives permutations $U,V$ depending on the cut with $P^-_{S|T}=U P^+_{S|T}V^\top$. Consequently any common entrywise transform, including the square root of the probabilities, preserves equality of each pair of cut spectra.
+
+A simultaneous local permutation of the entire table would have to preserve the fibres of equal $b_i$ up to permutation. Indeed two local states have the same set of possible completions exactly when they have the same condition value. The other four condition values determine it, and all legal phases have positive mass. Given the condition vector, the unique dependent pair identifies $J$, so such permutations must preserve the active edge. The leading nonconstant singular direction on it is unique because $|c_{J+2}^{\bar w}|<1$. Thus the endpoint functions on each edge agree up to a common sign. The two endpoint conditions can take every pair of values conditional on this edge, forcing the sign $\varepsilon_i$ to be independent of those values. Preserving the inner product of the two directions at each site now requires
+\[
+                      c_i^+=\varepsilon_i\varepsilon_{i-1}c_i^- .
+\]
+Multiplication gives opposite signs. This contradiction fixes site identities and allows arbitrary local state permutations.
+
+\subsection{The reversible training law}
+
+Choose a first request uniformly. Switch to either neighbour with probability $1/8$ each using another reading of the same world. On an adjacent pair the density after averaging the hidden edge is just \eqn{eq:rawfive} with coefficient $\rho/5$ on the corresponding terms and independent uniform endpoint conditions. This follows from the two-condition property. All nonadjacent pairs are independent.
+
+With the remaining probability $3/4$ use the same site and resample a state with density relative to its uniform law
+\[
+ \begin{aligned}
+  1+h(x)B_i h(x')^\top+\tfrac43(\lambda-2\gamma)R(x)R(x'),
+  \qquad &\lambda=1/8,\quad\gamma=\rho/40=1/160,\\
+ B_i=\tfrac43(\lambda I-\gamma D_i),\qquad
+ &D_i=u_{i-1}^w(u_{i-1}^w)^\top+u_i^w(u_i^w)^\top .
+ \end{aligned}
+\]
+The density exceeds $1/2$ since $0\le B_i\le I/6$. It is symmetric and preserves the marginal. The incident lines used for this local pairing can be recovered from the labelled pair laws. They do not require a prior choice between the two sign patterns. The preceding local permutations preserve both projectors at each vertex and the local product of the third harmonics. Thus any proper subset of the switching blocks, with all local blocks retained, matches by those permutations. In particular any collection of edges crossing a cut matches, since an odd cycle is not bipartite.
+
+Let the $5$ by $10$ matrix $D_w$ have rows $(D_w z)_i=(u_i^w)^\top(z_i-z_{i+1})$. In the first harmonic the training operator is $\lambda I-\gamma D_w^\top D_w$. Match the third harmonic at site $i$ with row $i+1$ of $D_{\bar w}$. In those coordinates the third-harmonic block is exactly $\lambda I-\gamma D_{\bar w} D_{\bar w}^\top$. The adjacent row inner product at rows $i+1,i+2$ is $-c_{i+2}^{\bar w}$. This accounts for the shift by two in \eqn{eq:rawfive}. Each $D_w$ has independent rows because its two incident directions at any vertex are independent. Its squared norm is at most four by summing the endpoint norm bounds. The 15 harmonic eigenvalues are therefore
+\[
+   \lambda\ \text{five times},\qquad
+        \{\lambda-\gamma s_{+,j}^2,\ \lambda-\gamma s_{-,j}^2:
+                       j=1,\ldots,5\},
+\]
+where $s_{w,j}$ are the positive singular values of $D_w$. The other 130 within-request contrasts have eigenvalue zero. The five request constants have the same transition in both worlds.
+
+All within-request eigenvalues are nonnegative and the third-harmonic block is strictly below $\lambda$. The only optimal frames therefore come from the first harmonic with zero edge energy, precisely \eqn{eq:rigid}. The closure test \eqn{eq:reflection} proves the opposite conclusions.
+
+\lead{Which terms serve which purpose?}
+Omit the third harmonic in the raw law and local pair sampler. The cut proof and the optimum sets remain, but the remaining training eigenvalues can differ. For the identity head alone one may also omit the local resampling law and use just the same-object edges of this simpler model. Each edge contributes a common positive multiple of $\langle F_i^*a_e,F_j^*a_e\rangle\le1$. Equality requires the direction to belong to both output planes with the same coordinates. Two independent incident directions then fix each plane and give \eqn{eq:rigid}. The full spectral match uses the additional terms explicitly.

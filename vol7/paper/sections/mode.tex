@@ -1,0 +1,55 @@
+\section[An unknown sensor mode]{A probe that must outlive its measurement}\label{sec:mode}
+
+Let the carry switch $\sigma$ in \eqn{eq:gate} be unknown, private to each device and fair. It persists across a positive pair. Use two ordinary inputs. Before the first read the device may test a chosen two-input column and guess an address. It receives only the hit bit. No prior reading distinguishes the modes, and previous executions confer no free memory. The probe does not reveal the phase. Both executions rerun the policy.
+
+\begin{thm}[Calibration and compression]\label{thm:cal}
+One probe is necessary and sufficient. Immediately after it the minimum total state count is two with two private states. After the first ordinary reading the nondominated pairs of total and private capacities $(T,b)$ for exact all-optima alignment are
+\[
+                           (74,2),\qquad(63,3),\qquad(60,4).
+\]
+\end{thm}
+\begin{proof}
+At inputs $(0,5),(0,1)$ and guess zero the bit identifies the mode. Without an identifying probe these same two ordinary inputs can require different actions. A positive-probability branch of indistinguishable modes precludes perfect success. The message after the probe must distinguish them, so it needs two states. With only one private state the mode would be fully public and the record score would be one. A constant public label with the mode held privately meets both lower bounds.
+
+After reading $(i,u)$ one needs the continuation row $(i,\sigma u)$. These 60 rows are distinct by the suffix argument. In the mode without a carry, the low digit can now be dropped. In the other mode a zero digit also uses the same zero row. Let $e$ denote the number of current public cells and $k$ the number admitting any zero row. Each of those $k$ cells reserves at least one slot for such a row. There are 50 positive rows, so
+\[
+        eb\ge \max(60,50+k),\qquad
+        q:=\PP(E\text{ admits zero}\mid \sigma=1)
+                      \le\frac{10+k(b-1)}{60}.
+\]
+These bounds allow randomized encodings, earlier disclosures and cells with multiple zero rows. The actuator has only the current pair left.
+
+Let $Z$ be the indicator that the public cell admits zero. Its means in modes zero and one are $1,q$ respectively. In mode one let $p_u=\E[Z\mid \sigma=1,u]$. Since $p_0=1$, the variance among these six means is at least $(1-q)^2/5$. The persistent mode contributes between-mode variance $(1-q)^2/4$ to the adjacent covariance. The low hold adds at least $s(1-q)^2/10$. Using $\operatorname{Var} Z=(1-q^2)/4$ gives
+\[
+               \kappa\ge \frac{13}{10}\frac{1-q}{1+q}.
+\]
+For $q=1$ use the trivial lower bound zero. Strict separation from $3/8$ gives $q>37/67$, hence $k(b-1)\ge24$. At $b=2$ this gives $eb\ge74$, at $b=3$ it gives $eb\ge62$ and divisibility raises it to 63. Larger private widths still require at least 60. One private state cannot suffice.
+
+For the constructions place a copy of each zero row in separate public cells with multiplicities given below. Sample uniformly among its copies whenever that zero row is used. Fill the remaining slots in cell order, adding empty cells when needed. For each positive low digit assign its ten high values consecutively in order of occurrence.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrlrrr@{}}
+\toprule
+$b$ & $e$ & $k$ & Multiplicities for highs $0,\ldots,9$ & $q$ & Lead score & Strict cap\\
+\midrule
+2 & 37 & 24 & $2,2,2,2,2,2,3,3,3,3$ & $17/30$ & 0.3680223 & 0.369\\
+3 & 21 & 13 & $1,1,1,1,1,1,1,2,2,2$ & $3/5$   & 0.3429273 & 0.343\\
+4 & 15 & 10 & $1,1,1,1,1,1,1,1,1,1$ & $2/3$   & 0.2600000 & 0.261\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three or four slots repeat $12345$ ten times. For two slots the first 12 positive digits consist of $1,2,3,4,5$ in increasing order with frequencies $(1,1,3,3,4)$, then the next 12 with frequencies $(4,4,2,2,0)$. Use the following tail of 26 digits, grouped by final cell,
+\[
+          12\quad13\quad13\quad14\quad15\quad23\quad24\quad24\quad
+          25\quad35\quad35\quad45\quad45.
+\]
+The display contains every positive row exactly once overall. Every suffix can be answered from the row.
+
+To check all log directions let $W$ be the integer channel from $(\sigma,u)$ to the label, with row sums 60. Put $T=I_2\otimes(18I_6+\mathbf1\mathbf1^\top)$, $J=W^\top T W$, $n=\sum_{ij}J_{ij}$ and $c=J\mathbf1$. The strict caps $a$ in the table are certified by positive leading principal minors of
+\[
+                   a n\diag(c)-(nJ-cc^\top)
+\]
+after clearing denominators. The complete cells, channels and minors are in \code{modes.json}. The same calculation checks all possible continuations. This proves simultaneous attainability with the two-state calibration.
+\end{proof}
+
+The special assignment of positive rows matters. At $b=2$ the simpler repeated sequence $12345$ gives the very same indicator test but has a private direction scoring at least $17535537/44463584>3/8$. A lower bound based on a single observable contrast can exclude policies and can miss unsafe ones. For the price $\lb T+\beta\lb b$ the optimal post-read private width moves from four to three to two with switches at $\ln(63/60)/\ln(4/3)$ and $\ln(74/63)/\ln(3/2)$. The compulsory probe and the initial mode register are extra, common charges.

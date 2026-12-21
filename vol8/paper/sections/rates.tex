@@ -1,0 +1,82 @@
+\section[Storage at fixed positive tolerance]{Rate bounds with no extra public storage}\label{app:rates}
+
+We prove Theorem~\ref{th:rates}. The one-bit statement follows from \eqn{eq:firstbit}, \eqn{eq:sigma} and \eqn{eq:meanA} at fixed $p>0$. The construction in \appref{app:closed} attains the upper order using $6n$ bits in total. We next establish the rates, first with arbitrary public storage and then with a bijective deterministic record.
+
+\subsection{An entropy lower bound}
+
+Let $\bar C=\E_B C(v_B)$. Since one bank cell must fit in $M$ private states,
+\begin{equation}\label{eq:entropyrate}
+ \lb M\ge \E_{i\sim j} H(Z_i,Z_j\mid B)
+             \ge2\lb q-2\lb(1+\bar C).
+\end{equation}
+Indeed the joint entropy dominates the sum of the two opposite conditional entropies. For a row distribution $u$, Shannon entropy is at least $-\lb\sum u_a^2$. Average using convexity of the negative logarithm, then use both orientations of the edge. By \eqn{eq:sigma} and \eqn{eq:meanA},
+\[
+               \frac{3p}{32}\sqrt{\bar C/m}\ \le\ E\
+                        \le K_0\sqrt{\bar C/m}
+\]
+at optima and optimizing limits, for an absolute constant $K_0$ at this fixed rate. A constant tolerance on $\sqrt m E$ therefore forces $\lb M\ge4n-O_\epsilon(1)$. A tolerance $c\,2^{-a n}$ on $E$ forces $\lb M\ge4an-O_c(1)$ since $m<4^n$.
+
+\subsection{A simple randomized upper bound}
+
+Consider the first $k$ observations and put $Q=4^k$. Among $Q^3$ words choose a uniformly random subset of size $M_k=\min(Q^3,h Q^2)$ containing the true word, where $h\ge1$ is an integer. Publish the set and privately keep the index. The posterior is uniform on the set and the experiment is symmetric under position permutations. Given a particular current label with $d>0$ selected words, its next-label counts are a sample without replacement from equal classes. The expected Pearson discrepancy is at most $(Q-1)/d$ by the variance of the class counts. Weight by $d/M_k$ and sum over current labels to get $\bar C_k\le Q(Q-1)/M_k$ and hence $\bar C_k\le1/h$ if $M_k=h Q^2$. When the whole set is used the discrepancy is zero. The private budget is small but recording the set can be costly.
+
+\subsection{A deterministic construction from a relative difference set}
+
+For the cyclic world write each of the first $k$ quadruples as
+\[
+               (t+a,\ t+b,\ t-a-b,\ t),\qquad a,b,t\in\Z/4.
+\]
+These three parameters are independent uniform letters. Stack the $(a,b)$ in $G=(\Z/4)^{2k}$. Let $V=\mathbb F_2^{2k}$ and identify its additive space with the field of size $Q$. We use a classical relative difference set, as in \cite[Theorem 3.4(2)]{rds}. Here is a direct verification in the coordinates needed for the writer.
+
+The symmetric binary bilinear map $B(x,y)=\sqrt{xy}$ on the field has $B(x,x)=x$ and $B(\cdot,v)$ is invertible for $v\ne0$. The square root is the inverse of the Frobenius automorphism. Write $x\circ y$ for componentwise binary multiplication. Since $B(x,y)+x\circ y$ is alternating, there is a quadratic map $f$ with
+\[
+                f(x+y)+f(x)+f(y)=B(x,y)+x\circ y .
+\]
+Take the strictly upper triangular terms in a binary basis. Let $\iota$ lift each binary coordinate to zero or one in $G$. Set $s(x)=\iota(x)+2\iota(f(x))$. The carries in binary addition give
+\[
+             s(x+v)-s(x)=s(v)+2\iota(B(x,v)) .
+\]
+Consequently the ordered differences between distinct points of $s(V)$ cover every element outside $2G$ once and none of $2G$.
+
+Each point of $G$ has a unique representation $s(x)+2\iota(y)$. Fix an $l$-dimensional binary subspace $U\subset V$. Publish $y+U$, privately retaining $x$, the index of $y$ within the coset and all the $t$ letters. This costs $2k-l$ public bits and $4k+l$ private bits. Each single request remains uniform conditional on the public message because of the independent $t$ letters.
+
+For a nontrivial character $\chi_d$ of $G$ expand $|\sum_x\chi_d(s(x))|^2$ by ordered differences. The result is zero when $d$ is all even and $Q$ otherwise. Averaging over the coset of $y$ shows that the squared conditional mean of this character equals
+\begin{equation}\label{eq:flat}
+     Q^{-1}\,\1_{\{0\ne d\bmod 2\ \in U^\perp\}} .
+\end{equation}
+Each difference of answers on an edge is a surjective linear function of the pairs $(a,b)$. A nontrivial character of this difference thus pulls back to a nontrivial $\chi_d$. For each observation at fixed current index the three possible neighbours give the three different nonzero binary coefficient pairs modulo two. Therefore for each frequency the distribution of \eqn{eq:flat} over neighbours is independent of the current request. The value at a fixed edge is independent of the public message.
+
+By conditional Parseval the mean discrepancy is the sum of these average squared means over nonzero frequencies. For a uniformly chosen $l$-space $U$, any nonzero binary vector belongs to $U^\perp$ with probability $(Q/2^l-1)/(Q-1)$. There are $Q-2^k$ frequencies with a nonzero odd part. Some fixed $U$ therefore satisfies
+\begin{equation}\label{eq:designcost}
+        \bar C_k\le(1-2^{-k})(Q/2^l-1)/(Q-1)\le 2^{-l}.
+\end{equation}
+For an explicit choice take both binary coordinates of each of the first $j$ observations as the free subspace. Then $l=2j$ and $\bar C_k=2^{-j}-2^{-k}$ by counting the surviving frequencies. This already suffices at fixed positive tolerance. In the split world simply use the exact 16-word partitions on the first $k$ observations.
+
+\subsection{Attaining every head's optimum with the deterministic writer}
+
+Disclose any remaining $n-k$ observations completely. For a nonzero frequency $a$ and a state $s$ consisting of the current request $i$, candidate $j$ and public message, write
+\[
+        \E[\chi_a(Z_j)\mid s,Z_i=x]=r_s\chi_a(x) .
+\]
+The late, fully disclosed observations multiply $r_s$ by the character of their actual difference. Conditional on the edge and current answer, $r_s$ has mean zero. Its modulus $w_{ij}$ is fixed on an edge and the distribution of $w_{ij}$ over neighbours does not depend on $i$, by \eqn{eq:flat} or the split partition. On the reverse edge $r_{\bar s}=\overline{r_s}$. All frequencies' coefficients jointly depend only on the early message and the late differences. At each edge these are independent of the current answer. This last independence is important for local whitening.
+
+For each nonzero frequency solve for $\theta\ge\lambda$ and set
+\[
+  1=(\lambda-\gamma)\E_{j\mid i}
+       \frac{\theta}{\theta^2-\gamma\theta-p^2 w_{ij}^2},
+ \qquad
+ l_s=\frac{(\lambda-\gamma)(\theta+p r_s)}
+             {\theta^2-\gamma\theta-p^2w_{ij}^2}.
+\]
+This is the calculation in \eqn{eq:fixedroot} with an arbitrary distribution of moduli. The right side of the first equation decreases strictly from at least one at $\lambda$. The mean of $l_s$ conditional on the request and current answer is one. On the reverse edge the fresh matched sample has average coefficient $(\lambda-\gamma)\theta/(\theta^2-\gamma\theta-p^2w_{ij}^2)$. Substitution gives eigenvalue $\theta$ on $l_s\chi_a(x)$. Local second moments are independent of $i$. Distinct columns are orthogonal after conditioning on the early messages and late differences and integrating over $x$. Normalize and take real columns as in \appref{app:closed}. These eigenvectors exhaust the upper space in \appref{app:calibrated}. Actual optimizers exist for all heads.
+
+\subsection{Choosing the number of observations to compress}
+
+At a fixed tolerance on $\sqrt m E$ use $k=n$ and choose $l$ bounded in terms of the tolerance in \eqn{eq:designcost}, or use the explicit coordinate subspace. For small $n$ the whole word may be private. For per-coordinate tolerance, take $l=0$ and publish the remaining observations. Their next labels are point masses, so
+\[
+           1+\bar C_n=4^{n-k}(1+\bar C_k),\qquad E\le K_1\,2^{-k}.
+\]
+Use $k=\max(0,\lceil an+\lb(K_1/c)\rceil)$ until this exceeds $n$, then use the total-tolerance construction. For $k=0$ disclose everything. The private size is $4an+O_c(1)$ bits at the stated tolerance. The entire public and private record has exactly $6n$ bits, which is minimal because it determines all answers. The estimates also imply an upper bound $\min\{4+b,5\}n+O_c(1)$ for the cyclic private cost at total tolerance $c\,2^{-bn/2}$ with $b\ge0$. We do not infer equality throughout this last range.
+
+\lead{Why fix the switching rate?}
+In the original law even complete disclosure is symmetric. Each unit leading eigenfunction $f=g+u$ in the invariant space has $g\in\cH$ and $\|u\|\le2p/(\lambda-4p)$ by projecting its eigenvalue equation onto $\cG^\perp$. The total error is at most $2\sqrt{2m}\,p/(\lambda-4p)$, tending to zero. The fixed-rate control removes this effect of the vanishing switch probability.

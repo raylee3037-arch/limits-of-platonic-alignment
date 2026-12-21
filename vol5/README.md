@@ -1,6 +1,6 @@
 # Volume V: Dynamic Partial-Observation JEPAs and the Learned-Predictor Cliff
 
-> **Series:** *Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics* (Vol. V of VI)  
+> **Series:** *Limits of Platonic Alignment* (Vol. V of X · Part I)  
 > **中文卷名：** 《柏拉图对齐的边界·卷五：动态部分观测 JEPA 与可学习预测器稳定崖》  
 > **Author:** Guicong Li (李桂聪)  
 > **Compiled PDF:** [`paper/main.pdf`](paper/main.pdf) (26 pp.)  
@@ -63,4 +63,4 @@ python -B examples/same_spectra.py
 python -B soft.py
 ```
 
-*(Full enumeration scripts and raw companion logs reside in `Fixed-Rotation-JEPA-010.zip`; see [`lean/REPRODUCE.md`](lean/REPRODUCE.md).)*
+*(Full enumeration scripts and extended companion logs reside in the companion Volume V experiment bundle; see [`lean/REPRODUCE.md`](lean/REPRODUCE.md).)*

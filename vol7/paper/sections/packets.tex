@@ -1,0 +1,49 @@
+\section[Joint commands]{Can several address components share a slot?}\label{sec:packets}
+
+Make a single command open $N$ carried addresses together. It pays one phase response only when \emph{all} addresses are right. Each component has uniform fresh highs and six low values, with the main $s,\rho$ and two reads. Either each component's low inputs refresh independently across training endpoints or all refresh together. Use $D=6^N$ low vectors and $H_0=10^N$ high vectors. We charge the cut after the first read. There is still just one common two-dimensional target.
+
+\begin{thm}[Parallel retention]\label{thm:parallel}
+For every $N\ge1$, exact alignment of all optima requires and permits $T=60^N$ total states and $b=2$ private states at their simultaneous minima, under both refresh laws. For identity prediction at $e=10^{-3}$ and $\eta=5\cdot10^{-5}$ the minimum private width is two under independent refresh and three under collective refresh for $N\ge2$. Both require two when $N=1$. These private lower bounds survive permission to miss. Full hits attain the bounds with $60^N$ total states. With misses the necessary total is at least $0.988\cdot60^N$.
+\end{thm}
+\begin{proof}
+Every complete row must be distinguishable for perfect hits. With $b=1$ the private low vector is then public and wins. To see what two slots can do, choose a local matching independently in each component by its high value, as in \secref{sec:ledger}. Publish the entire high vector and the unordered pair consisting of the true low vector and its simultaneous partner in every component. Retain only its position. This uses $60^N$ slots in total. With $A=(\mathbf1\mathbf1^\top-I_6)/5$, the posterior resampling kernel is
+\[
+                         K=(I+A^{\otimes N})/2 .
+\]
+A product centered on exactly $r$ components has eigenvalue $(1+(-1/5)^r)/2$. Its physical prediction multiplier is $s^r$ for separate refreshes and $s$ for a common refresh. The private maximum is therefore $0.30$ in the first case. In the second it is $0.39$ for $N\ge2$, strictly above $0.375$. A failure of this particular pairing still leaves room to change the assignment.
+
+\lead{A two-state construction for strict collective alignment.}
+Let $q=\lceil H_0/(D-1)\rceil$ and $r=q(D-1)-H_0$. Start with $q$ copies of the complete graph on the low vectors. Remove $k<q$ layers, each layer partitioning the vertices into cliques of an equal size $d_l$ dividing $D$, and deleting the edges internal to those cliques once. Require $\sum_l(d_l-1)=r$. For $N=1,\ldots,5$ the lists of sizes are
+\[
+       (),\quad (6),\quad (72,4,2),\quad(324,36,3),
+                            \quad(972,96,9,2).
+\]
+For larger $N$ use decreasing sizes among $2\cdot6^j,3\cdot6^j,6^{j+1}$ for $0\le j<N$, subtracting the corresponding $d_l-1$ greedily. The smallest denomination is one. At each level with $d=6^j$ the initial remainder is less than $12d-1$ and, after handling $6d-1$, less than $6d-1$. In fact at entry to the level it is at most $12d-2$, allowing at most two uses of $6d-1$. If two are used the remainder is zero. Otherwise use at most two of $3d-1$, again with zero remainder if two. Finally at most one of $2d-1$ is needed. Thus at most three deletions per level, and $3N<q$ since $3N6^N<10^N$ for $N\ge6$ by induction.
+
+The remaining multigraph has degree $H_0$ and nonnegative multiplicities. Its adjacency matrix $B$ satisfies $B\preceq-(q-k)I$ on the centered space. The complete graph contributes $-qI$, and each subtracted layer has eigenvalues at least $-1$. At each vertex independently assign its incident edges bijectively to its high values. Reveal the edge identity including copy, and retain its endpoint privately. This decodes the high value as well as the low vector. Now $K=(I+B/H_0)/2$ has centered score strictly below $1/2$, proving exact collective alignment. The margin need not be uniform in $N$.
+
+\lead{Three private states with a margin.}
+Use a partition into two triples at each high value, exhausting the ten partitions. Cycle a sorted triple forward when its sum is even and backward otherwise. For each ordered pair of distinct values exactly two of the four containing triples cycle from the first to the second, as one verifies on the six digits. Act on all coordinates at once and publish the high vector and the resulting three-element orbit. Store one position. Both the forward and reverse averages are $A$. Thus
+\[
+               K=(I+2A^{\otimes N})/3,
+ \qquad s\frac{1+2(-1/5)^r}{3}\le0.27\quad(r\ge1).
+\]
+For either refresh law the private score is at most $0.27$. The two-state separate construction and the one-component case have score $0.30$. With the common conservative cap $0.30$ all pass the required near-optimal test by Theorem~\ref{thm:near}.
+
+\lead{Allowing missed addresses.}
+At a device with hit probability $p$, a blank gives no phase information. For each centered column, the squared norm of its mean given the phase is at most $p$ times its own squared norm. Indeed only the hits contribute to variation of that conditional mean, and Cauchy--Schwarz bounds their contribution. For two devices the normalized calibrated cross trace is at most $\sqrt{p_i p_j}$. Thus any passing tuple requires miss probability at most $1-(1-e/2)^2\le e$ per device.
+
+Draw two independent prefix rows conditional on the same public-private slot pair. Use a common independent suffix and common future coins. Distinct rows require different answers with probability at least $1/6$, since at least one component differs and one of the six uniform suffix residues distinguishes it. The probability that either execution misses is at most $2e$. Consequently the probability that the rows differ is at most $z=12e$. A most probable row given the slot pair has error at most this posterior disagreement. Uniformity of all rows requires $T\ge(1-z)60^N$.
+
+The public symbol alone consequently specifies a list of at most $b$ low vectors containing the truth with average probability at least $1-z$. Pad to $b$ if necessary. Conditional Cauchy--Schwarz on this list and its complement, followed by Jensen and the trace bound, gives
+\begin{equation}\label{eq:list}
+         \Lambda\ \ge\
+        \frac{(D(1-z)-b)^2}{b(D-b)(D-1)}
+              \qquad( b\le D(1-z),\ b<D).
+\end{equation}
+Indeed at posterior list mass $m'$ the collision probability is at least $(m')^2/b+(1-m')^2/(D-b)$. With $b=1$ restrict to one digit to obtain $\kappa>3/8$ under either refresh rule. For collective refresh and $D\ge36$, padding to two gives $\kappa>7/20$ for every $b\le2$ by substitution.
+
+Include hit status in the nonphase record. Its leading centered score $k$ can only be larger than these lower bounds. This sector remains invariant. The phase-dependent sector has norm at most $\rho$ by compression of the hypothetical observation with the phase supplied even on misses. If $k\ge\rho$, or an optimal plane includes a private column, a pair can have error at least one. Otherwise tilt one optimal eigenvector into a unit top private column with squared sine $x=0.002$. The identity excess is at most $x(\rho-k)\le0.00005$. Its cross trace against any other white plane is at most $1+\sqrt{1-x}$, because the private column is orthogonal to every function at the other device. The resulting error is at least $1-\sqrt{1-x}>0.001$. This excludes even one device below the private requirement.
+\end{proof}
+
+The total-width discrepancy with permission to miss is at most $-\lb(0.988)$ bits, and vanishes by integer rounding at $N=1$. These savings in private states apply to a joint command with a single reward. Requiring separate outputs or forbidding coding across components changes the problem. The file \code{parallel.py} enumerates actual orbit cells through $N=3$, checks the graph reassignments on small instances and tabulates the integer parameters through $N=64$.

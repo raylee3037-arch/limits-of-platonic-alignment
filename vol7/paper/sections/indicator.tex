@@ -1,0 +1,73 @@
+\section[Random releases]{When a randomized release is indispensable}\label{sec:indicator}
+
+Both the sign function and the candidate modes matter. We change the instrument and keep the predictive mechanism of \eqn{eq:endogenous}. Each device now has a uniform key $X\in\{1,\ldots,L\}$ and a uniform setting $U\in\{1,\ldots,L-1\}$, $L\ge3$. The three keys, three settings and the phase are independent at a single instant. Use
+\begin{equation}\label{eq:ind}
+ D(U,X)=\frac{L\1_{\{X=U\}}-1}{\sqrt{L-1}},\qquad
+ \lambda=\frac18,\qquad \xi=\frac1{32(L-1)},\qquad a=\frac{\sqrt2}{48\sqrt{L-1}}.
+\end{equation}
+The two-frame density is at least $1-1/4-3/32-1/4=13/32$ and $\lambda-3a^2/\xi=1/24$. Probe the setting with at most $p$ binary questions as before, prior to seeing $X$. A fixed probe tree suffices. At the cut write $(Y,S)$ of widths $(e,b)$. In this example the actuator must recover the key from the full setting and those two symbols to obtain $W$. The learner receives the setting, questions, tag and response.
+
+Proposition~\ref{prop:angle} still applies. In a live probe leaf $G$ of size $k$, the setting can be any $m\in G$. For exact alignment every reachable label $y$ must satisfy
+\begin{equation}\label{eq:uniform}
+       \PP(X=m\mid G,Y=y)=1/L\qquad (m\in G).
+\end{equation}
+This is also a perfect privacy constraint \cite{rassouli}. The private statistic in that constraint is determined by the predictive operator. The control requirement limits the support of every posterior. Equivalently append the question $B=\1_{\{X=U\}}$ as a conditional extension. Its unit-height price reduction $I(B;Y\mid U)$ is zero exactly under \eqn{eq:uniform}. For a graded error the curvature in Lemma~\ref{lem:probe} with $f=D$ gives $s^2$ itself.
+
+\begin{thm}[Key instrument]\label{thm:ind}
+Let $k_p=\lceil(L-1)/2^p\rceil$. Then the minimum private alphabet for correct action and exact all-optima alignment is
+\begin{equation}\label{eq:bmin}
+       \boxed{\qquad b_{\min}(p,e)=k_p+\left\lceil(L-k_p)/e\right\rceil.\qquad}
+\end{equation}
+If $b<L$, every feasible protocol requires randomness in the public tag conditional on the leaf and key.
+\end{thm}
+\begin{proof}
+At each live label all $k$ in-group keys occur and some outside key occurs. Recovery permits at most $b-k$ outside keys in the label. All $L-k$ of them must be covered. Conversely split the outside keys as evenly as possible into at most $e$ groups. An outside key reports its group. For any in-group key, draw the tag with probabilities equal to the relative sizes of those outside groups. Conditioning on a tag leaves each of the $k$ special probabilities at $1/L$. Number the supported keys privately. This realizes the cell bound. The largest leaf has size at least $k_p$, and the cell bound is nondecreasing in $k$. A balanced assignment attains the result. A deterministic tag could put any one in-group key in just one cell. As it must belong to all live cells, only one could be live, forcing $b\ge L$.
+\end{proof}
+
+With $b<L$ and $e>1$ put $k_*=\lfloor(eb-L)/(e-1)\rfloor$. No depth works for $k_*<1$ or $e=1$. Otherwise the least depth is $\lceil\lb\lceil(L-1)/k_*\rceil\rceil$. If $b\ge L$, no question is needed. In the control with $a=0$ and $e\ge L$, revealing every key uses a single private state and requires no question.
+
+\lead{Conditional price.}
+Write $\mathcal B(n,e)$ for the entropy of sending $n$ equiprobable values to at most $e$ tags as evenly as possible. The least conditional increment at a feasible leaf is
+\begin{equation}\label{eq:indmean}
+        \lb L-\frac{L-k}{L}\mathcal B(L-k,e).
+\end{equation}
+The tag is independent of the coarsening of the key that distinguishes each in-group value and combines all outside values. Its information about the key comes only from the latter group. For that uniform subproblem mutual information is convex in the channel and has a deterministic maximum. Balancing the tag counts maximizes entropy. Recovery requires $H_2(S\mid Y,G)\ge H_2(X\mid Y,G)$ within the leaf and the construction attains equality. Average over leaves with weights $k/(L-1)$ and, if desired, optimize over integer partitions and prefix depths including the expected question price. For $L=6,e=5$ the minimum private widths at depths $0,1,2,3$ are $6,4,3,2$. Knowing the setting early cuts conditional entropy from $\lb6\simeq2.5850$ to the binary entropy at $1/6$, about $0.6500$ bits. In both cases the learner eventually knows the entire setting.
+
+\subsection{A sharp approximation when the private register is small}
+
+Keep correct action and first allow unrestricted public labels. For $b\ge2$ put $t=1-1/\sqrt b$ and set
+\begin{equation}\label{eq:indphi}
+ \phi_b(\mu)=
+ \begin{cases}
+    \mu^2/(b-1), &0\le\mu\le t,\\
+    1/b-2t(1-\mu)/(b-1), &t\le\mu\le1.
+ \end{cases}
+ \qquad \phi_1(\mu)=\mu .
+\end{equation}
+Define $F_b(k)=\max\{0,L^2\phi_b(k/L)-k\}/(L-1)$. Let $n=\min(2^p,L-1)$, $u=\lfloor(L-1)/n\rfloor$, $v=L-1-un$.
+
+\begin{prop}[Best residual]\label{prop:indres}
+The least $s^2$ per instrument is
+\begin{equation}\label{eq:inds}
+      s_*^2=\frac{(n-v)F_b(u)+vF_b(u+1)}{L-1}.
+\end{equation}
+With equal resource limits the minimum $\D_0$ is
+$\tfrac12(1-(\lambda-\xi s_*^2)/\sqrt{(\lambda-\xi s_*^2)^2+4a^2s_*^2})$.
+Different limits use their own minima in \eqn{eq:rotation}.
+\end{prop}
+\begin{proof}
+In a leaf $G$ let $q$ denote the random key posterior after seeing the tag. It has at most $b$ atoms and mean equal to the uniform prior. The leaf contribution before weighting is
+\[
+ s_G^2=\frac{L^2}{k(L-1)}
+   \left(\E\sum_{x\in G} q_x^2-\frac{k}{L^2}\right).
+\]
+For $b=1$ the key is public. For $k<b$ zero is attainable. Otherwise write $r=\sum_{x\in G}q_x$, with $\E r=k/L$. If $r<1$, at least one atom is needed outside, so the sum of squares is at least $r^2/(b-1)$. For $r=1$ it is at least $1/b$. The lower convex envelope joins the parabola at its tangent to the endpoint, giving \eqn{eq:indphi}.
+
+For $\mu=k/L\le t$, choose a uniform subset of $b-1$ inside keys to split mass $\mu$ equally, and choose one uniform outside key for the balance. Above $t$, mix the construction at $t$ with a uniform choice of $b$ inside keys splitting the whole mass. Choose the mixture to give inside mean $\mu$. The prior is uniform by symmetry. Each decomposition is implemented by the channel $\PP(Y=y\mid x,G)=L\PP(Y=y\mid G)q_y(x)$, where $q_y$ is the prescribed posterior. Thus $k\min s_G^2=F_b(k)$, also for $k<b$ since there $\phi_b(k/L)\le(k/L)^2/(b-1)$ for $b>1$. As a convex function with value zero at zero, $F_b$ favors the most even split into the maximum allowed number of groups. This gives \eqn{eq:inds}. The angle is increasing in $s$.
+\end{proof}
+
+For finite public widths, $eb<L$ precludes correct action. Otherwise enumerate candidate supports of at most $b$ keys for each of $e$ tags. Write $u_{xy}=\PP(X=x,Y=y\mid G)$ with row sums $1/L$ and zero mass off the chosen supports. The only variable term to minimize within a leaf is
+\[
+        \sum_y\sum_{x\in G}\frac{u_{xy}^2}{\sum_z u_{zy}} .
+\]
+A zero column contributes zero. The epigraph of each quadratic perspective is a rotated second-order cone with the denominator constrained nonnegative. The optimum exists on the finite union of compact channel polytopes. Enumerating the mode partitions gives the finite-alphabet optimum. With algebraic thresholds the comparisons also admit exact real quantifier elimination.

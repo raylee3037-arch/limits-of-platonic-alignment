@@ -1,0 +1,219 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+-j2 -DwarningAsError=true
+Allowed foundational dependencies: Classical.choice, Quot.sound, propext
+
+proof/Information.lean
+'Release.log_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.weighted_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.entropy_from_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.archive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.entropy_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.log_average_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Capacity.lean
+'Release.row_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.row_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.active_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.active_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.full_event_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Clock.lean
+'Release.sign_is_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.phase_difference' depends on axioms: [propext]
+'Release.fourier_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.z0_sub' depends on axioms: [propext, Quot.sound]
+'Release.l1_sub' depends on axioms: [propext, Quot.sound]
+'Release.l2_sub' depends on axioms: [propext, Quot.sound]
+'Release.l3_sub' depends on axioms: [propext, Quot.sound]
+'Release.flip_contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.point_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Disclosure.lean
+'Release.weighted_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.weighted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.weighted_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.reference_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.guess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.history_train_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Flow.lean
+'Release.branch_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.bayes_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.hidden_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.conditional_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.price_from_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.posterior_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Frame.lean
+'Release.optimal_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.frame_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.optimal_forces_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.fixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.agreement_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.necessity_from_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.erasure_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Tree.lean
+'Release.no_reward_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.no_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.zero_units' depends on axioms: [propext]
+'Release.free_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.wait_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.wait_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.act_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.act_base_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.floor_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Curve.lean
+'Release.segment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.segment_two_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.segment_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.segment_three_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.segment_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.segment_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.all_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Calendar.lean
+'Release.path_charge' does not depend on any axioms
+'Release.longest_schedule' does not depend on any axioms
+'Release.schedule_minimal' does not depend on any axioms
+'Release.no_early_slot' does not depend on any axioms
+'Release.end_reserve' depends on axioms: [propext, Quot.sound]
+'Release.early_slot' depends on axioms: [propext, Quot.sound]
+'Release.later_slot' depends on axioms: [propext, Quot.sound]
+'Release.external_average' depends on axioms: [propext]
+'Release.flat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.bounded_test' depends on axioms: [propext]
+'Release.signed_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.claim_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Posterior.lean
+'Release.uniform_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.flat_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.shift_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.atom_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Shapes.lean
+'Release.filling_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.filling_all' depends on axioms: [propext]
+'Release.six_fibers' depends on axioms: [propext]
+'Release.word_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.reply_weights' depends on axioms: [propext]
+
+proof/Rates.lean
+'Release.rate_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.secant_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.projected_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.coercive_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.record_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.common_rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.different_history_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.distinct_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Fill.lean
+'Release.spread_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.spread_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.zero_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.zero_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.unit_mono' depends on axioms: [propext, Quot.sound]
+'Release.positive_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.integer_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.finite_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Binary.lean
+'Release.defect_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.defect_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.slopeD_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.binary_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.paired_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Early.lean
+'Release.lock_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.truthful_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.sign_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_tie_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Menu.lean
+'Release.cycle_extractor' depends on axioms: [propext]
+'Release.triangle_extractor' depends on axioms: [propext]
+'Release.high_bit_flat' depends on axioms: [propext]
+'Release.shift_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.identify_menu' does not depend on any axioms
+'Release.star_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.split_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.split_one_per_pair' depends on axioms: [propext]
+
+proof/Differential.lean
+'Release.stationary_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.separation_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.gradient_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Refinement.lean
+'Release.three_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.lock_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.lock_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.paired_zero_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.three_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.missing_state_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.late_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Context.lean
+'Release.changed_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.split_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.incompatible_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.other_misses_tie' depends on axioms: [propext]
+'Release.answer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.canonical_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.six_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.cross_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.cap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.six_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.unknown_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.forced_all_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Views.lean
+'Release.middle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.lifted_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.unrestricted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.approximate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Reach.lean
+'Release.parity_adverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.loss_adverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.even_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.coefficients_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.coefficients_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.ask_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.waiting_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.late_question_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.interior62_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.interior62_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proof/Thresholds.lean
+'Release.cell_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.allowed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.early_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.active_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.single_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.point_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.all_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.missing_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.rare_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.rare_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.rare_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.tag_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release.intermediate_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+22 modules, 170 named results.

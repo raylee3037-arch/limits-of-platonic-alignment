@@ -1,0 +1,63 @@
+\section[Which distinctions matter?]{A later hint changes what must be hidden now}\label{sec:hint}
+
+In the two-request experiment, independent labels have no common orientation. To work with many pairwise independent labels we need to say how the world supplies a comparison. Suppose the class names have a common physical meaning. Matching names modestly increase the probability of a cross-request positive pair. No numerical target coordinates are given to the learner.
+
+\subsection{A reversible experiment}
+
+There are $K$ requests on a connected regular undirected graph. Write $i\sim j$ for a uniformly sampled oriented edge. Every label $Z_i$ is uniform on $q$ letters. Along every edge the two labels are independent. Higher-order dependence is unrestricted. Use the same simplex frame $H_i=h(Z_i)$ at each task, with $m=q-1$,
+\[
+      \E h=0,\qquad \E[h^\top h]=I_m,\qquad
+       h(a)h(b)^\top=q\,\1_{a=b}-1.
+\]
+A record $Y_i$ is written before seeing the candidate $j$. It includes the current label. The controller can also keep a private state unavailable to the encoder. The encoder receives $(i,Y_i,L)$, where $L$ is a late hint about $j$. With probability $\rho$ the hint identifies $j$ and otherwise gives a uniform neighbour. Neither branch reveals object information beyond that in the selected request and the existing record.
+
+\begin{enumerate}
+\item Sample the object, $i\sim j$, the endpoint records and the hints. The endpoints use independent draws given their inputs. The reverse endpoint has a hint about $i$.
+\item With probability $w=p(1+\1_{Z_i=Z_j})$, $p=1/(16q)$, pair the endpoints of this same object.
+\item Otherwise keep $(i,Z_i)$ and pair the first endpoint with a fresh one drawn conditionally from \emph{non-switching} endpoints of that class and request.
+\end{enumerate}
+
+The switching mass is symmetric under reversal. The remaining mass is conditionally independent and symmetric. Both margins are the original record law. Resampling from all events of the class in the last step would in general change this law. The sampler is the same for every admissible writer.
+
+\chart{ht}{access}{The current request and a hint about the next one play different roles. The retained state survives the removal of the object. The hint arrives too late to change the public write. The future controller may reindex private states after each release.}{fig:access}
+
+\subsection{The posterior condition comes from the training objective}
+
+Take expectations before the coin with probability $w$ is drawn. Set
+\[
+ D_i=\E[H_j\mid i,Y_i,L],\qquad
+ \sigma^2=\frac1{Km}\sum_i\E\|D_i\|^2,\qquad \lambda=1-p .
+\]
+The term proportional to $\1_{Z_i=Z_j}$ cancels in $w(H_j-H_i)$. Consequently
+\begin{equation}\label{eq:th}
+       TH=\lambda H+p D,\qquad \E[D_i\mid i,Z_i]=0 .
+\end{equation}
+The same-name bonus pins the relative frames even though it disappears from this identity.
+
+\begin{thm}[Which information may be public]\label{th:hint}
+For each predictor in \eqn{eq:heads}, all population optima preserve every requested class geometry and admit one fixed inter-model alignment, with optima nonempty, exactly when the current labels are readable and $D=0$. Then every optimum is $H_iQ$ on every request and hint.
+
+For $F_i=H_iA_i+U_i$, $H_iA_i=\E[F_i\mid i,Z_i]$, define
+\[
+ r^2=\frac1{Km}\sum_i\|U_i\|_F^2,\qquad
+ V=\frac1{2m}\E_{i\sim j}\|A_i-A_j\|_F^2,\qquad x=p\sigma .
+\]
+For identity training square the positive part of the per-coordinate correlation. For the fitted heads use per-coordinate explained energy. At gap at most $\eta$ to the corresponding supremum,
+\begin{equation}\label{eq:sigma}
+  \frac{r^2}{6}+p^2 V\le17x^2+\eta,\qquad
+  r\ge\frac3{32}x-\frac{5\eta}{16x}\quad(x>0).
+\end{equation}
+If a sequence approaches a supremum, the bounds hold with $\eta=0$ at every limit of that sequence.
+\end{thm}
+
+The proof in \appref{app:hint} obtains a feasible tilt with strictly higher score whenever $\sigma>0$, and bounds all competing directions including changes of orientation. A bound on $V$ controls orientation across the graph via its spectral gap. In particular, a connection between two requests matters even if every request has its correct within-request Gram table.
+
+Let $D_{ij}=\E[H_j\mid i,Y_i]$ for a specified candidate $j$. Given $L=l$ the residual is $(1-\rho)\bar D_i+\rho D_{il}$, where the bar averages over neighbours. Therefore
+\begin{equation}\label{eq:interpolation}
+  \sigma_\rho^2=(1-\rho^2)\sigma_0^2+\rho^2\sigma_1^2,\qquad
+  m\sigma_1^2=\E_{i\sim j,Y_i}\left[q\sum_a\PP(Z_j=a\mid i,Y_i)^2-1\right].
+\end{equation}
+At $\rho=0$ only the conditional expected histogram of the other answers must be uniform. At every $\rho>0$ \emph{each} candidate label must be uniform conditional on the record. A general hint tests the linear combinations in the span of its posterior rows. This creates a jump in exact constraints even while the residual changes continuously.
+
+\lead{Removing the comparison.}
+If switching occurs with probability $p$ regardless of the labels, \eqn{eq:th} remains true. For $D\ne0$ the tilt beats any faithful frame. For $D=0$ every family $H_i Q_i$ attains the same faithful scores. Either fidelity fails or independently reversing a single frame remains optimal. The physical comparison is essential to the fixed-matrix part of this experiment.

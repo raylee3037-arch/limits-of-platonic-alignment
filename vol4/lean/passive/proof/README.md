@@ -1,4 +1,4 @@
-# 008　Lean 证明边界
+# Volume IV (Part I: Passive Identifiability) · Lean 4 证明边界
 
 [卷四总入口](../../../README.md) · [卷四英文专著](../../../paper/main.pdf) · [复核脚本](../check_lean.py) · [逐定理公理记录](../lean-verification.txt)
 
@@ -19,8 +19,8 @@ Lean 4.34.0 与 mathlib 5ed2965256430c3649e86755f9576b54eca72435，命名空间 
 
 ## 哪些是纸面论证
 
-形式化主线可以接受任何布尔任务标签，包括 007 的任意维数判定；这不意味着已将连续物理学、现场采样与 Lean 中的模型自动等同。分离定理换算成风险数值、菜单适应性推广、连续记录分离与频率模型的积分和样本界、传感器可逆性和条件期望的概率解释、图上维数计数与谱界、连续阈值积分、定理 14 与 15 的物理实现和区间递推、相位傅里叶论证、线性规划对偶、配对极值、浓缩不等式、候选族的混合判据和具体算例详见数学稿。计算记录的有理数证书另由 Python 复核。未形式化 Kim 的量子定理，统计判据不以其为公理。
+形式化主线可以接受任何布尔任务标签，包括第三卷（Vol. III）的任意维数判定；这不意味着已将连续物理学、现场采样与 Lean 中的模型自动等同。分离定理换算成风险数值、菜单适应性推广、连续记录分离与频率模型的积分和样本界、传感器可逆性和条件期望的概率解释、图上维数计数与谱界、连续阈值积分、定理 14 与 15 的物理实现和区间递推、相位傅里叶论证、线性规划对偶、配对极值、浓缩不等式、候选族的混合判据和具体算例详见数学稿。计算记录的有理数证书另由 Python 复核。未形式化 Kim 的量子定理，统计判据不以其为公理。
 
 ## 复算
 
-在项目根目录运行 `python -B check_lean.py`。脚本依次构建目录中的 .lean 文件，在 work/lean 下写入 .olean 和日志。脚本按照本地依赖顺序构建，Testing 先于 Uniform 和 Grid，Orbit 先于 Threshold 和 UnknownMemory。可用环境变量 MATHLIB_PACKAGES 指定含有 mathlib 及其已编译依赖的 packages 目录。脚本先找该变量、再找根目录 .lake/packages，最后使用本机 D:/Lean/dynamic_w_theory-lake/packages。运行时间取决于磁盘与工具链。本机串行构建约两到三分钟。
+在项目根目录运行 `python -B check_lean.py`。脚本依次构建目录中的 .lean 文件，在 work/lean 下写入 .olean 和日志。脚本按照本地依赖顺序构建，Testing 先于 Uniform 和 Grid，Orbit 先于 Threshold 和 UnknownMemory。可用环境变量 MATHLIB_PACKAGES 指定含有 mathlib 及其已编译依赖的 packages 目录。脚本先找该变量、再找根目录 .lake/packages，指向预编译的 Mathlib packages 目录即可。运行时间取决于磁盘与工具链。本机串行构建约两到三分钟。

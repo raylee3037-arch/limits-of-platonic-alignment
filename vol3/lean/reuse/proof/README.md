@@ -1,4 +1,4 @@
-# 007　Lean 核验到哪一步
+# Volume III (Reuse) · Lean 4 核验范围
 
 [Volume III 英文专著](../../../paper/main.pdf) · [复现说明](../../REPRODUCE.md) · [逐条公理记录](../lean-verification.txt) · [复核脚本](../check_lean.py)
 
@@ -20,10 +20,10 @@
 - 通用的 `calibrated_glue_iff` 是集合上的拼接定理。连续分布共同测度下的几乎处处版本、所有基本闭路一致时的生成树构造，见理论篇第 6 节。
 - 有限世界的 Walsh 展开、实际行和及达到构造见 [Volume III 英文专著](../../../paper/main.pdf)，具体有限表用 [sign_world.py](../sign_world.py) 全枚举核对。Lean 的能量不等式要求字典恒等式和行和界作前提。
 - `detection_lower` 允许两种潜在数据表有不同的有限样本空间。假定它们各自在每端无重复的记录概率至少为 $a$，则对任意随机化判别，至少一侧存在固定编码使错误率不低于 $a/2$。把字母碰撞概率代进去、连续边缘构造和正向抽样保证见 [Volume III 英文专著](../../../paper/main.pdf)。
-- 观测矩阵、整数乘子和具体上下界由原归档 `007` 中的 `verify.py` 独立核验。Lean 源文件不读入实验数据。对 50 条 Lean 定理的核验不等于把 Python、观测数据、整篇文章全部形式化。
+- 观测矩阵、整数乘子和具体上下界由伴随实验归档中的整数证书脚本独立核验。Lean 源文件不读入实验数据。对 50 条 Lean 定理的核验不等于把 Python、观测数据、整篇文章全部形式化。
 
 ## 复核
 
-在 007 根目录运行 `python -B check_lean.py`。需要 `elan` 或 PATH 中的 Lean 4.34.0，以及已编译的 mathlib 与其依赖。mathlib 固定在 `5ed2965256430c3649e86755f9576b54eca72435`。依赖包目录默认读 `.lake/packages`，本机也可复用已有依赖。其他位置可设置环境变量 `ORGANIZATION_PACKAGES` 指向包含 `mathlib` 及其同级依赖目录的绝对路径，保留 mathlib 的 Git 版本信息。
+在 `vol3/lean/reuse/` 目录运行 `python -B check_lean.py`。需要 `elan` 或 PATH 中的 Lean 4.34.0，以及已编译的 mathlib 与其依赖。mathlib 固定在 `5ed2965256430c3649e86755f9576b54eca72435`。依赖包目录默认读 `.lake/packages`，本机也可复用已有依赖。其他位置可设置环境变量 `ORGANIZATION_PACKAGES` 指向包含 `mathlib` 及其同级依赖目录的绝对路径，保留 mathlib 的 Git 版本信息。
 
 脚本检查版本，用两线程、警告视为错误、每份 180 秒上限生成 `work/lean/` 下的对象文件。完整运行会逐条比对 `#print axioms`，只允许 `propext`、`Classical.choice` 和 `Quot.sound`，并更新根目录的核验记录。

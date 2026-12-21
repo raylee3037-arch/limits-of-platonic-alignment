@@ -1,0 +1,73 @@
+\section{What to retain and what to deliver}\label{sec:flow}
+
+\subsection{The action test}
+
+At a cut, let $x$ be a reachable prefix and $v$ a future input. Suppose the protocol requires a definite answer $a(x,v)$. If two prefixes admit a common suffix requiring different answers, their live message supports must be disjoint. Conditioning on the same future draws makes the contradiction immediate. With a common suffix set, one cut and a free decoder, the distinct rows $v\mapsto a(x,v)$ are necessary and sufficient. If the exposed cell $E$ is fixed, the minimum private alphabet is the largest number of different rows inside any one cell. With partial suffix domains the same statement uses the chromatic number of the conflict graph inside each cell. Give a common private color only to rows that agree wherever both are defined. Across several cuts one must also compute the next color from the wires still available. A separate best coloring at each cut can fail this test.
+
+The action test is conditional on the required behavior. For a choice among several successful actions, search over viable continuation laws. One may be able to change the action itself and remove a distinction. The example of late randomization in \secref{sec:commands} makes this difference quantitative.
+
+\subsection{The training test}
+
+Work in the centered real $L^2$ space of a finite training input $X$ with positive masses. Let $(X,X')$ have equal marginals and let
+$Tf(x)=\E[f(X')\mid X=x]$. For a symmetric pair this operator is self-adjoint. Write $F$ for an $m$-column frame satisfying $\E F=0$ and $F^*F=\E F^\top F=I_m$. The star incorporates probability weights. The following per-coordinate losses use the same encoder at both endpoints. The last two minimize over the stated class of predictors.
+\begin{align}
+ L_{\rm id}(F)&=m^{-1}\E\norm{F(X)-F(X')}^2
+                  =2-\tfrac2m\tr F^*TF ,\label{eq:heads}\\
+ L_{\rm lin}(F)&=\min_M m^{-1}\E\norm{F(X)M-F(X')}^2
+                  =1-\tfrac1m\norm{F^*TF}_F^2 ,\nonumber\\
+ L_{\rm any}(F)&=\min_g m^{-1}\E\norm{g(F(X))-F(X')}^2
+                  =1-\tfrac1m\norm{\E[F(X')\mid F(X)]}_F^2 .\nonumber
+\end{align}
+Here and below the squared Frobenius norm of a function integrates the pointwise sum of squares. A flexible finite table realizes the conditional mean in the last line. For identity prediction, symmetrizing the pair leaves the cost unchanged.
+
+\begin{lem}[Common optimum set for positive operators]\label{lem:heads}
+If $T$ is self-adjoint and positive semidefinite, all three losses have precisely the frames of the top $m$ centered eigenspaces, with arbitrary subspaces of the needed dimension at the threshold eigenvalue. Strict separation at the boundary gives a single optimal plane.
+\end{lem}
+\begin{proof}
+White least squares and orthogonal projection give \eqn{eq:heads}. Both optimized prediction scores are bounded by $\norm{TF}_F^2=\tr F^*T^2F$. Prediction on an invariant subspace is linear in $F$, so both attain that bound there. In an eigenbasis the trace score weights the eigenvalues by the diagonal of a rank-$m$ orthogonal projection. Those weights belong to $[0,1]$ and sum to $m$. Equality at the maximum fills every larger mode and uses none of the smaller ones. The same argument with squared eigenvalues gives the same optimal subspaces for a positive operator. The eigenvalue order can change under squaring if negative modes are present.
+\end{proof}
+
+Suppose a candidate common frame $H$ is specified on the uncompressed local inputs. Include all current private random draws there. Releasing $D$ restricts the learner to a centered subspace $V=L^2_0(D)$ with projection $P_V$. The compressed pair operator is $P_VT|_V$. Write $H$ also for its column space when taking a complement.
+
+\begin{thm}[Cell test for a proposed common plane]\label{thm:face}
+With the hypotheses of Lemma~\ref{lem:heads}, the released input forces all optimal frames to span $H$ exactly when
+\begin{equation}\label{eq:deliver}
+ H\subseteq V,\quad P_V[TH-H(H^*TH)]=0,\quad
+ \sup_{\substack{v\in V\ominus H\\\norm v=1}}\ip{v}{Tv}
+       < \lambda_{\min}(H^*TH).
+\end{equation}
+The empty supremum is $-\infty$. The middle condition says that every column of the signed residual has zero probability-weighted sum in every displayed cell.
+\end{thm}
+\begin{proof}
+The first condition makes the candidate readable. The middle one makes it invariant under compression. Indeed, the residual is centered and orthogonal to $H$, and orthogonality to all displayed functions is equivalent to zero sums against cell indicators. The final strict inequality is exactly separation of the two self-adjoint blocks. Conversely, a unique top plane is invariant. A residual component in a competing direction would improve a one-column variation of one sign. Equality at the threshold would allow exchanging a direction. Both violate the requirement.
+\end{proof}
+
+Consequently any coarsening that keeps $H$ readable preserves a successful release. A greatest safe release need not exist. For two consecutive address digits let $K$ be a fresh fair controller bit. Publicly store $K$ at the first cut and $K$ plus a persistent low bit modulo two at the second. Each item separately carries no low-bit information. Their joint history recovers it. A high cumulative address can be appended without changing this calculation if it is fresh uniform after conditioning on the low digits. The stream can still carry the true low sum privately. The same example explains a modeling choice. If releases can be erased for free just before training and the shared optimal frame is already locally computable, sending only a sufficient statistic for that frame can eliminate the gap. In this paper the running log is irrevocable.
+
+\subsection{What a conditional extension measures}\label{sec:probes}
+
+We use one scalar sector of simultaneous adelic comparison (SAC) \cite{SAC}. The input is a finite rational experiment expanded to an equal-weight base $U_0$ at height zero. All readings, including controller randomization, are functions of that base. Set $0=a_0<a_1<\cdots<a_d$. Let $G_j$ collect all readings at heights at least $a_j$. For a unit-bit height price $\kappa_{\rm h}$ the single-sector value relative to the base is
+\begin{equation}\label{eq:height}
+  \Pi=\kappa_{\rm h}\sum_{j=1}^d (a_j-a_{j-1})H_2(G_j).
+\end{equation}
+We recall the argument to specify which part of the arithmetic formalism enters. Use the scalar single-variable value and conditional type lifts of \cite[Prop.~3.17, Def.~4.8 and Prop.~6.19]{SAC} in the setting of \cite[Vol.~IV]{series}. Group equal heights. A conditional lift of a reading $F$ past a height difference $d'$ with side information $G$ at the destination costs at most $\kappa_{\rm h}d'H_2(F\mid G)$. This follows by enumerating conditional type classes and taking the large-copy rate. Lift from the base, highest item first, with all higher readings already present. The upper bill $\kappa_{\rm h}\sum_j a_j H_2(G_j\mid G_{j+1})$ telescopes to \eqn{eq:height}, taking $G_{d+1}$ empty. For the lower bound lift the entire base up through successive heights using those readings. The extra bill is at most $\kappa_{\rm h}\sum_j(a_j-a_{j-1})H_2(U_0\mid G_j)$. At the top the base alone has price $\kappa_{\rm h}a_d H_2(U_0)$. Subtraction gives equality.
+
+An ordinary supplied reading is free in the specified background and under its allowed extensions. In this sector a deterministic function of readings already present at the requested height is supplied. An ambiguous bit costs positive conditional entropy already in the given background. Placing earlier events higher, the extra value of the list of private states $S$ over the public list $E$ is therefore
+\begin{equation}\label{eq:timeprice}
+ \kappa_{\rm h}\sum_{j=1}^d \ell_j h_j,\qquad
+ h_j=H_2(S_{1:j}\mid E_{1:j}),\quad \ell_j\ge0,
+\end{equation}
+where $\ell_j$ is the thickness of the layer containing precisely the first $j$ events. This ledger records the trajectory one asks to supply. It does not give the controller retrospective access to private states. We use the continuous Shannon expression for real probabilities. The comparison to the rational type construction uses rational approximations and continuity.
+
+\begin{lem}[Directional test from an additional bit]\label{lem:probe}
+Let $f$ be a bounded scalar contrast of the base. Append a bit $B_t$ with conditional probability $(1+t f)/2$ using an independent draw, for sufficiently small $|t|$. At the height of the log $R$, measure its unit-height conditional increment in nats. Then
+\[
+ -\left.\frac{d^2}{dt^2}H_{\rm nat}(B_t\mid R)\right|_{t=0}
+   =\E\{\E[f\mid R]^2\}.
+\]
+\end{lem}
+\begin{proof}
+In a log cell the Bernoulli parameter is $(1+t\,\E[f\mid R])/2$. The binary entropy in nats has second derivative $-4$ at $1/2$. Differentiate the finite sum. For the arithmetic interpretation one may first take rational contrasts and rational $t$, realize the extra draw by refining the base, and take the limit in the displayed finite formula.
+\end{proof}
+
+The log's predictive covariance can thus be recovered from finitely many quadratic forms by polarization. On a joint two-time base, revealing the gate event $A$ and both records to the \emph{analytical test}, use contrasts $\1_A(f(R)\pm g(R'))$. One quarter of the difference of curvatures recovers $\E[\1_A f(R)g(R')]$. No future information enters a controller wire. There is no assertion that an observer can physically measure an arbitrary hidden contrast. The first use of SAC is to price the actual history. The second is to distinguish what extra readings that history supplies. The finite formulas can also be proved in classical information theory. No arithmetic separation theorem for general sectors is needed here.

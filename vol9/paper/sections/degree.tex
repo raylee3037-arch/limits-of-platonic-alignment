@@ -1,0 +1,29 @@
+\sect{Attenuation, fixed gain and tensor powers}{Physical gain}{app:degree}
+
+\begin{proof}[Weak write for Theorem~\ref{th:weak}]
+Let $f_1,\ldots,f_k$ be the selected centered past functions, restricting to $k\le b_\ell-1$. Choose a positive law $\pi$ on $k+1$ private states of arbitrarily small positive entropy, with full centered orthonormal basis $z_i$. Set
+\[
+ K(s\mid a)=\pi_s\left(1+\rho\sum_i f_i(a)z_i(s)\right).
+\]
+For small enough $\rho>0$ this is nonnegative, has marginal $\pi$ and gives $\E[z_i(S)\mid A=a]=\rho f_i(a)$. Every diagonal survives with common attenuation. Zero entropy and a constant public message instead give no centered functions. With an unrestricted independent public tag and two private states one can choose just one of the functions at random for a weak binary write and normalize its indicator-supported reader by the square root of the tag probability. This explains the public size assumption in Theorem~\ref{th:weak}.
+\end{proof}
+
+\subsection{The norm of a centered component}
+
+\begin{proof}[Proof of Theorem~\ref{th:power}]
+The maximum absolute contraction on three unit vectors is $\tau_D=\lambda/\sqrt2$ by diagonal form. In $R$ each edge has top weight $1/2$. If $x,z$ are the absolute zero-index coordinates on the past and future legs, the contraction is bounded by
+\[
+ \frac{\lambda}{2}\big(x\sqrt{1-z^2}+z\sqrt{1-x^2}\big)\le\lambda/2=\tau_R.
+\]
+A heaviest entry attains the bound. Both norms are strictly less than one by full support and independence of the input legs. Equality would force a perfect event product.
+
+For an outer coefficient tensor with nonnegative entries this norm multiplies under tensor products. Indeed, bound each inner contraction by its norm times the three fibre norms. Apply the nonnegative outer form to those lists of norms. Tensor products of optimizers give the reverse inequality. Thus a component with $s$ centered positions has norm $\tau_X^s$.
+
+In $(1\oplus\lambda X)^{\otimes\ell}$ the active subset is the same on all three legs, giving an orthogonal direct sum. The norm on a direct sum is the maximum block norm by Cauchy--Schwarz on the lists of component lengths. Centering removes the empty subset. If all factors are centered only order $\ell$ remains. This proves the zero-channel assertions.
+
+\subsection{Enough channels at the predicted degree}
+
+Write $j=j_X\ge1$. Publish $\lfloor\log_q L_\ell\rfloor$ whole positions. Privately store $\lfloor\min(h_\ell,\log b_\ell)/\log q\rfloor$ additional positions, capped at the remaining length. The resulting public collision and both private budgets are feasible. For every $j$-subset of these positions use a heaviest entry on that subset and the constant elsewhere. Distinct subsets give orthonormal columns on each leg, with all mixed contractions zero. The gains are $\tau_X^j\ge\gamma$.
+
+The number of available positions is of order $B_*$ once $B_*$ grows. Hence the binomial count gives the lower bound in \eqn{eq:degree}. The added one handles small budgets. To prove the converse one must control low-order functions even when rare private states have very high posterior concentration. The next appendix proves this bound.
+\end{proof}

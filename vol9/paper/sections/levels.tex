@@ -1,0 +1,32 @@
+\sect{Low-order readings under an entropy budget}{The polynomial converse}{app:levels}
+
+\begin{proof}[Converse for Theorem~\ref{th:power}]
+For each channel $i$, let $g_i$ be the orthogonal projection of $\E[\psi_i(B^\ell)\eta_i(C^\ell)\mid A^\ell]$ onto orders at most $j$. The order of a product basis function counts its nonconstant positions. Independence gives $\norm{g_i}_2\le1$. The omitted orders have joint trilinear norm at most $\tau_X^{j+1}$. The past function averaged conditional on $A^\ell$ has norm at most one. Hence
+\[
+ |\E[\phi_i(M)g_i(A^\ell)]|\ge a_*=\gamma-\tau_X^{j+1}>0.
+\]
+
+For the uniform $q$-ary product, a unit function of degree at most $j$ satisfies the following elementary hypercontractive estimate for real $t\ge1$,
+\begin{equation}\label{eq:hyper}
+ \norm g_{2t}\le[q(2t-1)]^{j/2}.
+\end{equation}
+On one coordinate, for a centered $u$, $\norm{c+u}_{2t}^2\le c^2+(2t-1)\norm u_{2t}^2$. Differentiate $\norm{c+xu}_{2t}^2$ twice. The first derivative at zero vanishes, and dropping the nonpositive term and applying H\"older bounds the second derivative by $2(2t-1)\norm u_{2t}^2$. The case $c=0$ is immediate. Use $\norm u_{2t}\le\sqrt q\norm u_2$. Shrinking the nonconstant component by $[q(2t-1)]^{-1/2}$ therefore gives an $L^2$ to $L^{2t}$ contraction. Minkowski tensorizes the inequality. Inverting the shrinkage on orders at most $j$ proves \eqn{eq:hyper}.
+
+Write $B_m=q^\ell\sum_x\PP(A^\ell=x\mid m)^2$, $p_s=\PP(S=s\mid Y=y)$ at $m=(y,s)$. Expanding the public posterior square and keeping only diagonal terms gives $\E[p_sB_m]\le L_\ell$. Thus
+\[
+ \E\log B_m\le D_0=\min\{\ell\log q,\log L_\ell+\min(h_\ell,\log b_\ell)\}.
+\]
+On the exceptional set $\log B_m>K(1+D_0)$, probability is at most $1/K$. By Cauchy--Schwarz and the fourth moment in \eqn{eq:hyper}, the absolute contribution to each correlation is at most $(3q)^{j/2}K^{-1/4}$. Fix $K$ so this is at most $a_*/2$.
+
+On the remaining set $E$, take $t=\max(1,\log B_m)$. The posterior density relative to uniform has $L^1$ norm one and $L^2$ norm $\sqrt{B_m}$. Interpolating to the dual of $2t$ and applying \eqn{eq:hyper} gives
+\[
+ \sup_{\deg g\le j,\,\norm g_2\le1}|\E[g\mid m]|^2
+       \le B_m^{1/t}[q(2t-1)]^j=O((1+D_0)^j).
+\]
+The supremum equals the sum of squares of the posterior means of a low-order orthonormal basis $(e_a)$. For each $i$, apply Cauchy--Schwarz to the coefficient vector of $g_i$ and then Bessel to the white past frame,
+\[
+ k(a_*/2)^2\le\sum_{i,a}|\E[\phi_i(M)\Ind_E\E(e_a\mid M)]|^2
+       \le\E[\Ind_E\textstyle\sum_a|\E(e_a\mid M)|^2].
+\]
+Since $D_0=O_q(1+B_*)$, this gives the stated upper bound at any cross-talk tolerance.
+\end{proof}

@@ -8,8 +8,8 @@ formalized here; analytic continuous-space and empirical-gait arguments are docu
 
 | Bundle | Namespace | Modules | Declarations | Audit Log |
 |---|---|---:|---:|---|
-| `passive/` (Part I, source `008`) | `PhysicalID` | 10 | 70 | [`passive/lean-verification.txt`](passive/lean-verification.txt) |
-| `active/` (Part II, source `009`) | `ActiveID` (+ 4 reused `PhysicalID`) | 15 new (+ 4 reused) | 79 new (+ 23 reused) | [`active/lean-verification.txt`](active/lean-verification.txt) |
+| `passive/` (Part I: Passive Identifiability) | `PhysicalID` | 10 | 70 | [`passive/lean-verification.txt`](passive/lean-verification.txt) |
+| `active/` (Part II: Active Observation) | `ActiveID` (+ 4 reused `PhysicalID`) | 15 new (+ 4 reused) | 79 new (+ 23 reused) | [`active/lean-verification.txt`](active/lean-verification.txt) |
 | **Volume IV Distinct Total** | — | **25 new** | **149 new** | `0 sorry`, `0` custom axioms |
 
 ## 1. Lean 4.34.0 Rebuild
@@ -43,16 +43,16 @@ verify `#print axioms` against `{propext, Classical.choice, Quot.sound}`.
   copositivity threshold).
 
 ```bash
-# Passive interval calibration certificate (008; requires numpy + scipy)
+# Passive interval calibration certificate (requires numpy + scipy)
 python -B passive/calibrate.py passive/examples/counts.json
 
-# Stateful zero-error shutter planner (009; stdlib)
+# Stateful zero-error shutter planner (stdlib)
 python -B active/control.py active/examples/shutter.json
 
-# Paired match-rate copositivity certifier (009; stdlib; expected status: undetermined)
+# Paired match-rate copositivity certifier (stdlib; expected status: undetermined)
 python -B active/decide.py active/examples/calibration.json
 
-# Imperfect-reset Chebyshev pulse depth & trial calculator (009; stdlib, uses bundled bounds.py)
+# Imperfect-reset Chebyshev pulse depth & trial calculator (stdlib, uses bundled bounds.py)
 python -B active/refresh.py active/examples/pulses.json
 ```
 
@@ -61,9 +61,9 @@ python -B active/refresh.py active/examples/pulses.json
 Full exact-integer gait checks and active-policy verifiers reside in the companion release archives
 (not duplicated inside this repository):
 
-- **`Physical-Identifiability-008.zip`**: `integer_check.py` (verifies the 20-cell gait temporal-link
+- **Passive Identifiability Bundle:** `integer_check.py` (verifies the 20-cell gait temporal-link
   consistency and exact passive integer bounds on derived gait tables).
-- **`Active-Observation-009.zip`**: `address.py` and `results/active_choice.csv` (8-port apparatus
+- **Active Observation Bundle:** `address.py` and `results/active_choice.csv` (8-port apparatus
   table), `policy_check.py` (exact 4-world policy certificate), and `integer_gait.py` /
   `dispatch_check.py` (exact integer gait active replay and 179-bit dispatch refutation
   `14,550 < 14,553`).

@@ -1,0 +1,92 @@
+\section[Peak capacity and a switch]{The price of public space and a three-time ambiguity}\label{sec:switch}
+
+The two-state optimum \eqn{eq:third} permits a large public alphabet. We now charge for it. Put $N=6M$, $T_i=2|E_i|$, and retain the same performance cap $2/5$ and the single surviving pair of wires. Each of the $N$ cumulative rows must have a live code. If $T_i=N$ throughout, there is one code per row. Successive rows are independent, so the hidden trajectory then costs $h_j=j$.
+
+\begin{lem}[Cost of a unique code]\label{lem:unique}
+Conditioning on the random public prefix $E_{1:j}$ and averaging over its values, each transition $2\le i\le j$ contributes at least
+\[
+      H_2(S_i\mid S_{i-1},E_{1:j})
+                    \ \ge\ \max\{1/3,\,2-T_i/N\}.
+\]
+\end{lem}
+\begin{proof}
+The first bound is Theorem~\ref{thm:third}'s transition argument. At most $T_i-N$ rows have multiple realizations. A row with a unique realization is uniform with probability $1/N$ given all preceding states and labels, because the new input is fresh uniform. Given its slot pair the preceding bit is still fair conditional on the earlier labels. Any future visible labels depend on the past through the slot pair alone, so they cannot change this fact. In the public cell both bit marginals are uniform. If one column of that two-by-two table has a fair preceding bit, the table is independent. Each occurrence of a unique row therefore contributes a full bit.
+\end{proof}
+
+\begin{prop}[Simultaneous weighted optimum for $15\mid M$]\label{prop:weighted}
+Charge $\sum_i a_i\lb T_i+\sum_j\ell_j h_j$ with nonnegative weights. Put $w_i=\sum_{j\ge i}\ell_j$. A lower bound on the bill is
+\begin{equation}\label{eq:bill}
+ a_1\lb N+w_1+
+ \sum_{i=2}^d\left(a_i\lb N+
+       \min\left\{w_i,\ a_i\lb(5/3)+w_i/3\right\}\right).
+\end{equation}
+It is attained whenever $15\mid M$.
+\end{prop}
+\begin{proof}
+Sum the preceding bounds by conditional Markovity. On $1\le x=T_i/N\le5/3$ the resulting expression $a_i\lb x+w_i(2-x)$ is concave, and beyond $5/3$ the bound is nondecreasing. Minimize at the two endpoints. Use the high sum modulo five to choose the matching of \secref{sec:ledger}. The remaining high information includes an independent uniform trit. Two of its values add a parity label, the third breaks the link. This realizes exactly $T_i=5N/3$ and the independent-link law of Theorem~\ref{thm:third}. At $T_i=N$ always break, also using $N$ at the first cut. Any sequence of endpoint choices works. Deleting links leaves the spectral cap valid, by the product expansion or by coarsening.
+\end{proof}
+
+\subsection{The main example has an integer obstruction}
+
+For $M=10$ the independent trit is unavailable. We first minimize $h_d$, then minimize peak capacity, then minimize the first capacity at that peak.
+
+\begin{thm}[Least peak with a binary private register]\label{thm:peak}
+If $d\ge2$ and $h_d=1+(d-1)/3$, every later cut needs $T_i\ge120$ for $i\ge2$. At peak $120$ one must also have $T_1\ge90$. The single schedule
+\[
+                         (90,120,\ldots,120)
+\]
+attains all of these bounds and minimizes every $h_j$.
+\end{thm}
+\begin{proof}
+Consider adjacent low residues $X,Y$ with unordered posterior pairs $B,C$ given all public labels. These pairs are fixed by the corresponding public symbols because the two private slots distinguish two rows. Write $c$ for the conditional correlation of the bits. Equality forces $c\in\{0,1,-1\}$ by \eqn{eq:binary}. The mean joint collision mass is $5/12$, so all 35 centered eigenvalues of the two-residue resampling kernel equal $2/5$ by trace saturation. Hence a second draw $(X',Y')$ from the same posterior copies $(X,Y)$ with probability $2/5$, otherwise it is independent uniform.
+
+For fixed $C_0=\{y,y'\}$, $y\ne y'$, this implies
+\[
+             \PP(C=C_0)=1/15,\qquad \PP(C=C_0,c=0)=1/45 .
+\]
+Indeed $\PP(Y=y,Y'=y')=1/60$ and the conditional weight inside $C_0$ is $1/4$. Adding $X=X'$ gives probability $1/360$, possible only at $c=0$ with conditional weight $1/8$. A uniquely represented row would force its public label always to have $c=0$ by Lemma~\ref{lem:unique}. Its mass would be $2/60$ by the fair position, exceeding $1/45$. Every row thus needs at least two realizations.
+
+At $T_2=120$ every row at the second cut has exactly two realizations. Conditional on the first public label and this new row, the previous bit is fair. Under each of the possible new labels its conditional law is fair or a point mass. Later labels do not change that law given the current slot pair. With at most two choices averaging to fair, the link status is therefore fixed for this first label and new row. If a given $B$ had only two first labels, they would each have mass $1/30$ since each holds at most two rows and $\PP(B)=1/15$. Given $B,Y=y$, the link probability would be a multiple of $1/20$, from two equally likely labels and ten high values.
+
+Yet for $B=\{x,x'\}$ the event $(X,Y)=(x,y),(X',Y')=(x',y)$ has mass $1/2160$. Only a broken link permits it, with weight $1/16$ when the two pairs contain the specified values. Accounting for the fair position of $Y$ yields $\PP(B,Y=y,c=0)=1/270$. Since $\PP(B,Y=y)=1/90$ by independence of the fresh residue, the link probability must be $2/3$. This contradicts the grid. Each first pair needs at least three public labels, giving $T_1\ge90$.
+
+For attainment let $V_i=\lfloor I_i/5\rfloor$ and select a matching using $I_i\bmod5$. Publish $(I_i,B_i,C_i)$, with $B_i$ the unordered pair, $S_i$ its private endpoint and $C_i$ a switch bit. Initially set $C_1=0$ if $V_1=0$, otherwise set $C_1=1$ with probability $2/3$ and zero otherwise. There are exactly three labels per pair. Subsequently set
+\begin{equation}\label{eq:switch}
+ C_i=\begin{cases}
+ 0 & C_{i-1}=1\quad\text{(break)},\\
+ S_{i-1}\oplus S_i\oplus V_i & C_{i-1}=0\quad\text{(link)} .
+ \end{cases}
+\end{equation}
+Here $\oplus$ is addition modulo two. The public record includes $V_i$, so a link gives the parity. A posterior assigns one independent fair position per segment. Even conditional on the true lows and matchings the new switch is fair after a link. Links have stationary frequency $2/3$, transition from a link to a link with probability $1/2$, and from a break to a link with probability one. This gives the required conditional entropies.
+
+For a product contrast on $k$ selected residues in one linked segment the score is $[1+(-1/5)^k]/2\le13/25$. Scores multiply across segments for fixed links. Two selected sites are in the same segment with probability at most $2/3$, giving at most $2/5$ overall. For at least three selected sites this probability is at most $1/3$. The score is at most $(13/25)/3+2(13/25)^2/3<2/5$. A single site has score $2/5$. Thus the construction meets the spectral requirement.
+\end{proof}
+
+\subsection{Deleting the high bit from the switch}
+
+Keep the same public high value. In the link line of \eqn{eq:switch} drop $\oplus V_i$. Call this rule A and the original rule B. Examine three successive cuts starting at the first. The switch frequency, both alphabet widths and each prefix entropy are unchanged. Take two independent posterior draws of the cumulative lows $X,Y,Z$ given the same full public history. The next result concerns their labelled joint law, with corresponding times grouped together across the two draws.
+
+\begin{thm}[Every proper time subset agrees]\label{thm:timeblind}
+The two rules have identical posterior-draw laws on all six nonempty proper subsets of the three times. Yet
+\[
+ \Lambda_{\rm B}=2/5,\qquad
+          4/9<169/375\le\Lambda_{\rm A}<23/50 .
+\]
+At the main payload score $3/8$, both force exact alignment, and only B guarantees \eqn{eq:epsilon} when copied at all devices. If both payload scores are changed to $1/3$, only B forces exact alignment.
+\end{thm}
+\begin{proof}
+Fix the actual lows and their matchings. Write $\sigma_i=+1$ for the smaller endpoint and $-1$ for the larger. The first link has probability $2/3$. For A, the second link has probability $2/3+\sigma_1\sigma_2/3$ and both links occur with probability $(1+\sigma_1\sigma_2)/3$. For B these probabilities are $2/3$ and $1/3$. In the second posterior copy the sign difference is constant across each linked segment and freshly fair after a break. The first two times use just the first link. Keeping the last two averages over the fair first endpoint. Keeping times one and three averages over the fair middle endpoint. This proves the subtable claim, and also the equality of the average link counts.
+
+Let $b(x)=5-2x$, $f=b(Y)b(Z)$ and $g=b(X)b(Z)$. They are orthogonal of equal norm. The compressions of $K=C^*C$ on their normalized span in that order are
+\begin{equation}\label{eq:mix}
+    K_{\rm A}^{[f,g]}=
+    \begin{pmatrix} 2/5&7/75\\7/75&7/25\end{pmatrix},
+ \qquad K_{\rm B}^{[f,g]}=
+    \begin{pmatrix} 2/5&0\\0&7/25\end{pmatrix}.
+\end{equation}
+The diagonal entries use the link probabilities. To see the cross term, split the two values of $b$ on a pair into half-sum and signed half-difference. For the second time, the sign times the half-difference averages to $\E|Y-\widetilde Y|=7/3$ over ordered distinct values. The first sign averages to $b(X)/5$ given $X$. The third half-difference averages to $3b(Z)/5$ given $Z$. The extra link coefficient $1/3$ therefore gives $(1/3)(1/5)(7/3)(3/5)=7/75$. The Rayleigh quotient at $2f+g$ gives $169/375$.
+
+For the strict upper bound we supply a finite integer check. On each of $6^3$ rows average over $5^3$ possible partners, then copy or flip a uniform position per segment with the link weights above. In $1500K$ denote the $36$-by-$36$ blocks of equal and different final residues by $S,D$. Direct summation gives $S+5D=600I+25\mathbf 1\mathbf 1^\top$. The other sector is $S-D$. All 36 leading minors of $690I-(S-D)$ are positive. The complete integer tables, independent construction and minors are provided by \code{peak.py} and \code{time_kernel.py}. This gives $690/1500=23/50$ as a strict centered upper bound. The conclusions follow from Theorems~\ref{thm:gate} and~\ref{thm:near}.
+\end{proof}
+
+The raw public labels distinguish the two programs. The lost information is the mixed covariance of two overlapping contrasts, which no proper subtable of the specified posterior experiment can evaluate. A conditional extension probing $2f+g$ distinguishes them in one direction.

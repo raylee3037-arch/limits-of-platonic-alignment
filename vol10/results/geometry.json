@@ -1,0 +1,25 @@
+{
+  "cyclic": {
+    "pair_operator_rank": 58,
+    "vertex_support": {
+      "32": 12,
+      "52": 32
+    }
+  },
+  "ordered_triples_by_sign": {
+    "-1": 12,
+    "0": 40,
+    "1": 12
+  },
+  "pair_messages_per_sign": {
+    "U": 24,
+    "V": 24,
+    "W": 48
+  },
+  "split": {
+    "pair_operator_rank": 58,
+    "vertex_support": {
+      "16": 8
+    }
+  }
+}

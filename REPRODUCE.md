@@ -1,39 +1,39 @@
-# Reproducibility & Verification Guide
+# Reproducibility & Verification Guide (Volumes I–X)
 
-*Limits of Platonic Alignment (Volumes I–VI)* — Guicong Li
+*Limits of Platonic Alignment (Parts I & II, Volumes I–X)* — Guicong Li (李桂聪)
 
-Reproducibility across Volumes I–VI is organized into **three separate tiers**: (1) instant local
-checks bundled directly in this repository, (2) full offline Lean 4.34.0 compilation, and
-(3) external raw physical datasets alongside companion release archives containing derived tables,
-integer certificates, and saved PyTorch weights.
+Reproducibility across all ten volumes is organized into **three separate tiers**: (1) instant local checks bundled directly in this repository, (2) full offline Lean 4.34.0 + Mathlib compilation, and (3) external raw physical/behavioral datasets, optional companion experiment archives, and LaTeX PDF rebuilds.
 
 ---
 
-## Tier 1 — Instant Local Checks (Bundled in This Repository)
+## Tier 1 — Instant Offline Verification (Bundled in This Repository)
 
-1. **Precompiled PDFs & Verbatim Axiom Logs (zero install):** Every volume ships with a vector PDF
-   at `volN/paper/main.pdf` (`154 pp.` total, `0` LaTeX/BibTeX warnings) and verbatim Lean 4.34.0
-   axiom logs (`verification.txt`, `lean-verification.txt`, and `mask-verification.txt` as listed
-   below).
-2. **Bundled Lightweight Python Verifiers (Python 3.12+):** All 12 example commands across 11
-   distinct local scripts below run directly from this repository without GPUs or raw gigabyte
-   downloads:
-   - **Vol. II (`vol2/lean/`):**
-     - `exact/examples.py` (`numpy`): reproduces `126 vs. 0` total squared error on $(T,V)$ at $m = 126$.
-     - `approx/examples.py` (`numpy`, **`scipy`**): checks full matrix spectra at $N = 5, 7$ and algebraic/witness bounds up to $N = 52$ ($n = 729$ is the $3 \times n$ grid formula).
-     - `approx/jepa.py` (`numpy`): reproduces `6/11` vs. `50/33` on the $n = 9$ shared JEPA task.
-   - **Vol. III (`vol3/lean/`):**
-     - `reuse/sign_world.py` (**`numpy`**): verifies the constructed 3-env (`7/9`) and 4-env (`5/6`) nonlinear sign worlds.
-   - **Vol. IV (`vol4/lean/`):**
-     - `passive/calibrate.py passive/examples/counts.json` (`numpy`, **`scipy`**): passive interval calibration certificate.
-     - `active/control.py active/examples/shutter.json` (stdlib): stateful zero-error shutter planner.
-     - `active/decide.py active/examples/calibration.json` (stdlib): paired match-rate copositivity certifier (**expected output:** `undetermined`, which is a valid verdict when the interval straddles the threshold).
-     - `active/refresh.py active/examples/pulses.json` (stdlib; uses bundled `active/bounds.py`): imperfect-reset Chebyshev pulse calculator (`varying_min_depth: 2`, `fixed_min_depth: 4`, `31,578` pairs).
-   - **Vol. V (`vol5/lean/`):**
-     - `examples/compare.py examples/history.json` & `examples/compare.py examples/learned.json` (`numpy`; uses bundled `examples/finite.py`).
-     - `examples/same_spectra.py` (**`sympy`**): verifies the 4-state same-spectrum family.
-     - `soft.py` (**`numpy`**, **`sympy`**): verifies 65 soft-covariance primal-dual instances (`max_gap < 1.50e-7`).
-   - **Vol. VI (`vol6/lean/`):** contains Lean 4 verification entry points only; neural weight audits and empirical CSV checks live in `Stable-JEPA-011.zip` (Tier 3).
+1. **Precompiled Vector PDFs & Verbatim Axiom Logs (zero install):** Every volume ships with a vector monograph at `volN/paper/main.pdf` (**377 pages** total across Volumes I–X, zero LaTeX layout warnings) and verbatim Lean 4.34.0 `#print axioms` logs.
+2. **Part I Lightweight Python Verifiers (Python 3.12+):** All 12 example commands across 11 bundled local scripts run without GPUs or raw downloads:
+   - **Vol. II (`vol2/lean/`):** `exact/examples.py` (`numpy`), `approx/examples.py` (`numpy`, `scipy`), `approx/jepa.py` (`numpy`).
+   - **Vol. III (`vol3/lean/`):** `reuse/sign_world.py` (`numpy`).
+   - **Vol. IV (`vol4/lean/`):** `passive/calibrate.py passive/examples/counts.json` (`numpy`, `scipy`), `active/control.py active/examples/shutter.json` (stdlib), `active/decide.py active/examples/calibration.json` (stdlib; expected verdict: `undetermined`), `active/refresh.py active/examples/pulses.json` (stdlib).
+   - **Vol. V (`vol5/lean/`):** `examples/compare.py examples/history.json`, `examples/compare.py examples/learned.json` (`numpy`), `examples/same_spectra.py` (`sympy`), `soft.py` (`numpy`, `sympy`).
+   - **Vol. VI (`vol6/lean/`):** Lean 4 verification entry points (`check_lean.py`, `--mask`); neural checkpoints reside in the separate companion experiment bundle.
+3. **Part II Complete Offline `verify.py` Harnesses & Interactive Controller (Python 3.12+/3.13+, `numpy`, plus `scipy` for Vol. X; run without `-O`):**
+   ```powershell
+   # Vol. VII: Lean inventory + frozen network audits + rational certificates + gait clock replay
+   cd vol7 && python -B verify.py
+
+   # Vol. VIII: link integrity + PDF/figure checks + Lean inventory + exact rational/symbolic checks
+   cd ../vol8 && python -B verify.py
+
+   # Vol. IX: rebuilds all 5 reference JSON tables (archive, temporal, prices, disclosure, critical)
+   cd ../vol9 && python -B verify.py
+
+   # Vol. X: rebuilds all 12 reference tables (geometry, population, 260 channels, 32 duals, 5480 DP budgets, 636 LPs, 8 MIPs, routing menus)
+   cd ../vol10 && python -B verify.py
+
+   # Vol. X interactive late-question & finite-budget tie-counter controller CLI
+   python -B policy.py late 62 1 --word 3001
+   python -B policy.py peak 2 1904 --past 3001
+   python -B policy.py rates 1 1/2
+   ```
 
 ---
 
@@ -42,55 +42,38 @@ integer certificates, and saved PyTorch weights.
 - **Toolchain:** `leanprover/lean4:v4.34.0`
 - **Mathlib commit:** `5ed2965256430c3649e86755f9576b54eca72435`
 - **Axiom policy:** Every exported theorem and lemma is verified with `#print axioms` under `-DwarningAsError=true`; only `{propext, Classical.choice, Quot.sound}` are permitted (`0 sorry`, `0` custom axioms).
-- **Environment variables & Lake workspaces:**
+- **Environment variables:**
   - **Vols. I–III** (`vol1/lean`, `vol2/lean/{exact,approx}`, `vol3/lean/{tapping,reuse}`) read **`ORGANIZATION_PACKAGES`**.
-  - **Vols. IV–VI** (`vol4/lean/{passive,active}`, `vol5/lean` including `supplement/check.py`, `vol6/lean`) read **`MATHLIB_PACKAGES`**.
-  - Both variables point to a parent directory containing precompiled `mathlib` (`5ed29652`) and its dependencies (each with `.lake/build/lib/lean`).
-  - Only `vol1/lean`, `vol2/lean/exact`, `vol2/lean/approx`, and `vol3/lean/tapping` bundle a `lakefile.toml` (where `lake update && lake exe cache get` can be run locally). Subdirectories **without** a `lakefile.toml` (`vol3/lean/reuse`, `vol4/lean/{passive,active}`, `vol5/lean`, `vol6/lean`) must **not** be initialized by running `lake exe cache get` in place; instead prepare an external Lean 4.34.0 + Mathlib `5ed29652` Lake workspace and point `ORGANIZATION_PACKAGES` / `MATHLIB_PACKAGES` at its `.lake/packages` directory.
+  - **Vols. IV–X** (`vol4/lean/{passive,active}`, `vol5/lean`, `vol6/lean`, `vol7/`, `vol8/`, `vol9/`, `vol10/`) read **`MATHLIB_PACKAGES`**.
+  - Both variables point to a read-only parent directory containing precompiled `mathlib` (`5ed29652`) and its dependencies (each with `.lake/build/lib/lean`). Only `vol1/lean`, `vol2/lean/{exact,approx}`, and `vol3/lean/tapping` bundle a `lakefile.toml`; for all other volumes, point `ORGANIZATION_PACKAGES` / `MATHLIB_PACKAGES` to an external precompiled Lake workspace rather than running `lake exe cache get` in place.
 
-| Volume | PDF (`volN/paper/`) | Pages | Lean Env Var | Verification Entry Points & Logs (`volN/lean/`) | New Lean Declarations (+ Reused) |
+| Volume | PDF (`volN/paper/`) | Pages | Lean Env Var | Verification Entry Points & Logs | Verified Lean 4.34.0 Declarations |
 | :--- | :--- | ---: | :--- | :--- | ---: |
-| **Vol. I** | [`main.pdf`](vol1/paper/main.pdf) | 13 | `ORGANIZATION_PACKAGES` | [`REPRODUCE.md`](vol1/lean/REPRODUCE.md): `check.py` (or `--core`) · `verification.txt` | 10 mod / 93 decls (+ 42 reused) |
-| **Vol. II** | [`main.pdf`](vol2/paper/main.pdf) | 18 | `ORGANIZATION_PACKAGES` | [`REPRODUCE.md`](vol2/lean/REPRODUCE.md): `{exact,approx}/check.py` · `{exact,approx}/verification.txt` | 60 mod / 399 decls (+ 12 reused) |
-| **Vol. III** | [`main.pdf`](vol3/paper/main.pdf) | 17 | `ORGANIZATION_PACKAGES` | [`REPRODUCE.md`](vol3/lean/REPRODUCE.md): `{tapping,reuse}/check_lean.py` · `tapping/verification.txt`, `reuse/lean-verification.txt` | 7 mod / 59 decls (+ 0 reused) |
-| **Vol. IV** | [`main.pdf`](vol4/paper/main.pdf) | 29 | `MATHLIB_PACKAGES` | [`REPRODUCE.md`](vol4/lean/REPRODUCE.md): `{passive,active}/check_lean.py` · `{passive,active}/lean-verification.txt` | 25 mod / 149 decls (+ 4 reused) |
-| **Vol. V** | [`main.pdf`](vol5/paper/main.pdf) | 26 | `MATHLIB_PACKAGES` | [`REPRODUCE.md`](vol5/lean/REPRODUCE.md): `check_lean.py` & `supplement/check.py` · `lean-verification.txt`, `supplement/verification.txt` | 19 mod / 167 decls (+ 20 reused) |
-| **Vol. VI** | [`main.pdf`](vol6/paper/main.pdf) | 51 | `MATHLIB_PACKAGES` | [`REPRODUCE.md`](vol6/lean/REPRODUCE.md): `check_lean.py` & `--mask` · `lean-verification.txt`, `mask-verification.txt` | 33 mod / 253 decls (+ 4 reused) |
-| **Total (I–VI)** | All 6 compiled with `0` warnings | **154** | Lean 4.34.0 / Mathlib `5ed29652` | 236 `.lean` files total (`154` new + `82` reused copies) | **154 mod / 1,120 new decls** |
+| **Vol. I** | [`main.pdf`](vol1/paper/main.pdf) | 13 | `ORGANIZATION_PACKAGES` | [`vol1/lean/REPRODUCE.md`](vol1/lean/REPRODUCE.md): `check.py` · `verification.txt` | **10 mod / 93 decls** (+ 42 prior) |
+| **Vol. II** | [`main.pdf`](vol2/paper/main.pdf) | 18 | `ORGANIZATION_PACKAGES` | [`vol2/lean/REPRODUCE.md`](vol2/lean/REPRODUCE.md): `{exact,approx}/check.py` | **60 mod / 399 decls** (+ 12 prior) |
+| **Vol. III** | [`main.pdf`](vol3/paper/main.pdf) | 17 | `ORGANIZATION_PACKAGES` | [`vol3/lean/REPRODUCE.md`](vol3/lean/REPRODUCE.md): `{tapping,reuse}/check_lean.py` | **7 mod / 59 decls** |
+| **Vol. IV** | [`main.pdf`](vol4/paper/main.pdf) | 29 | `MATHLIB_PACKAGES` | [`vol4/lean/REPRODUCE.md`](vol4/lean/REPRODUCE.md): `{passive,active}/check_lean.py` | **25 mod / 149 decls** (+ 4 prior) |
+| **Vol. V** | [`main.pdf`](vol5/paper/main.pdf) | 26 | `MATHLIB_PACKAGES` | [`vol5/lean/REPRODUCE.md`](vol5/lean/REPRODUCE.md): `check_lean.py` & `supplement/check.py` | **19 mod / 167 decls** (+ 20 prior) |
+| **Vol. VI** | [`main.pdf`](vol6/paper/main.pdf) | 51 | `MATHLIB_PACKAGES` | [`vol6/lean/REPRODUCE.md`](vol6/lean/REPRODUCE.md): `check_lean.py` & `--mask` | **33 mod / 253 decls** (+ 4 prior) |
+| **Vol. VII** | [`main.pdf`](vol7/paper/main.pdf) | 84 | `MATHLIB_PACKAGES` | [`vol7/proof/README.md`](vol7/proof/README.md): `check_lean.py` · `lean-verification.txt` | **88 mod / 583 decls** (+ 26 prior) |
+| **Vol. VIII** | [`main.pdf`](vol8/paper/main.pdf) | 73 | `MATHLIB_PACKAGES` | [`vol8/Lean.md`](vol8/Lean.md): `check_lean.py` · `lean-verification.txt` | **60 mod / 341 decls** (+ 6 prior) |
+| **Vol. IX** | [`main.pdf`](vol9/paper/main.pdf) | 30 | `MATHLIB_PACKAGES` | [`vol9/Lean.md`](vol9/Lean.md): `check_lean.py` · `lean-verification.txt` | **22 mod / 134 decls** |
+| **Vol. X** | [`main.pdf`](vol10/paper/main.pdf) | 36 | `MATHLIB_PACKAGES` | [`vol10/Lean.md`](vol10/Lean.md): `check_lean.py` · `lean-verification.txt` | **20 mod / 158 decls** (+ 2 prior) |
+| **Total (I–X)** | All 10 built with `0` layout warnings | **377** | Lean 4.34.0 / Mathlib `5ed29652` | 460 `.lean` files total (`344` new + `116` prior copies) | **344 new mod / 2,336 new decls** |
 
 ---
 
-## Tier 3 — External Raw Datasets & Companion Experiment Archives
+## Tier 3 — External Datasets, Companion Archives & LaTeX Builds
 
-Raw physical sensor recordings, derived empirical tables, integer certificates, and saved PyTorch
-checkpoints are distributed separately from this lightweight monograph repository:
+### A. External Raw Physical & Behavioral Datasets
+1. **SENS3 Tapping Dataset** (Vol. III; Balasubramanian, Kodak, & Vardar, 2024; CC BY-NC 4.0): <https://arxiv.org/abs/2401.01818> · <https://doi.org/10.4121/e7f8f6dd-b61c-42fc-bea9-5ff103cbe396.v1>.
+2. **Perturbed Human Walking Dataset** (Vols. III, IV, VI, VII; Dana L. Lorenz & Antonie J. van den Bogert, 2024; CC BY 4.0): *PeerJ* 12:e17256, <https://doi.org/10.7717/peerj.17256> · Zenodo `RawData.zip` <https://zenodo.org/records/10557913>. A CC-BY-4.0 derived event-window subset is bundled in [`vol7/data/gait.npz`](vol7/data/README.md).
+3. **Human Perceptual Similarity Benchmarks** (Vol. VIII; TPIPS, Tarhan–Konkle, Jiang): raw third-party annotation files are **not** redistributed; see [`vol8/REPRODUCE.md`](vol8/REPRODUCE.md) for official upstream URLs and local re-analysis scripts.
 
-### A. External Raw Physical Datasets (Public Archival Hosts)
-1. **SENS3 Tapping Dataset** (Balasubramanian, Kodak, & Vardar, 2024; CC BY-NC 4.0):
-   - Paper: <https://arxiv.org/abs/2401.01818> (*SENS3: Multisensory Database of Finger-Surface Interactions and Corresponding Sensations*)
-   - Data record: <https://doi.org/10.4121/e7f8f6dd-b61c-42fc-bea9-5ff103cbe396.v1> (4TU.ResearchData)
-2. **Perturbed Human Walking Dataset** (Dana L. Lorenz & Antonie J. van den Bogert, 2024; CC BY 4.0):
-   - Paper: *PeerJ* 12, e17256, <https://doi.org/10.7717/peerj.17256> (*A Comprehensive Dataset on Biomechanics and Motor Control During Human Walking with Discrete Mechanical Perturbations*)
-   - Fixed Zenodo archive (`RawData.zip`): <https://zenodo.org/records/10557913> (`doi:10.5281/zenodo.10557913`)
+### B. Part I Heavy Companion Experiment Archives
+Heavy derived empirical tables, full integer certificate suites, and saved PyTorch checkpoints for Volumes III–VI (SENS3 & perturbed-gait derived tables, 238 strict PD certificates, 8-port active-policy tables, Vol. V enumerations, and Vol. VI's 96-endpoint masking checkpoints) are maintained separately from this lightweight monograph repository.
 
-### B. Companion Experiment Archives (Release Attachments: Derived Tables, Certificates, & Neural Weights)
-*(These seven versioned ZIP archives are maintained separately from this lightweight monograph repository and are distributed as companion release assets / archival bundles; raw external datasets are linked permanently in Part A above.)*
-- **`SENS3-Alignment-005a.zip`** (Vol. III): derived SENS3 feature windows and 128 integer congruence checks *(does not include raw video/audio)*.
-- **`Gait-Alignment-006.zip`** (Vol. III): derived 2,009-step gait feature tables (`T0`–`T4`) and integer bounds *(does not include `RawData.zip`)*.
-- **`Stable-Readouts-007.zip`** (Vol. III): 238 strict integer PD certificates, 4/40 transfer audit, and exhaustive $1{,}048{,}575$-subset 20-cell gait classification.
-- **`Physical-Identifiability-008.zip`** (Vol. IV): `integer_check.py` for 20-cell gait temporal-link consistency and exact passive integer bounds.
-- **`Active-Observation-009.zip`** (Vol. IV): `address.py` and `results/active_choice.csv` for the 8-port apparatus, `policy_check.py` for the 4-world policy certificate, and `integer_gait.py` / `dispatch_check.py` for the 179-bit gait active replay.
-- **`Fixed-Rotation-JEPA-010.zip`** (Vol. V): full population enumerations and extended diagnostics from source `010`.
-- **`Stable-JEPA-011.zip`** (Vol. VI): PyTorch training scripts, saved checkpoints, and empirical CSV tables—including `results/exact_history_models.csv` / `exact_history_pairs.csv` / `exact_history_summary.csv` (32-run baseline & `366/496` pairs), `results/mask_models.csv` / `mask_summary.csv` / `mask_inertia.csv` / `mask_uniform.csv` / `mask_caps.csv` (96-endpoint masking sweep & 512-cell Riemann lower sums), and `results/mask_bayes_models.csv` / `mask_bayes.csv` generated by `experiments/mask_bayes.py` (96 endpoints $\times$ 3 scoring probabilities = 288 evaluations).
-
----
-
-## LaTeX & Vector Figure Build Environment
-
-All six monographs compile with standard `pdflatex` + `bibtex` (tested on TinyTeX / TeX Live
-2025–2026) using `newtxtext`, `newtxmath`, `inconsolata`, `microtype`, `booktabs`, `fancyhdr`,
-`titlesec`, `enumitem`, `hyperref`, and `amsmath`/`amsthm`/`mathtools`.
-
-- **Vols. I–II (`vol1/paper/figures.py`, `vol2/paper/figures_exact.py`, `vol2/paper/figures_approx.py`):** regenerate vector figures with **`reportlab`**.
-- **Vols. III–V (`vol3/paper/figures.py`, `vol4/paper/figures.py`, `vol5/paper/figures.py`):** regenerate vector figures with **`matplotlib`** and **`numpy`**. Because `vol4/paper/build.py` and `vol5/paper/build.py` check only whether figure PDFs exist on disk, run `python paper/figures.py` explicitly before `python paper/build.py` whenever a figure script is modified.
-- **Vol. VI (`vol6/paper/`):** ships prebuilt vector PDFs under `paper/figures/` (no figure-generation script); run `python paper/build.py` directly.
+### C. Rebuilding the Monographs from LaTeX Sources
+All ten monographs compile cleanly with `pdflatex` (and `bibtex` for Vols. I–VI) under TeX Live / TinyTeX 2025–2026 (`newtxtext`, `newtxmath`, `inconsolata`, `microtype`, `booktabs`, `fancyhdr`, `titlesec`, `enumitem`, `hyperref`, `amsmath`/`amsthm`/`mathtools`, plus `tikz` for Vols. VII–X):
+- **Vols. I–VI:** run `python -B paper/build.py` inside `volN/` (regenerate figures explicitly via `paper/figures*.py` if modified; requires `reportlab` for Vols. I–II and `matplotlib`/`numpy` for Vols. III–V).
+- **Vols. VII–X:** run `python -B paper/build.py` inside `volN/` (writes directly to `volN/paper/main.pdf`).

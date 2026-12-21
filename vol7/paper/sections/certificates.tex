@@ -1,0 +1,80 @@
+\section[Empirical certificates]{How to verify the walking comparisons}\label{sec:certificates}
+
+\subsection{Uniform bounds over choices of time}
+
+For a pair of symbol columns form a contingency table $N$ using integer block weights $(1,2,2,2,2,1)$. Remove zero marginals. Let $r,c$ be its row and column sums, $n$ its total and $W=nN-rc^\top$. The maximum centered scalar correlation is the norm of
+\[
+            \diag(r)^{-1/2}W\diag(c)^{-1/2}/n .
+\]
+It is strictly below a positive rational $a/b$ if and only if
+\[
+              \begin{pmatrix}
+                   an\diag(r)&bW\\ bW^\top&an\diag(c)
+              \end{pmatrix}\succ0 .
+\]
+A floating-point Cholesky factor proposes an integer change of coordinates. Checking positive diagonal and strict diagonal dominance of the resulting integer congruence proves positivity of the original matrix. A singular change of coordinates could not pass. The checker bounds partial sums of integer products or uses unbounded integers. Across the two samples and three edges there are $2\cdot3\cdot18^2=1944$ checks. Caps for KF, KE and FE are $(0.31,0.31,0.25)$ on fit and $(0.50,0.31,0.28)$ on held.
+
+For arbitrary deterministic schedules $u\mapsto t(u)$, split the normalized matrix by both early digits into $6\times6$ blocks. For a fixed block only the two time choices at those two digits matter. The marginals in this calculation are global at the respective times. For each block use the same integer test on its submatrix for all 36 choices. Let $B_{uv}$ bound these 36 norms. The norm of the assembled operator is at most $\norm B_{\op}$ by applying the block bounds to the norms of each part of a vector. A final integer positivity test for $B$ certifies the stated $0.50,0.54$ caps on FE. This needs $36^2+1$ tests per sample.
+
+For independent randomized schedules, draw a whole deterministic schedule on each private tape before reading. Revealing that tape to its own encoder can only increase readability. Given the two tapes, bound covariance over the common event by the deterministic cap times the product of conditional standard deviations. The conditional means depend only on the respective tapes, so their covariance is zero. Average and use Cauchy--Schwarz and total variance. The cap still holds, including when the decoder uses an independent local seed. Shared random variables external to the measurements would invalidate this argument.
+
+\subsection{Verifying three tables without trusting the optimizer}
+
+Stack the three one-hot indicators in a row $X_t$ for each event-block index $t$ of weight $w_t$. Partition these rows into either one cell or cells of equal participant, perturbation and block. With $n_g=\sum_{t\in g}w_t X_t$, $w_g=\sum_{t\in g} w_t$, form
+\[
+ G=L\left(\sum_t w_t X_t^\top X_t
+             -\sum_g n_g^\top n_g/w_g\right),\qquad
+ L=\operatorname{lcm}_{g} w_g .
+\]
+Each diagonal block is a graph Laplacian. Removing one reference column per connected component preserves every nonzero contrast since constants on those components give zero residual and the full matrix is a Gram matrix. Denote the resulting blocks by $G_{ij}$. A function is now a vector $x_i$, normalized by $x_i^\top G_{ii}x_i=1$. Its edge correlations are $x_i^\top G_{ij}x_j$.
+
+For a simultaneous upper bound choose rational $w_{ij}\ge0$ summing to one over edges and diagonal prices $d_i$. Form the symmetric block matrix
+\begin{equation}\label{eq:cert}
+       A_{ii}=2d_iG_{ii},\qquad A_{ij}=-w_{ij}G_{ij}\quad(i\ne j).
+\end{equation}
+If $A\succ0$, evaluating its quadratic form on the three unit vectors gives $\gamma_3<\sum_i d_i$. Verify strict positivity by fraction-free elimination after clearing denominators. For lower bounds choose integer vectors and divide by their exact norms. A comparison to a nonnegative rational uses the sign of the numerator and squaring. Candidates were proposed by a smoothed eigenvalue optimization and constrained optimization. Their optimality flags are immaterial to these checks.
+
+For the held one-bit within-cell table the weights in KF, KE, FE order have numerators $(0,7410000,2590000)$ and diagonal numerators $(422472,147667,570137)$, all over $10^7$. The individual lower bounds are $0.2733947,0.1206237,0.1528923$. The weakest is also strictly below $0.1206238$ by the two-block version of the same test. The three-table witness gives $0.1140270$. This proves the observed interval in \eqn{eq:null}.
+
+\begin{table}[htbp]\centering\small
+\caption{All 16 empirical comparisons. Each entry is a weakest-pair lower bound followed by a simultaneous upper bound, in units of $10^{-7}$. Bold marks the case where a separate extension proof gives equality of the optima.}\label{tab:allcert}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Fixed symbols & Sample & Total & Within cell\\
+\midrule
+Open loop & Fit & $984582 / 896177$ & $656373 / 651134$\\
+          & Held & $1062377 / 913134$ & $769483 / 722400$\\
+One bit   & Fit & $1372142 / 1242010$ & $1117051 / 942858$\\
+          & Held & $\mathbf{1536435\,/\,1536440}$ & $1206237 / 1140276$\\
+Same times, sealed & Fit & $999656 / 707865$ & $748074 / 550962$\\
+          & Held & $1165559 / 1103691$ & $778228 / 762819$\\
+Same times, visible & Fit & $2056421 / 1829272$ & $1557767 / 1387193$\\
+          & Held & $2431814 / 2339757$ & $1456116 / 1412686$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An exact equality hidden by rounding}
+
+There is a simple completion test for a scalar triple with positive weakest-pair score $\sigma$. Use whitened contrast coordinates and fix a unit leading singular pair $y,z$ of a weakest edge. Let $a,b$ be their respective images in the remaining device's coordinates. They admit a third unit vector with both correlations at least $\sigma$ exactly when
+\[
+                \operatorname{dist}(0,[a,b])\ge\sigma.
+\]
+Indeed any such vector lower-bounds the norm of every point of the segment by $\sigma$. Conversely the normalized closest point has scalar product at least its own pre-normalization length with both endpoints, by first-order optimality. The two optima coincide if and only if at least one leading singular pair admits this extension. This criterion permits repeated singular values.
+
+In the held total case take FE. We certify extension without rounding a true singular vector. Let $C$ be the whitened FE cross matrix and $D$ the symmetric dilation with off-diagonal blocks $C,C^\top$ and diagonal zero. Integer tests on the generalized form give
+\[
+    \lambda_1(D)<0.1536436,\qquad
+    \lambda_2(D)<0.136.
+\]
+For the second test, add the positive rank-one term from the proposed F vector to the shifted form, as recorded in \code{completion.py}. Positivity of the result gives positivity on the kernel of that rank-one term, a codimension-one space. The min--max principle gives the bound. For the proposed unit $v=(\widehat y,\widehat z)/\sqrt2$ the Rayleigh quotient is at least $0.1536435$. If $\theta$ is its angle to the leading eigenvector with sign chosen to agree, then
+\[
+      \sin^2\theta\le
+       \frac{0.1536436-0.1536435}{0.1536436-0.136},
+       \qquad 4\sin^2\theta<0.007^2 .
+\]
+Thus each unit component differs from its exact counterpart by less than $0.007$, since the sum of their squared differences is $4(1-\cos\theta)$. A common kinematic witness correlates at least $0.1679233$ with both proposed vectors. Cross operators have norm at most one, so it still exceeds $0.1536436$ with both exact components. The exact FE maximum therefore extends. This proves equality of $\gamma_2,\gamma_3$ independently of solver precision.
+
+\subsection{A strict comparison with each permutation}
+
+The 199 matches preserve participant, level and block and independently permute complete event indices for F and E. For each new table use three individual integer witnesses, a three-site upper certificate \eqn{eq:cert} and a two-site upper certificate below $0.11$ on a selected edge. The smallest certified lower bound on the permuted differences is $0.0117454$. In particular the permutation inequalities of \eqn{eq:null} concern the optima themselves even when the joint upper bound is loose. The supplied checker reconstructs the exact weighted matrices from the archive, verifies the permutations and the certificates, and uses no optimizer in verification mode. These integer claims condition on the actual discretized symbols, computed from the supplied floating-point observations.

@@ -1,0 +1,69 @@
+\sect{When does the third channel actually open?}{Sharp cross-talk threshold}{app:critical}
+
+\begin{proof}[Lower bound in Theorem~\ref{th:critical}]
+In a three-channel solution the cue and future frames are complete. Denote their unit coefficient columns by $v^i,w^i\in\R^3$, $i=1,2,3$, with entries indexed from zero. For the $i$th past column $X_i$ the contraction matrix over cue and future, divided by $d=1/4$, is
+\[
+ M_i=X_{0i}([01]+[12])+X_{1i}[00]+X_{2i}[20].
+\]
+Let $\mathcal L$ be the span of these three templates. Put $N_i=dM_i/c_i$. Then $\ip{N_i}{v^i(w^i)^\top}=1$. The squared relative cross-talk is $\sum_i\norm{N_i}_F^2/3-1$ because the other frames are complete.
+
+Set $x_i=(v^i_1)^2$, $z_i=(v^i_2)^2$, $y_i=(w^i_0)^2$. Each triple sums to one. The squared norm of the orthogonal projection of the tested rank-one matrix satisfies
+\begin{align*}
+ s_i&=\norm{\Pi_\mathcal L(v^i(w^i)^\top)}_F^2\\
+    &= y_i(1-x_i)+\tfrac12(v^i_0w^i_1+v^i_1w^i_2)^2\\
+    &\le(1+y_i)/2-x_iy_i-z_i(1-y_i)/2 .
+\end{align*}
+The last line uses Cauchy--Schwarz. Relabel the channels simultaneously so $y_1\ge y_2\ge y_3$. Take
+\[
+ p_1=(1+\sqrt2)/2,\qquad p_2=(2+\sqrt2)/2,\qquad p_3=2,\qquad A=p_1^2 .
+\]
+Here $p_2^2=2A$ and $1<A<2$. Use the separate minima
+\[
+ \sum_i p_i^2 x_i y_i\ge A y_3,\qquad
+ \sum_i p_i^2 z_i(1-y_i)\ge A(1-y_1).
+\]
+Inserting these two inequalities into the weighted sum above gives
+\[
+ \sum_i p_i^2 s_i\le 2A+2-(2A-2)y_3\le 2A+2=7/2+\sqrt2 .
+\]
+Now expand $\norm{N_i-p_i\Pi_{\mathcal L}(v^i(w^i)^\top)}_F^2\ge0$. Since $\sum_i p_i=2A+2$,
+\[
+ \sum_i\norm{N_i}_F^2\ge 2\sum_i p_i-\sum_i p_i^2s_i\ge 7/2+\sqrt2 .
+\]
+This proves the lower bound on $\varepsilon$ independently of the write and gain.
+
+Equality requires $N_i=p_i\Pi_{\mathcal L}(v^i(w^i)^\top)$, hence $s_i=1/p_i$. Also $y_3=0$. The second weighted minimum forces $z_1=1$. If $y_1=1$ then $s_1=1$, a contradiction. Thus $y_2>0$ and the first minimum forces $x_3=1$. Up to signs the cue columns are now the original basis in the order $2,0,1$. This also forces $y_1=1/p_1$. The third future column must point along axis two since $s_3=1/2$ and $y_3=0$.
+\end{proof}
+
+\nextpage
+\subsection{The cost at equality}
+
+\begin{proof}[Completion of Theorem~\ref{th:critical}]
+Let $t=2/(1+\sqrt2)$, $s=1-t/2$. The equality conditions give the following future frame and effective past matrix at gains of magnitude $\gamma$, up to signs,
+\[
+ W=\begin{pmatrix}\sqrt t&\sqrt{1-t}&0\\
+ \sqrt{1-t}&-\sqrt t&0\\0&0&1\end{pmatrix},\qquad
+ X=g\begin{pmatrix}0&-\sqrt t/(2s)&1\\
+ 0&\sqrt{1-t}/s&0\\1/\sqrt t&0&0\end{pmatrix}.
+\]
+Larger gains multiply the corresponding columns of $X$ by factors of modulus at least one and only increase $XX^\top$ in positive semidefinite order. The signs do not affect the following principal-minor condition.
+
+Whitening implies $XX^\top\preceq G$. Since $U$ is public, $G$ has diagonal $(z,1,z)$ with $G_{01}=G_{12}=0$. Only $G_{02}$ can be nonzero off the diagonal. Put $B=t/(4s^2)=(1+\sqrt2)/4$. We have $(1-t)/s^2=1/2$. The first two coordinates require
+\[
+ \big(z-g^2(1+B)\big)(1-g^2/2)\ge g^4B/2,
+\]
+equivalently $z\ge Z(g)$. The third requires $z\ge g^2/t$, already implied. The price bound in \appref{app:attain} gives necessity.
+
+Conversely set $z=Z(g)\le z_*$. Use the schedule from \appref{app:attain} with public disclosure probability $\min(z,\delta)$ and private retention probability $(z-\delta)_+$. Then $G=\diag(z,1,z)$, and the stated inequalities give $XX^\top\preceq G$. Add an independent four-valued public tag. Its three orthogonal contrasts can complete $I-X^\top G^{-1}X$ without changing any moment. The resulting white frame has exactly the three stated gains and attains $\varepsilon_0$.
+\end{proof}
+
+\subsection{Eliminating every writer at arbitrary tolerance}
+
+For either four-state law and any candidate $X$, let $z_\pm=\E[r^2\mid U=\pm1]$. In the basis $(UV+V)/\sqrt2,U,(UV-V)/\sqrt2$ the matrix $G$ has diagonal $(z_+,1,z_-)$ and no other entries. For fixed cue and output frames, admissibility of $X$ reduces exactly to
+\[
+ XX^\top\preceq G,\qquad 0\le z_\pm\le1,\qquad (z_++z_-)/2\le z_* ,
+\]
+using consistent coordinates. Sufficiency follows by scheduling separately for each $U$, making a fraction $\min(1,\delta/z)$ of the retained cases public, with the zero case handled by deletion. The independent tag supplies the kernel even when $G$ is singular.
+
+For an explicit minimum use the original rows $X_0,X_1,X_2$. Write $a=X_1$, $L$ for the two rows $(X_0\pm X_2)/\sqrt2$, and $d_0=1-\norm a^2$. Reject $d_0<0$ or $d_0=0$ with $La^\top\ne0$. Let $e_+,e_-$ and $f$ be the diagonal and off-diagonal of
+$LL^\top+(La^\top)(La^\top)^\top/d_0$, omitting the last term if $d_0=0$. By the Schur complement the slacks $u=z_+-e_+$ and $v=z_--e_-$ must be nonnegative with $uv\ge f^2$ and caps $1-e_+,1-e_-$. Reject negative caps or insufficient cap product. For $f=0$ use zero slacks. Otherwise clip $|f|$ to $[f^2/(1-e_-),1-e_+]$ to obtain $u$, and take $v=f^2/u$. This minimizes $u+v$. The remaining frame search has width at most three and can be nonconvex.

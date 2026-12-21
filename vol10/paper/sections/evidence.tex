@@ -1,0 +1,33 @@
+\linespread{1.09}\selectfont
+\sect{Evidence and formal coverage}{Evidence and formal coverage}{app:evidence}
+The primary claims are analytic. The numerical tests are finite population checks and small exact enumerations. They use no trained networks, random seeds or external dataset. At $p=1/64$ the full matrix computation yields the following whole-frame RMS values.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Archive & Independent erasure & $\Xi$ & Distance to $H$ & Between learners\\
+\midrule
+Early sign & 0 & 0 & 0 & 0\\
+Whole word & 0 & 3 & .02748335 & 0\\
+Whole word & $1/4$ & 2.25 & .02380559 & .01683428\\
+Early sign & $1/4$ & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\tcap{Both learners have the same rate here. With the whole word and no erasure, changing one rate to $1/128$ gives distance $.01384653$. The early sign still gives zero.}{tab:check}
+\end{center}
+
+At rates $1/64$ and $1/128$, let one archive reveal the index and value of one uniform coordinate, the other an index and its high bit. The local laws give $\Xi=3/4,1/4$. Keeping them fixed, the alignment error is $.01192$ for matching indices, $.01374$ for independent indices and $.01430$ for always distinct indices. The deployment coupling matters.
+
+\lead{Reproduction.}
+Run \code{python -B verify.py}. The scripts check per-request whitening, the identity and squared-energy top planes, eigen-equations and one rotation on the full event table. The erasure calculation is also checked against the positive root $\mu$ of
+$(\mu-1+p)(\mu^2-p^2)=(1-p)(1-\eta)p^2$.
+The 260 rational channels include all positive and negative sign cases at 65 completion levels for each active rule. A numerical dual with separate weights for each of 52 words and 96 row constraints matches the free curve in 32 comparisons to within $3\cdot10^{-14}$ bits in the recorded environment. Its finite precision is separate from the analytic certificate.
+
+The independent tree recursion checks 5,480 integer budgets for $n=1,2,3$. A leaf encoder and decoder test all $4,096$ two-item sequences at seven budgets. The menu check covers all 63 nonempty menus. The star enumeration fixes six zero coordinates in the six-dimensional affine family, checking $\binom{16}{6}=8,008$ candidates by rational elimination. Its 28 vertices have masses either $(1/4,1/8,\ldots,1/8)$ with seven atoms or $1/8$ on eight atoms.
+
+The late-choice check solves eight mixed-integer problems directly from the action and pair tables. It also compares the clipped median policy with 636 linear programs over 134 different posteriors. The controller passes 5,732 local value checks, 21,168 write-and-replay checks and 512 late-choice tests of the delivered policy.
+
+\lead{Lean 4.34.0.}
+Run \code{python -B check_lean.py}. The 22 modules contain 170 named results, including selected probability lemmas from study 015. The machine proofs include the score algebra and two-rate residual implication with explicit hypotheses, pair-table inversion and forced sign posteriors, the entropy bound and state thresholds for two future questions, row incidence counts, entropy inequalities, the four allocation certificates, the abstract response-tree bound and integral attainability, and the calendar and menu witnesses. The audit prints the dependencies of each declaration.
+
+The passage from the population optimization problem to its gradient bounds, the full causal coding theorem and limiting arguments, the reduction of arbitrary policies to trees, and the complete assembly of the deadline and menu theorems use the written proofs here. See \code{Lean.md} for the module-by-module boundary. Numerical eigenvectors do not certify quantification over population optima.

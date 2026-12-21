@@ -58,8 +58,8 @@ feasibility remains undetermined):
        $0.45342$ to $0.46500$ (and alternating halves from $0.43665$ to $0.45000$).
 \end{enumerate}
 
-Every strict positive-definiteness test ($238$ total in~\code{007}) is certified purely in integers
-by first verifying symmetry $M = M\trans$ and $s = \max_i M_{ii} > 0$ (in~\code{007/certify.py},
+Every strict positive-definiteness test ($238$ total) is certified purely in integers
+by first verifying symmetry $M = M\trans$ and $s = \max_i M_{ii} > 0$ (in~\code{certify.py},
 every diagonal entry $M_{ii} > 0$ is verified directly), then proposing an integer factor $W$ and
 verifying \emph{strictly positive diagonals and strict diagonal dominance}
 ($R_{ii} > \sum_{j \neq i} \abs{R_{ij}}$) of $R = 2^{118} M - s W W\trans$ (or of an integer
@@ -71,7 +71,7 @@ $W = 2^{60} I$ would make $R = (2^{120}-2^{118})I \succ 0$).
 Applying these exact certificates resolves the ten-subject gait archive cleanly (Table~\ref{tab:gait-reuse}
 and Figure~\ref{fig:20cells}):
 \begin{itemize}
- \item \textbf{Decomposing~\code{006}'s $4/40$ directed split-half transfers at $\eps = 0.30$ (Figure~\ref{fig:gait-gap}b):}
+ \item \textbf{Decomposing Section~\ref{sec:gait}'s $4/40$ directed split-half transfers at $\eps = 0.30$ (Figure~\ref{fig:gait-gap}b):}
        Across the $40$ overlapping directed transfers, $4$ pass. Among the remaining $36$,
        \textbf{$18$} admit a shared fixed-sensor and fixed-target solution passing both halves
        (showing that the original selection failed to transfer, without implying that training-half

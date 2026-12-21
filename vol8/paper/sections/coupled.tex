@@ -1,0 +1,166 @@
+\section[Joint optimality at the two requests]{Completing the three tolerances and the public alphabet test}\label{app:coupled}
+
+\subsection{A stationary equation for both requests}
+
+Continue the contradiction at the end of \appref{app:blur}. In this appendix $r=\alpha/\beta$ denotes a ratio of sampling probabilities. Divide $T$ by $\beta$ and rescale $W,S$ in \eqn{eq:slack} accordingly. The two diagonal blocks are $rP_i$ with $P_i=\widehat H_i\widehat H_i^*$, and the off-diagonal block is $K$. Set
+\[
+ P=\sin\theta,\qquad a_*=\cos\theta,\qquad
+ y=P/a_*<\sqrt3 s,\qquad P<1/2.
+\]
+Use local coordinates in which the two signal columns at a request have the form
+\[
+ (\widehat H_i,\widehat G_i)=
+ \begin{pmatrix}\sqrt{h_i}&\sqrt{h_i}d_i\\0&k_i\end{pmatrix},\qquad
+ \ell_i=1-h_i,\qquad |d_i|\le\frac{\ell_i}{\sqrt3 h_i},\qquad 0\le k_i\le s .
+\]
+The bound on $d_i$ is Cauchy--Schwarz on the two residuals in the proof of \eqn{eq:cone}. Their norm bound also gives $k_1^2\ge s^2-\ell_1/(3h_1)$.
+
+Take $f_i^0=(1,x_i)/\sqrt{1+x_i^2}$ and $e_i^0=(-x_i,1)/\sqrt{1+x_i^2}$. Here $x_i$ is a local tangent. Put
+\[
+ a_i=\langle f_i^0,H_i\rangle=\sqrt{h_i/(1+x_i^2)},\quad
+ p_i=\sqrt{1-a_i^2}<P,\quad z_i=\langle f_i^0,G_i\rangle,\quad
+ w_i=\langle e_i^0,G_i\rangle .
+\]
+We have $|z_i|\le s p_i$, $|w_i|\le s$, $w_1^2\ge s^2a_1^2-\ell_1/3>0$. Also $w_1>0$. Along the continuous path shrinking $x_1$ to zero, $p_1$ only decreases and the strict bound remains. At the endpoint $w_1=k_1$.
+
+Up to overall sign the proposed optimizer uses $f_1=f_1^0$, $f_2=\sigma f_2^0$ for $\sigma=\pm1$. Use $e_1=\sigma e_1^0$, $e_2=e_2^0$. In order $f_1,f_2,e_1,e_2$ write
+\[
+ T=\begin{pmatrix}
+ rA&m&-rX&b\\
+ m&rB&n&-rY\\
+ -rX&n&rC&d\\
+ b&-rY&d&rE
+ \end{pmatrix},
+ \qquad
+ \begin{array}{ll}
+ A=a_1^2,& B=a_2^2,\\
+ C=h_1-A,& E=h_2-B,\\
+ X=\sigma A x_1,& Y=\sigma B x_2 .
+ \end{array}
+\]
+The letters $m,n$ here denote scalar entries. For $F=(1,1,0,0)^\top$, let $G=TF=(rA+m,rB+m,u,v)^\top$,
+\[
+ u=n-rX,\qquad v=b-rY,\qquad D=A-B,\qquad
+ L_1=m+r(B+C),\quad L_2=m+r(A+E).
+\]
+The last two components of $T^2F=WF$ give
+\begin{equation}\label{eq:coupled}
+            L_1u+d v=r^2D X,\qquad d u+L_2v=-r^2D Y .
+\end{equation}
+The two residuals $u,v$ are exactly the first derivatives for identity prediction up to normalization. Here they can partly cancel.
+
+\subsection{One residual must be large}
+
+We will use
+\begin{equation}\label{eq:chi}
+             u>2rP|D|,\qquad -2/(ts)\le\chi=D/u\le4P .
+\end{equation}
+Indeed
+\[
+       n=w_1(t a_2-c z_2)-a_1 x_1(c a_2+t z_2).
+\]
+The two parentheses are positive since $|z_2|\le s p_2$, $p_2/a_2<1/\sqrt3$. Bound $u$ below using $|a_1x_1|$ in place of $a_1x_1$, $z_2\le s p_2$, and
+\[
+ w_1\ge\sqrt{s^2 a_1^2-(p_1^2-a_1^2x_1^2)/3}.
+\]
+The resulting bound decreases with $|a_1 x_1|\le p_1$. The derivative of the square root is at most $p_1/(3s a_1)<1/\sqrt3$, and $c a_2+t s p_2\ge c$ since $p_2<\sqrt3 s$. Thus $n-r|X|$ and $u$ are bounded below by $F_0(p_1,p_2)$ where $a(x)=\sqrt{1-x^2}$ and
+\[
+      F_0(x,z)=s a(x)(t a(z)-c s z)
+          -x[r a(x)+c a(z)+t s z].
+\]
+The angle formula gives $F_0(P,P)=0$ and $ts a_*-cP=P(r+c s^2+t s y)$. On $[0,P]^2$,
+\[
+       -\partial_x F_0\ge r(1-2P^2)/a_*+c>4rP^2.
+\]
+For $r\ge1$ use $P<.35$ by evaluating at $s=r=1$ and monotonicity. For $r<1$ use $(1-2P^2)/a_*>1/\sqrt3$. Also
+\[
+ F_0(P,z)=(ts a_*-cP)(a(z)-a_*)+s(c s a_*+tP)(P-z).
+\]
+This is at least $2rP(P^2-z^2)$. Indeed dividing by $P(P^2-z^2)$ at $z<P$ gives a lower bound
+\[
+  r/2+(r+1/2)^2/3+(r+1/2)/2
+        =2r+(r-1)^2/3
+\]
+using $ts a_*/P\ge r+1/2$. Integrate the first derivative and use $P+x\le2P$. We get $u>2rP[(P^2-p_1^2)+(P^2-p_2^2)]$. For $D>0$ use $-\partial_x F_0\ge c$ to obtain $u\ge D/(4P)$. For $D<0$ use $F_0(P,z)\ge tsP(P-z)$ to get $u\ge ts|D|/2$. This proves \eqn{eq:chi} for either sign. In particular $n>0$ and $u\le 2$ since $rP\le ts$.
+
+\lead{Excluding two entire ranges.}
+If $m-|d|+r(1/2-P^2)>0$, take the larger absolute component in \eqn{eq:coupled}. Both rows have diagonal entry exceeding $|d|+r/2$. Since $|X|,|Y|\le P$, this contradicts \eqn{eq:chi}. This already covers $r\ge8$, because $|m|,|d|\le1$ by contraction. For $s\le1/8$ we have $P<\sqrt3/8$. With positive sign
+\[
+ m\ge c(1-P^2)-2tsP-cs^2P^2>.42,\qquad
+ |d|\le cP^2+2tsP+cs^2<.1 .
+\]
+The score comparison for the two relative signs is determined by $(A+B)m-Xn-Yb$. It is positive here since $|b|,|n|\le1$. Thus the negative sign cannot win and the row argument applies again.
+
+\subsection{A necessary inequality from the optimality matrix}
+
+Use the original two blocks in \eqn{eq:slack}, with $J$ changing the sign of the second request. Write $N=P_1 K+K P_2$ for the cross block of $T^2$ divided by $r$. Define
+\begin{align*}
+ H&=f_1^*N f_2=(A+B)m-X n-Y b\ge0,\\
+ R&=(m+r(A+B))D-Xu+Yv,\\
+ L&=\lambda_1-\lambda_2=r^2(h_1 A-h_2 B)+b^2-n^2 .
+\end{align*}
+The sign constraint on $H$ follows by reversing $f_2$. Since $TG=WF$, taking the first inner product against $f_1$ gives $\lambda_1=\|G_2\|^2+rR$, where $G_i$ now denotes the corresponding block of $G$. Similarly $\lambda_2=\|G_1\|^2-rR$. It follows that
+\begin{equation}\label{eq:dualineq}
+       0\le G^*S G=L(rR-L)\le r^2R^2/4 .
+\end{equation}
+Put $p=G_1^*N f_2$, $q=f_1^*N G_2$, $z=G_1^*N G_2$. Since $SF=0$, the matrix of $S$ tested on $JF,JG$ is
+\[
+       \begin{pmatrix}4rH&2r(p+q)\\2r(p+q)&G^*SG+4rz\end{pmatrix}
+                       \succeq 0 .
+\]
+Now $Hz-pq=\det(N)uv$ in the bases $(f_1,e_1)$ and $(f_2,e_2)$. In the bases along the two observed current means write
+\[
+ K=\begin{pmatrix}U&V\\ W_0&-Z\end{pmatrix},\quad
+ \begin{aligned}
+ U&=\sqrt{h_1 h_2}\,[c+t(d_1+d_2)-c d_1d_2],\\
+ V&=\sqrt{h_1}(t-c d_1)k_2,\qquad W_0=\sqrt{h_2}(t-c d_2)k_1,\\
+ Z&=c k_1 k_2.
+ \end{aligned}
+\]
+The two changes of basis have equal determinants. Thus $\det(N)=-h_1 h_2 V W_0$. Taking the determinant of the semidefinite test, dropping $(p-q)^2$ and using \eqn{eq:dualineq} gives
+\begin{equation}\label{eq:wedge}
+              16 h_1 h_2 V W_0\,u v\le rH R^2 .
+\end{equation}
+This is useful even when stationarity alone would leave a candidate. To preserve it near zero residuals apply the same homogeneous inequality on both pairs
+\[
+ (i,j)=(d,-L_1+r^2\chi X),\qquad (i,j)=(L_2,-d-r^2\chi Y).
+\]
+In both cases $j=iv/u$ by \eqn{eq:coupled}. The left factor $uv$ in \eqn{eq:wedge} becomes $ij$ and $R$ becomes $[(m+r(A+B))\chi-X]i+Yj$. Also
+\[
+              L_1L_2-d^2=r^2\chi(L_2X+dY).
+\]
+These tests do not divide by $d$ or $L_2$.
+
+\subsection{The finite part of the proof}
+
+For clarity we specify the full domain and rounding convention of the computer-assisted step. The stand-alone verification is \code{python checks/cone.py}, using only standard-library integer arithmetic. The remaining boxes for each sign have
+\[
+\begin{gathered}
+ r\in[0,8],\quad s\in[1/8,1],\quad 0\le\ell_i\le1/4,\quad
+ |x_i|\le1/\sqrt3,\quad |d_i|\le1/(3\sqrt3),\quad 0\le k_i\le1,\\
+ P^2=\tfrac12\left(1-
+    \frac{r+c(1+s^2)}{\sqrt{(r+c(1+s^2))^2+3s^2}}\right).
+\end{gathered}
+\]
+The right-hand side decreases with $r$ and increases with $s$. The box routine first tightens these ranges using $a_i^2>1-P^2$ and the local bounds above. For example $\ell_i<P^2-(1-P^2)x_i^2$. It intersects equivalent expressions for cross entries, computed both by rotating $K$ and by pairing the object correlations. In the latter computation the two rows for an unsigned output and its orthogonal direction are $(a_i,z_i)$ and $(-a_i x_i,w_i)$. An enclosure is discarded only for an empty intersection, the row contradiction, or a violation of a necessary sign, stationary or optimality test above.
+
+Interval endpoints are integers divided by $2^{28}$. Each product uses the least and greatest of the four endpoint products, rounded down and up. Squares account for zero. Divisors have strictly positive lower bounds. For a nonnegative integer endpoint $h$ the upper square-root numerator is $\lfloor\sqrt{2^{28}h}\rfloor+1$ and the lower uses no increment. The initial tangent and slope boxes extend to the grid points just below $.6$ and $.2$ in absolute value, strictly outside the displayed domain.
+
+Start with eight closed unit segments of $r$ per sign. For a surviving box split one coordinate at a grid midpoint, including it in both children. The program fails on unresolved boxes or exceeded limits. For the negative sign all 405 leaves are excluded. For the positive sign all 20,025 leaves are excluded. The two forests contain 40,844 nodes in total and the greatest depth is 30. The exclusion counts are in \code{results/cone.json}. This proves that both angles cannot be strictly smaller than $\theta$. Equation~\eqn{eq:gsine} now gives the same independent-replica lower bound as in \appref{app:angles}. This completes Theorem~\ref{th:angles}.
+
+\subsection{Proof of Proposition~\ref{pr:binary}}
+
+Assume $z>0$ and $\delta<\pi/3$. At a fixed request let $a,b,d$ denote the present exceptional object, the other exceptional object and the rat. A future decision with error less than $1/3$ cannot be constant. Name the public symbol predicting $b$ by 1. Write its three probabilities as $p_a,p_b,p_d$ and let $s=p_a+p_b+p_d$. Then $p_b-p_a-p_d\ge z$, so $s\le 2-z$ and $2p_a<s$.
+
+A centred unit function of a binary symbol is unique up to sign. Its absolute present correlation and its best independent-replica error against itself are
+\[
+       \frac{|3p_a-s|}{\sqrt{2s(3-s)}}\le\sqrt{\frac{s}{2(3-s)}} ,
+       \qquad \frac{6\sum_i p_i(1-p_i)}{s(3-s)} .
+\]
+Thus $s\ge L>1$. At fixed $1\le s\le2$, the sum of squares is largest at a cube-section vertex, a permutation of $(0,1,s-1)$. Hence the error is at least $f(s)$. Since $s(3-s)=2+(s-1)(2-s)$ its interval minimum is at an endpoint.
+
+Use $p_a=0,p_b=1,p_d=s-1$ on each side, exchanging $a,b$ with the request. Both bounds are tight and future error is $(s-1)/3$. The two standardized indicators have the same stay correlation $s/[2(3-s)]$ and same-object switch correlation
+\[
+                     [3(s-1)^2-s^2]/[s(3-s)]<0 .
+\]
+Reversing one sign makes the conditional prediction a common positive multiple of the encoded scalar on both sides. Its correlation and squared correlation strictly dominate the alternative. It realizes the upper energy bound, which for the opposite signs is also the squared correlation there. This proves simultaneous attainment for all three heads. Use just the present class if $z=0$ or just the other class if $\delta\ge\pi/3$. If two public symbols fail without a private state, two reachable pairs cannot work either. They would have to use two distinct public symbols, leaving no private distinction. The readable constructions in \appref{app:angles} and \secref{sec:three} give all remaining upper bounds.

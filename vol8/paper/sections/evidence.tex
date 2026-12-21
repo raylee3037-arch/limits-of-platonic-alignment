@@ -1,0 +1,72 @@
+\clearpage
+\section[Computational checks]{What was enumerated and what was fitted}\label{app:evidence}
+
+The behavioral analysis is in \appref{app:behavior}. The tests below use finite population distributions with explicit probabilities. No trained network or held-out neural representation is used. Integer or rational certificates are distinguished from floating-point checks. The companion scripts write full result series, including unsuccessful fits.
+
+\subsection{Two requests}
+
+\lead{Coordinate and information budgets.}
+For each of five switch rates \code{width.py} reconstructs both the unlabelled and labelled positive pairs, compares the eigenvalues with the analytic formulae and tests the optimal cross-device errors at every admissible width. The request calculation in \code{request_cost.py} includes 205 information budgets, a scalar root solve for the orientation crossing, partitions of the minimal grouped experiment, and $9\cdot33$ checks of the globally whitened score on the three-symbol construction. The crossing value in Theorem~\ref{th:info} is numerical. Existence and uniqueness follow from the derivative argument.
+
+\lead{Changing the pairing law.}
+In \code{across.py} we realize 49 relative orientations by actual label couplings. For $q=m+1$ uniform classes take the matrix $H$ of simplex rows, independent labels, $\xi=1/2$ and $\pi=(\JJ+H P H^\top/m)/q^2$ for orthogonal $P$, with $\JJ$ all ones. This is nonnegative by the simplex norms and gives $C=P/(2m)$. The eigenframes, trace bounds, determinant correction and two radii agree to within $5\cdot10^{-13}$ in the checks (PCG64 seed 14041). The same program tests seven nonzero anchor strengths, exact cancellation and 220 switch settings for Corollary~\ref{cor:mix}. For three disjoint three-edge paths it enumerates all component assignments including overlapping supports with one to three public symbols. With two symbols the optimum peak load is six. Among 882 channels with probabilities in $\{0,1/2,1\}$ and peak load at most five, the smallest $D_1+D_2$ is $1/2$. The general lower bound is only $1/162$ here.
+
+\lead{Writing first.}
+Starting from the six object-request atoms, \code{prewrite.py} checks 728 symmetric configurations and 1,260 asymmetric ones. The 174,780 ordered pairs tested in the relevant angular range include 87,356 with opposite order and 87,306 comparing the correlation and squared-operator problems. The latter check computes conditional prediction on scalar level sets, including coincidences of distinct public records. The largest numerical residual in the equalities was below $6.1\cdot10^{-15}$. The program \code{coin.py} checks both entropy constructions on 1,000 additional random channels and tests the binary-source equations in 909 configurations. These are finite checks of the formulas. The proofs in Appendices~\ref{app:early} and~\ref{app:seed} apply throughout the parameter ranges.
+
+\lead{Varying the writer.}
+The program \code{switch.py} uses five switch probabilities and 101 reliability values each. It also evaluates 96 cases on both sides of the endpoint transition of Theorem~\ref{th:angles}. We tested asymmetric channels in 1,280 further cases (PCG64 seed 14031). Half retain the current label. The rest include both general channels and small corruptions of readable records. We optimize the two balanced quadratic forms for signed correlation and the form for prediction energy. The largest observed dual gap was below $2\cdot10^{-15}$. No test of a stated angle lower bound failed at tolerance $2\cdot10^{-7}$. An energy maximizing vector can have colliding outputs. This numerical check cannot decide exact attainability for an unrestricted predictor.
+
+\lead{From the positive pairs to the interval proof.}
+The two algebraic expressions for the cross term in \appref{app:coupled} must agree for both relative signs. The program \code{cross.py} forms the six-state joint probabilities, passes them through two independently chosen channels and squares the resulting operator \emph{before} compressing it. For 1,120 asymmetric cases with three to eight output symbols and seven switch probabilities (PCG64 seed 14039), the coordinate, determinant and derivative identities agreed to within $1.1\cdot10^{-12}$. The same program enumerates both sign choices in 287 binary cases, grouping equal scalar values for unrestricted prediction. These tests check the translation of the operator into coordinates. The exhaustive exclusion in \code{cone.py} uses only integer arithmetic and no samples.
+
+\lead{Optimization misses.}
+On symmetric three-symbol writes, parameterize the unit centred contrast on each side by an angle. Run BFGS on the two angles at $\beta\in\{.2,.5,.8\}$ and $r\in\{0,.22,.78,1\}$ from 24 random starts per objective and setting (PCG64 seed 14032). The last objective in Table~\ref{tab:fit} is the quadratic \emph{upper bound} on explained energy. A separate floating-point lookup of conditional means at fitted coordinates agreed within $4\cdot10^{-16}$. A pair of nearly equal scalar codes can remain distinct in such a lookup.
+
+\begin{table}[ht]\centering\small
+\caption{Local search compared with known optimal values. A hit is a deficit at most $10^{-8}$. The last column gives SciPy precision-loss statuses across all starts. They can occur on either hits or misses.}\label{tab:fit}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Objective & Starts & Hits & Misses & Precision loss\\
+\midrule
+Identity &288&245&43&53\\
+Fitted linear &288&176&112&64\\
+Prediction energy &288&254&34&55\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Posterior supports and actual pairs}
+
+The rational enumeration in \code{latin.py} tries all $\binom{16}{10}=8{,}008$ bases per Latin square. The split square has eight vertices with four equal entries each. The cyclic square has sixteen with seven positive entries and twelve with eight. For the smaller budgets the program also minimizes the quadratic discrepancy on each possible support by the stationary equations, checking the boundary at smaller supports. The program \code{visibility.py} verifies the posterior mixtures and deterministic partitions for the sixteen combinations of world, hint, writing time and randomization in Theorem~\ref{th:table}. The product and one-bit checks in \code{blocks.py} and \code{onebit.py} include the two- and three-observation blocks, both single-cell signs and all 4,096 words in the two-observation example.
+
+The 80 cases in \code{traffic.py} reconstruct reversible positive pairs after the record is selected. The controls expose the entire object or remove the matching advantage. In the cyclic world take the four-state rewrite designed for no hint. The per-coordinate gain of the feasible tilt over the faithful identity score at $\rho=0,.01,.1,1$ was respectively below $2\cdot10^{-14}$ in magnitude, $6.89\cdot10^{-9}$, $6.89\cdot10^{-7}$ and $6.93\cdot10^{-5}$. A small gain can be hard to detect through optimization. The strict test uses the posterior condition.
+
+\subsection{Paying for one bit with and without symmetrization}
+
+The program \code{bit_cost.py} averages independent positions within each observation and evaluates the induced operator on the invariant subspace. The residuals of the leading eigenvectors were below $5\cdot10^{-13}$. Separately \code{closed.py} uses deterministic messages and reconstructs every joint entry for each directed edge and bank message at $n=1,2$. For $n=2$ these are $8\cdot144\cdot16^2=294{,}912$ entries. Both laws have 18,432 record rows before adding the predictor. The eigenvalue equations have maximum absolute residual below $2\cdot10^{-15}$. Scalar evaluations extend to $n=48$ at 216 decimal digits of working precision.
+
+\begin{table}[ht]\centering\small
+\caption{Two observations in the cyclic world. The first row stores only the present class in the training record and keeps the future privately. The next two save one private bit from an optimal exact bank. The last column measures total error after one common orthogonal fit.}\label{tab:bitcost}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Record & $\bar C$ & $r$, original law & $r$, fixed rate & $\sqrt m E$, fixed rate\\
+\midrule
+Class only &0&0&0&0\\
+Randomized positions & $1/36$&.000168758&.000683064&.002645496\\
+Deterministic & $1/36$&.000168758&.000683078&.002645552\\
+Full object &15&.003922445&.015867021&.061454642\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The equality of posterior discrepancies in Table~\ref{tab:bitcost} does not entail equality of eigenvectors or finite-$n$ errors. In \code{design.py} the general construction of \appref{app:rates} is tested for one, two and three observations, up to 1,728 ordered edges. Eleven deterministic policies at $n\le2$ are checked by applying the fixed-rate transition to every frequency. The largest equation residual was below $7\cdot10^{-15}$.
+
+\Needspace{24\baselineskip}
+\subsection{Orientations and spectra}
+
+There are $15\cdot30^5=364{,}500{,}000$ entries over the five-site cuts with complementary cuts identified. The program \code{world5.py} compares all of them, including zeros, under the specified permutations. The program \code{isopair.py} checks both coefficient arrays over $\mathbb Q(\sqrt3)$ in the strengthened example. It then constructs the actual 150-state operators. The largest difference between corresponding sorted eigenvalues in ordinary precision was below $5\cdot10^{-16}$. The spectral equality is proved algebraically in \appref{app:five}.
+
+For the experiment without the extra harmonic, \code{rings.py} fixes one angle, enumerates all 32 sign patterns per world and optimizes the four remaining angles by BFGS (PCG64 seed 14035). The $10^{-8}$ criterion here is on the deficit divided by $\gamma$, relative to the optimum \emph{within that sign pattern}. Of 768 starts in each world, 635 and 639 respectively met it. The corresponding precision-loss counts were 224 and 302. These are restricted searches inside the target frames. They cannot change the determinant pattern or sample all independent solutions of a full neural training problem. Both BFGS experiments use analytic gradients checked by central differences, at most 500 iterations and gradient tolerance $10^{-10}$. Finally \code{quartic.py} evaluates the explicit four-dimensional path. At $t=1/512$ the deficit divided by $\gamma t^4$ was $0.0156249934$, compared with $1/64$.
+
+The construction in \appref{app:stable} is checked by \code{frames.py} in 485 two-dimensional extensions with up to 25 requests. It checks 264,336 partitions of the smaller quotients, reconstructs 12,484 disjoint spanning trees within their respective packs and checks the cubic bases by 6,351 pair deletions. For 104 designs it also tests the actual pinned skew matrix with integer directions by elimination modulo 1,009. Full column rank there implies full column rank over the reals. This test alone does not certify global rigidity of those sampled directions. In the four-site example, repeating the lines in the two planes, applying $\diag(1,2)$ to the second set, and changing only one line give ranks $17,17,18$ out of 18, respectively. The two upper bounds of 17 follow from the explicit dependence in \appref{app:stable}. In the third case the smallest singular value after normalizing the directions was about $0.06437$ in the pinned skew coordinates.
+\FloatBarrier

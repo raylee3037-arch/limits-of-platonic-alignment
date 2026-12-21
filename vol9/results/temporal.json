@@ -1,0 +1,218 @@
+{
+  "four": {
+    "min_mass": [
+      0.004576456543960196,
+      0.002288228271980098
+    ],
+    "equal_weight_max_difference": 4.440892098500626e-16,
+    "gate_margins": [
+      0.24999999999999994,
+      0.24999999999999994,
+      -0.24999999999999994,
+      -0.24999999999999994
+    ],
+    "extra_scalar_mse": [
+      0.0,
+      0.0625
+    ],
+    "stochastic_writer_entropy": 0.24194073285321088,
+    "stochastic_gain_scale": 0.03
+  },
+  "pairs": [
+    {
+      "release": 0,
+      "angle_deg": 0.0,
+      "C": 0,
+      "total_squared": 0.0
+    },
+    {
+      "release": 0.0625,
+      "angle_deg": 3.6761896799461797,
+      "C": 0.1875,
+      "total_squared": 0.012345901823281658
+    },
+    {
+      "release": 0.375,
+      "angle_deg": 10.324322780275077,
+      "C": 1.125,
+      "total_squared": 0.09714572706394553
+    },
+    {
+      "release": 1,
+      "angle_deg": 22.5,
+      "C": 3,
+      "total_squared": 0.4567228049322818
+    }
+  ],
+  "echo": [
+    {
+      "n": 1,
+      "split": false,
+      "gamma": 0.6,
+      "states": 2,
+      "entropy": 0.72,
+      "channels": 2,
+      "real_modes": 1,
+      "minimum": 0.6000000000000001,
+      "crosstalk": 1.26891202065395e-16
+    },
+    {
+      "n": 1,
+      "split": false,
+      "gamma": 0.9,
+      "states": 2,
+      "entropy": 0.81,
+      "channels": 1,
+      "real_modes": 1,
+      "minimum": 0.9000000000000001,
+      "crosstalk": 0.0
+    },
+    {
+      "n": 1,
+      "split": true,
+      "gamma": 0.6,
+      "states": 2,
+      "entropy": 0.36,
+      "channels": 3,
+      "real_modes": 3,
+      "minimum": 0.6,
+      "crosstalk": 0.0
+    },
+    {
+      "n": 1,
+      "split": true,
+      "gamma": 0.9,
+      "states": 2,
+      "entropy": 0.81,
+      "channels": 3,
+      "real_modes": 3,
+      "minimum": 0.9000000000000001,
+      "crosstalk": 0.0
+    },
+    {
+      "n": 2,
+      "split": false,
+      "gamma": 0.6,
+      "states": 4,
+      "entropy": 1.44,
+      "channels": 9,
+      "real_modes": 3,
+      "minimum": 0.6,
+      "crosstalk": 6.732063697921949e-16
+    },
+    {
+      "n": 2,
+      "split": false,
+      "gamma": 0.9,
+      "states": 4,
+      "entropy": 1.62,
+      "channels": 3,
+      "real_modes": 3,
+      "minimum": 0.9000000000000002,
+      "crosstalk": 2.7755575615628914e-17
+    },
+    {
+      "n": 2,
+      "split": true,
+      "gamma": 0.6,
+      "states": 4,
+      "entropy": 0.72,
+      "channels": 15,
+      "real_modes": 15,
+      "minimum": 0.5999999999999998,
+      "crosstalk": 8.993834424997155e-17
+    },
+    {
+      "n": 2,
+      "split": true,
+      "gamma": 0.9,
+      "states": 4,
+      "entropy": 1.62,
+      "channels": 15,
+      "real_modes": 15,
+      "minimum": 0.9000000000000002,
+      "crosstalk": 1.8875832159447664e-16
+    },
+    {
+      "n": 3,
+      "split": false,
+      "gamma": 0.6,
+      "states": 8,
+      "entropy": 2.16,
+      "channels": 35,
+      "real_modes": 7,
+      "minimum": 0.5999999999999993,
+      "crosstalk": 3.2522796954599814e-15
+    },
+    {
+      "n": 3,
+      "split": false,
+      "gamma": 0.9,
+      "states": 8,
+      "entropy": 2.43,
+      "channels": 7,
+      "real_modes": 7,
+      "minimum": 0.8999999999999987,
+      "crosstalk": 4.6805398318361535e-17
+    },
+    {
+      "n": 3,
+      "split": true,
+      "gamma": 0.6,
+      "states": 8,
+      "entropy": 1.08,
+      "channels": 63,
+      "real_modes": 63,
+      "minimum": 0.6000000000000012,
+      "crosstalk": 3.9984529446830483e-16
+    },
+    {
+      "n": 3,
+      "split": true,
+      "gamma": 0.9,
+      "states": 8,
+      "entropy": 2.43,
+      "channels": 63,
+      "real_modes": 63,
+      "minimum": 0.8999999999999987,
+      "crosstalk": 5.251372143658716e-16
+    }
+  ],
+  "supports": [
+    {
+      "edge": 2,
+      "centred_D": 3,
+      "centred_R": 2.8284271247461903
+    },
+    {
+      "edge": 3,
+      "centred_D": 4,
+      "centred_R": 3.4641016151377544
+    },
+    {
+      "edge": 4,
+      "centred_D": 5,
+      "centred_R": 4.0
+    },
+    {
+      "edge": 5,
+      "centred_D": 6,
+      "centred_R": 4.47213595499958
+    },
+    {
+      "edge": 8,
+      "centred_D": 9,
+      "centred_R": 5.656854249492381
+    },
+    {
+      "edge": 16,
+      "centred_D": 17,
+      "centred_R": 8.0
+    },
+    {
+      "edge": 62,
+      "centred_D": 63,
+      "centred_R": 15.748015748023622
+    }
+  ]
+}

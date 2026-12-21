@@ -1,0 +1,24 @@
+\sect{A finite public list for a whole batch}{Batch lists}{app:lists}
+
+\begin{proof}[Proof of Theorem~\ref{th:batch}]
+For each edge, exact answers give $H(S\mid Y)\ge H(Z_i,Z_j\mid Y)$. The sum of both directional conditional entropies is at most this joint entropy. Shannon entropy dominates negative log collision probability. Averaging over oriented edges and using Jensen and \eqn{eq:pearson} yields
+\begin{equation}\label{eq:lowerbatch}
+ R_{\rm pk}\ge R_{\rm av}\ge 2\log q-2\log(1+\Xi).
+\end{equation}
+Apply Lemma~\ref{lem:drift} to any admissible writer.
+
+For the upper bound, take $M$ independent objects, choose a uniform position $S$ to be the true one, and publish the entire list. Equivalently insert the given object at a uniform position and draw the other entries independently. Repetitions are allowed. Given the list the posterior is the empirical law. Each edge gives a sample of $M$ independent uniform pairs. If a first label occurs $a>0$ times, the empirical second label in that row has expected Pearson discrepancy $(q-1)/a$ by the multinomial variance. The row has mass $a/M$. Consequently
+\begin{equation}\label{eq:list}
+ \Xi=\frac{q(q-1)}M\big[1-(1-1/q)^M\big]\le q(q-1)/M .
+\end{equation}
+Lemma~\ref{lem:upper} applies. For an independent rewrite the new table includes the true pair and $M-1$ independent uniform pairs. Take $M=\lceil4p^2q^2/\epsilon^2\rceil$.
+
+To reduce the public alphabet, fix the attained eigenframe. For each message retain the posterior of $X$, the unnormalized first moments of the frame by edge and current class, the second moments by edge, and the contribution to $\Xi$. All are conditional on that message. The dimension is at most
+\[
+ |\supp X|+2|E|qm+|E|m(m+1)/2+1 .
+\]
+Here the first-moment allowance also covers target cross moments. By affine elimination one more than this many messages with new weights suffice to preserve the averages. Reconstruct the write by Bayes' rule without changing the conditional law inside a retained message. This keeps the $P,J$ averages, whitening and target distance. Same-record reversal is unchanged within each message. Hence the eigen-equation still holds pointwise, and the complement estimate of \appref{app:attained} excludes additional optima. For independent rewriting, also preserve for each object and edge the unnormalized first moments of the reverse output, adding at most $|E|\,|\supp X|m$ entries. This proves the public bit bound.
+\end{proof}
+
+\lead{Variable switching and tolerances.}
+For $q=d^n$ use a list of $M=\lceil C_0d^{2k}\rceil$ on $k$ copies, and publish the rest completely. Independence gives $1+\Xi_n=d^{n-k}(1+\Xi_k)$. Each edge still has the same table law. Choose $k$ by rounding $[n-\log_d(1+L^2)]_+$ upward, adding a fixed number of copies and capping at $n$. For $k<n$ the extra copies can ensure $1+\Xi_n\le1+L^2/4$. For $k=n$ take $C_0$ sufficiently large using the lower bound on $L$. Lemma~\ref{lem:upper} gives feasibility. Equation~\eqref{eq:lowerbatch} and Lemma~\ref{lem:drift} give the matching lower order. This existence argument does not minimize the sum of public and private bits. The special two-group construction of study 014~\cite{prev} reaches $6n$ total bits deterministically.

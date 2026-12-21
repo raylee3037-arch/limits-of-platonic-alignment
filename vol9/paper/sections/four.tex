@@ -1,0 +1,53 @@
+\sect{A four-state price table}{Four states}{sec:four}
+
+Write $A=(U,V)$ and $C=(C_1,C_2)$ as sign pairs, and $B=(J,\sigma)$ with $J\in\{1,2\}$ and $\sigma$ a sign. All three marginals are uniform. Index the centered bases from zero and set
+\[
+ u=(UV,U,V),\qquad v=(\Ind_{J=1}-\Ind_{J=2},\sqrt2\sigma\Ind_{J=1},\sqrt2\sigma\Ind_{J=2}),
+ \qquad w=(C_1C_2,C_1,C_2).
+\]
+Let $[ijk]$ denote a coordinate tensor. Take $a=1/(2\sqrt2)$ and $d=1/4$. The actual probability mass is $(1+\sum T_{ijk}u_iv_jw_k)/64$, with either of the following tensors,
+\begin{equation}\label{eq:four}
+ T_D=a[000]+d[111]+d[222],\qquad
+ T_R=d([001]+[100]+[012]+[220]).
+\end{equation}
+The laws are strictly positive. They have identical pair marginals and identical row Grams on all three single-leg unfoldings. The public record must reveal $U$, with $\norm{\E(V\mid Y)}_2^2\le\delta\in[0,1]$. An independent public scheduling flag is allowed. Appendix~\ref{app:gate} realizes this test with a predictive training law.
+
+\begin{thm}[Best worst-channel gain]\label{th:four}
+For zero moment cross-talk, put $z_*=\min(1,\delta+h\Ind_{b\ge2})$. The largest achievable minimum gain at each width is given below. A zero entry means infeasibility.
+\end{thm}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+World & One channel & Two channels & Three channels\\\midrule
+$D$ & $\max(d,a\sqrt{z_*})$ & $\min(d,a\sqrt{z_*})$ & $d\sqrt{z_*}$\\
+$R$ & $d$ & $d\sqrt{z_*}$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\title in {0/{World $D$},7.3/{World $R$}}{
+\begin{scope}[shift={(\x,0)}]
+ \foreach \i in {1,2,3} {\node[left] at (0,\i*.65){\i};\draw[guide](0,.65*\i)--(5.5,.65*\i);}
+ \foreach \i/\t in {0/0,1.8/{1/8},3.6/{1/4},5.4/{3/8}}{\draw[guide](\i,.25)--(\i,2.03);\node[below] at (\i,.25){$\t$};}
+ \node[anchor=west] at (-.25,2.37){\title};
+ \draw[axis](0,2.06)--(0,.25)--(5.55,.25);
+\end{scope}}
+\draw[primary](0,.65)--(1.8,.65);\draw[primary](1.8,1.3)--(3.6,1.3);\draw[primary](3.6,1.95)--(5.4,1.95);
+\draw[second](7.3,.65)--(10.9,.65);\draw[second](10.9,1.3)--(12.7,1.3);
+\foreach \x/\y in {0/.65,1.8/1.3,3.6/1.95}{\fill[teal](\x,\y)circle(2.1pt);}
+\foreach \x/\y in {7.3/.65,10.9/1.3}{\fill[rust](\x,\y)circle(2.1pt);}
+\foreach \x/\y/\c in {1.8/.65/teal,3.6/1.3/teal,10.9/.65/rust}{\draw[fill=white,\c](\x,\y)circle(2.1pt);}
+\end{tikzpicture}
+\bcap{Maximum simultaneous channels versus $H(S\mid Y)$ in bits at $\gamma=1/8$, $\delta=0$ and $b\ge2$. A filled endpoint is included. One physical two-state slot suffices for every finite price shown.}
+\end{center}
+
+For $0<\gamma\le1/4$ the second channel costs $(8\gamma^2-\delta)_+$ bits in $D$ and $(16\gamma^2-\delta)_+$ in $R$. The latter price buys three channels in $D$. The general slice bound $k\le s(1+\varepsilon^2)$ from \appref{app:event} gives $\varepsilon\ge1/\sqrt2$ for three channels in $R$. The exact threshold is higher.
+
+\begin{thm}[First feasible cross-talk]\label{th:critical}
+For $0<\gamma\le1/4$, put $g=4\gamma$. In $R$ three channels are impossible below $\varepsilon_0$. At $\varepsilon=\varepsilon_0$ they are possible exactly under the following condition,
+\[
+ \varepsilon_0=\sqrt{(1/2+\sqrt2)/3}\simeq0.798794,\qquad
+ z_*\ge Z(g)=g^2\left(1+\frac{1+\sqrt2}{4-2g^2}\right).
+\]
+\end{thm}
+At $\gamma=1/8$ and $\delta=0$, the third channel in $R$ first becomes feasible at a conditional cost of $0.422444$ bits. Each product at this construction still has event MSE $63/64$. For other tolerances \appref{app:critical} eliminates the writer by a three-dimensional matrix inequality.

@@ -1,0 +1,29 @@
+\sect{What changes when the histories are separate?}{Different receivers}{sec:receivers}
+
+Suppose the same controller sends $(x_0,a)$ to one learner and $(b,c)$ to another after each probe. Both learners can still be tested on all four current questions. Neither sees the other learner's earlier replies. Exact alignment under the conditions of \thref{th:rates} costs $4n+1$ private bits in the cyclic law. Combining the very same messages into one archive costs $5n$. The split law costs $4n$ either way.
+
+\lead{Why it works.}
+Publish the high bit of $L=a+2b+3c\bmod4$ for each object. Within each resulting cell, the low bit is fair and independent of either recipient's pair. Publish the differences of the low bits from the first and retain only one common bit plus four bits per object. Each separate history still admits a uniform 32-word current cell. The merged archive resolves the low bit. The construction uses no additional randomness.
+
+\begin{thm}[Which questions may be left open?]\label{th:menu}
+At each stage an outside user requests one pair from a known nonempty menu, with positive probability on every option. The requests are independent across time and of the source and writing. Only these pairs are required in the public log before the final probe. In the cyclic law the optimal exact price is $4n+1$ bits if and only if no nonfinal menu contains all three edges incident to any one coordinate.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab/\edges/\col in {1.8/Four-cycle/{0/1,1/2,2/3,3/0}/teal,7.3/Triangle/{0/1,1/2,2/0}/teal,12.7/Star/{0/1,0/2,0/3}/rust}{
+\begin{scope}[xshift=\x cm]
+\coordinate (a0) at (-.96,.65);\coordinate (a1) at (.96,.65);
+\coordinate (a2) at (.96,-.65);\coordinate (a3) at (-.96,-.65);
+\foreach \a/\b in \edges{\draw[\col,thick] (a\a)--(a\b);}
+\foreach \j in {0,1,2,3}{\node[circle,fill=white,draw=\col,thick,inner sep=2pt,minimum size=15pt,font=\footnotesize\sffamily] at (a\j){\j};}
+\node[text=\col,font=\small\sffamily\bfseries] at (0,-1.23){\lab};
+\end{scope}}
+\end{tikzpicture}
+\bcap{Any subgraph of the first two menus permits the one-bit overhead. The last forces strictly more. All three experiments keep the full training graph.}{fig:menus}
+\end{center}
+
+\lead{What this settles about representation.}
+The price concerns a common physical coordinate convention, a specified family of positive pairs, and the information available at each comparison. It is possible to change the relation being evaluated, keep a fixed alignment between independently learned frames, and make the stored histories substantially different. The motion of the controller determines the observable conditional distributions. The predictive objective must still select a common plane. Neither cut spectra nor the amount of information retained alone decides both questions.
+
+The following proofs separate the training argument from the coding argument. They use finite-dimensional probability and linear algebra. A tensor subrank or a scalar conditional entropy alone would leave the calibration test unresolved.

@@ -1,0 +1,62 @@
+\sect{The part of a frame that depends on the archive}{Dependence on the archive}{app:frame}
+
+Use probability-weighted inner products, with Frobenius norms over columns. Write $P$ for conditioning on $(i,Z_i)$, $\Pi_B$ for conditioning on $B$ and $C=I-\Pi_B$. We also allow compression of the physical swap to any observable function space containing the functions of $B$. The reversal and both redraws are self-adjoint contractions. We have $\Pi_B WH=0$ by independence given the time and edge. Put $\lambda=1-p$, $c=\sqrt{\Xi}$ and $x=pc$.
+
+\begin{lem}\label{lem:deviation}
+Every optimum, including every limit of maximizing frames, satisfies
+\[
+ \frac{79}{200}x\le s:=\|CF\|\le D:=\min_Q\|F-HQ\|\le c/3,\qquad
+ r:=\|(I-P)F\|\le8x/3 .
+\]
+For $c=0$, each head attains its optimum exactly on the orbit of $H$.
+\end{lem}
+
+\begin{proof}
+Write $T=T_p$. The scores to maximize are correlation $\langle F,TF\rangle$, fitted linear energy $\|F^*TF\|_F^2$ and unrestricted energy $\|\E[TF\mid F]\|^2$. Replace correlation by the square of its positive part divided by $m=3$, preserving its maximizing sequences. This score lower bounds the other two by a scalar predictor. All three are bounded by $\|TF\|^2$.
+
+\lead{A feasible improvement.}
+Whiten $H+pWH$ within each request to get $F^\circ$. The local Gram before whitening is $I+p^2G_i$, where $G_i$ is the Gram of $WH$ and $0\preceq G_i\preceq I$ by Jensen's inequality. Diagonalization gives
+\[
+ \|F^\circ-H\|\le x,\qquad p\langle F^\circ-H,WH\rangle\ge x^2/\sqrt{1+p^2}.
+\]
+Indeed the contributions of an eigenvalue $v$ are $2(1-1/\sqrt{1+p^2v})$ to squared distance and $p^2v/\sqrt{1+p^2v}$ to the inner product. Since $TH=\lambda H+pWH$ and $T\succeq-(p+16p^2)I$, the gain in correlation over $m\lambda$ is at least
+\[
+ (2/\sqrt{1+p^2}-\lambda-2p)x^2\ge .96x^2 .
+\]
+Consequently the optimal score exceeds or equals $m\lambda^2+(9/5)x^2$.
+
+\lead{Separating the fluctuations.}
+Put $g=PF=HA_i$ and $u=F-g$. Local whitening gives $\|A_i\|_{\op}\le1$. Set $y^2=p^2\E\|A_j-A_i\|_F^2/2$. Then
+\[
+ Tg=\lambda g+e,\qquad e=p(WH)A_j+16p^2H(A_j-A_i).
+\]
+The two summands are orthogonal. The first has conditional mean zero given $B$, the second is measurable in $B$. This distinction lets us bound dependence on the archive even at fixed time, prompt and current label.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\plate{The score bound and attainment}{app:attain}
+\noindent\emph{Completion of the proof of Lemma~\ref{lem:deviation}.}
+The preceding summands have norm at most $x$ and $16\sqrt2 p\,y\le3y/8$. Symmetry gives $\langle g,e\rangle=-16y^2$. Also $\langle e,u\rangle\le xs+3yr/8$ and $\|Tu\|\le r/50$. Expanding $\|Tg+Tu\|^2$ with $\langle g,Tu\rangle=\langle e,u\rangle$ gives
+\begin{align*}
+ \|TF\|^2-m\lambda^2
+ &\le -.96r^2-31y^2+x^2+2xs+.04xr+.77yr\\
+ &\le 1.01x^2+2xs-\tfrac34 r^2-30y^2 .
+\end{align*}
+The last line uses $.04xr\le.01x^2+.04r^2$ and $.77yr\le y^2+.16r^2$. Comparison gives $s\ge79x/200$. Using $s\le r$ gives $r\le8x/3$ and $y^2\le x^2/49$. On the complete request graph the normalized adjacency has a gap of at least $1/2$. With $P_H$ the projection onto the common columns, the principal-angle bound $1-v\le1-v^2$ for $0\le v\le1$ gives
+\[
+ D^2\le 2\|(I-P_H)F\|^2\le 2r^2+4y^2/p^2\le c^2/9 .
+\]
+When $c=0$, $H$ achieves the upper bound and the entire orbit is optimal. \hfill$\square$
+
+\begin{lem}\label{lem:attain}
+If the conditional pair table $\mu$ has the same distribution on every oriented edge, all three heads attain their optima on one common plane.
+\end{lem}
+\begin{proof}
+Consider functions $f(\mu,Z_i)$ using the same rule on each edge. Reversing averages $f(\mu^\top,Z_j)$ over the observed row. Same-label reversal draws a new table conditional on the prescribed label. Ordinary redraw conditions on the current label. Thus the subspace is invariant. Its centered functions have the same inner products on each request. Since $H^*TH=\lambda I$, it contains at least three eigenvectors of eigenvalue at least $\lambda$.
+
+For a unit scalar function centered on each request and orthogonal to the common columns, put $g=Pf$, $u=f-g$. On $g$, the compression to $P$ acts on label coefficients by $(\lambda-16p^2)I+16p^2\adj$, with $\adj$ normalized adjacency. The off-diagonal part has norm at most $2p$. With $\|Tu\|\le2p\|u\|$, $\|Tf\|^2$ is bounded by the quadratic form at $(\|g\|,\|u\|)$ of
+\[
+ \begin{pmatrix}(\lambda-8p^2)^2+4p^2&2p\\2p&4p^2\end{pmatrix}
+ \prec \lambda^2 I .
+\]
+The difference has diagonal entries at least $11p^2$ and $.9$, with positive determinant. Compressing $T^2$ to the centered space therefore leaves exactly three top slots. The eigenbasis above is locally white and attains the energy bound with a linear predictor. The same plane maximizes correlation by $\langle f,Tf\rangle\le\|Tf\|$. Strict separation excludes other maximizing planes.
+\end{proof}

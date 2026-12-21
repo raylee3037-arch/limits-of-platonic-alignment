@@ -1,0 +1,42 @@
+\section[One fixed matrix]{What remains fixed when the question changes?}\label{sec:setting}
+
+The Platonic Representation Hypothesis asks whether different models approach a shared statistical description of the world \cite{huh}. Figure~4 of Wang et al.\ \cite{debate} raises a difficulty for one reading of this hypothesis. A grey rat is closer to the grey elephant by colour and to the apple by size. If a learned geometry is to settle both questions, where does the question enter?
+
+Let $x$ be an object and $c$ a request. Consider the family of kernels
+\[
+  K_c(x,x')=z(x)^\top D_c^\top D_c z(x').
+\]
+Replacing every $D_c$ by an orthogonal transformation of a single map leaves all comparisons unchanged. Positive rescalings preserve their order too. A switch of emphasis between directions can change the order. The same underlying $z$ could support both answers. It may even admit the same coordinates across modalities after a single orthogonal transformation. The key distinction is between varying the \emph{measurement} and varying the \emph{calibration}.
+
+\chart{ht}{choices}{A fixed change of coordinates can serve both questions. Only the measurement changes. The values below the three objects are a binary idealization of the orders in Figure~4 of \cite{debate}. The two class contrasts have correlation $1/2$ after one choice of signs.}{fig:choices}
+
+\subsection{What an independent training guarantee means}
+
+Work on finite supports with their positive masses. A model sees a local record. The rule that creates it, the positive-pair sampler, the memory that can survive the removal of the object and the measurement convention are chosen before training. A request can be known, inferred from a signal or entirely absent at a particular step. The access rule at that step matters. We say a distinction is \emph{held in suspension} if it survives for a later request while the current training input withholds the specified information about it. A later step can release it. There need be no factor that is always irrelevant.
+
+Each admissible encoder outputs an $m$-component row $F$. Unless specified, we centre and whiten \emph{within each request},
+\[
+     \E[F\mid c]=0,\qquad \E[F^\top F\mid c]=I_m .
+\]
+Use the same encoder on the two records of one positive pair. On the observed record space let $T$ denote conditional prediction of the other record. Our laws are reversible, so $T=T^*$ in the inner product weighted by the actual record probabilities. All outputs of an encoder are functions of its allowed inputs. The predictor sees only the encoded row. Under squared prediction loss, maximizing the following scores is equivalent to minimizing the corresponding loss. We use the scores
+\begin{equation}\label{eq:heads}
+  \tr(F^*TF),\qquad \|F^*TF\|_F^2,\qquad
+  \|\E[TF\mid F]\|_F^2 .
+\end{equation}
+These are the identity, fitted linear and unrestricted predictor, respectively. Here $F^*G=\E[F^\top G]$ and $\|F\|_F^2=\tr(F^*F)$ for row-valued functions. The identity loss is $2m$ minus twice its score. The other losses are $m$ minus their scores by orthogonal projection. The last two scores are at most $\|TF\|_F^2$. A frame made of eigenfunctions attains this bound with a linear predictor. In statements per coordinate we divide the scores by $m$.
+
+For each model require at least one population optimum. Take \emph{any} independently chosen optimum in each model. On paired deployment events $e$, including the request, time, physical history and realized device randomness, require
+\begin{equation}\label{eq:alignment}
+      F_d(e)Q_d=H(e),\qquad Q_d\in\Ogroup(m).
+\end{equation}
+There is one $Q_d$ per trained model, valid on every event. Reflections are allowed. For pure mutual alignment $H$ can be the output of the first selected model. For \emph{anchored} alignment fix $H$ in advance. We also consider the intermediate requirement that each request have its prescribed within-request Gram matrix and that all models be mutually aligned by one matrix per model. This requires the relative coordinates across requests to be the same across optima. It does not prescribe those relative coordinates in advance.
+
+For a fixed tuple of outputs, stack the rows over \emph{all} events. Equal row Gram matrices are necessary and sufficient for mutual alignment. The correspondence on their spans is isometric and extends orthogonally. Separate checks on diagonal blocks of the Gram matrix lose the cross-request inner products. For example $(u,u)$ and $(u,-u)$ with $u\ne0$ agree on both within-request blocks. Their cross blocks disagree. If two devices write independently given an object, exact equality after calibration forces the output conditional on that object and request to be deterministic. Two independent draws that agree almost surely must both have point masses. We will need this observation even when the writer is allowed randomization.
+
+\subsection{Scope and connections}
+
+The positive-pair perspective on JEPA motivates the fixed-map question \cite{bl,xin}. We specify the laws used here without assuming identical latent pair laws across all possible models. The results concern population optima with hard whitening. They say nothing by themselves about which optimizer, neural architecture or data scale reaches those optima. Earlier studies in this series developed the fixed-map criterion and the cost of delaying release of a record \cite{series,prior}. Here the dormant coordinate is itself a valid target. Preserving a record for later can change the training optimum now.
+
+Conditional metrics and text-prompted perceptual similarity already implement changes of emphasis \cite{veit,tpips}. Our first question is how many choices an exact selector needs and who must see the object to select one. Multi-criteria dimensionality reduction \cite{fair} motivates the best common plane. We separately examine the \emph{worst} population optimum. Classical posterior splitting and perfect sample privacy \cite{kamenica,rassouli} supply a way to price a hidden record once the test to be cancelled is known. We derive that test from the actual prediction law. Partial-state synchronization \cite{sync} motivates our last question, namely whether sparse contacts pin the relative frames. Disconnected sign choices in $\Ogroup(m)$ play a decisive role.
+
+There are three distinct costs throughout. Conditional mutual information measures how much the current request reveals. A peak number of private states is a one-event storage requirement. A conditional entropy measures average private information given the public record. None is inferred from the number of real-valued coordinates.

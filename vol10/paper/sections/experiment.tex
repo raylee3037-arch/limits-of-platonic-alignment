@@ -1,0 +1,31 @@
+\sect{One calibration across all the questions}{One calibration}{sec:experiment}
+A change of context can reverse a similarity judgment. The same object can be closer to one neighbour in colour and to another in size. What can remain fixed is the change of coordinates \emph{between learners}. This is a concrete question within the wider discussion of representation convergence~\cite{huh,bl,relations}.
+
+\lead{Order of decisions.}
+An observer writes once, then releases the original data. The public bank $Y$ remains available to the learners. Only the controller can read a private state $S$. An action may be useful now even though the next training comparison will be distorted if it reveals too much. We include all observable choices, absences and timing in each learner's record.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink,thick,-{Stealth[length=2.6mm]}] (.2,0)--(15.4,0);
+\foreach \x/\word/\below in {1.15/Write once/{bank and index},4.45/Act or wait/{visible decision},8/Reactivate/{training probe},11.35/Release/{answers and IDs},14.44/Next probe/{old answers}} {
+\fill[teal] (\x,0) circle(2.6pt);
+\node[above=3pt,font=\small\sffamily\bfseries] at (\x,0){\word};
+\node[below=4pt,font=\footnotesize\sffamily] at (\x,0){\below};}
+\draw[rust,thick,->] (1.15,-.72)--(1.15,-1.02)--(11.35,-1.02)--(11.35,-.72);
+\node[below=0pt,text=rust,font=\footnotesize\sffamily] at (6.2,-1.02){Private access survives the earlier comparison};
+\end{tikzpicture}
+\end{center}
+
+\lead{Quantifiers.}
+Choose one causal policy before independent training. Each population optimum set must be nonempty. For \emph{every} draw of optimal frames $F_d$, choose $Q_d\in O(3)$ once per learner so $F_dQ_d=F_eQ_e$ on every matched event. The relative map is $Q_dQ_e^\top$. Reflections are allowed. For finite events equality of the stacked row Gram matrices is equivalent to such a calibration, by extending the isometry between row spans. A test on each context separately omits the cross-context entries. Faithfulness additionally requires agreement with a specified frame.
+
+\lead{Population experiment.}
+Each object has four labels $Z_0,\ldots,Z_3$ in $[4]=\{0,1,2,3\}$. Sample a scheduled probe uniformly. At each date any two labels are independent and uniform before conditioning on the record. Draw an ordered pair $i\ne j$ uniformly, independently of the record. The input to one learner contains $B=(t,i,j,Z_i)$ and its observable archive. Within each request $i$, center and whiten the three columns over all times. Use the same encoder at both endpoints. For $0<p\le1/64$ the positive-pair operator is
+\[
+ T_p=(1-p-16p^2)P+16p^2J+pW.
+\]
+$P$ redraws everything given $(i,Z_i)$. $J$ reverses the edge and independently redraws at the same label value in request $j$. $W$ swaps the edge on the \emph{same} object, time and archive. The same-label draws fix the relative convention across requests. Keeping only $P,W$ would leave independent rotations per request when the record is harmless.
+
+The current reading $Z_i$ is available at this probe. It enters future histories only if the policy or the device records it. A receiver that automatically logs every reading faces an additional obligation. The symbol $j$ names the other request, without disclosing its value.
+
+For squared prediction minimize $\E\|f(F(\omega))-F(\omega')\|_2^2$ under this pair law. Allow an identity head, a fitted linear head or any function of the current representation. This is the finite hard-whitened experiment of~\cite{prior}. Changing the pair law, allowing a predictor extra inputs, or training a different encoder per context changes the problem.

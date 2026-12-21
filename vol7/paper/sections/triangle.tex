@@ -1,0 +1,75 @@
+\section[Which signals can be shared?]{Pairwise access and the best global alignment}\label{sec:triangle}
+
+So far a common signal could be made available. We now remove that assumption. Let $W_1,\ldots,W_J$ be independent copies of the six-phase process \eqn{eq:phase}. Device $i$ can select at most one index from a nonempty set $\mathcal S_i$. The decision and the possibility of a miss precede any view of these phases. The learner observes the returned phase $Y$ or a blank, together with its allowed local record. Across devices the private variables are independent of one another and of the phases. Their local pair dynamics may be any finite reversible positive semidefinite law.
+
+The physical restriction is one response per deployment event. No clock, shared coin or second response coordinates the choices. Marginal deployment and training laws agree. First allow full freedom to implement independent randomized choices with a successful response and no extra record. Later we impose the cost of opening a real gate.
+
+\begin{thm}[Incidence formula]\label{thm:incidence}
+Let $\Delta(\mathcal S)$ be the probability simplex on the given support. Define
+\begin{equation}\label{eq:incidence}
+ \Gamma=\max_{p_i\in\Delta(\mathcal S_i)}
+                   \min_{i<k}\sum_j p_{ij}p_{kj}.
+\end{equation}
+The minimum possible $\D_0$ is $2-2\Gamma$, for each of the three heads. Even arbitrary centered white readouts have no smaller error. If a common index exists, $\Gamma=1$. In its absence $\Gamma\le1/4$, with equality precisely when there are three indices such that every device has access to at least two of them.
+\end{thm}
+\begin{proof}
+Write $A_{ij}$ for a successful selection of $j$, $p_{ij}=\PP(A_{ij})$, and $w_{ij}=\E[\1_{A_{ij}}\norm{F_i}^2]/m$. These row sums are at most one. Center $\E[\1_{A_{ij}}F_i\mid W_j]$ in $W_j$ to obtain $f_{ij}(W_j)$. Since only one phase is seen and unconditional means vanish,
+\[
+ \E[F_i\mid W_1,\ldots,W_J]=\sum_j f_{ij}(W_j),\qquad
+ a_{ij}=\norm{f_{ij}}_F/\sqrt m\ \le\sqrt{p_{ij}w_{ij}} .
+\]
+The last inequality uses conditional Cauchy--Schwarz and independence of the selection from the phases. Thus $\sum_j a_{ij}\le1$. Conditional independence and orthogonality of different phase functions bound the cross trace divided by $m$, after any calibration, by $\sum_j a_{ij}a_{kj}$. Completing each row to a probability vector proves the lower bound on error.
+
+For attainment use maximizing probabilities, redraw at each execution and disclose only the phase. The local centered operator is zero off the first harmonic and has score $\rho\sum_j p_{ij}^2>0$ on it. Every optimum is $H(Y)$ up to one orthogonal map. After these maps the normalized cross trace is $\sum_j p_{ij}p_{kj}$ on each edge, proving equality.
+
+For the structural claim, if no index is common, choose a maximum entry $A=p_{ix}$ and a row $k$ missing $x$. Then
+\[
+                       p_i\cdot p_k\le A(1-A)\le1/4.
+\]
+At equality $A=1/2$. Every row missing $x$ must put $1/2$ on every other positive entry of row $i$. Either row $i$ itself splits evenly on two indices or a missing row does. Say one such row uses $x,y$. A row missing $x$ must put $1/2$ on $y$, and one missing $y$ must put $1/2$ on $x$. Their mutual dot product forces their remaining halves to concentrate on the same third index $z$. Meeting all three rows forces every row to use at least two of $x,y,z$. Conversely splitting evenly on any two available members gives every dot product at least $1/4$.
+\end{proof}
+
+For another exact value suppose every device sees $r$ indices, each index is available to the same number $k\ge2$ of devices and every pair shares exactly one index. Multiplying the edge products counts each incidence $k-1$ times. The geometric mean of each row is at most $1/r$, so the minimum product is at most $1/r^2$. Uniform choices attain it.
+
+\chart{tbp}{triangle}{Every two devices can select their shared phase. Together they cannot read a common phase. In the three-way cycle hiding the selected label and balancing the choices gives the smallest achievable worst error. A single extra access can restore exact alignment.}{fig:triangle}
+
+For $K=J\ge3$ and $\mathcal S_i=\{1,\ldots,K\}\setminus\{i\}$, every proper subfamily can choose a common index and force exact alignment. The entire family has $\D_0\ge3/2$, sharply, since every row sees at least two of the first three. Giving one device access to its missing index makes it available to all. Thus a single added access is necessary and sufficient to reach zero if additions are the allowed interventions. These are changes to the physical menu. The next results hold the menu fixed.
+
+\subsection{An exact test for a policy on the three-way cycle}
+
+Take $K=J=3$ with the missing diagonal. At a given device denote its binary choice by $J_i$ and its complete nonphase input by $R_i$. When hits are certain suppress the device index and write
+\begin{equation}\label{eq:agree}
+ A(r,r')=\PP(R'=r',J'=J\mid R=r),\quad
+ c=\PP(J'=J),\quad
+ \kappa=\norm{T_R|_{\mathbf1^\perp}}_{\op}.
+\end{equation}
+The event $J'=J$ compares the two branch choices of one local training pair. The record law $T_R$ includes every label that reaches the learner. The matrix $A$ is reversible for that law's stationary measure. The private pair including the branch is positive reversible, as holds for the gate. The summands of $A$ are compressions to each branch, so $A$ is positive as an operator.
+
+\begin{thm}[All-optima criterion at the sharp floor]\label{thm:tri}
+A policy on the three-way cycle has $\D_0=3/2$ if and only if, at every device,
+\begin{enumerate}
+\item it always hits and takes each branch with probability $1/2$,
+\item $A\mathbf1=c\mathbf1$ and the graph of positive entries of $A$ on supported labels is connected,
+\item $\kappa<\rho c$.
+\end{enumerate}
+The criterion holds for identity, optimal linear and arbitrary prediction.
+\end{thm}
+\begin{proof}
+First fix a tuple at the floor and calibrate. Each of the three edges has only one shared phase. Its two endpoint coefficients from the proof of Theorem~\ref{thm:incidence} have product at least $1/4$, hence sum at least one. The three row sums are at most one. All six coefficients must be $1/2$. Equality in both Cauchy--Schwarz bounds forces $p_{ij}=w_{ij}=1/2$, no blanks, zero conditional mean on each branch after averaging over its phase, and a deterministic function of that phase on the branch. Indeed the conditional variance on the branch and the squared branch mean are the two nonnegative losses in the coefficient bound. The calibrated functions agree at the two ends of every shared phase. Their three covariance matrices have pairwise sums $2I$ by whitening, so all three equal $I$.
+
+For an input $(R,Y)$ the centered operator separates into a pure log sector, two copies of $\rho A$ on first harmonics and zero on higher harmonics. This follows by conditioning on both choices. Different phases are independent, while a repeated choice gives \eqn{eq:phase}. In particular any device can select an optimal pair of columns consisting of log vectors or phase vectors chosen from the top eigenspace of $A$, or one of each when required. The exact optimum sets agree by Lemma~\ref{lem:heads}.
+
+If $J$ is determined by $R$, the phase blocks split by branch. There exists an optimal frame whose phase dependence is confined to one branch, since each leading phase eigenvalue comes with both harmonics. Pure log columns are also admissible whenever their scores require them. Such a tuple cannot saturate the preceding bound. Thus some label is compatible with both choices. At that label the two deterministic branch functions must coincide pointwise, since every phase has full support. Hence every optimal frame at the device must be a function of the phase alone. From the sector decomposition its span must be exactly the unmodulated first harmonic. A positive phase mode exists since $\ip{\mathbf1}{A\mathbf1}=c>0$ by positivity of the private pair, which gives $c\ge1/2$.
+
+The constant vector must therefore be a simple leading eigenvector of $A$ at $c$, and the log maximum must be strictly smaller than $\rho c$. Conversely, the row-sum condition makes $A/c$ a reversible Markov matrix. Its fixed vectors are constant on connected components by the quadratic form of $I-A/c$. Connectivity is exactly simplicity. Under the strict log bound every optimum then spans the unmodulated first harmonic, and the balanced choices attain the floor on all edges.
+\end{proof}
+
+\begin{cor}[Fully reported choices]\label{cor:reported}
+On the three-way cycle a fully disclosed choice gives $\D_0=2$. For any family without a common index the minimum over such disclosed policies is two.
+\end{cor}
+\begin{proof}
+When success and the chosen branch are visible, the log sector and the phase blocks on separate successful branches are invariant, including the possible blank. For each site select an optimal frame with phase dependence on at most one branch by the twofold harmonic multiplicity. With no common index some pair then has zero cross matrix. This forces error at least two. On the cycle Lemma~\ref{lem:angles} gives the matching upper bound. In general one can choose a fixed available index at each site and always hit, attaining the same bound by calibrating identical indices together.
+\end{proof}
+
+\lead{A failure of joint calibration even for a fixed tuple.}
+Let the two choices be fresh fair and visible, with private competition below $\rho/2$. Each of the two branch planes scores $\rho/2$. At each device use $H$ on both branches, reflecting the second coordinate on just one branch at a single device. These are legitimate population optima. Each edge cross matrix is $1/4$ times an orthogonal matrix. Every pair separately reaches $3/2$, with identical singular values. The product of the normalized matrices round the cycle has determinant $-1$ invariant under vertex calibrations. One edge must retain negative determinant, hence zero trace in two dimensions and error two. Identity calibration attains two. Removing that one reflection restores $3/2$ simultaneously without changing any individual edge spectrum. The obstruction resides in using the same map on both branches of the same device.

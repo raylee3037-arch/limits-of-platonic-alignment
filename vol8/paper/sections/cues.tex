@@ -1,0 +1,48 @@
+\section[The price of the question]{How much of the question must arrive?}\label{sec:cue}
+
+A conditional measurement presumes that someone can distinguish the requests. Let the object $X$ and the request $C$ be independent. A sender knows $C$ and may or may not know $X$. A reader sees $X$ and the message $L$, with no other access to $C$. Charge $I(C;L\mid X)$ bits. Here the reader must produce a representation of \emph{each object}. This is a stronger obligation than choosing an answer on a specified triple.
+
+\begin{prop}[Exact request information]\label{pr:information}
+If the sender knows the object, the minimum information for exact within-request Gram tables is
+\begin{equation}\label{eq:coloring}
+ B_*=\min_{Q_c\in\Ogroup(m)} H\big(H_C(X)Q_C\mid X\big).
+\end{equation}
+For two equiprobable requests this is one minus the largest probability of a set $S$ on which the two Gram tables agree on $S\times S$. If the sender cannot observe $X$, two different full Gram tables cost one bit.
+\end{prop}
+\begin{proof}
+Every exact reading has the form $H_c(X)Q_c$. Apply data processing and then send the index of that answer among the distinct possible answers at $X$. Two frames agree on $S$ after a single relative isometry exactly when their row Gram matrices on $S$ agree. The maximizing set is a maximum-weight clique on eligible rows, joined when their inner products agree. A sender who cannot observe $X$ must separate the two requests whenever the full tables differ. Otherwise a common message is possible at every object and forces equality of the whole tables.
+\end{proof}
+
+For many requests one can partition the requests into groups at each $x$ and minimize the conditional group entropy. To test a proposed family of partitions, look for a positive semidefinite block matrix $G$ of rank $m$ with $G_{cc}=I_m$ and
+\[
+ 2H_i(x)G_{ij}H_j(x)^\top=\|H_i(x)\|^2+\|H_j(x)\|^2
+\]
+for every pair in the same group. Factoring $G_{ij}=Q_iQ_j^\top$ proves sufficiency. Extra equalities can only lower entropy. This gives a finite list of information costs to compare.
+
+\subsection{Two sharp distortion curves}
+
+For two equiprobable requests let the reader have budget $B\in[0,1]$. Require centring and whitening under each \emph{true} request and minimize the worse of the two expected squared errors per coordinate after one choice of relative target frames. Write $h_2$ for binary entropy in bits and set
+\[
+ k(u)=1-h_2((1-\sqrt u)/2),\qquad u_B=k^{-1}(B),\qquad 0\le u\le1 .
+\]
+
+\begin{thm}[Information and orientation]\label{th:info}
+For a sender that cannot observe the object the answer is
+\begin{equation}\label{eq:blind}
+    2-\frac{2}{m}\sum_j\sqrt{\frac{1+s_j+(1-s_j)u_B}{2}} .
+\end{equation}
+For an object-aware sender consider three equiprobable objects in the order apple, elephant, rat. Take scalar contrasts
+\begin{equation}\label{eq:targets}
+      H_1=(2,-1,-1)/\sqrt2,\qquad H_2=(1,-2,1)/\sqrt2 .
+\end{equation}
+The minimum error is $2-2\sqrt{\max(A_+(B),A_-(B))}$, where
+\begin{equation}\label{eq:sign}
+ A_+(B)=\tfrac34+\tfrac34\max_{\substack{0\le u,v\le1\\2k(u)+k(v)\le3B}}\frac{uv}{2u+v},
+ \qquad A_-(B)=\tfrac14+\tfrac34 u_{\min(1,3B/2)} .
+\end{equation}
+Set $0/0=0$ in this maximum. The preferred relative sign changes exactly once in the interior, at $B\simeq 0.561872406$ bits. Exact recovery first becomes possible at $2/3$ bit.
+\end{thm}
+
+\chart{ht}{request}{Minimum worst-request error in the three-object experiment. Sending the request selectively makes a different relative orientation useful. The switch occurs before exact recovery. The dashed curve is the optimum without object access at the sender.}{fig:request}
+
+The plus sign puts the two directions as close as possible. With the minus sign the same scalar indicates whether this is the exceptional object in the current class split. Both requests give the rat the same answer. Sending the request at the apple and elephant alone is enough. No individual model can change its calibration when it sees a rat. The two orientations are choices for the \emph{whole} interface. The proof, including the interior crossing, is in \appref{app:cues}. The next question is whether actual independent training can realize the best information budget.

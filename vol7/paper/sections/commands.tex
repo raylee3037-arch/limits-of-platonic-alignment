@@ -1,0 +1,53 @@
+\section[When to commit]{The price of deciding now or at the actuator}\label{sec:commands}
+
+Put each cycle device behind the carried gate with two inputs $(i,u),(k,v)$. After the first input pay $(T_1,b_1)$ for the public and private registers. On receiving the second input write another pair, paying $(T_2,b_2)$. The actuator sees only this last pair. It must open the high address
+\[
+                    A_0=i+k+\1_{\{u+v\ge6\}}\pmod {10}
+\]
+and select one of its two phases. The learner sees both public labels and the response. The command and the branch are visible only to the extent that these labels reveal them. A queued command fully specifies the action. A late actuator can toss a new private coin at execution. Both types use the same two cuts, no shared seed and no extra sensor reading.
+
+\begin{thm}[Complete memory frontiers]\label{thm:queue}
+For the goal $\D_0=3/2$, the componentwise nondominated budgets per device are
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Execution & $(T_1,b_1)$ & $(T_2,b_2)$ & Choice rule\\
+\midrule
+Queued & $(60,2)$ & $(20,2)$ & Half containing $v$\\
+       & $(60,3)$ & $(10,2)$ & Address parity\\
+\addlinespace
+Late draw allowed & $(60,2)$ & $(20,2)$ & Half containing $v$\\
+       & $(60,2)$ & $(19,19)$ & One randomized address\\
+       & $(60,3)$ & $(10,1)$ & Fresh fair draw\\
+\bottomrule
+\end{tabular}
+\end{center}
+Any combination across the devices works. For a nondecreasing price choose the cheapest allowed row at each independent device, or allocate jointly if budgets are shared.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{thm:tri} every hit must be correct and the choice must be balanced. Continuation rows give $T_1\ge60$ and the address alone gives $T_2\ge10$. The first log's scores yield $b_1\ge2$, and when $b_1=2$ imply $\kappa\ge3/10$ by Lemma~\ref{lem:trace}. In that case $\rho c>\kappa$ requires $c>4/5$.
+
+Represent the branch by a fair sign $J$ and put $g(u,v)=\E[J\mid u,v]$. Holding both low digits with probability $s$ and redrawing all local randomness gives
+\begin{equation}\label{eq:commands}
+                     2c-1=s\E g^2 .
+\end{equation}
+The address is uniform given $u,v$. Each address must have a distinct set of possible slot pairs. In a queued machine with $T_2<20$ some address has only one pair and a fixed sign $d$. Then $g\in[d/10-9/10,d/10+9/10]$. A centered variable in $[l,r]$ has second moment at most $-lr$ by averaging $(g-l)(r-g)\ge0$. Here this yields $\E g^2\le4/5$, contradicting $c>4/5$. A queued machine also needs $b_2\ge2$ at any first width, since otherwise the choice is visible.
+
+For a late machine with $T_2<19$, at least two addresses have only one state apiece. Their possibly random signs have fixed means. All other addresses together give an interval for $g$ of half width $8/10$, hence $\E g^2\le16/25$. This is again insufficient when $b_1=2$. Also $b_2=1$ in that case would make $y(R)=\E[J\mid R]$ the mean at the public command itself, with $\E[y\mid u,v]=g$. Its centered log quadratic form is $s\E g^2=2c-1$, and $\norm y\le1$. This violates $\kappa<\rho c$ for $c>4/5$. At $T_2=19$ primality thus forces $b_2=19$.
+
+To attain the listed budgets use the first rotating pairs of \secref{sec:ledger} for $b_1=2$. For $b_1=3$ the ten possible high values can choose all partitions into complementary triples. In both cases reveal the high and the block. Their record scores are $3/10$ and $3/20$ respectively. Use the following actions.
+\begin{itemize}
+\item Publish $A_0$ and privately store the bit $\lfloor v/3\rfloor$. Then $c=7/8$, $\rho c=21/64$.
+\item Publish $\lfloor A_0/2\rfloor$ and store the parity of $A_0$ as the choice. The address is fresh uniform, $c=1/2$, $\rho c=3/16$.
+\item With 19 states use a constant public command. For each of the first nine addresses privately store the address and the half index of the last low digit $\lfloor v/3\rfloor$. For the last address reserve one state and draw the branch fairly at execution. Now $\E g^2=81/100$, so $c=643/800$, $\rho c=1929/6400$. This beats $3/10$ by only $9/6400$.
+\item With three states at the first cut publish $A_0$ and toss a fair coin at execution. Again $c=1/2$.
+\end{itemize}
+In these cases the last high input makes $A_0$ independent of the first log, of both lows and of previous-frame addresses. Thus the stated log scores are unchanged. The same-branch probability conditional on a current record is constant. In the first and third constructions, condition on a low refresh or hold and average the independent last high inputs. In the second and fourth, the choices are fresh given the records. A full reset gives positive entries connecting every pair of records. This verifies all of Theorem~\ref{thm:tri}.
+\end{proof}
+
+\lead{A near-optimal calculation.}
+For identical copies of any listed policy, the current choice is independent of the current record. The leading signal score is $\lambda=\rho c$. Other phase modes have score zero outside the first harmonic, and on log contrasts the same-branch harmonic block has norm at most $\kappa$. Indeed on each reset the agreement term is a constant times averaging, and on holds it is a constant at most one times the held-record transition, scaled also by $\rho$. The top private score $\kappa$ is attained by a log vector. If one compares these same local pair laws on a single common phase at deployment, Theorem~\ref{thm:near} gives an error $D_{\rm one}$ with these scores. On the actual cycle the cross matrices are exactly one quarter as large, since both devices must select the common phase and their conditional log laws are then unchanged. Hence
+\begin{equation}\label{eq:quarter}
+                     \D_\eta=3/2+D_{\rm one}/4 .
+\end{equation}
+All four policies satisfy the sufficient ranges of \eqn{eq:tiltcost}. The 19-state savings come with a small but positive exact margin and a large sensitivity to optimization error. Publishing a choice can also split the winning phase space even if the log itself loses. The parity example with a public choice realizes precisely the reflection example of the preceding section.

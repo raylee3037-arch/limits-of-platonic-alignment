@@ -1,0 +1,78 @@
+\section[What a single extra bit reveals]{A sharp posterior bound for a one-bit saving}\label{app:fourier}
+
+We prove \eqn{eq:firstbit}. Let $v$ be any one bank posterior. For the marginal at request $i$ define
+\[
+              L_i=q\sum_a v_i(a)^2-1 .
+\]
+Convexity bounds $L_i$ by the conditional discrepancy with $i$ as the second request on each edge into $i$. Thus $\E_i L_i\le C(v)$ and $\max_i L_i\le q C(v)$ since there are $q=4^n$ requests. The second bound will protect the estimate from rare events.
+
+\subsection{A nonnegative certificate on legal differences}
+
+Let $M$ be the four-by-four matrix in \appref{app:four}, and $M_s(a,b)=[M(a,b)+M(-a,-b)]/2$. For a single legal cyclic word $z$ let
+\[
+          W(z)=\E_{i\ne j} M_s(z_i,z_j)/8 .
+\]
+The six-pair identity gives $W(0)=1$, $W(\pm\mathbf1)=1/2$ and $W=0$ at every other legal word. With the unnormalized Fourier convention on $(\Z/4)^2$ the transform of $M_s$ is
+\[
+    D=\begin{pmatrix}
+       4&4&0&4\\4&0&12&24\\0&12&12&12\\4&24&12&0
+    \end{pmatrix}.
+\]
+This follows by summing the 16 entries against the fourth roots of unity in each frequency. Put $d=D/24$. Each entry lies in $[0,1]$, each column has squared norm at most $23/18$ and each entry of column zero is at most $1/6$. On the product group $G=(\Z/4)^n$ write $d_{ab}=\prod_{\ell=1}^n d(a_\ell,b_\ell)$. With characters $\chi_a(x)=\mathrm i^{a\cdot x}$ put
+\[
+          F_{ij}(a,b)=\E_v[\chi_a(Z_i)\chi_b(Z_j)] .
+\]
+For independent full words $X,X'$ drawn from $v$, the product of $W$ on their coordinatewise differences is nonnegative and one on equality. Expanding in characters gives
+\begin{equation}\label{eq:productD}
+ 32^n\|v\|_2^2\le
+ 32^n\E\prod_{\ell=1}^n W(X_\ell-X'_\ell)
+   =6^n\E_{i\sim j}\sum_{a,b}d_{ab}|F_{ij}(a,b)|^2 .
+\end{equation}
+Here $\|v\|_2^2=\sum_z v(z)^2$ and $X_\ell$ is one four-letter word. The factor per observation is $32\cdot24/(8\cdot16)=6$. The zero-frequency contribution on the right is one. Terms with $b=0$, $a\ne0$ contribute at most $\E_i L_i$. When each $v_i$ is uniform this vanishes, and Parseval bounds the rest by $6^n C(v)$.
+
+\subsection{What if the bank changes the distribution of the current answer?}
+
+Fix $i,j$ and $b\ne0$. Put $g_b=\E_v[\chi_b(Z_j)\mid Z_i]$ and consider the linear map on $L^2(v_i)$
+\[
+              g\longmapsto
+         \big(\sqrt{d_{ab}}\E_{v_i}[\chi_a g]\big)_{a\in G}.
+\]
+Its row Gram matrix has diagonal $d_{ab}\le1$. The off-diagonal part has squared Frobenius norm
+\[
+ \sum_{k\ne0}|\widehat v_i(k)|^2
+          \sum_a d_{ab}d_{a+k,b}\le L_i(23/18)^n,
+       \qquad \widehat v_i(k)=\E_{v_i}\chi_k .
+\]
+Use Cauchy--Schwarz on each shifted column and Parseval on the marginal. This uses no division by a zero-probability row. Consequently
+\[
+    \sum_a d_{ab}|F_{ij}(a,b)|^2
+      \le [1+\sqrt{L_i}(23/18)^{n/2}]\E_{v_i}|g_b|^2 .
+\]
+Summing over $b\ne0$ gives the conditional Pearson discrepancy by Parseval. Bound $\max L_i$ as above and average over edges. With $C=C(v)$, \eqn{eq:productD} implies
+\begin{equation}\label{eq:supportD}
+  \frac{32^n}{|\supp v|}
+     \le 1+C+6^n C\big[1+(23/27)^{n/2}\sqrt{6^n C}\big].
+\end{equation}
+The left side is at least two at the specified private budget. When $6^n C\le1$ replace the square root by one. Otherwise the desired conclusion holds already. This proves the lower bound cell by cell. With uniform current marginals it gives $C\ge6^{-n}$ using the sharper preceding uniform calculation.
+
+\subsection{An extra public sign attaining the upper bound}
+
+Use the two cyclic cells of \appref{app:four}. In the cell with residues zero or one set $f=1$ on the following 16 words and $f=-1$ on the remaining words.
+\[
+\begin{array}{cccccccc}
+0000&0112&0121&0233&1133&1201&1210&1322\\
+2011&2222&2303&2330&3023&3032&3100&3311 .
+\end{array}
+\]
+Translate the other cell back to this one, for instance by adding $(2,2,0,0)$. In each cell the sign has mean zero conditional on any one coordinate. The mean squared conditional means given pairs $12,13,14,23,24,34$ are respectively
+\[
+                  (1/2,\ 0,\ 0,\ 0,\ 0,\ 1/2).
+\]
+Each number can be checked by grouping the 32 words in pairs with matching observed coordinates.
+
+Publish the $n$ cell indices and one additional sign $\prod_{\ell=1}^n f_\ell$. Both sign values take exactly half of each former cell and keep each vector answer uniform. For an edge $i,j$ the conditional joint density relative to independent uniform answers after disclosure is
+\[
+           1\ \pm\prod_{\ell=1}^n
+            \E[f_\ell\mid Z_{i_\ell},Z_{j_\ell},\text{cell}_\ell].
+\]
+Take the squared deviation and average. The independent choices of coordinate pairs give $C=(1/6)^n$. This is a deterministic writer with $n+1$ public bits and $5n-1$ private bits. The private section after a release also halves. This construction establishes the posterior optimum on balanced cells. Appendix~\ref{app:closed} changes the sign rule in the second cell to ensure actual training optima with the same alphabet sizes.
