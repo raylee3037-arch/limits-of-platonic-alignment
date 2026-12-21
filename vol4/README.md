@@ -2,7 +2,7 @@
 
 > **Series:** *Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics* (Vol. IV of VI)  
 > **中文卷名：** 《柏拉图对齐的边界·卷四：被动可识别性、主动观测与最小物理干预》  
-> **Author:** Guicong Li (李贵聪)  
+> **Author:** Guicong Li (李桂聪)  
 > **Compiled PDF:** [`paper/main.pdf`](paper/main.pdf) (29 pp.)  
 > **Formal Verification:** Selected results verified in Lean 4.34.0 + Mathlib `5ed29652` — **25 new modules, 149 new declarations** (+ 4 reused `PhysicalID` copies; `0 sorry`, `0` custom axioms)  
 > **Series Navigation:** [Series Root](../README.md) · [← Volume III](../vol3/README.md) · [Volume V →](../vol5/README.md)
