@@ -1,0 +1,92 @@
+{
+  "horizon": 2,
+  "initial": [
+    "0.0",
+    "0.1",
+    "1.0",
+    "1.1"
+  ],
+  "label": {
+    "terminal0": false,
+    "terminal1": true,
+    "0.0": false,
+    "0.1": true,
+    "1.0": false,
+    "1.1": true
+  },
+  "step": {
+    "0.0": {
+      "address0": {
+        "0": [
+          "0.0"
+        ]
+      },
+      "interrogate0": {
+        "0": [
+          "terminal0"
+        ]
+      },
+      "interrogate1": {
+        "blank": [
+          "terminal0"
+        ]
+      }
+    },
+    "0.1": {
+      "address0": {
+        "0": [
+          "0.1"
+        ]
+      },
+      "interrogate0": {
+        "1": [
+          "terminal1"
+        ]
+      },
+      "interrogate1": {
+        "blank": [
+          "terminal1"
+        ]
+      }
+    },
+    "1.0": {
+      "address0": {
+        "1": [
+          "1.0"
+        ]
+      },
+      "interrogate0": {
+        "blank": [
+          "terminal0"
+        ]
+      },
+      "interrogate1": {
+        "0": [
+          "terminal0"
+        ]
+      }
+    },
+    "1.1": {
+      "address0": {
+        "1": [
+          "1.1"
+        ]
+      },
+      "interrogate0": {
+        "blank": [
+          "terminal1"
+        ]
+      },
+      "interrogate1": {
+        "1": [
+          "terminal1"
+        ]
+      }
+    }
+  },
+  "price": {
+    "address0": 1,
+    "interrogate0": 1,
+    "interrogate1": 1
+  }
+}
