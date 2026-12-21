@@ -1,0 +1,119 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+001: using the source-matched OneInterval cache.
+
+Cuts.lean
+'Blind.same_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.reverse_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cuts_of_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.weight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.wire_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.equal_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sharing.lean
+'Blind.restrict_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.eval_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.block_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Change.lean
+'Blind.pull_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.swap_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.last_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.orth_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.mix_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pull_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.both_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Frames.lean
+'Blind.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.signs_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Margins.lean
+'Blind.heavy_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rowsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.first_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Four.lean
+'Blind.extra_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.extra_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.merge_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.extend_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.four_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Planar.lean
+'Blind.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.scaled_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.both_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.valued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.planar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rotated_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.envelope_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separation.lean
+'Blind.no_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.two_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.three_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.four_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.readout_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.planar_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gate.lean
+'Blind.permuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.col_inv' depends on axioms: [propext]
+'Blind.row_inv' depends on axioms: [propext]
+'Blind.shear' does not depend on any axioms
+'Blind.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gate_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.line_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.outside_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Splice.lean
+'Blind.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gate_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.price_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gate_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rise.half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 93 local theorems/lemmas across 10 modules.
