@@ -1,0 +1,106 @@
+\section{Part I: Exact Orthogonal Alignment Criteria}
+\label{sec:exact-criteria}
+
+Let $S$ be a finite set of world events, each occurring with strictly positive probability $p_s > 0$
+($\sum_{s \in S} p_s = 1$). A collection of $K$ deterministic partial views is given by maps
+$v_i : S \to \mathcal{X}_i$ ($i = 1,\ldots,K$), with observed values $X_i = v_i(s)$. Each observer
+applies an arbitrary deterministic encoder $f_i : \mathcal{X}_i \to \R^m$ ($m \ge 1$) with no extra
+shared randomness or inter-view communication. Following~\cite[\S2.1]{balestriero2026jepa}, a
+\emph{rotation} means a single event-independent orthogonal matrix $Q_i \in \OO(m)$ (permitting
+reflections).
+
+\subsection{Fixed representations, prescribed targets, and free whitened encoders}
+
+\begin{prop}[Exact alignment of fixed representations]\label{prop:gram}
+For fixed maps $u, w : S \to \R^m$, there exists $Q \in \OO(m)$ satisfying $u(s) = Q w(s)$ for
+every $s \in S$ if and only if their labelled sample Gram matrices coincide entry by entry:
+\[
+ \ip{u(s)}{u(t)} = \ip{w(s)}{w(t)} \qquad \text{for all } s, t \in S.
+\]
+\end{prop}
+
+\begin{proof}
+Orthogonal maps preserve inner products. Conversely, entrywise equality of Gram matrices implies
+$\norm{\sum_s a_s u(s)}^2 = \norm{\sum_s a_s w(s)}^2$ for every coefficient vector $a \in \R^S$,
+so $\sum_s a_s w(s) \mapsto \sum_s a_s u(s)$ is well defined and isometric on $\operatorname{span}(w(S))$.
+Extending this linear isometry between the equal-dimensional orthogonal complements produces
+$Q \in \OO(m)$.
+\end{proof}
+
+For $K$ fixed representations on the same event list, matching Gram matrices against a single
+reference suffices; comparing unlabelled eigenvalue lists discards the event correspondence.
+
+Next, for a \emph{prescribed} world target $h : S \to \R^m$, local encoders and rotations
+satisfying $h(s) = Q_i f_i(v_i(s))$ for all $s, i$ exist if and only if $h$ is constant on every
+observation fibre:
+\begin{equation}\label{eq:fibres}
+ v_i(s) = v_i(t) \quad\Longrightarrow\quad h(s) = h(t) \qquad \text{for every } i.
+\end{equation}
+Necessity follows by evaluation; sufficiency defines $f_i$ as the unique value of $h$ on each
+nonempty fibre with $Q_i = I_m$. In particular, a faithful (injective) target distinguishing every
+world state $s \in S$ is recoverable across all views if and only if every view $v_i$ is injective.
+
+Without a non-collapse restriction, constant maps align trivially. Imposing centering and hard
+whitening—$\E h = 0$ and $\E h h\trans = I_m$, as in~\cite[Prop.~1]{balestriero2026jepa}—yields an
+exact combinatorial capacity law. Form an undirected graph on $S$ joining $s$ and $t$ whenever at
+least one view gives $v_i(s) = v_i(t)$. Let $C : S \to \{1,\ldots,c\}$ label its connected
+components, where $c$ is the component count (the finite deterministic common variable of
+G\'acs--K\"orner~\cite{gacs1973common,prabhakaran2012assisted}).
+
+\begin{theorem}[Exact whitened alignment capacity]\label{th:count}
+There exist deterministic encoders $f_i : \mathcal{X}_i \to \R^m$ and fixed rotations
+$Q_i \in \OO(m)$ producing a common centered whitened representation $h(s) = Q_i f_i(v_i(s))$ if
+and only if $m + 1 \le c$.
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:fibres}, a function on $S$ is simultaneously measurable with respect to every view
+$v_i$ precisely when it is constant along every fibre edge, i.e., a function of the component label
+$C$. Let $q_1,\ldots,q_c > 0$ be the component probabilities. Scaling each coordinate vector
+$y \in \R^c$ to $(\sqrt{q_j}\, y_j)_{j=1}^c$ maps centered unit-covariance representations
+bijectively onto orthonormal $m$-frames in the $(c-1)$-dimensional orthogonal complement
+$(\sqrt{q_1},\ldots,\sqrt{q_c})^\perp \subseteq \R^c$. Such an orthonormal $m$-frame exists if and
+only if $m \le c - 1$.
+\end{proof}
+
+Direction count and Shannon entropy are distinct quantities: a uniform $64$-valued common variable
+carries $6$ bits of entropy yet supports $63$ orthogonal centered coordinates (which need not be
+statistically independent).
+\formal{Rigid.lean (rotation\_iff\_gram, simultaneous\_iff\_gram); Worlds.lean (target\_iff, faithful\_iff, white\_iff, joint\_iff)}
+
+\subsection{Observable star supports, unobserved distinctions, and continuous product noise}
+
+\begin{prop}[Star-support sufficiency for exact feasibility]\label{prop:star}
+Fix any reference view $v_b$. The binary support tables $\ind_{\{\Prob(v_b=x, v_i=y) > 0\}}$
+between $v_b$ and each other view $v_i$ (together with the support of $v_b$) determine the common
+partition $C$ up to relabelling, and hence determine exact feasibility for all $K$ views.
+\end{prop}
+
+\begin{proof}
+On the support of $v_b$, join $a$ and $a'$ whenever some value of some $v_i$ co-occurs with both.
+Events sharing a $v_b$-value are already merged, and each edge corresponds directly to a pair of
+events sharing a $v_i$-value; hence the connected components match those of Theorem~\ref{th:count}
+bijectively.
+\end{proof}
+
+Crucially, Proposition~\ref{prop:star} requires the support tables of the \emph{actual composite
+views}: when $X = A$ and $Y = (J,K)$, the required table is the zero pattern of the full triple
+law $(A,J,K)$, which is not recoverable from coordinate-pair marginals alone.
+
+Three sharp limitations already appear at the exact level:
+\begin{itemize}
+ \item \textbf{Unobserved latent distinctions:} Replacing every world state $s$ by $(s,0)$ and
+       $(s,1)$ with probability $p_s/2$ while keeping all observations $v_i$ unchanged leaves the
+       entire joint distribution of $(X_1,\ldots,X_K)$ identical, yet destroys faithful recovery of
+       the world state even with infinitely many samples.
+ \item \textbf{Empirical memorization:} On $N$ paired samples with no repeated value in any view,
+       every empirical view is injective and lookup tables yield $N - 1$ exact whitened empirical
+       coordinates—telling nothing about unseen draws.
+ \item \textbf{Continuous measure-domination obstruction:} On arbitrary measurable spaces, if a
+       joint law $P$ with marginals $\mu,\nu$ satisfies $\mu \otimes \nu \ll P$ (for instance,
+       mixing any paired law with any positive weight of $\mu \otimes \nu$), then $f(X) = Q g(Y)$
+       $P$-almost surely forces both $f$ and $g$ to be almost surely constant: by Fubini's theorem
+       the identity holds $\mu \otimes \nu$-a.e., fixing $x_0$ with $Q g(y) = f(x_0)$ for
+       $\nu$-a.e.\ $y$, so $f(x) = f(x_0)$ for $\mu$-a.e.\ $x$.
+\end{itemize}
+\formal{PairSupport.lean (star\_suffices); Hidden.lean (injective\_sample, latent\_ambiguity); ProductNoise.lean (rotation\_constant)}

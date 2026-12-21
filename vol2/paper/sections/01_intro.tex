@@ -1,0 +1,105 @@
+\section{Introduction: From Linear Subrank to Orthogonal Alignment}
+\label{sec:intro}
+
+Volume~I~\cite{li2026lpa1} established an exact linear obstruction: for every power of four
+$d = 4^k$, two real $d \times d \times d$ tensors can share all three one-site unfolding Gram
+matrices entry by entry and all three squared-entry pairwise coordinate marginals ($0$ bits of
+pairwise mutual information), yet differ by $d - 3$ in single-copy tensor subrank ($\Q = d$ versus
+$\Q = 3$, unbounded as $d \to \infty$). That result leaves two decisive questions open for multimodal representation learning
+and the Platonic representation hypothesis~\cite{huh2024platonic,balestriero2026jepa}:
+\begin{enumerate}
+ \item \textbf{Does arbitrary nonlinear whitened encoding erase the blind spot?} Modern alignment
+       formulations do not restrict each modality to a local linear map extracting a diagonal
+       tensor $\mathsf{D}^{(m)}_r$. Instead, each modality applies an arbitrary deterministic
+       encoder $f_i(X_i) \in \R^m$ constrained to be centered and whitened
+       ($\E f_i = 0$, $\E f_i f_i\trans = I_m$), and alignment is measured up to a single
+       event-independent orthogonal transformation $Q_i \in \OO(m)$ (allowing reflections, as
+       in~\cite[\S2.1]{balestriero2026jepa}).
+ \item \textbf{What happens when observations are purely deterministic, nonnegative, and strongly
+       aligned in every pair?} Volume~I's three-site tensors relied on signed ($\pm 1$) amplitudes
+       whose coordinate pairs were statistically independent. Real cross-modal tasks operate on
+       nonnegative joint observation laws in which every \emph{pair} of views may already align to
+       high accuracy.
+\end{enumerate}
+
+This monograph answers both questions completely at the population level, before introducing any
+specific optimization algorithm. Given a finite world's joint observation law and what each partial
+view can distinguish, we characterize exactly how many centered whitened dimensions can align—both
+at zero error and within any prescribed squared-error budget $\eps$—and quantify how imposing a
+shared spectral JEPA positive-pair objective alters the answer.
+
+\subsection{Two motivating phenomena}
+
+\head{1.\ Exact agreement collapses discontinuously under an arbitrarily small perturbation.}
+Let $J,K$ be independent fair bits, with one observer receiving $X = A$ and the other receiving
+$Y = (J,K)$. Initially $A = J \oplus K$, so the two observers output the identical centered fair
+signs $(-1)^A$ and $(-1)^{J \oplus K}$. Now replace $A$ by an independent fair bit with probability
+$\xi > 0$ (Figure~\ref{fig:parity}). Every pair among $(A,J,K)$ remains independent. Yet for
+\emph{any} $\xi > 0$, each $(j,k)$ co-occurs with both values of $A$, forcing any event-wise exact
+common function $f(A) = Q g(J,K)$ to satisfy $f(0) = f(1)$---collapsing exact whitened dimension from
+$1$ to $0$, even while the original signs still agree with probability $1 - \xi/2$ and achieve
+per-coordinate squared error $2\xi$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\textwidth]{figures/parity.pdf}
+\caption{Conditional probabilities $\Prob(A = a \mid J = j, K = k)$ under $10\%$ uniform
+replacement ($\xi = 0.1$) of $A = J \oplus K$. Columns index the pair $jk$. Any positive replacement
+probability connects the bipartite support graph completely, collapsing exact common whitened
+dimension to $0$ while approximate per-coordinate error remains $2\xi$.}
+\label{fig:parity}
+\end{figure}
+
+\head{2.\ Pairwise near-perfect alignment does not guarantee simultaneous multi-view alignment.}
+Even without signs or vanishing pairwise mutual information, three purely deterministic views can
+share identical unfolding Gram matrices and identical pairwise singular spectra, admit arbitrarily
+accurate alignment on \emph{every individual pair} in isolation, and still fail to align
+simultaneously (Figure~\ref{fig:gap}). The obstruction is structural rather than pairwise-spectral:
+in one world every terminal reuses the same correlated coordinate for both neighbours, whereas in
+the other world each terminal must split its unit-variance budget across two independent inputs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{figures/gap.pdf}
+\caption{Three deterministic nonnegative views with identical unfolding Gram matrices and identical
+pairwise singular spectra across grid sizes $n = 3^q$ (Section~\ref{sec:nonnegative}). Every
+individual pair achieves error $6/(n+2)$ ($0.008208$ at $n = 729$). Simultaneously across all three
+pairs, error converges to $0$ in World~1 (shared input) but stays strictly above $1$ in World~2
+(separate inputs).}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Overview of main results}
+
+Table~\ref{tab:roadmap-vol2} organizes the exact and approximate criteria established in this
+monograph. Part~I (Sections~\ref{sec:exact-criteria}--\ref{sec:exact-obstructions}) develops exact
+alignment, its fragility along signed orthogonal orbits, latent bottlenecks, finite-sample testing
+limits, and the direct capacity inversion on Volume~I's $(T,V)$ pair. Part~II
+(Sections~\ref{sec:approx-criteria}--\ref{sec:circle}) removes the brittleness of exact equality by
+deriving encoder-free necessary-and-sufficient conditions for approximate alignment, constructing
+nonnegative pairwise-aligned three-view separations, solving partial-view spectral JEPAs, and
+isolating the semantic gap on a continuous circle.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.48\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}@{}}
+\toprule
+Regime & Governing mathematical quantity & Section / Lean bundle\\
+\midrule
+Exact alignment (all $K$) & G\'acs--K\"orner common-partition count $c$: feasible iff $m+1 \le c$; star-support sufficiency & Sec.~\ref{sec:exact-criteria} (\file{exact/})\\
+Exact fragility \& inversion & Conference orbit ($d-1 \to 0$, min error $2\xi$, $\ge d$ latent states for $\xi < 1$, minimax test $1/2$); Vol.~I $(T,V)$ total MSE $126$ vs.\ $0$ at $m=126$ ($1$ vs.\ $0$ per coord.) & Sec.~\ref{sec:exact-obstructions} (\file{exact/})\\
+Approximate two-view & Centered PIC singular values $\rho_j$: $\avg = 2(1-\tfrac{1}{m}\sum_{j\le m}\rho_j)$, $\Dw = 2(1-\rho_m)$ & Sec.~\ref{sec:approx-criteria} (\file{approx/})\\
+Approximate $K$-view & Target $d_i(H) = 2-\tfrac{2}{m}\tr\sqrt{H^*P_i H}$; all-pairs $J(Z) = 2\sum_i\nuc{P_i Z}-\fn{Z}^2$; $[d_m,2d_m]$ window for $D_{\mathrm{target}}$ \& $\tfrac{K-1}{2K}D_{\mathrm{pairs}}$; 8-state identical-$\bP$ $D_{\mathrm{pairs}}$ split & Sec.~\ref{sec:approx-criteria} (\file{approx/})\\
+Nonnegative 3-view worlds & Deterministic $3\times n$ grids with identical cut Grams \& pair spectra: pairwise $0.0082$, joint $0.0082$ vs.\ $1.0041$ ($n=729$) & Sec.~\ref{sec:nonnegative} (\file{approx/})\\
+Partial-view spectral JEPA & Regret/rotation window via $\delta_i$; local compressed operator $T_i^{\mathrm{loc}}$ test; shared task limit $0$ vs.\ $4/3$ ($n\to\infty$) & Sec.~\ref{sec:jepa} (\file{approx/})\\
+Continuous semantic fidelity & Irrational circle $\cos\theta, \cos(\theta-\alpha)$: free Chebyshev error $<10^{-4}$ orthogonal to physical first harmonic (floor $1.27525$) & Sec.~\ref{sec:circle} (analytic + \file{examples.py})\\
+\bottomrule
+\end{tabular*}
+\caption{Unified roadmap of Volume~II. Selected finite existence criteria, exact obstructions, and
+scalar grid separations are verified in Lean~4.34.0 across two standalone bundles
+(\file{vol2/lean/exact/} and \file{vol2/lean/approx/}; 60 new modules, 399 new declarations);
+Section~\ref{sec:audit} delineates Lean proofs, purely analytic results (including Example~\ref{ex:same-pbar}),
+and numerical cross-checks.}
+\label{tab:roadmap-vol2}
+\end{table}

@@ -1,0 +1,109 @@
+\section{Partial-View Spectral JEPA Population Optima}
+\label{sec:jepa}
+
+Sections~\ref{sec:exact-criteria}--\ref{sec:nonnegative} characterized what a world \emph{allows}
+across free whitened encoders. We now impose a shared self-supervised spectral JEPA population
+objective~\cite[\S2.1]{balestriero2026jepa}—with identity predictor, squared error, and hard
+whitening—while relaxing Balestriero and LeCun's injectivity assumption so that each modality
+merges world states.
+
+\subsection{Regret and rotation windows under a world positive-pair law}
+
+Let $\pi(s,t)$ be a symmetric positive-pair probability law on $S \times S$ with positive marginal
+$p$. Under the isometric identification $f \mapsto D_p^{1/2} f$ from $\Hh = L^2_0(S,p)$ onto
+$(\sqrt{p})^\perp$, the centered normalized operator $T = D_p^{-1/2}\pi D_p^{-1/2}$ acts on
+Euclidean coordinates in $(\sqrt{p})^\perp$ (corresponding to $D_p^{-1}\pi$ on $L^2_0(S,p)$) with
+eigenvalues $\mu_1 \ge \cdots \ge \mu_N$ ($N = |S| - 1$). Every centered whitened frame $F$
+(represented as $Y = D_p^{1/2} F$ in $(\sqrt{p})^\perp$) incurs population loss per coordinate
+$\ell(F) = \frac{1}{m}\E_\pi\norm{F(s) - F(t)}^2 = 2 - \frac{2}{m}\tr(Y\trans T Y)$.
+Let $\Hstar$ span the leading $m < N$ eigenvectors of $T$, with spectral gap
+$\gamma = \mu_m - \mu_{m+1} > 0$, spectral width $R = \mu_1 - \mu_N$, and lost-variance fraction
+$\delta_i = 1 - \tr(\Hstar^* P_i \Hstar)/m$.
+
+\begin{theorem}[Partial-view JEPA regret and rotation windows]\label{th:task}
+Let $\ell_i^\star$ be view $i$'s minimum whitened population loss over $\Vv_i$, and let
+$F_i^\star \in \Vv_i$ be any minimizing frame. Then
+\begin{align}
+ 2 \gamma \delta_i &\le \ell_i^\star - \ell(\Hstar) \le 2 R \delta_i, \label{eq:regret}\\
+ d_i(\Hstar) &\le \min_{Q \in \OO(m)} \frac{1}{m}\fn{F_i^\star Q - \Hstar}^2 \le \frac{2 R}{\gamma}\delta_i. \label{eq:rotation}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For any centered whitened frame $F$, let $w_j$ be the squared projection of eigenvector $j$ onto
+$\im F$ ($0 \le w_j \le 1$, $\sum_j w_j = m$) and set
+$b = \sum_{j \le m}(1 - w_j) = \sum_{j > m} w_j = m - \fn{\Hstar^* F}^2$. The trace deficit
+satisfies $\gamma b \le \tr(\Hstar^* T \Hstar) - \tr(F^* T F) \le R b$. Inside $\Vv_i$, the
+minimum achievable $b$ is $m \delta_i$ (attained by completing $\im(P_i \Hstar)$ to an $m$-frame),
+proving~\eqref{eq:regret}. Orthogonal Procrustes and $\sigma \ge \sigma^2$ on $[0,1]$ give
+rotation error $\le 2 b / m$, and applying~\eqref{eq:regret} to $F_i^\star$ yields~\eqref{eq:rotation}.
+\end{proof}
+
+\subsection{Exact test via local compressed operators}
+
+Summing $\pi$ over the fibres of view $i$ defines the local positive-pair table
+$\pi_i(a,b) = \sum_{v_i(s)=a, v_i(t)=b} \pi(s,t)$ and compressed operator
+$T_i^{\mathrm{loc}} = D_{p_i}^{-1/2} \pi_i D_{p_i}^{-1/2}$ on $(\sqrt{p_i})^\perp$, which is
+isometric to the compression of $T$ to $\Vv_i$.
+
+\begin{prop}[Exact alignment test for isolated local JEPA optima]\label{th:local}
+Assume each local operator $T_i^{\mathrm{loc}}$ has a unique leading $m$-dimensional eigenspace
+(i.e., a strict gap below its $m$-th eigenvalue, or $\dim \Vv_i = m$), and let $U_i$ be an
+orthonormal basis of its pullback into $\Hh$. Then for \emph{every} independent choice of local
+population minimizers, simultaneous alignment to a whitened target $H$ within per-view budgets
+$\eps_i$ holds if and only if
+\begin{equation}\label{eq:local}
+ \nuc{H^* U_i} \ge m(1 - \eps_i / 2) \qquad \text{for every } i = 1,\ldots,K.
+\end{equation}
+For two views, the exact Procrustes error between any pair of optima is $2 - 2\nuc{U_i^* U_j}/m$.
+\end{prop}
+
+\begin{proof}
+By the trace deficit identity of Theorem~\ref{th:task}, uniqueness of the leading $m$-plane forces
+every minimizer in $\Vv_i$ to equal $U_i Q_i$ for some $Q_i \in \OO(m)$; orthogonal Procrustes
+immediately gives~\eqref{eq:local}, independent of basis choice.
+\end{proof}
+
+When a local cutoff eigenvalue is tied, one must distinguish \emph{some} compatible minimizer
+(maximizing $\nuc{H^* U_i}$ over allowed cutoff planes) from \emph{all} independent minimizers
+(minimizing over allowed planes)—a distinction systematically generalized to heterogeneous
+positive-pair laws and learned predictors in Volume~V~\cite{li2026lpa5}.
+
+\subsection{One shared positive-pair graph separating the twin grid worlds}
+
+Fix \emph{one} positive-pair law on the common state space $E^3$ of the $3 \times n$ grid worlds
+(Section~\ref{sec:nonnegative}), writing $R_j$ for the row of $x_j$:
+\begin{equation}\label{eq:graph}
+ \pi(s,t) = \frac{3 p_s p_t}{4}\Bigl(3\ind_{\{R_1(s) = R_1(t)\}} + \ind_{\{R_3(s) = R_3(t)\}}\Bigr).
+\end{equation}
+
+\begin{prop}[Spectral JEPA separation under identical cut spectra]\label{th:taskgap}
+For $m = 2$ and every $n = 3^q \ge 9$ under~\eqref{eq:graph}, every view in both twin grid worlds
+has a unique optimal local $2$-plane with spectral gap bounded away from zero, yet the mean
+all-pairs rotation error of their population minimizers equals
+\[
+ 2 - 2\rho \longrightarrow 0 \quad\text{in World~1}, \qquad
+ 2 - \frac{2\rho}{3} \longrightarrow \frac{4}{3} \quad\text{in World~2},
+\]
+where $\rho = (n-1)/(n+2)$.
+\end{prop}
+
+\begin{proof}
+On $\Hh$, the world operator is $\tfrac{3}{4} P_{R_1} + \tfrac{1}{4} P_{R_3}$, with leading
+$2$-plane $R_1$ and gap $1/2$. Projecting the orthogonal $R_1$ and $R_3$ contrast planes into each
+view yields conditional-mean lengths $(a,b)$ equal to $(1,0), (\rho,1), (\rho,0)$ in World~1 and
+$(1,\rho), (\rho,0), (0,1)$ in World~2, on independent slots whenever both are nonzero. Hence
+local eigenvalues are $3a^2/4$ and $b^2/4$ (each twice). For $n \ge 9$, $3\rho^2 > 1$, so every
+view selects the $R_1$ plane except view~$3$ of World~2, which cannot observe $R_1$ and selects
+$R_3$ instead. Any independently chosen optimal local bases differ from the standard contrast bases
+by per-view orthogonal factors $Q_i \in \OO(2)$, which are absorbed simultaneously by one fixed
+rotation per view; in the standard contrast basis the three edge cross-covariances are
+$(\rho I_2, \rho I_2, \rho I_2)$ in World~1 versus $(\rho I_2, 0, 0)$ in World~2, giving mean
+errors $2 - 2\rho$ and $2 - 2\rho/3$ (converging to $0$ and $4/3$ as $n \to \infty$, distinct from
+the free simultaneous pairwise errors $2 - 2\rho$ and $2 - \rho$).
+\end{proof}
+
+Direct enumeration in \code{vol2/lean/approx/jepa.py} verifies exact values $6/11$ versus $50/33$
+at $n = 9$ (over $26{,}198{,}073$ events), and confirms that at $n = 3$ ($3\rho^2 = 3/25 < 1$),
+view~$2$ of World~1 switches to $R_3$ so both worlds tie at $26/15$.
+\formal{PositivePairs.lean; LocalOptima.lean (population\_window, Compressed.optimum\_iff, optima\_star\_iff)}

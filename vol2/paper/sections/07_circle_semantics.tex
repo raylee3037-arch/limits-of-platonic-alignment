@@ -1,0 +1,61 @@
+\section{Continuous Semantic Fidelity on the Irrational Circle}
+\label{sec:circle}
+
+Finally, we isolate a purely semantic gap on a single unchanged continuous world: near-zero free
+alignment error does not imply recovery of a designated low-frequency physical coordinate.
+
+Let $\theta$ be uniform on $[0, 2\pi)$ and fix an angle $\alpha$ with $\alpha/\pi$ irrational.
+Equip two deterministic observers with scalar projections
+\[
+ X = \cos\theta, \qquad Y = \cos(\theta - \alpha).
+\]
+
+\begin{prop}[Exact impossibility, arbitrary free approximation, and physical floor]\label{prop:circle}
+For $X = \cos\theta$ and $Y = \cos(\theta - \alpha)$ with $\alpha/\pi \notin \mathbb{Q}$:
+\begin{enumerate}
+ \item \textbf{Zero exact dimension:} No nonconstant function $f(X) = Q g(Y)$ holds almost surely
+       (even for arbitrary measurable $f, g$).
+ \item \textbf{Zero free infimum:} Allowing one global sign choice $Q \in \{\pm 1\}$, for every
+       integer $k \ge 1$ the centered unit-variance Chebyshev polynomials
+       $\sqrt{2}\,T_k(X) = \sqrt{2}\cos(k\theta)$ and
+       $\sqrt{2}\,T_k(Y) = \sqrt{2}\cos(k(\theta - \alpha))$ achieve squared error
+       $2(1 - \abs{\cos(k\alpha)})$, whose infimum over $k \ge 1$ is $0$ (never attained).
+ \item \textbf{Irreducible semantic floor:} For the physical first harmonic $H = \sqrt{2}\cos\theta$,
+       the best whitened function of $Y$ incurs error $2(1 - \abs{\cos\alpha})$, whereas among
+       polynomials of degree at most $L$ the best free error is
+       $2(1 - \max_{1 \le k \le L} \abs{\cos(k\alpha)})$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) An arbitrary measurable function need not lie in $L^1$ or possess Fourier coefficients.
+Composing each coordinate of $f(X)$ with the bounded injective measurable map $\arctan$ yields a
+bounded $L^2$ function of $\theta$ that remains invariant under both reflections
+$\theta \mapsto -\theta$ and $\theta \mapsto 2\alpha - \theta$, hence under their
+composition---rotation by $2\alpha$. Every nonzero Fourier coefficient $c_k$ of $\arctan(f)$
+satisfies $c_k = e^{2ik\alpha} c_k$ with $e^{2ik\alpha} \neq 1$, so $c_k = 0$~\cite{filip2020dynamics};
+thus $\arctan(f)$, and by injectivity $f$ itself, is almost everywhere constant.
+(2) Orthogonality of $\{\cos(k\theta)\}_{k \ge 1}$ gives unit variance and cross-correlation
+$\cos(k\alpha)$ (with sign choice $Q = \operatorname{sgn}(\cos(k\alpha))$); Dirichlet's pigeonhole
+principle sends fractional parts of $k\alpha/\pi$ arbitrarily close to $0$ or $1$.
+(3) $\E[H \mid Y] = \sqrt{2}\cos(\alpha)\,Y$, so Cauchy--Schwarz gives $2(1 - \abs{\cos\alpha})$.
+For degree at most $L$, in the orthonormal centered cosine bases $\{\sqrt{2}\cos(k\theta)\}_{k=1}^L$
+and $\{\sqrt{2}\cos(k(\theta - \alpha))\}_{k=1}^L$ the cross-correlation matrix is diagonal with
+entries $\cos(k\alpha)$, whose largest singular value is $\max_{1 \le k \le L}\abs{\cos(k\alpha)}$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{figures/modes.pdf}
+\caption{Irrational rotation at the golden angle $\alpha = \pi(\sqrt{5}-1)/2$. Allowing Chebyshev
+polynomials up to degree $144$ drives free whitened alignment error down to $0.00009519$
+($< 10^{-4}$), yet the winning degree-$144$ harmonic is completely orthogonal to the designated
+physical first harmonic $H = \sqrt{2}\cos\theta$, whose irreducible alignment floor at this angle
+remains $1.27525$.}
+\label{fig:modes}
+\end{figure}
+
+Figure~\ref{fig:modes} illustrates the phenomenon at $\alpha = \pi(\sqrt{5}-1)/2$: unrestricted
+near-alignment exploits arbitrarily high-frequency oscillatory features orthogonal to the physical
+angle, underscoring why anti-collapse whitening and small alignment error cannot by themselves
+certify semantic fidelity.

@@ -1,0 +1,217 @@
+\section{Exact Fragility, Latent Bottlenecks, and Context Inversion}
+\label{sec:exact-obstructions}
+
+\subsection{A signed orthogonal orbit with identical cut spectra}
+\label{sec:orbit}
+
+As in Volume~I, define the squared-entry probability law $p_T(a,j,k) = T_{ajk}^2 / \fn{T}^2$ for a
+nonzero real $d \times d \times d$ tensor $T$. Note the sharp distinction between two orthogonal
+actions: orthogonal mixing of \emph{tensor coefficients} happens before squaring, whereas a
+representation rotation $Q \in \OO(m)$ acts on encoder outputs after observing an event.
+
+\begin{theorem}[Discontinuous collapse on an iso-spectral orthogonal orbit]\label{th:orbit}
+For every $d = 2^r$ ($r \ge 1$), there exists a continuous family of real $d \times d \times d$
+tensors $T_\xi$ ($0 \le \xi \le 1$) obtained by orthogonal rotations on the first leg of $T_0$
+such that:
+\begin{enumerate}
+ \item all three unfolding left Gram matrices satisfy $G_A(T_\xi) = G_B(T_\xi) = G_C(T_\xi) = d I_d$
+       (every cut has rank $d$ and all $d$ singular values equal $\sqrt{d}$, even as the raw
+       coefficient unfolding matrices themselves vary along the orbit);
+ \item all three coordinate-pair marginals under $p_{T_\xi}$ are uniform ($0$ bits pairwise MI);
+ \item for the disjoint views $X = A$ and $Y = (J,K)$, the maximum exact common whitened dimension
+       jumps discontinuously:
+       \[
+        m_{\max}(\xi) = \begin{cases} d - 1, & \xi = 0,\\ 0, & \xi > 0. \end{cases}
+       \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix the Latin square $L(j,k) = j + k \bmod d$. Following~\cite[Prop.~3.8]{rajchel2018robust},
+construct a $d \times d$ real skew conference matrix $S_d$ ($S_d\trans = -S_d$, zero diagonal,
+off-diagonal entries $\pm 1$, $S_d^2 = -(d-1)I_d$) inductively from $S_1 = [0]$ by
+\[
+ S_{2m} = \begin{pmatrix} S_m & S_m + I_m \\ S_m - I_m & -S_m \end{pmatrix}.
+\]
+Set
+\begin{equation}\label{eq:turn}
+ U_\xi = \sqrt{1 - \xi + \xi/d}\, I_d + \sqrt{\xi/d}\, S_d, \qquad
+ (T_\xi)_{ajk} = (U_\xi)_{a, L(j,k)}.
+\end{equation}
+Then $U_\xi\trans U_\xi = I_d$ and $(U_\xi)_{ab}^2 = (1 - \xi)\ind_{\{a=b\}} + \xi/d$.
+Because each row and column of $L$ is a permutation, summing over $(j,k)$ or $(a,k)$ or $(a,j)$
+reduces every Gram entry to an inner product of rows or columns of $U_\xi$, giving $d I_d$ on
+every unfolding. Summing squared entries over any single index gives $1$ (total mass $d^2$), so
+$J, K$ are independent uniform variables and
+\begin{equation}\label{eq:channel}
+ \Prob_\xi(A = a \mid J = j, K = k) = (1 - \xi)\ind_{\{a = L(j,k)\}} + \frac{\xi}{d}.
+\end{equation}
+At $\xi = 0$, each value of $A$ forms an isolated component ($c = d$); for every $\xi > 0$, the
+bipartite support graph between $A$ and $(J,K)$ is complete ($c = 1$). Theorem~\ref{th:count}
+completes the proof.
+\end{proof}
+
+At $\xi = 0$, every one-versus-two split among $(A,J,K)$ supports $d-1$ common whitened directions
+(using distinct common variables), whereas three separate observers $(A), (J), (K)$ admit $0$
+nonconstant common directions because every pair of single indices has full support.
+
+\subsection{Exact approximate error, finite-sample testing, and latent state bottlenecks}
+
+\begin{theorem}[Exact minimum approximate error on the replacement channel]\label{th:risk}
+For the views $A$ and $B = (J,K)$ under~\eqref{eq:channel} and every $1 \le m < d$, minimizing
+$R_\xi(f,g,Q) = \E_\xi \norm{f(A) - Q g(B)}^2$ over all centered whitened $f, g$ and
+$Q \in \OO(m)$ attains the exact value
+\[
+ \min_{f,g,Q} R_\xi(f,g,Q) = 2 m \xi.
+\]
+\end{theorem}
+
+\begin{proof}
+The marginal laws are independent of $\xi$, so the admissible encoder sets do not vary with $\xi$.
+Under~\eqref{eq:channel}, an event comes from the clean law with probability $1 - \xi$ and from
+the product of marginals with probability $\xi$. On the independent component, centering kills the
+cross term and whitening gives $\E\norm{f}^2 + \E\norm{Qg}^2 = 2m$, hence
+$R_\xi(f,g,Q) = (1 - \xi) R_0(f,g,Q) + 2 m \xi$. Choosing any $m$ orthonormal centered functions
+on $d$ equiprobable symbols for $f$, setting $g(j,k) = f(L(j,k))$ and $Q = I_m$ gives $R_0 = 0$.
+\end{proof}
+
+While the left Gram matrices and singular values of the coefficient unfoldings stay constant along
+the orbit (even as the raw coefficient unfoldings change), the normalized joint probability matrix
+$M_{a,jk} = p_\xi(a,jk)/\sqrt{p_A(a)p_B(jk)}$ satisfies
+$M M\trans = (1 - \xi)^2 I_d + [1 - (1-\xi)^2]\one\one\trans / d$, whose $d-1$ centered singular
+values all equal $1 - \xi$ and track the loss of exact alignment directly.
+
+\begin{theorem}[Optimal finite-sample testing error]\label{th:sample}
+Given the Latin square $L$ and $N$ independent complete triples from~\eqref{eq:channel}, let $t$
+be any randomized test declaring $\xi = 0$, with type-I error $\alpha = 1 - \E_0 t$ and type-II
+error $\beta_\xi = \E_\xi t$. Writing $q_\xi = 1 - \xi + \xi/d$, at any fixed known $0 < \xi \le 1$,
+\[
+ \min_t (\alpha + \beta_\xi) = q_\xi^N,
+\]
+and without a positive lower bound separating $\xi$ from $0$,
+\[
+ \min_t \max\Bigl\{\alpha,\ \sup_{0 < \xi \le 1} \beta_\xi\Bigr\} = \frac{1}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+On the clean event $D = \{\forall i,\, A_i = L(J_i,K_i)\}$, the noisy likelihood equals $q_\xi^N$
+times the clean likelihood; off $D$, the clean likelihood vanishes. Thus $\beta_\xi \ge q_\xi^N(1-\alpha)$,
+yielding $\alpha + \beta_\xi \ge q_\xi^N$, attained by $t = \ind_D$. Letting $\xi \downarrow 0$
+at fixed $N$ drives $q_\xi^N \to 1$, forcing $\max\{\alpha, \sup_{\xi > 0} \beta_\xi\} \ge 1/2$,
+attained by $t \equiv 1/2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\textwidth]{figures/samples.pdf}
+\caption{Exact miss probability $q_\xi^{10\,000}$ at $d = 64$ versus replacement probability $\xi$
+(labelled $\varepsilon$ on the pre-rendered figure axis) on a logarithmic scale. At $\xi = 10^{-6}$,
+$10{,}000$ complete triples show zero violation with probability $99.02\%$; reaching a $95\%$
+detection chance requires $3{,}043{,}283$ draws.}
+\label{fig:samples}
+\end{figure}
+
+Next, we separate \emph{latent generation size} from \emph{exact recovery} and lower-bound alignment
+error by the size of any conditionally independent bottleneck.
+
+\begin{theorem}[Minimum-state latent explanation and conditional-independence bottleneck]\label{th:latent}
+\begin{enumerate}
+ \item For the channel~\eqref{eq:channel} with any $0 \le \xi < 1$, the smallest number of states
+       $r$ in a conditionally independent generative factorization
+       $p_\xi(a,j,k) = \sum_{z=1}^r w_z r_z(a) s_z(j,k)$ is exactly $r = d$ (at $\xi = 1$ the law
+       is already a product distribution and $r = 1$ state suffices). For every $0 < \xi < 1$, a
+       minimum-size explanation exists with all emission probabilities strictly positive, while
+       exact aligned dimension is $0$.
+ \item For any two centered whitened outputs $F = f(Z,X)$ and $G = g(Z,Y)$ in $\R^m$ with $X,Y$
+       conditionally independent given a $d$-state variable $Z$ (even when $Z$ is observable to
+       both encoders) and any $Q \in \OO(m)$,
+       \[
+        R = \E\norm{F - Q G}^2 \ge 2 \max\{0,\, m + 1 - d\}.
+       \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $P = \one\one\trans / d$ and $K_t = t I_d + (1-t)P$; then $K_s K_t = K_{st}$. Taking uniform
+$Z \in \{0,\ldots,d-1\}$ and $t = \sqrt{1-\xi}$, draw $A$ and $B$ independently from row $Z$ of
+$K_t$, draw $J$ uniformly, and set $K = B - J \bmod d$. Symmetry gives $K_t\trans K_t = K_{1-\xi}$,
+matching~\eqref{eq:channel} with strictly positive factors whenever $0 < \xi < 1$. Conversely,
+fixing $j$ and ordering columns by $L(j,k)$ extracts the $d \times d$ matrix $d^{-2} K_{1-\xi}$,
+which is invertible ($K_{1-\xi} K_{1/(1-\xi)} = I_d$) for $\xi < 1$ and hence has rank $d \le r$.
+
+(2) Write $p_z = \Prob(Z = z) > 0$, $u_z = \E[F \mid Z = z]$, and $v_z = \E[G \mid Z = z]$. By
+centering and whitening, $\E(1 + \ip{F}{u_z})^2 = 1 + \norm{u_z}^2$. Restricting to $\{Z = z\}$ and
+applying Jensen's inequality gives $1 + \norm{u_z}^2 \ge p_z (1 + \norm{u_z}^2)^2$, so
+$p_z \norm{u_z}^2 \le 1 - p_z$ (and identically for $v_z$). Conditional independence then yields
+\[
+ \E\ip{F}{Q G} = \sum_z p_z \ip{u_z}{Q v_z}
+ \le \frac{1}{2} \sum_z p_z \bigl(\norm{u_z}^2 + \norm{v_z}^2\bigr)
+ \le \sum_z (1 - p_z) = d - 1,
+\]
+and expanding $R = 2m - 2\E\ip{F}{Q G}$ gives $R \ge 2(m + 1 - d)$.
+\end{proof}
+
+\subsection{Shared-context capacity inversion on Volume~I's 64-dimensional pair}
+\label{sec:inversion}
+
+Returning directly to the \emph{rotated} pair $(T,V)$ of Volume~I~\cite[Thm.~4.1, Eq.~(4)]{li2026lpa1}
+($d = 4^r$, $r \ge 1$)---built from scaled real mutually unbiased bases $B, C \in \{-1,+1\}^{d\times d}$
+(with column $0$ all $+1$, columns $a > 0$ balanced, $B\trans B = C\trans C = d I_d$, and cross
+inner products $q_{jk} = \sum_{i=0}^{d-1} B_{ji} C_{ki}$ satisfying $q_{jk}^2 = d$) and weights
+$w_0 = \sqrt{d-1}$, $w_{a>0} = \sqrt{2}$:
+\[
+ T_{ajk} = \frac{w_a B_{ja} C_{ka}}{d}, \qquad
+ V_{ajk} = \begin{cases}
+  (q_{jk} - 1)/d, & a = 0,\\
+  (B_{ja} + C_{ka})/d, & a > 0,
+ \end{cases}
+\]
+which share the weighted $A$-marginal $w_a^2/[3(d-1)]$ and uniform $B,C$ marginals---equip two
+observers with overlapping views $X = (A,J)$ and $Y = (A,K)$ sharing the context coordinate $A$.
+
+\begin{prop}[Capacity inversion under shared context]\label{prop:inversion}
+For the rotated Volume~I pair $(T,V)$ at $d = 4^r$ ($r \ge 1$) with views $X = (A,J)$ and $Y = (A,K)$:
+\begin{enumerate}
+ \item the exact common whitened dimensions are $d - 1$ for $T$ and $2d - 2$ for $V$;
+ \item at dimension $m = 2(d - 1)$, the minimum total squared alignment error $R$ is exactly
+       $2(d - 1)$ for $T$ and $0$ for $V$ (at $d = 64$: total squared error $126$ versus $0$, or
+       per-coordinate error $1$ versus $0$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+In $T$, every triple has positive mass, so each $a$-slice forms one complete bipartite block
+($c = d$, exact dimension $d - 1$). Furthermore, $J$ and $K$ are independent uniform given $A$, so
+Theorem~\ref{th:latent}(2) forces $R \ge 2(m + 1 - d) = 2(d - 1)$ at $m = 2(d - 1)$. Letting
+$h(A)$ be a centered whitened $(d-1)$-vector under the weighted $A$-marginal $w_a^2/[3(d-1)]$ and
+$t$ a centered unit-variance scalar under the uniform law on $\{0,\ldots,d-1\}$, setting
+$F = (h(A),\, t(J)h(A))$ and $G = (h(A),\, t(K)h(A))$ preserves covariance $I_{2(d-1)}$ and attains
+$R = \E[\norm{h(A)}^2 (t(J)-t(K))^2] = 2(d-1)$.
+In $V$, the slice $a = 0$ is complete ($q_{jk}^2 = d \ge 4 \implies q_{jk} - 1 \neq 0$), while each slice $a > 0$ has support
+precisely where $B_{ja} = C_{ka}$---splitting into two nonempty complete sign blocks because column
+$a$ is balanced. Thus $c = 1 + 2(d - 1)$, giving exact dimension $2(d - 1)$ and $R = 0$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{.94\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity on the exact same $64\times 64\times 64$ pair $(T,V)$ & Weighted diagonal $T$ & Little CW tensor $V$\\
+\midrule
+Rank at every cut / pairwise mutual information & $64$ / $0$ bits & $64$ / $0$ bits\\
+Single-copy linear tensor subrank $\Q$ (Volume~I) & $64$ & $3$\\
+Common components for overlapping views $(A,J), (A,K)$ & $64$ & $127$\\
+Maximum exact whitened dimension & $63$ & $126$\\
+\key{Minimum total squared error at $m = 126$} & \key{126} & \key{0}\\
+\bottomrule
+\end{tabular*}
+\caption{Exact capacity inversion on Volume~I's $(T,V)$ pair at $d = 64$. Linear tripartite
+extraction favors $T$ ($64$ vs.\ $3$), whereas nonlinear shared-context alignment favors $V$
+($126$ vs.\ $63$ exact dims; total squared error $0$ vs.\ $126$ at $m=126$) because $V$'s noninitial slices expose
+a shared sign.}
+\label{tab:inversion}
+\end{table}
+
+\formal{Alignment.lean (source64, common\_family); Cause.lean; Risk.lean; Sampling.lean; Bottleneck.lean; ContextSharp.lean (context64)}

@@ -1,0 +1,84 @@
+\section{Lean 4.34.0 Formalization Audit and Bridges to Volumes III--VI}
+\label{sec:audit}
+
+\subsection{Dual Lean 4.34.0 bundle audit}
+
+Volume~II is backed by two standalone, machine-checked Lean~4.34.0 bundles pinned to Mathlib
+revision \code{5ed29652}, compiled under \code{-DwarningAsError=true} with every declaration
+audited by \code{\#print axioms} (allowing only \code{propext}, \code{Classical.choice}, and
+\code{Quot.sound}; zero \code{sorry}, zero custom axioms):
+\begin{itemize}
+ \item \textbf{Part~I exact bundle} (\file{vol2/lean/exact/}, namespace \code{Align}):
+       \textbf{26} new modules, \textbf{149} verified declarations (plus 8 reused Volume~I modules
+       with 79 declarations under \file{Prior/}), entry points \file{Alignment.lean} and
+       \file{ContextSharp.lean}.
+ \item \textbf{Part~II approximate bundle} (\file{vol2/lean/approx/}, namespace \code{Approx}):
+       \textbf{34} new modules, \textbf{250} verified declarations (plus 4 reused modules with 33
+       declarations under \file{Prior/}), entry points \file{Criterion.lean}, \file{LawGap.lean},
+       and \file{LocalOptima.lean}.
+\end{itemize}
+Together, Volume~II contributes \textbf{60} new Lean~4 modules and \textbf{399} verified
+declarations.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.62\textwidth}@{}}
+\toprule
+Verified mathematical component & Lean~4 bundle, modules, and entry points\\
+\midrule
+Exact Gram, fibre, G\'acs--K\"orner \& star & \file{exact/}: \file{Rigid.lean}, \file{Worlds.lean}, \file{PairSupport.lean} (\code{joint\_iff}, \code{star\_suffices})\\
+Conference orbit, risk, test \& latent & \file{exact/}: \file{Alignment.lean} (\code{source64}, \code{common\_family}), \file{Cause.lean}, \file{Risk.lean}, \file{Sampling.lean}, \file{Bottleneck.lean}\\
+Vol.~I $(T,V)$ shared-context inversion & \file{exact/}: \file{ContextSharp.lean} (\code{context64}), \file{ProductNoise.lean} (\code{rotation\_constant})\\
+Two-view PIC & \file{approx/}: \file{Criterion.lean} (\code{pair\_thresholds}), \file{Directional.lean} (\code{both\_attained})\\
+Target, all-pairs \& $[d,2d]$ windows & \file{approx/}: \file{Star.lean}, \file{Readouts.lean}, \file{Together.lean} (\code{together\_iff}), \file{LimitTest.lean} (\code{vanishing\_iff})\\
+Nonnegative 3-view grid separation & \file{approx/}: \file{TwinWorlds.lean}, \file{SimultaneousGap.lean}, \file{CenterGap.lean}, \file{Criterion.lean} (\code{grid\_729}), \file{LawGap.lean} (\code{grid\_separation})\\
+Spectral JEPA regret \& local test & \file{approx/}: \file{PositivePairs.lean}, \file{LocalOptima.lean} (\code{population\_window}, \code{optima\_star\_iff})\\
+\bottomrule
+\end{tabular*}
+\caption{Lean~4.34.0 audit index for Volume~II (60 new modules, 399 new theorem and lemma declarations across
+\file{vol2/lean/exact/} and \file{vol2/lean/approx/}).}
+\label{tab:lean-vol2}
+\end{table}
+
+\head{Verification boundary.}
+The Lean developments formalize selected finite exact criteria, conference-orbit obstructions,
+latent bottlenecks, continuous product-noise domination, finite two-view and multi-view approximate
+criteria, $[d_m,2d_m]$ spectral windows, symbolic scalar grid separations, and spectral JEPA regret
+and isolated local-optimum tests (accepting compatible eigendata). The per-edge block rank test,
+labelled-table reduction, refined uniform bounds, the 8-state identical-$\bP$ counterexample
+(Example~\ref{ex:same-pbar}, proved analytically and not part of the bundled Lean or Python scripts),
+multi-coordinate grid extensions, tied-cutoff analysis, Proposition~\ref{th:taskgap}, and the
+continuous irrational circle are analytic proofs in Sections~\ref{sec:approx-criteria}--\ref{sec:circle}.
+The three bundled Python scripts independently cross-check the conference orbit and $(T,V)$
+inversion (\file{exact/examples.py}), the $3\times 3$ grid and cyclic family tables with full
+matrix spectra at $N = 5, 7$ (\file{approx/examples.py}), and the $n = 3, 9$ shared spectral JEPA
+task (\file{approx/jepa.py}).
+
+\subsection{Bridges to Volumes III--VI}
+
+Volume~II closes the static population-level theory of partial views. Four subsequent volumes
+carry these criteria into physical reality, active epistemology, and real JEPA training:
+\begin{enumerate}
+ \item \textbf{Physical modalities and cross-environment reuse (Volume~III~\cite{li2026lpa3}):}
+       Applies Theorem~\ref{th:target}'s target-error and average-projection bounds directly to
+       raw tapping (video/audio/accelerometer) and ten-subject perturbed gait (kinematics/force/EMG)
+       recordings, uncovers sampling-weight flips and persistent physical pairwise-versus-three-way
+       gaps, and proves exact cross-environment reuse obstructions across individuals and time.
+ \item \textbf{Passive and active physical identifiability (Volume~IV~\cite{li2026lpa4}):}
+       Separates whether a shared readout \emph{exists} in the physical world from whether finite
+       passive or actively controlled observations can \emph{decide} it, connecting active
+       experimentation to Sophisticated Inference and SAC residual entropy.
+ \item \textbf{Dynamic partial-observation JEPAs (Volume~V~\cite{li2026lpa5}):}
+       Drops both identical positive-pair laws and fixed identity predictors from
+       Section~\ref{sec:jepa}, proving the exact labelled-Gram criterion across time and
+       environments, the minimal four-state same-spectrum/same-difference-spectrum counterexample,
+       soft-covariance shrinkage mismatch, and the learned-predictor cliff
+       $\eta_n L_n^{2d} \to 0$.
+ \item \textbf{Near-optimal training dynamics and reachability barriers (Volume~VI~\cite{li2026lpa6}):}
+       Removes predictor Lipschitz bounds via perturbed optimal-value derivatives (\code{HasDerivAt}),
+       proves an open-set gradient-descent escape basin in Lean~4, exhibits finite-batch SIGReg
+       instability in continuous two-frame training, and establishes single-frame loss barriers
+       ($H_p > 0.02$) and a one-sided remaining-learning-rate exclusion bound from a specified
+       checkpoint under real-arithmetic zero-decay AdamW assumptions.
+\end{enumerate}

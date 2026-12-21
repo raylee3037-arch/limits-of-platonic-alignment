@@ -1,0 +1,181 @@
+\section{Part II: Encoder-Free Criteria for Approximate Alignment}
+\label{sec:approx-criteria}
+
+Exact equality is fragile: on four states $\{00,01,10,11\}$ with masses $(1-u,u,u,1-u)/2$
+($0 < u \le 1/2$), two single-bit views have constant component count $c = 1$ for every $u > 0$,
+yet their optimal scalar whitened error is $4u$. We now characterize approximate alignment at any
+prescribed tolerance $\eps > 0$ on the centered Hilbert space $\Hh = L^2_0(S,p)$, where
+$\mathcal{X}_i$ is the positive-probability support of view $i$, $\Vv_i = L^2_0(X_i) \subseteq \Hh$,
+and $P_i z = \E[z \mid X_i]$ is the orthogonal projection onto $\Vv_i$ ($\dim \Vv_i = |\mathcal{X}_i| - 1$). Every aligned centered whitened output
+$F_i(s) = Q_i f_i(X_i)$ is an orthonormal $m$-frame in $\Vv_i$ (absorbing $Q_i$ when encoders are
+free), requiring the feasibility bound
+\begin{equation}\label{eq:fit}
+ 1 \le m \le \min_{1 \le i \le K} \bigl(|\mathcal{X}_i| - 1\bigr).
+\end{equation}
+We write $F_i^* F_j = \E[F_i(s) F_j(s)\trans]$ and $\fn{F_i - F_j}^2 = \E\norm{F_i(s) - F_j(s)}^2$.
+
+\subsection{Two views: mean and worst-direction spectral thresholds}
+
+For two views $(X,Y)$ with joint law $P_{xy} = \Prob(X=x, Y=y)$, form the normalized table
+$M_{xy} = P_{xy}/\sqrt{p_X(x)p_Y(y)}$ and its centered component
+$M_0 = M - \sqrt{p_X}\sqrt{p_Y}\trans$. Let $\rho_1 \ge \rho_2 \ge \cdots \ge 0$ denote the
+singular values of $M_0$ (the square roots of the nonconstant principal inertia components
+of~\cite[Thm.~1]{calmon2017pic}, removing exactly \emph{one} unit singular value for constants).
+
+\begin{theorem}[Two-view mean and directional thresholds]\label{th:two}
+Under~\eqref{eq:fit}, minimizing over all centered whitened encoders $F(X), G(Y)$ and fixed
+$Q \in \OO(m)$ with residual $R = F(X) - Q G(Y)$ yields
+\begin{align}
+ \avg(m) &= \min_{F,G,Q} \frac{\E\norm{R}^2}{m} = 2\Bigl(1 - \frac{1}{m}\sum_{j=1}^m \rho_j\Bigr), \label{eq:mean}\\
+ \Dw(m)  &= \min_{F,G,Q} \max_{\norm{a}=1} \E(a\trans R)^2 = 2(1 - \rho_m). \label{eq:dir}
+\end{align}
+Moreover, the leading $m$ singular frames of $M_0$ attain both minima simultaneously.
+\end{theorem}
+
+\begin{proof}
+In orthonormal centered bases, absorbing $Q$ gives total error $2m - 2\tr(U\trans M_0 V)$ for
+orthonormal $m$-frames $U,V$. Expanding in singular vectors $(a_j,b_j)$ bounds each trace term by
+$\rho_j w_j$ with $w_j = \tfrac{1}{2}(\norm{U\trans a_j}^2 + \norm{V\trans b_j}^2) \in [0,1]$ and
+$\sum_j w_j \le m$, so $\tr(U\trans M_0 V) \le \sum_{j=1}^m \rho_j$, attained by leading singular
+frames with diagonal residual covariance $\diag(2(1-\rho_1),\ldots,2(1-\rho_m))$. For any frames
+$U,V$, choosing unit $a$ with $Ua \perp \operatorname{span}\{a_1,\ldots,a_{m-1}\}$ yields
+$\norm{M_0\trans Ua} \le \rho_m$ and hence correlation $\le \rho_m$, proving~\eqref{eq:dir}.
+\end{proof}
+
+At per-coordinate squared-error budget $\eps$, mean alignment requires
+$\frac{1}{m}\sum_{j \le m} \rho_j \ge 1 - \eps/2$, while worst-direction alignment requires
+$\rho_m \ge 1 - \eps/2$ (e.g., $99$ correlations of $1$ and one of $0$ give $\avg = 0.02$ yet
+$\Dw = 2$). For two \emph{already fixed} outputs $F, G$, orthogonal Procrustes~\cite{schonemann1966procrustes}
+gives minimum total error $\E\norm{F}^2 + \E\norm{G}^2 - 2\nuc{\E[FG\trans]}$.
+
+\subsection{Multiple views: common world target and all-pairs certificates}
+
+For a centered whitened world target $H$ ($H^* H = I_m$), define view $i$'s conditional-mean
+covariance $C_i(H) = \cov(\E[H \mid X_i]) = H^* P_i H$ ($0 \preceq C_i(H) \preceq I_m$).
+
+\begin{theorem}[Encoder-free common target criteria]\label{th:target}
+Under~\eqref{eq:fit}, view $i$'s minimum mean and worst-direction squared errors to $H$ are
+attained simultaneously by a polar frame $F_i = U V\trans$ (from a thin SVD $P_i H = U \Sigma V\trans$,
+orthonormally completed inside $\Vv_i$ if rank-deficient) and equal
+\begin{equation}\label{eq:target}
+ d_i(H) = 2 - \frac{2}{m}\tr\sqrt{C_i(H)}, \qquad
+ d_i^{\mathrm{dir}}(H) = 2\bigl(1 - \sqrt{\lambda_{\min}(C_i(H))}\bigr).
+\end{equation}
+Consequently, an unknown common whitened target meets per-view budgets $(\eps_i, \eta_i)$ if and
+only if a \emph{single} whitened frame $H$ satisfies $d_i(H) \le \eps_i$ and
+$d_i^{\mathrm{dir}}(H) \le \eta_i$ for all $i = 1,\ldots,K$.
+\end{theorem}
+
+\begin{proof}
+Since $F_i \in \Vv_i$, $\tr(H^* F_i) = \tr((P_i H)^* F_i) \le \nuc{P_i H} = \tr\sqrt{H^* P_i H}$,
+with equality at $F_i = U V\trans$, whose cross-covariance is $H^* F_i = V \Sigma V\trans = C_i(H)^{1/2}$.
+For the directional bound, take a unit eigenvector $a_*$ for the smallest eigenvalue of $C_i(H)$.
+For every admissible $F_i$, its correlation with $H$ in this direction is at most
+$\norm{P_i H a_*} = \sqrt{\lambda_{\min}(C_i(H))}$. The polar completion has
+$H^* F_i = C_i(H)^{1/2}$, so its minimum directional correlation attains that bound.
+\end{proof}
+
+Compared with the unwhitened conditional-mean error $\delta_i(H) = 1 - \tr C_i(H)/m$, the scalar
+bounds $1 - u \le 2(1-\sqrt{u}) \le 2(1-u)$ on $[0,1]$ yield $\delta_i(H) \le d_i(H) \le 2\delta_i(H)$.
+
+When comparing all $K(K-1)/2$ unordered pairs directly with a single representation per view, let
+$\Dp = \min_{F_1,\ldots,F_K} \frac{2}{K(K-1)m} \sum_{i<j} \fn{F_i - F_j}^2$ (a population form of
+SUMCOR multiset CCA~\cite{kettenring1971canonical}, network maximal correlation~\cite{feizi2017network},
+and orthogonal trace-sum maximization~\cite{won2021otsm}).
+
+\begin{theorem}[Encoder-free all-pairs quadratic certificate]\label{th:pairs}
+Under~\eqref{eq:fit}, define $J(Z) = 2 \sum_{i=1}^K \nuc{P_i Z} - \fn{Z}^2$ over unconstrained
+$m$-column arrays $Z$ in $\Hh$. Then
+\begin{equation}\label{eq:pairs}
+ \Dp = \frac{2}{K(K-1)m}\Bigl(K^2 m - \max_Z J(Z)\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Putting $W = \sum_{i=1}^K F_i$, expanding pairwise squares and completing the square gives
+$\sum_{i<j}\fn{F_i - F_j}^2 = K^2 m - \fn{W}^2$ and $\fn{W}^2 = \max_Z(2\tr Z^* W - \fn{Z}^2)$.
+Maximizing $\tr(Z^* F_i)$ independently over each $F_i \in \Vv_i$ produces $\nuc{P_i Z}$.
+\end{proof}
+
+For individual per-edge \emph{per-coordinate mean} squared-error thresholds $\eps_{ij}$, choosing an
+orthonormal basis $B_i$ of $\Vv_i$ and $C_{ij} = B_i^* B_j$, writing $F_i = B_i A_i$ ($A_i\trans A_i = I_m$)
+gives the block Gram factorization $G_{ij} = A_i A_j\trans$: simultaneous feasibility holds if and
+only if there exists a positive semidefinite block matrix $G = [G_{ij}]$ of rank at most $m$
+(equivalently $G_{ij} = A_i A_j\trans$ for orthonormal frames $A_i$) whose diagonal blocks $G_{ii}$
+are rank-$m$ orthogonal projectors and $\tr(C_{ij} G_{ji}) \ge m(1 - \eps_{ij}/2)$ for all $i < j$.
+
+\subsection{The average-projection spectral window and vanishing equivalence}
+
+Define the average observation projection $\bP = K^{-1}\sum_{i=1}^K P_i$ on $\Hh$ with eigenvalues
+$1 \ge \lambda_1 \ge \lambda_2 \ge \cdots \ge 0$, leading mean $a_m = m^{-1}\sum_{j=1}^m \lambda_j$,
+and spectral deficit $d_m = 1 - a_m$ (corresponding to MAXVAR~\cite{kettenring1971canonical}). Set
+$\Da = \min_{H^* H = I_m} K^{-1}\sum_{i=1}^K d_i(H)$ and
+$D_{\mathrm{all}} = \min_{H^* H = I_m} \max_i d_i^{\mathrm{dir}}(H)$.
+
+\begin{theorem}[Average-projection spectral windows and vanishing equivalence]\label{th:window}
+Under~\eqref{eq:fit}, putting $A = \frac{K-1}{2K}\Dp$,
+\begin{equation}\label{eq:window}
+ d_m \le 2(1 - \sqrt{a_m}) \le \Da \le 2d_m, \qquad
+ d_m \le A \le 1 - a_m^2 \le 2d_m,
+\end{equation}
+and for uniform directional error,
+\begin{equation}\label{eq:unif}
+ 1 - \lambda_m \le D_{\mathrm{all}} \le 2K(1 - \lambda_m).
+\end{equation}
+Consequently, along any sequence of feasible finite worlds (even with both $K$ and $m$ growing),
+$\Da \to 0 \iff \Dp \to 0 \iff a_m \to 1$; and when $K$ stays bounded,
+$D_{\mathrm{all}} \to 0 \iff \lambda_m \to 1$.
+\end{theorem}
+
+\begin{proof}
+By the Ky Fan variational principle, $\max_{H^*H=I_m} \tr(H^*\bP H)/m = a_m$. Thus
+$\Da \le 2d_m$ from $d_i \le 2\delta_i$, while Cauchy--Schwarz on the $Km$ square roots in
+Theorem~\ref{th:target} gives $\Da \ge 2(1 - \sqrt{a_m})$. For $\bF = K^{-1}\sum_i F_i$,
+$A = 1 - \max \fn{\bF}^2/m$. Jensen's inequality gives $\bF\bF^* \preceq \bP$ with rank $\le m$,
+so $\fn{\bF}^2 \le m a_m$ and $A \ge d_m$; conversely, taking $H$ to span the leading $m$
+eigenvectors of $\bP$ and choosing the polar $F_i$ gives $\tr(H^*\bF) \ge m a_m$ and hence
+$\fn{\bF}^2 \ge m a_m^2$, yielding $A \le 1 - a_m^2 \le 2d_m$. For~\eqref{eq:unif}, positivity gives
+$\norm{I - H^*\bP H}_{\mathrm{op}} \le \max_i \norm{I - C_i(H)}_{\mathrm{op}} \le K \norm{I - H^*\bP H}_{\mathrm{op}}$,
+where the minimum over $H$ of the \emph{average} deficit operator norm $\norm{I - H^*\bP H}_{\mathrm{op}}$
+equals $1 - \lambda_m$ by the min--max theorem, sandwiching the maximum deficit accordingly.
+\end{proof}
+
+At a \emph{fixed} tolerance $\eps > 0$, even the \emph{entire} average projection operator $\bP$
+entry by entry is not decisive (an analytic counterexample outside the original Lean ledger):
+\begin{example}[Identical full average operator $\bP$, opposite $m=2$ feasibility]\label{ex:same-pbar}
+Let $T, X, Y \in \{\pm 1\}$ be three independent fair signs ($8$ equiprobable states), and set
+$X_\pm = \sqrt{2}\,X\ind_{\{T=\pm 1\}}$, $Y_\pm = \sqrt{2}\,Y\ind_{\{T=\pm 1\}}$, so
+$\{T, X_+, X_-, Y_+, Y_-\}$ are centered and orthonormal. Compare the two three-view worlds
+\[
+ \mathcal{V} = \bigl((T,X),\; (T,X),\; (T,Y)\bigr), \qquad
+ \mathcal{W} = \bigl((T,X),\; (T,U),\; (T,W)\bigr),
+\]
+where $(U,W) = (X,Y)$ if $T = +1$ and $(U,W) = (Y,X)$ if $T = -1$. In $\mathcal{V}$, the three
+visible subspaces are spanned by $(T,X_+,X_-)$, $(T,X_+,X_-)$, and $(T,Y_+,Y_-)$; $\mathcal{W}$
+merely swaps $X_-$ and $Y_-$ between views $2$ and $3$. Every view keeps the same alphabet size and
+uniform marginal, and both worlds share the \emph{exact same} average projection operator entry by
+entry:
+\[
+ 3\bP_{\mathcal{V}} = 3\bP_{\mathcal{W}} = 3P_T + 2P_{X_+} + 2P_{X_-} + P_{Y_+} + P_{Y_-}.
+\]
+At $m = 2$, write $S = \sum_{i<j}\tr(F_i^* F_j)$ so $\Dp = 2 - S/3$. In $\mathcal{V}$, the three
+edge traces are at most $2, 1, 1$, giving $S \le 4$ (attained by $(T,X),(T,X),(T,Y)$) and
+$\Dp(\mathcal{V}) = 2/3$. In $\mathcal{W}$, let $t, a, b \in [0,1]$ be the row norms of view~$1$'s
+frame on $(T, X_+, X_-)$ ($t^2 + a^2 + b^2 = 2$). Views~$2$ and~$3$ share only $T$ with each other
+and share $(T,X_+)$ and $(T,X_-)$ with view~$1$, so
+$S \le 1 + 2t + a + b \le 1 + 2t + \sqrt{4 - 2t^2} \le 3 + \sqrt{2}$ (increasing on $t \in [0,1]$,
+attained by $(T,X),(T,X_+),(T,X_-)$), yielding $\Dp(\mathcal{W}) = 1 - \sqrt{2}/3 \approx 0.52860$.
+At tolerance $\eps = 0.60$, $\mathcal{W}$ passes while $\mathcal{V}$ fails despite identical $\bP$.
+(Here the pairwise tables of $\mathcal{V}$ and $\mathcal{W}$ differ, so Section~\ref{sec:nonnegative}'s
+pairwise-isospectral construction remains independently needed.)
+\end{example}
+Likewise, when $K \to \infty$, many identical views can hide one independent view from $\lambda_m$.
+
+\head{Sufficiency of labelled pairwise tables.}
+Writing $\mathcal{W} = \sum_{i=1}^K \Vv_i$, polar factoring $P_{\mathcal{W}} H = U B$
+($0 \preceq B \preceq I_m$) shows $\nuc{P_i H} = \nuc{P_i U B} \le \nuc{P_i U}$, so an optimal
+free target always lies inside $\mathcal{W}$. Hence the full \emph{labelled} pairwise tables
+$B_i^* B_j$ of the actual views determine both $\Dp$ and $\Da$—whereas retaining only unlabelled
+pairwise singular spectra erases cross-edge coordinate consistency, as Section~\ref{sec:nonnegative}
+now demonstrates.
+\formal{Criterion.lean (pair\_thresholds, spectral\_windows); Directional.lean; Star.lean; Readouts.lean; Together.lean; LimitTest.lean}
