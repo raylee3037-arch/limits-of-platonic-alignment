@@ -1,0 +1,55 @@
+% Unified series macros + Volume V notation
+\newcommand{\key}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\key{#1}\enspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\formal}[1]{\par\smallskip{\raggedright\noindent\footnotesize\sffamily\color{slate}Lean~4:\enspace\texttt{#1}\par}}
+\newcommand{\breakbar}{\par\vspace{.25em}\noindent{\color{rulegray}\rule{\linewidth}{.5pt}}\par\vspace{.25em}}
+
+% Standard mathematical symbols (consistent across Volumes I--VI)
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+% Volume V macros (matching source 010)
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calC}{\mathcal C}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\topv}[2]{\operatorname{KF}_{#1}(#2)}
+
+% Series Context Callout Box (safe lrbox implementation)
+\newsavebox{\seriesboxcontent}
+\newenvironment{seriesbox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\seriesboxcontent}%
+  \begin{minipage}{\dimexpr\linewidth-18pt\relax}%
+  \small\setlength{\parskip}{3pt}%
+  {\sffamily\footnotesize\bfseries\color{teal}#1}\par\vspace{3pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{wash}{\usebox{\seriesboxcontent}}%
+  \par\medskip
+}

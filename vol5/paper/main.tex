@@ -1,0 +1,61 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\noindent\sffamily\footnotesize\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\enspace\textperiodcentered\enspace VOLUME V\hfill\textcolor{slate}{Guicong Li\enspace\textperiodcentered\enspace December 2026}}
+\par\vspace{6pt}
+
+{\noindent\fontsize{22.5}{26.5}\selectfont\bfseries\color{ink}Dynamic Partial-Observation JEPAs and the Learned-Predictor Cliff\par}
+\vspace{5pt}
+{\noindent\large\color{slate}All Population Optima Under Partial Histories, Heterogeneous Positive Pairs, Lipschitz Stability, Same-Spectrum Blindness, and Soft Covariance Penalties\par}
+\vspace{7pt}
+{\noindent\color{teal}\rule{\linewidth}{1.0pt}}
+\vspace{6pt}
+
+\begin{abstract}\noindent
+Two sensors can discard different parts of a dynamical world, train on different positive-pair laws, and still agree up to a single orthogonal map. Moving from the static physical readouts of Volumes~II--IV to population-level Joint-Embedding Predictive Architectures (JEPAs), we characterize exactly when \emph{every} independent choice of population optima aligns up to one fixed orthogonal rotation across time and environments. For finite histories with hard whitening and squared identity prediction, two exact conditions are necessary and sufficient: every partially selected cutoff eigenspace must vanish on deployment histories, and the remaining labelled Gram matrices---kept in native training scales---must coincide across sensors. We establish exact error criteria for pooled pairs via Bures--Wasserstein support duality, for one shared rotation per model across multiple groups via rank-$m$ Gram factorization, and for one common world target chosen prior to optimization, together with an explicit phase-history example separating information access from objective selection. For an unrestricted learned predictor, a finite linear pruning sequence determines whether the spectral infimum is attained and characterizes exact minimizers, whereas for any positive slack $\eta>0$ the closure $\overline{\mathcal{A}_\eta}$ equals the oracle $\eta$-sublevel set and $\bigcap_{\eta>0}\overline{\mathcal{A}_\eta}$ expands to the entire \emph{unpruned} oracle space---an exact-versus-near-optimal cliff. At pruning depth~$d$, an $L$-Lipschitz predictor controls distance to the closure of unconstrained optimal frames at rate $C(1+L)^d\sqrt{\eta}$ (extending to cross-site alignment under exact all-optima agreement and deployment coverage), and explicit finite Markov chains show that $\eta_n L_n^{2d}\to 0$ is necessary and sufficient as $L_n\to\infty$ across the class of fixed finite depth-$\le d$ problems. Finally, we integrate two fundamental boundaries beyond hard-whitened spectral gaps: (i)~a minimal four-state counterexample (verified in \code{OrbitRange.lean}) where both operators' spectra $(1,2c,c,0)$, leading spectral gap~$c$, and difference singular values $(c,c,0,0)$ stay completely frozen while the alignment error continuously sweeps $[0,2]$ (with four states minimal under the common whitening law $p=\nu$, whereas evaluating under a shared skewed deployment law $p\neq\nu$ already produces same-spectrum ambiguity on three states); and (ii)~a general rotation-invariant loss analysis and closed-form soft-covariance theory exposing shrinkage mismatch ($D_p=1-\sqrt{3}/2$) and exact nonconvex rank-$m$ support duality. Selected algebraic, spectral, pruning, and counterexample results are verified in Lean~4.34.0 across 19 new modules (167 new theorem and lemma declarations; 0~\texttt{sorry}, 0~custom axioms), with Section~\ref{sec:checks} delineating Lean proofs, analytic paper proofs, and numerical checks.
+\end{abstract}
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume~V} of \emph{Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics}. Volumes~I--IV~\cite{li2026lpa1,li2026lpa2,li2026lpa3,li2026lpa4} established multi-site spectral blindness, static orthogonal alignment for partial views, real-sensor cross-environment reuse, and passive/active physical identifiability. \textbf{Volume~V (this work)} characterizes all population optima of dynamic partial-observation JEPAs, uncovering the learned-predictor exact-vs-near-optimal cliff, exact Lipschitz depth scaling, four-state spectral blindness, and soft-covariance shrinkage mismatch. Volume~VI~\cite{li2026lpa6} then closes the series by auditing finite-step near-optimal training, SIGReg instability, real neural benchmarks, and gradient reachability barriers.
+\end{seriesbox}
+
+\breakbar
+\noindent\key{Quick decision guide for dynamic JEPA objectives.}
+At each end, symmetrize its local table of positive pairs, whiten on that table's marginal, and compute its leading $m$ nonconstant eigenfunctions. Under full coverage, verify the cutoff gap and evaluate the functions on the \emph{same labelled events} across all time periods: equality of inner products on every event pair decides exact agreement, while near-ties, partial coverage, learned predictors, same-spectrum comparisons, and soft penalties obey the exact criteria summarized below.
+\vspace{4pt}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{.27\linewidth} >{\raggedright\arraybackslash}p{.44\linewidth} >{\raggedright\arraybackslash}p{.22\linewidth} @{}}
+\toprule
+\key{Question} & \key{What must hold together} & \key{Exact criterion} \\
+\midrule
+Every exact optimum & All histories, including cross-period pairs & Thms.~\ref{th:main}, \ref{th:spectrum} \\
+One approximate pair & Every independent choice of two optima & Thm.~\ref{th:pooled}, Prop.~\ref{pr:fantope} \\
+Shared coordinate system & One rotation per model across all groups & Thm.~\ref{th:block} \\
+One fixed world target & Target chosen prior to selecting optima & Sec.~\ref{sec:target} \\
+Free learned predictor & Attainment, then compatible pruned optima & Thm.~\ref{th:prune}, Cor.~\ref{cor:learned} \\
+Near-optimal predictor & Unpruned cliff; sharp $\eta_n L_n^{2d}\to 0$ law & Thms.~\ref{th:slack}, \ref{th:depth}, \ref{th:sharp} \\
+Spectral-gap diagnostics & 4-state $[0,2]$ sweep; 3-state rigidity ($p=\nu$) vs.\ $p\neq\nu$ split & Thm.~\ref{th:four-state}, Prop.~\ref{pr:three-rigid}, Ex.~\ref{ex:three-state-shift} \\
+Soft covariance penalty & Shrinkage mismatch \& rank-$m$ support dual & Thms.~\ref{th:soft-opt}, \ref{th:soft-dual} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{4pt}
+
+\input{sections/01_problem}
+\input{sections/02_identity}
+\input{sections/03_pooled}
+\input{sections/04_joint}
+\input{sections/05_phase}
+\input{sections/06_learned}
+\input{sections/07_stability}
+\input{sections/08_same_spectra}
+\input{sections/09_soft_covariance}
+\input{sections/10_verification_bridge}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
