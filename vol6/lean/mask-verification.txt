@@ -1,0 +1,34 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+-j2 -DwarningAsError=true
+Checked public theorem and lemma declarations, in dependency order.
+module followup/Barrier.lean
+'Stable.projected_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.gap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.barrier_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.tight_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.step_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.negative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.copied_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.remaining_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.jensen_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.covariance_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.uniform_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+module followup/Masking.lean
+'Stable.relu_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.relu_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.route_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.route_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.route_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.finite_router' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.density_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.var4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.overlap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.weighted_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.mask_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.price_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.price_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stable.mask_ratio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prior 0 modules, 0 results. New 2 modules, 27 results. Total 2 modules, 27 results.
