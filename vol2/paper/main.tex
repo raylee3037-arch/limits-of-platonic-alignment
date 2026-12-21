@@ -1,0 +1,79 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{empty}
+
+\noindent{\sffamily\small\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\quad\textperiodcentered\quad VOLUME II}%
+\hfill{\sffamily\small\color{slate}Guicong Li\quad\textperiodcentered\quad December 2026}\par
+\vspace{10pt}
+
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries
+Exact and Approximate Orthogonal\\[2pt] Alignment for Partial Views\par}
+\vspace{5pt}
+\noindent{\large\color{slate}Intrinsic spectral thresholds, nonnegative three-view obstructions, and partial-view spectral JEPAs\par}
+\vspace{8pt}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
+\vspace{5pt}
+
+\noindent\key{Abstract.}\enspace
+Given a finite world and deterministic partial observations for $K$ modalities, when can each
+modality produce a centered, whitened representation in $\R^m$ that agrees across views up to a
+\emph{single} event-independent orthogonal map $Q_i \in \OO(m)$?
+We establish complete necessary and sufficient conditions for both exact and approximate alignment,
+eliminating all local encoders from the criteria.
+In the exact regime (Part~I), the largest alignable dimension equals $c - 1$, where $c$ is the
+number of connected components of the G\'acs--K\"orner common partition. On a signed orthogonal
+conference orbit of dimension $d = 2^r$ with identical cut Gram matrices and uniform coordinate-pair
+marginals, exact dimension collapses from $d - 1$ to $0$ under arbitrarily small replacement
+probability $\xi \in (0, 1)$, even while minimum per-coordinate squared error remains $2\xi$,
+every conditionally independent latent explanation still requires $d$ states (for every $0 \le \xi < 1$;
+at $\xi = 1$ one state suffices), and finite-sample testing has error sum $q_\xi^N$ at known $\xi > 0$
+yet uniform minimax risk $1/2$ without a positive lower bound on $\xi$. Applying the same exact
+criterion to Volume~I's rotated $64$-dimensional pair $(T,V)$ under shared context inverts capacity
+from subrank $64\text{ vs.\ }3$ to total squared error $126\text{ vs.\ }0$ at $m = 126$ ($1\text{ vs.\ }0$
+per coordinate).
+In the approximate regime (Part~II), we derive sharp principal-inertia thresholds for two views,
+encoder-free target and all-pairs quadratic certificates for $K \ge 2$ views, a $[d_m, 2d_m]$
+spectral window governed by the average conditional-expectation operator $\bP = K^{-1}\sum_i P_i$
+for average target error and the scaled average pairwise error $A = \tfrac{K-1}{2K}D_{\mathrm{pairs}}$,
+and an $8$-state, $3$-view analytic counterexample where $\bP$ itself is identical entry by entry
+yet $2$-dimensional average pairwise error $D_{\mathrm{pairs}}$ splits into $2/3$ versus
+$1 - \sqrt{2}/3$.
+We construct purely deterministic nonnegative three-view grid worlds with identical cut Grams and
+pairwise spectra where every isolated pair aligns to error $6/(n+2)$ ($0.008208$ at $n=729$) while
+simultaneous three-view error splits into $0.008208$ versus $1.004104$ ($2 - 2\rho$ vs.\ $2 - \rho$),
+and where a shared spectral JEPA objective splits into $2 - 2\rho$ versus $2 - 2\rho/3$ ($6/11$ vs.\
+$50/33$ at $n = 9$), converging to $0$ versus $4/3$ \emph{in the limit} as $n \to \infty$. Finally,
+an irrational rotation on the circle separates arbitrarily accurate free approximation ($< 10^{-4}$)
+from physical semantic fidelity (floor $1.27525$ at the golden angle for the first harmonic).
+Selected finite criteria and scalar grid separations are verified in Lean~4.34.0 across two
+standalone bundles (\textbf{60} new modules, \textbf{399} new theorem and lemma declarations, zero
+\code{sorry}, zero custom axioms), with Section~\ref{sec:audit} delineating Lean proofs, analytic
+arguments, and numerical checks.
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume~II} of \emph{Limits of Platonic Alignment} (\textbf{154} new
+Lean~4 modules, \textbf{1,120} new theorem and lemma declarations across six volumes). Building
+directly on the linear subrank blindness of \textbf{Volume~I}~\cite{li2026lpa1}, it establishes the
+population-level theory of static nonlinear whitened alignment and partial-view spectral JEPAs.
+\textbf{Volume~III}~\cite{li2026lpa3} deploys these criteria onto raw multimodal physical sensors
+(tapping and ten-subject perturbed gait) and analyzes cross-environment reuse;
+\textbf{Volume~IV}~\cite{li2026lpa4} separates world existence from passive and active physical
+identifiability; \textbf{Volumes~V--VI}~\cite{li2026lpa5,li2026lpa6} treat dynamic partial-observation
+JEPAs, the learned-predictor cliff $\eta_n L_n^{2d} \to 0$, finite-batch SIGReg instability,
+single-frame loss barriers, and one-sided AdamW reachability exclusion bounds.
+\end{seriesbox}
+
+\input{sections/01_intro}
+\input{sections/02_exact_criteria}
+\input{sections/03_exact_obstructions}
+\input{sections/04_approx_criteria}
+\input{sections/05_nonnegative_worlds}
+\input{sections/06_spectral_jepa}
+\input{sections/07_circle_semantics}
+\input{sections/08_audit_bridges}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
