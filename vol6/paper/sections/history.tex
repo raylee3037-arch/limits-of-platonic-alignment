@@ -1,0 +1,99 @@
+\subsection{Full rank, independent clips and a linear head}\label{sec:history}
+
+Two possible explanations of the preceding example are the shared group and its one-dimensional optimal code. We can dispense with both. The next construction also removes nonlinear hidden units. It exhibits the discontinuity in the joint history even though each individual frame has a nonsingular limiting covariance.
+
+Each clip independently draws $x\sim N(0,I_m)$ and independent fair signs $b,h,j$, independent of $x$. Its two context frames and target are
+\begin{equation}\label{eq:histlaw}
+       (x,b,h),\quad (x,b,-h)\quad\longrightarrow\quad(x,h,j).
+\end{equation}
+Present $(x,b,h)$ as four input blocks, only the block indexed by $(b,h)$ containing $x$, the others zero. A single unrestricted linear layer gives $f(x,b,h)=A_{bh}x$. For the two outputs $z_1,z_2$ use the linear head
+\[
+        g(z_1,z_2)=U(z_1+z_2)/2+W(z_1-z_2)/2 .
+\]
+The one-frame control ties $W=U$. Train the shared encoder on all three positions. Add $0.09$ times the average of \eqref{eq:sig} at the three positions to the per-coordinate prediction MSE. Within each clip the frames are deliberately dependent. The batch consists of 128 independent clips with no batch-dependent encoding. No parameter is subject to a norm constraint.
+
+\begin{lem}[The variance selected by the finite batch]\label{lem:gauss}
+For $z_j=t_j^2/2$, $c=128/127$, there is a unique $q\in(0,1)$ satisfying
+\begin{equation}\label{eq:qvar}
+   \sum_j w_j z_j e^{-qz_j}(e^{-qz_j}-c\varphi_j)=0 .
+\end{equation}
+It lies between $0.984434738741325$ and $0.984434738741326$.
+Each of the three expected regularizers is minimal exactly when $A_{bh}A_{bh}\trans=qI$ for every $b,h$. Along every regularizer-minimizing sequence those four covariances converge to $qI$.
+\end{lem}
+
+\begin{proof}
+Fix a unit ray $r$. Put $v_{bh}=\norm{A_{bh}\trans r}^2$, $e_j(v)=\exp(-z_jv)$ and $\mu_j=\frac14\sum_{b,h}e_j(v_{bh})$. The characteristic function is real. Independence within a position gives the expected statistic
+\[
+     \sum_j w_j[1-c\varphi_j^2+127(\mu_j-c\varphi_j)^2] .
+\]
+At $q=0$ the left side of \eqref{eq:qvar} is positive since $c\varphi_1<1$, and at $q=1$ it is negative. Take any root. Write $a_j=w_j z_j e_j(q)(e_j(q)-c\varphi_j)$. In increasing order of $z_j$ the signs change once from negative to positive, with a possible zero, since $e_j(q)/\varphi_j$ increases strictly. Their sum is zero.
+
+Define $D(v)=\sum_j w_j(e_j(q)-c\varphi_j)(e_j(v)-e_j(q))$. Then
+\[
+       D'(v)=-\sum_j a_j\exp[-z_j(v-q)] .
+\]
+Subtract the exponential at the sign change, using $\sum_j a_j=0$. The derivative is negative below $q$ and positive above it. Hence $D(v)>0$ for $v\ne q$, with a strictly positive limit at infinity. Expanding the square at $e_j(q)$ leaves a nonnegative squared term and twice the average of these $D(v_{bh})$. Only $v_{bh}=q$ for every block can minimize it. This also rules out a second root by comparing the two constant configurations.
+
+The bound is attained on all rays at once. Equality on almost every ray extends to the entire sphere by continuity, forcing the covariance identities. For a minimizing sequence a diverging block norm would, after passing to a subsequence, have converging leading left singular directions. Almost every ray has nonzero projection on the limiting direction. The corresponding $D$ would have positive limiting integral by Fatou's lemma. Thus all matrices stay bounded, and every limit must satisfy the identities. The numerical interval follows by evaluating the signs of \eqref{eq:qvar} at the two endpoints with directed exponential bounds.
+\end{proof}
+
+Let $\sigma=\sqrt q$. The exact minimum of the full objective is
+\[
+ L_\star=0.09\sum_j w_j[1-c\varphi_j^2+127(e_j(q)-c\varphi_j)^2]
+       \simeq0.09438167914 .
+\]
+It is attained by $A_{bh}=\sigma I$ and copying one frame. Define $H=(L-L_\star)/q$, and
+\[
+ D=\frac{1}{mq}\min_{Q\in\OO(m)}\E\norm{A_{bh}x-\sigma Qx}^2 .
+\]
+We align on all events with the same $Q$. The three positions have the same marginal.
+
+\begin{thm}[Which directions a second frame can change]\label{th:history}
+In both architectures the exact optimal encoders are precisely $A_{bh}=\sigma Q$ for one orthogonal $Q$. With one frame, all near-optimal encoders approach this orbit. With two frames, the limiting encoders are exactly
+\begin{equation}\label{eq:reflection}
+     A_{bh}=\sigma Q[(I-P)+bP],\qquad Q\in\OO(m),\quad P=P\trans=P^2.
+\end{equation}
+Each subspace $\im P$ is possible. Its limiting normalized error is $2\rank(P)/m$. Every such encoder has the same Gaussian output distribution, even conditionally on either sign.
+\end{thm}
+\begin{proof}
+Write $A_{bh}=M_b+hN_b$, $M_b=X+bY$. The expected squared prediction error per coordinate is exactly
+\begin{equation}\label{eq:histmse}
+  \frac1{2m}\sum_{b=\pm1}\left[
+   \Frob{N_b}^2+\Frob{U M_b-X}^2+\Frob{W N_b-Y}^2\right].
+\end{equation}
+Indeed the target is $(X+hY+jN_h)x$ and the prediction is $(UM_b+hWN_b)x$. Average first over $j$, then $h$ and $b$. At exact optimality $N_b=0$, whence $Y=0$. Lemma~\ref{lem:gauss} gives the common orthogonal form.
+
+Along a minimizing sequence take any limit of the encoder matrices. Then $N_b\to0$ and $M_b\to\sigma Q_b$ with both $Q_b$ orthogonal. Because $UM_+\to\sigma(Q_++Q_-)/2$, inversion gives convergence of $U$ to $U_0$ with
+\[
+ U_0 Q_+ = U_0 Q_-=(Q_++Q_-)/2 .
+\]
+For one frame, $W=U$ implies $WN_b\to0$, so $Q_+=Q_-$. With two frames, multiplying on the right by each inverse gives $Q_-Q_+\trans=Q_+Q_-\trans$. Consequently $Q_+\trans Q_-$ is symmetric orthogonal. Its negative eigenspace has orthogonal projector $P$ and $Q_-=Q_+(I-2P)$. This is \eqref{eq:reflection}.
+
+Conversely choose such $P,Q$ and a positive $\delta$. Set
+\[
+ \begin{split}
+ A_{bh}^{(\delta)}&=\sigma Q[(I-P)+(b+\delta h)P],\\
+ U&=Q(I-P)Q\trans,\qquad W=\delta^{-1} QP Q\trans .
+ \end{split}
+\]
+Only the $N_b$ term in \eqref{eq:histmse} remains, giving prediction MSE $q\delta^2\rank(P)/m$. The regularizer tends to its minimum by continuity. Finally, the mean matrix is $\sigma Q(I-P)$ with nuclear norm $\sigma(m-\rank P)$. Expansion of the orthogonal fit gives $D=(2+\delta^2)\rank(P)/m$. This proves the claim.
+\end{proof}
+
+\paragraph{A check with the actual prediction differences.}
+Let $I_0=\E\norm{(z_1-z_2)/2}^2/(mq)$ and $O_0=\E\norm{W(z_1-z_2)/2}^2/(mq)$. The squared norm of $Y$ in these units is $V_0=\Frob Y^2/(mq)$. Equation~\eqref{eq:histmse} yields $H\ge I_0+(\sqrt{O_0}-\sqrt{V_0})^2$. At any limiting encoder $V_0=\rank(P)/m$. Compactness gives
+\[
+                I_0\to0,\qquad D-2O_0\to0\qquad(H\to0).
+\]
+Thus for any subfamily approaching this minimum, vanishing prediction energy on the frame difference is necessary and sufficient for convergence to the exact orbit. An arbitrarily large $\norm W$ can be harmless when it acts on unused directions. In the two-frame model the joint covariance of the stacked frame codes loses rank at every limiting encoder. The covariance of each frame remains positive definite. This distinction explains why checking each marginal or whitening it separately cannot decide the question.
+
+\paragraph{Why a state-dependent map would be easier.}
+For limiting encoders specified by $P,P'$, left coordinate changes can be absorbed into the fitted map. Averaging the cross moment over $b$ then gives
+\[
+ C_{P,P'}=\tfrac12[I+(I-2P)(I-2P')]=(I-P)(I-P')+PP'.
+\]
+Since $C_{P,P'} C_{P,P'}\trans=I-(P-P')^2$, the exact two-run error is
+\[
+      D_{12}=2-\frac2m\tr\sqrt{I-(P-P')^2}
+      \ \ge\ \frac2m\abs{\rank P-\rank P'} .
+\]
+The dimension of the range of the larger projector intersected with the kernel of the smaller is at least the rank difference. The corresponding singular values of $C$ vanish, and all the others are at most one. When the ranks agree, the subspaces can still differ. For two lines in three dimensions meeting at angle $\theta\le\pi/2$, the error is $4(1-\cos\theta)/3$. Fitting a separate map at each sign $b$ always gives zero limiting error, because each branch is an orthogonal transformation times the same scalar. The defect is in the requirement to reuse \emph{one} map.

@@ -1,0 +1,120 @@
+% Series Epilogue -- Limits of Platonic Alignment (Volumes I--VI)
+\sectionstart
+\setlength{\parskip}{4pt plus .5pt}
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Series Epilogue}
+\phantomsection
+\addcontentsline{toc}{section}{Epilogue. Can training reach the common orbit?}
+\section*{Epilogue. Can training reach the common orbit?}\label{sec:closing}
+A loss can require all sufficiently good solutions to agree, yet training may end far from every one of them. From such a checkpoint, how could we tell that more iterations would help? We first specialize the single-frame stability and barrier theorem of Section~\ref{sec:masking} to $p=0.01$, bound how far any continuation of zero-decay AdamW in real arithmetic can move, apply that bound to the 32 saved endpoints, and close the six-volume monograph with the series' open problem on training-state reachability.
+
+\subsection*{A change to one per cent of the clips}
+Return to the three-dimensional Gaussian clips in \eqref{eq:histlaw} and the two trainable head matrices of Section~\ref{sec:historyruns}. Independently for each clip, with probability $p$ feed the head $(z_1,z_1)$ in place of $(z_1,z_2)$. There is no mask bit. The three regularizers still use the original frames. The common optimum $\Lstar$ is unchanged since the four equal blocks $\sqrt q\,I$ and a head copying its first input attain it. Write
+\[
+ H_p=\frac{L_p-\Lstar}{q},\qquad
+ d_A(A,B)^2=\tfrac14\sum_{b,h}\Frob{A_{bh}-B_{bh}}^2,
+ \qquad \mathcal O_q=\{(\sqrt q\,Q)_{b,h}:Q\in\OO(3)\}.
+\]
+Since $\E xx\trans=I$, the error to the exact orbit is $D(A)=d_A(A,\mathcal O_q)^2/(3q)$. The same $Q$ must work in all four blocks. Two independent fits have a different error $D_{12}$, the squared distance after a single optimal relative alignment, divided by $3q$.
+
+\key{At $p=0.01$, every linear-head model with $H_p\le0.001$ has $D\le4H_p\le0.004$.}
+This is the $p=0.01$ specialization of Theorem~\ref{th:barrier}(iii) in Section~\ref{sec:masking} (where $\Frob{Y}^2\le(1.6^2+100)r<0.31<0.69$). Aligning each of two such fits to the common orbit and applying the triangle inequality gives $D_{12}\le0.016$. Agreement between two fits alone would allow both to be far from the orbit.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Copy probability & Median $H_p$ & Median $D$ & $H_p\le0.001$ & $D\ge0.5$\\
+\midrule
+$0$      & $0.0003445$ & $0.6683$ & 32/32 & 32/32\\
+$0.0005$ & $0.0005117$ & $0.6682$ & 25/32 & 32/32\\
+$0.01$   & $0.0036737$ & $0.6657$ & 0/32 & 32/32\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent\smallskip
+The first row reuses the sampled two-frame arm. Two follow-up arms used the same 32 initializations, clip streams and 40,000 updates. A separate stream generated the copy decisions. We then integrated the population loss at each saved endpoint. In the last row the target is attainable in the model family, yet none of the trained models attained it.
+
+Could a better predictor alone close the gap? For these 32 fixed encoders at $p=0.01$, even the minimum over all measurable clip-wise heads exceeds $0.0035885$ in normalized excess (Table~\ref{tab:head-audit}, Section~\ref{sec:masking}). To enter the target region the encoder itself has to move.
+
+\subsection*{What a loss barrier tells us}
+Write $A_{bh}=X+bY+hN_b$ and let $k$ count the negative eigenvalues of $G=XX\trans-YY\trans$. At $p=0.01$ every endpoint had $H_p<0.007442$. Twenty-five had $k=1$ and seven had $k=2$. Throughout $H_p\le0.02$, every eigenvalue of $G$ has magnitude greater than $0.05$ (Theorem~\ref{th:barrier}, proved in Section~\ref{sec:masking} via the 512-cell directional bounds of Lemma~\ref{lem:dir-bounds}). At the target $H_p\le0.001$ the index is zero. Continuity therefore forces any continuous linear-head encoder path from those endpoints to the target to exceed $0.02$ in loss excess, and any discrete jump between distinct indices staying inside $H_p\le 0.02$ to exceed $1/55$ in $d_A$. A discrete update can skip intermediate values, and even a continuous path can leave the sublevel set, so neither barrier alone proves permanent trapping when loss increases or large steps are allowed.
+
+\sectionstart
+\phantomsection
+\addcontentsline{toc}{subsection}{The remaining learning rate}
+\subsection*{The remaining learning rate}\label{sec:rate}
+Let $A_t$ denote the encoder \emph{after} $t$ updates. The rate $\alpha_t\ge0$ belongs to the next update. A target $\mathcal P$ may be an orbit, a tolerance region, or the set of encoders for which some admissible head attains a prescribed loss. Distance uses the four-block metric $d_A$ throughout.
+
+\begin{cor}[Remaining learning rate]\label{cor:rate}
+Suppose the 36 encoder entries follow AdamW in real arithmetic with zero weight decay, zero initial moments, the usual bias corrections, $\beta_1=0.9$, $\beta_2=0.999$, and $\eps>0$ added outside the square root. For every gradient sequence, every nonempty encoder target $\mathcal P$ and every $t,n\ge0$,
+\begin{equation}\label{eq:rate}
+ d_A(A_{t+n},\mathcal P)\ \ge\
+ d_A(A_t,\mathcal P)-21.9\sum_{i=0}^{n-1}\alpha_{t+i}.
+\end{equation}
+If the remaining rates are summable and $21.9\sum_{i\ge0}\alpha_{t+i}<d_A(A_t,\mathcal P)$, all future iterates stay a uniformly positive distance from $\mathcal P$. For a finite horizon $N$, the corresponding strict inequality with the first $N$ rates excludes every hit through step $t+N$.
+\end{cor}
+
+\begin{proof}
+For one coordinate with gradients $g_i$, put $a=0.9$, $b=0.999$, $c=a^2/b=30/37$ and $K=(1-a)^2/((1-b)(1-c))=370/7$. From $m_0=v_0=0$, use
+\[
+ m_{j+1}=a m_j+(1-a)g_j,\qquad
+ v_{j+1}=b v_j+(1-b)g_j^2 .
+\]
+We claim $m_j^2\le K(1-c^j)v_j$. Indeed, $x^2\le Cw$ with $C,w\ge0$ implies $(x+y)^2\le(C+10)(w+y^2/10)$ by Cauchy--Schwarz, including $C=0$ by direct substitution. Take $x=a m_j$, $y=(1-a)g_j$, $w=bv_j$ and $C=cK(1-c^j)$. Since $C+10=K(1-c^{j+1})$, induction gives the claim.
+
+For $j\ge1$, $c^j+b^j\ge2a^j$ and $c^jb^j=a^{2j}$. Consequently
+\[
+ (1-c^j)(1-b^j)\le (1-a^j)^2,\qquad
+ \widehat m_j^2=\frac{m_j^2}{(1-a^j)^2}\le K\frac{v_j}{1-b^j}=K\widehat v_j .
+\]
+Thus each coordinate moves by at most
+$\alpha_{j-1}\abs{\widehat m_j}/(\sqrt{\widehat v_j}+\eps)\le\sqrt K\,\alpha_{j-1}\le7.3\alpha_{j-1}$
+starting with the first update. This includes a coordinate with zero second moment. Taking the root mean square over four $3\times3$ blocks and using the triangle inequality gives
+\[
+ d_A(A_i,A_{i+1})\le\sqrt{36/4}\,7.3\,\alpha_i,\qquad
+ d_A(A_t,\mathcal P)\le d_A(A_{t+n},\mathcal P)+\sum_{i=t}^{t+n-1}d_A(A_i,A_{i+1}).
+\]
+This proves \eqref{eq:rate}. Nonnegativity bounds every prefix by the stated budget.
+\end{proof}
+
+\noindent\key{A necessary cost for success.} A hit at step $t+n$ requires a cumulative rate of at least $d_A(A_t,\mathcal P)/21.9$. Equality offers no strict exclusion. The test uses an upper bound on path length, so neither this lower bound on cost nor its numerical specialization below is a sharp learning-rate threshold.
+
+\formal{AdamStep.lean (7 decls); RemainingRate.lean (8 decls); RotationBudget.lean (13 decls: adam\_encoder\_distance, adam\_orbit\_prefix, adam\_orbit\_tail, adam\_fixed\_window, adam\_loss\_tail)}
+
+\sectionstart
+\phantomsection
+\addcontentsline{toc}{subsection}{Open problem. Reachability from a specified state}
+\subsection*{What the 32 endpoints imply}\label{sec:reachable}
+For any of the 32 endpoints at $p=0.01$, put $d_t=d_A(A_t,\mathcal O_q)$. The coarse interval $0.98443\le q\le0.98444$ suffices. At the checkpoint, $D\ge0.5$ gives $d_t\ge\sqrt{3q\cdot0.5}>1.21517$. Every encoder that could attain $H_p\le0.001$ with a linear head has $D\le0.004$, hence radius less than $0.10869$. Entering even this larger tube requires a displacement exceeding $1.10648$.
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{wash}{\begin{minipage}{0.91\linewidth}
+\centering\color{ink}
+$\displaystyle
+ \sum_{i\ge0}\alpha_{t+i}\le 0.05052
+ \quad\Longrightarrow\quad
+ \forall n\ge0,\quad D(A_{t+n})>0.004,\quad H_{0.01}(t+n)>0.001.$
+\par\smallskip
+\small The sum is assumed finite. The displacement bound is $21.9\cdot0.05052=1.106388$.
+\end{minipage}}
+\end{center}
+
+The exclusion allows arbitrary interim losses and arbitrary subsequent gradient draws. With $\alpha=2\cdot10^{-6}$ for just the next 25,260 updates, the finite sum is exactly $0.05052$. Those updates cannot suffice. A constant positive rate continued forever has divergent sum. This test makes no prediction about the first hit after that window.
+
+The runs stopped after 40,000 updates. We saved the weights but did not save Adam moments or random generator states. This is a conditional bound on a continuation obeying the stated recurrences. It also covers restarting the optimizer at the saved weights with zero moments and a reset counter. Other trajectories from the original initialization remain possible. A floating-point guarantee would additionally require a bound on accumulated numerical error.
+
+\breakbar
+\subsection*{Open problem. Which initial states can reach a common representation?}
+Fix the data and history laws, network, optimizer, rate schedule and sampling rule. Include the parameters, moment estimates, update counter and any teacher or running statistics in the training state $s$. Specify the evaluation events and target $\mathcal T$ before training. For two independently trained ends, one possible target requires each loss to meet its tolerance and a \emph{single} relative $Q\in\OO(m)$ to align the outputs within tolerance across all times and environments. Requiring agreement with a designated physical representation is a stronger, separate specification.
+
+For the joint state process $S_n$ started at $s$, let $\tau$ be the first $n\ge0$ with $S_n\in\mathcal T$, taking $\tau=\infty$ if none exists. For random updates define
+\[
+ p_N(s)=\Pr_s(\tau\le N),\qquad p_\infty(s)=\lim_{N\to\infty}p_N(s).
+\]
+\key{Can one give verifiable necessary and sufficient conditions, from the update rule and the starting state, for $p_\infty(s)>0$ and for $p_\infty(s)=1$?}
+For deterministic training the two questions coincide. For random training a positive chance can coexist with a positive chance of never arriving. Zero probability still allows exceptional paths of probability zero. Reaching a target once also leaves open whether subsequent updates preserve it.
+
+Corollary~\ref{cor:rate} can rule out every path when the budget is small. A large budget places no obligation on the gradients to point toward the target. The question left for learning dynamics is whether the particular state we have reached still gives training a chance to find the common representation.

@@ -1,0 +1,47 @@
+\subsection{The largest possible error at a fixed excess}\label{sec:diameter}
+
+For repeats of the same white-table task we can solve a stronger problem than convergence. Compare two independent trainings at the \emph{same allowed excess}, rather than comparing either one with an exact optimum. The two solutions can move in opposite directions.
+
+Work in the native target metric with a free centered table, dense interpolation, no extra cost, and a training loss \emph{summed} over the $m$ coordinates. Put $d=\dim\calH$. Write the eigenvalues of $C^*C$ as $\lambda_1\ge\cdots\ge\lambda_d$, $S_m=\sum_{i=1}^m\lambda_i$ and $r=\min(m,d-m)$. Define
+\[
+       g_j=\lambda_{m+1-j}-\lambda_{m+j},\quad 1\le j\le r .
+\]
+Use $D_{12}=d(F_1,F_2)^2/m$ for frames in the weighted metric, where the same letter $d$ denotes the distance when applied to two arguments.
+
+\begin{thm}[Sharp two-run diameter]\label{th:diameter}
+Let $\eta>0$ be the total excess allowed in each run above $m-S_m$. Then
+\begin{equation}\label{eq:diameter}
+ \sup D_{12}=\frac{2}{m}
+ \max\left\{\sum_{j=1}^r x_j:\ 0\le x_j\le1,\quad
+                    \sum_{j=1}^r g_j x_j\le 2\eta\right\}.
+\end{equation}
+Fill coordinates in order of increasing $g_j$, including all zero costs. If $r>0$ the supremum of the largest principal angle is a right angle exactly when $2\eta\ge g_1$. When $r=0$ the diameter is zero.
+\end{thm}
+\begin{proof}
+Let $P,Q$ be the projectors onto the two planes. At most $r$ principal angles can be nonzero. List those angles in decreasing order, padding with zeros up to $r$, and put $x_j=1-\cos\theta_j$. In principal coordinates the two columns in block $j$ have the form
+\[
+       \sqrt{1-x_j/2}\,e_j^+ \ \pm\ \sqrt{x_j/2}\,e_j^- .
+\]
+Indeed normalize their sum and difference in the principal bases, completing unused directions orthogonally for a zero angle \cite{knyazev2006majorization}. Their inner product is $1-x_j$. Thus $P+Q$ has eigenvalues $2-x_j,x_j$, with $m-r$ additional twos and $d-m-r$ zeros. Equation~\eqref{eq:proc} gives $D_{12}=2\sum x_j/m$.
+
+In the trace against $C^*C$, the squared entries of the change of orthonormal basis form a doubly stochastic matrix. A convex combination of permutations and the rearrangement inequality give
+\[
+ \tr((P+Q)C^*C)\le 2S_m-\sum_j g_jx_j .
+\]
+Each predictor's loss is at least the conditional variance, so the left side is at least $2S_m-2\eta$. Moving budget to cheaper coordinates gives the maximizing order in \eqref{eq:diameter}.
+
+Conversely use the two columns displayed above on the eigenvectors numbered $m+1-j$ and $m+j$, keeping the first $m-r$ eigenvectors. Each plane now pays exactly $\sum_j g_jx_j/2$ in the relaxed problem. If this equals the positive budget, shrink the nonzero paid angles a little. Approximate both planes independently by separating tables and interpolate the conditional means. The errors converge to the displayed bound. If both original tables already separate the relevant inputs, no approximation is needed. This last step explains the use of a supremum at positive slack. An assertion about the set of \emph{exact} optimizers at zero slack would require a separate compatibility test.
+\end{proof}
+
+For $S_m>0$ put $\tau=\eta/S_m$. The critical relative excess for losing one whole direction is $g_1/(2S_m)$. It can be tiny in an asymptotically stable problem. If a minimum guaranteed cosine $c$ is required for every principal angle, the exact test for $r>0$, $g_1>0$ and $0<c\le1$ is $2\tau S_m\le g_1(1-c)$. This is useful when the mean squared error would hide the loss of one coordinate.
+
+\begin{example}[Maximal separation at any output width]\label{ex:anywidth}
+Take $N=3m+1$, $m\ge1$, and the uniform law. Let the columns of $U$ be the normalized contrasts of $m$ disjoint pairs of symbols. Split the orthogonal complement of these contrasts in the centered space into two orthonormal frames $V,W$ of width $m$. Use the $L^2$ normalization, so $V\trans V=NI$. For $0\le\zeta\le1$ set
+\[
+ K=\frac1N\left(\one\one\trans+
+    \beta VV\trans+\beta\sqrt{1-\zeta}\,UW\trans\right),\qquad \beta=\frac1{2N}.
+\]
+All entries are positive, since the row norms of the concatenated frames $[V,U]$ and $[V,W]$ are at most $\sqrt N$. Both marginals are uniform. On centered directions $K$ maps $V$ to $\beta V$, $W$ to $\beta\sqrt{1-\zeta}\,U$ and $U$ to zero.
+
+At $\zeta=0$ every exact optimal table must lie in $\Span(V,W)$ and hence be constant within each pair. Its conditional mean can agree within each pair only if its $W$ component vanishes. The plane $V$ is attainable with a linear predictor. Nevertheless the plane $W$ is a limit of near-optimal tables, giving $D_{12}=2$ in the limit. For $\zeta>0$ every $g_j$ equals $\beta^2\zeta$, and \eqref{eq:diameter} gives $\sup D_{12}=2\min(1,2\tau/\zeta)$. A small positive splitting restores asymptotic stability while allowing maximal finite-tolerance disagreement. The example uses heads capable of interpolation and the linear predictions on $V$.
+\end{example}

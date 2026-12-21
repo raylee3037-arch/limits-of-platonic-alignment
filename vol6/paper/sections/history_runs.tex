@@ -1,0 +1,42 @@
+\subsection{Independent draws on the full-rank example}\label{sec:historyruns}
+
+To test whether the limiting classification predicts the geometry of finite runs, we trained the model in \eqref{eq:histlaw} with $m=3$. After an eight-seed pilot we fixed a fresh set of 32 initializations, seeds 21000--21031, and 40,000 steps for all arms. Each entry of the four encoder blocks is initially $N(0,1/3)$, and the entries of $U$ are uniform on $[-1/\sqrt3,1/\sqrt3]$. Initially $W=U$. The two arms give exactly the same predictions at initialization. Only the one-frame arm keeps the tie, receiving both gradients through the same parameter. The two-frame arm trains an arbitrary linear map of the concatenated history in sum and difference coordinates.
+
+Each update draws a fresh uniform sphere direction. The sampled arms use 128 independent clips with all 17 frequency nodes at each position. The integrated arms average over clips analytically conditional on that same direction, using \eqref{eq:histmse} and Lemma~\ref{lem:gauss}. All train with zero-decay AdamW, double precision and cosine learning rate from $0.01$ to $0.000002$. Initializations and random streams are paired. All scores below integrate the whole population including directions. Appendix~\ref{sec:weights} certifies the threshold decisions at the saved networks.
+
+\begin{table}[ht]\centering\small
+\caption{Independent Gaussian clips. Near means $H\le0.001$. Far means $D\ge0.5$ relative to the exact orbit, or $D_{12}\ge0.5$ for a pair. The last column uses 16 disjoint pairs of adjacent seeds. It counts pairs satisfying both loss thresholds and the error threshold.}\label{tab:history}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Sampling & Frames & Near & Near and far & Far / near pairs & Joint / 16\\\midrule
+Sampled & One & 3 & 0 & 0 / 3 & 0 / 16\\
+Sampled & Two & 32 & 32 & 366 / 496 & 12 / 16\\
+Integrated & One & 4 & 0 & 0 / 6 & 0 / 16\\
+Integrated & Two & 32 & 32 & 368 / 496 & 11 / 16\\\bottomrule
+\end{tabular}
+\end{table}
+
+The sampled two-frame excesses ranged from $0.000271$ to $0.000782$ after rounding. At $10^{-4}$ none of the two-frame runs in either arm qualified, while the same three and four one-frame runs qualified. The one-frame failures at higher losses cannot establish stability. Its proof comes from Theorem~\ref{th:history}. The finite runs show that jointly low loss and large disagreement are accessible in the two-frame model.
+
+The two sampled inputs carried almost the same code. The median energy of their half-difference was $0.000277$ in the units of Section~\ref{sec:history}, but that part of the prediction still carried median energy $0.335$. The median of the 32 individual gains $\sqrt{O_0/I_0}$ was $34.78$. The integrated arm gave $48.12$ with less input variation. The prediction and alignment measurements were computed on the same continuous law for each saved model.
+
+\clearpage
+\noindent\key{What changes when the map is fitted separately in each state?}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{history-figure.pdf}
+\caption{The sampled two-frame arm. Left, errors to the exact orbit for all 32 runs at step 40,000, with theoretical levels. Right, ordered pair errors before and after allowing the map to depend on $b$, with the common ordering determined by the fixed-map errors. The lower curve changes the question.}\label{fig:history}
+\end{figure}
+
+The singular values of $Y/\sigma$ in \eqref{eq:histmse} came within $0.0070$ of zero or one in the sampled two-frame arm. Taking values above $1/2$ selected one direction in 25 models and two in seven. The corresponding $D$ ranges were $[0.6632,0.6713]$ and $[1.3266,1.3324]$. Singular values of each of the 128 matrices $A_{bh}/\sigma$ remained between $0.906$ and $1.091$. The maximum $\abs{D-2O_0}$ was below $0.00559$. The integrated arm gave the same two counts with 30 of the 32 individual assignments unchanged.
+
+\paragraph{Post hoc check of a single calibration.}
+We fitted a second orthogonal transformation for the other value of $b$ while keeping the weights fixed. The median sampled pair error fell from $0.749009$ to $0.002992$, with every conditional error below $0.01345$. With one fixed map, 184 of 300 pairs of one-direction models and seven of 21 pairs of two-direction models were far. All 175 mixed pairs were far. We took the right singular subspaces of $Y/\sigma$ above $1/2$ as estimates of $P$. The limiting formula for $D_{12}$ classified 489 of the 496 pairs correctly at this threshold and all 496 in the integrated arm. This is a descriptive comparison at the saved weights. The analytic result characterizes vanishing excess, without requiring an optimizer to converge to a limiting plane.
+
+\paragraph{Fitting in one state and transferring to the other.}
+Choose the optimum map on the $b=+1$ events, then score this same map on the $b=-1$ events. At the limits of \eqref{eq:reflection} that fit is unique. After absorbing the two constant rotations, the positive-state fit is the identity and the error on the other state is
+\[
+          D_{\rm switch} =\frac4m\Frob{P-P'}^2,\qquad
+          2D_{12}\le D_{\rm switch}\le4D_{12}.
+\]
+The reverse transfer gives the same formula. For either direction, subtract the two reflections and apply $1-u\le1-u^2\le2(1-u)$ for each singular value $u$ of $C_{P,P'}$.
+
+At the trained sampled weights the median error was $1.9741$ when fitting on the positive state and transferring to the negative state, and $1.9771$ in reverse. The median of the two-way averages was $1.9756$. These are numerical fits. Both states were present during JEPA training. Only the calibration data changed. An excellent within-state fit can therefore provide a poor indication of reuse across states.

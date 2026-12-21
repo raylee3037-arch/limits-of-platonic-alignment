@@ -1,0 +1,79 @@
+\section{An instability that gradient descent can follow}\label{sec:four}
+
+\subsection{The stationary four-state task}
+
+We reuse the collision example in \cite{li2026lpa5} to distinguish existence, optimizer dynamics and finite training. In this section the letters $v,w,u$ refer to a different basis from Example~\ref{ex:linear}. Both marginals are uniform. The rows of the prediction kernel index current states, the columns future states. Set $\beta=1/4$ and
+\begin{equation}\label{eq:four}
+\begin{split}
+ v&=(1,1,-1,-1)\trans,\quad
+ w=\sqrt2(0,0,1,-1)\trans,\quad u=\sqrt2(1,-1,0,0)\trans,\\
+ K&=\tfrac14(\one\one\trans+\beta(vv\trans+uw\trans))
+ =\tfrac1{16}\begin{pmatrix}5&5&5&1\\5&5&1&5\\3&3&5&5\\3&3&5&5\end{pmatrix}.
+\end{split}
+\end{equation}
+All sixteen outcomes have positive probability. The kernel is stationary and asymmetric. Let $f=av+bw+cu$ with $a^2+b^2+c^2=1$, and train both occurrences of $f$ in $\mathcal L=\E(f(Y)-g(f(X)))^2$. This is a shared encoder with a learned scalar predictor. Define
+\begin{equation}\label{eq:h}
+ h=\frac{\mathcal L-15/16}{1/16}
+  =c^2+\frac{\norm{g(f)-Kf}_\nu^2}{\beta^2},\qquad
+ D=2-2|a|.
+\end{equation}
+Here $\nu$ is uniform, $Kf=\beta(av+bu)$, and $D$ is squared error after the better global sign against $v$. At zero excess $c=0$, so the first two codes agree. Their conditional means can then agree only if $b=0$. The exact solutions have codes $\pm v$ and are achieved with $g(x)=\beta x$. The identity of coordinate systems is unique up to sign even though the unconstrained top singular space of $K$ is two-dimensional on centered functions.
+
+\begin{thm}[What must vanish at a collision]\label{th:contrast}
+Let $d=(g(f_1)-g(f_2))/(2\sqrt2\,\beta)$. For \emph{any} head on this law,
+\begin{equation}\label{eq:contrast}
+ h\ge c^2+(d-b)^2,\qquad d^2\le 2h+2D,\qquad D\le 4h+4d^2.
+\end{equation}
+Thus stability towards the exact orbit is equivalent to uniform vanishing of this one output contrast at vanishing excess. For an affine predictor,
+\begin{equation}\label{eq:sharp}
+  h\ge 1-(a^2+bc)^2\ge 1-\tfrac14(1+a^2)^2,\qquad D\le 8h/3 .
+\end{equation}
+For ReLU and GELU heads of width at least three with biases, no vanishing bound on $D$ exists.
+\end{thm}
+\begin{proof}
+The first inequality follows by projecting the scaled prediction residual onto $u$. Use $b^2+c^2\le D\le2(b^2+c^2)$ and the squared triangle inequality. For $g(x)=\beta(px+r)$, expansion gives $h=1-(a^2+bc)^2+(p-a^2-bc)^2+r^2$. The extrema in \eqref{eq:sharp} follow from $2|bc|\le1-a^2$. The second lower bound is $(1-a^2)(3+a^2)/4$. The rate follows and is sharp at $a=0$ for $|b|=|c|$ with the best slope. For the nonlinear heads take $a=0$, $c\downarrow0$, $b=\sqrt{1-c^2}$. All four current codes are distinct for sufficiently small $c>0$. Interpolation sets $g(f)=Kf$ exactly and gives $h=c^2$, $D=2$.
+\end{proof}
+
+For $c\ne0$ the observed first-pair secant is $S=\beta |d/c|$. Thus failure with $D$ bounded away from zero and $h\to0$ forces $S$ to diverge. Divergent slopes elsewhere imply no such failure. Even this particular secant can diverge harmlessly if $d$ still vanishes. For instance choose $c\downarrow0$, $b=\sqrt c$, $a=\sqrt{1-b^2-c^2}$ and interpolate. Then $h=c^2$, $d=b$ and $D\to0$.
+
+A particularly simple signed test measures $a^2/2$. In the white frame $B=K_F/2$ and the test vector is $v/2$. The flexible-head optimal value is $\min(0,s/2)$ for excess $h$, with the positive-side infimum approached along the collision. The affine value is $s/2$ for $|s|<3/2$ by \eqref{eq:sharp}. The two exact optimizer sets agree at zero perturbation. The right derivative is different.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{corner-figure.pdf}
+\caption{One population, two predictor classes. Left, the exact perturbed value when the measurement is the squared overlap with the correct direction divided by two. Right, the four inputs along a near-optimal sequence with $a=0$. The two central codes approach one another while their conditional means stay separated.}\label{fig:corner}
+\end{figure}
+
+\subsection{An open set of initial conditions}
+
+A sequence of hand-chosen weights alone does not show that optimization can approach it. The next result gives a discrete trajectory for an explicit prediction head. This head has fixed hidden features, so the theorem does not assume that the randomly trained hidden units of Section~\ref{sec:actual} follow the same trajectory.
+
+Use the encoder chart $b=\sqrt{1-a^2-c^2}$ on the closed disk, with $a,c$ trainable. It contains $\pm v$ on its boundary. In the interior let the head be
+\[
+ g(x)=\beta(q\psi(x)+\ell\phi(x)).
+\]
+The odd continuous piecewise-linear features equal $(x,0)$ for $|x|\le1/2$ and $(0,\operatorname{sign} x)$ for $|x|\ge19/20$. Interpolate linearly between. Six ReLU features at the signed breakpoints and at zero suffice, as implemented in \code{Escape.lean}. Train $a,c,q,\ell$ by ordinary gradient descent on $h$. There is no projection or penalty on $q$ or $\ell$.
+
+\begin{thm}[Open basin of escape]\label{th:descent}
+Let $5<q_0<7$, $|a_0|<0.13$, $|c_0|<0.22$, $|\ell_0|<0.35$ and $h_0<0.04$. These conditions hold on a nonempty open set. With either step size
+\begin{equation}\label{eq:steps}
+ \alpha_n=\frac{1}{4000\sqrt{n+1}}
+ \qquad\text{or}\qquad
+ \alpha_n=\frac{1}{100(1+q_n^2)},
+\end{equation}
+every iterate stays in the smooth interior. Writing $T_n=\sum_{k<n}\alpha_k$, one has
+\[
+ q_n\to+\infty,\qquad h_n\to0,\qquad D_n\to2,\qquad
+ q_n^4\sim8T_n,\qquad h_n q_n^2\to1 .
+\]
+\end{thm}
+\begin{proof}[Proof outline]
+The first two inputs are in the central interval and the last two in opposite outer intervals throughout the stated box. Put $e=qc-b$, $A=(q-1)^2+1$. There the exact loss is
+\begin{equation}\label{eq:chart}
+       h=c^2+e^2+\tfrac12 A a^2+\tfrac12\ell^2 .
+\end{equation}
+For example $(a,c,q,\ell)=(0,1/\sqrt{37},6,0)$ has $h=1/37$. While $q>3$ and $h<0.04$, the chart forces $b>0.97$, $qc>0.77$ and $q>3.85$. The gradient cannot vanish there. The $a$ derivative forces $a=0$, the $q$ derivative then forces $e=0$, and the $c$ derivative is $2c>0$. Descent and a uniform inward margin for the three bounded coordinates prevent exit through a finite boundary. The iterates must leave every bounded $q$ interval. The transverse coordinates decay, $qc\to1$ and $q^2e\to-1$. Appendix~\ref{sec:descentproof} proves the step estimates and rates.
+\end{proof}
+
+The sign distance in this construction is already large near initialization. The result concerns persistence as optimization closes the objective gap. The exact orbit remains attainable in the very same parameterization. Very slow growth also matters in practice. With the adaptive schedule, $q_n^6\sim0.12n$. Finite-budget tests can consequently miss the instability.
+
+\sectionstart

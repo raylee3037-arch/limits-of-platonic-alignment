@@ -1,0 +1,52 @@
+\subsection{Complete Lean~4.34.0 inventory and six-volume ledger}\label{sec:lean-vi-table}
+
+Table~\ref{tab:lean-vi} itemizes all \key{33 new Lean~4.34.0 modules (253 new theorem and lemma declarations, namespace \code{Stable})} bundled under \code{vol6/lean/} together with the 4 reused dependency modules (22 declarations) under \code{vol6/lean/proof/Prior/}. Every module builds offline against Mathlib commit \code{5ed29652} with \code{-DwarningAsError=true}, zero \code{sorry}, zero custom axioms, and exclusively standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete Lean~4.34.0 verification inventory for Volume~VI.} 31 main modules (226 decls) + 2 single-frame addendum modules (27 decls) = 33 new modules / 253 new verified declarations (+ 4 \code{Prior/} modules / 22 decls).}\label{tab:lean-vi}
+\small
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Module group & New decls & Modules (counts) and core verified scope \\
+\midrule
+Near-optimal orbit closure & 27 & \code{Closure} (5), \code{StableOrbit} (8), \code{AllNear} (10), \code{Arbitrary} (4): compactified zero sets, \code{architecture\_iff} \\
+Value-response & 25 & \code{Response} (8), \code{Probes} (11), \code{LossOnly} (3), \code{Differential} (3): signed perturbations, \code{derivative\_iff} \\
+Linear blocks \& transfer & 16 & \code{Readout} (7), \code{RankDrop} (4), \code{Transfer} (5): last-layer elimination, affine rank drop, kernel inclusion \\
+Sharp two-run diameter & 13 & \code{Principal} (7), \code{PairSharp} (6): Birkhoff rearrangement, \code{pair\_iff\_budget}, mirror optimality \\
+Four-state law \& gradient & 34 & \code{Four} (12), \code{Escape} (10), \code{Law} (7), \code{Gradient} (5): 16-term weighted excess, piecewise head, exact gradient \\
+Discrete escape basin & 56 & \code{BasinBounds} (15), \code{BasinStep} (10), \code{BasinMove} (9), \code{BasinCost} (11), \code{Training} (7), \code{OpenTraining} (4): \code{open\_training} \\
+SIGReg, grouped \& scatter & 15 & \code{Soft} (5), \code{Grouped} (6), \code{Scatter} (4): characteristic-function algebra, 8-state bound, scatter split \\
+Gaussian clips \& history & 12 & \code{Gaussian} (6), \code{History} (6): variance-mixture supporting bound, 8-term MSE, projection classification \\
+Epilogue reachability & 28 & \code{AdamStep} (7), \code{RemainingRate} (8), \code{RotationBudget} (13): $7.3\alpha_t$ bound, \code{adam\_encoder\_distance}, $0.05052$ exclusion \\
+Single-frame addendum & 27 & \code{followup/Masking} (14), \code{followup/Barrier} (13): \code{mask\_ratio\_iff}, ReLU routing, spectral gap, jump bound \\
+\midrule
+\textbf{Volume~VI Total} & \textbf{253} & \textbf{33 new modules (+ 4 \texttt{Prior/} modules / 22 decls; 0 \texttt{sorry})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\head{Explicit proof-chain boundaries for Section~\ref{sec:masking} and the Epilogue.}
+Several Lean theorems in the single-frame addendum and Epilogue formalize algebraic implications given explicit analytic or computational inputs: \code{followup/Masking.lean} proves \code{mask\_ratio\_iff} given the lower and upper price hypotheses proved in Theorem~\ref{th:mask-price}; \code{followup/Barrier.lean} takes the spectral-jump perturbation inequality $\norm{G-G'}_{\rm op}\le 5.5\,d_A$ as premise (proved analytically in Theorem~\ref{th:barrier}(ii)); and \code{proof/RotationBudget.lean} (\code{adam\_loss\_tail}) explicitly accepts the loss-to-orbit implication $H_{0.01}\le 0.001\Rightarrow D\le 4H_{0.01}$, the $q$ bracket, the initial checkpoint distance ($D\ge 0.5$), and the learning-rate hypotheses as premises supplied by Theorem~\ref{th:barrier}(iii) and the saved-weight checks in \code{Stable-JEPA-011.zip}.
+
+Table~\ref{tab:series-grand} summarizes the cumulative Lean~4.34.0 verification across all six volumes. Across the six volumes, there are 1,120 new Lean theorem and lemma declarations in 154 modules (plus 82 reused module copies). Each volume separately identifies the formalized statements, the analytic arguments needed to apply them, the computational certificates, and the empirical observations (companion pricing artifact~\cite{li2026pricing} maintained separately).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Six-volume grand verification ledger.} New Lean~4.34.0 modules and verified theorem/lemma declarations across \emph{Limits of Platonic Alignment} (Volumes~I--VI).}\label{tab:series-grand}
+\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.6cm} r r@{}}
+\toprule
+Volume & Title & New modules & New decls \\
+\midrule
+Vol.~I~\cite{li2026lpa1}   & Multi-Site Sharing Blindness Under Identical Cut Spectra & 10 & 93 \\
+Vol.~II~\cite{li2026lpa2}  & Exact and Approximate Orthogonal Alignment for Partial Views & 60 & 399 \\
+Vol.~III~\cite{li2026lpa3} & Physical Modalities and Cross-Environment Reuse & 7 & 59 \\
+Vol.~IV~\cite{li2026lpa4}  & Passive Identifiability, Active Observation, and Minimal Physical Intervention & 25 & 149 \\
+Vol.~V~\cite{li2026lpa5}   & Dynamic Partial-Observation JEPAs and the Learned-Predictor Cliff & 19 & 167 \\
+Vol.~VI (this vol.)        & Near-Optimal JEPA Training, SIGReg Instability, and Reachability Barriers & 33 & 253 \\
+\midrule
+\textbf{Series Total}      & \textbf{Six volumes (0 \texttt{sorry}, 0 custom axioms; Mathlib \texttt{5ed29652})} & \textbf{154} & \textbf{1,120} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,86 @@
+\section{What the architecture contributes}\label{sec:architecture}
+
+The value test applies to a specified scalar objective without enumerating its optimizers. It may require difficult global optimizations. Here we reduce it directly to features and conditional means in several architectures.
+
+\subsection{Eliminate a freely trained linear output layer}
+
+On a finite training law, multiply each training row by the square root of its probability, including any per-coordinate loss factor. Put all parameters except a predictor's last affine layer in $\theta$. Let $\Phi_\theta$ contain the penultimate features and a bias column, $Y_\theta$ the targets, $r_\theta$ other costs, and $F_\theta$ the deployed encoder output. The last layer $W$ is unrestricted, does not appear in $F_\theta$, and has no other use in the objective. Define $P_\theta=\Phi_\theta\Phi_\theta^\dagger$, with $\dagger$ the Moore--Penrose inverse. Orthogonality gives
+\begin{align}
+ \mathcal L(\theta,W)&=r_\theta+\Frob{Y_\theta-\Phi_\theta W}^2\\
+ &= \underbrace{r_\theta+\Frob{(I-P_\theta)Y_\theta}^2}_{J(\theta)}
+ +\Frob{\Phi_\theta W-P_\theta Y_\theta}^2 . \label{eq:profile}
+\end{align}
+Every perturbation in \eqref{eq:value} is independent of $W$, so the value curves are exactly those obtained from $J$. This is variable projection \cite{golub1973varpro}. If a weight must be shared across positions, masks or batches, stack the rows \emph{before} taking the projector. Allowing a different readout per mask would generally change the problem. With inverted dropout on incoming features the stacked law includes its mask probabilities. If the layer is penalized by $\lambda\Frob W^2$, append $\sqrt\lambda I$ to the design and zero rows to the targets.
+
+Assume for this paragraph that $r,Y,F$ are bounded on a sublevel above the infimum. Take the joint closure of
+\[
+    \{(r_\theta,Y_\theta,F_\theta,P_\theta):J(\theta)<l+\tau\},
+       \qquad \tau>0 .
+\]
+The projectors are compact in fixed dimension. Minimize $r+\Frob{(I-P)Y}^2$ on this compact set. Its minimizers give exactly the limiting deployed kernels in Theorem~\ref{th:main}, because any point of the closure is approached by actual tuples and the displayed cost is continuous there. A limiting projector can strictly contain the span of limiting features. Taking a pseudoinverse \emph{after} passing to the limit can discard a predictive direction.
+
+If the objective itself makes the parameter sublevels compact, the domain is closed and deployment and risk are continuous, ordinary optimal outputs suffice. A positive norm penalty on all unconstrained parameters of a finite continuous network, with a loss bounded below, is one example. Normalization buffers need their own definition. A continuous compact domain with constant feature rank also removes the discontinuity in \eqref{eq:profile}. Decoupled AdamW weight decay does not in general optimize the corresponding penalized risk \cite{loshchilov2019adamw}. Gradient clipping bounds an update, with no implied bound on the final predictor.
+
+\subsection{An exact subspace calculation for a trainable affine head}
+
+Let $X$ be the finite target alphabet with strictly positive law $\nu$, and $\calH=L^2_0(\nu)$ its centered real function space. A white encoder consists of $m$ orthonormal columns spanning $U\subset\calH$. A context $u$ has positive mass $\rho_u$, a current symbol $x_u$, and known side features with column space $B\subset L^2(\rho)$. Constants may be included. The current support can be smaller than $X$. Set
+\[
+  (Cf)(u)=\E[f(Y)\mid u],\quad (Jf)(u)=f(x_u),\quad
+  A=(I-P_B)J,\quad r=\min(m,\rank A).
+\]
+Use the predictor $F(x_u)W+$ a linear combination of the side features. Squared error summed over coordinates, after eliminating the affine weights, is
+\[
+       m-\tr_U C^*(P_B+P_{AU})C .
+\]
+Here $\tr_U$ means the trace of the compression to $U$.
+
+\begin{thm}[Completion of a lost rank]\label{th:lift}
+Consider all $r$-planes $V\subset\im A$. For each $V$ compress $C^*(P_B+P_V)C$ to $A^{-1}V$ and sum its $m$ largest eigenvalues. The infimum of the loss is $m$ minus the largest of these sums. The limiting near-optimal encoder planes are exactly the leading $m$-planes at all maximizing $V$, keeping every choice at a tied cutoff. Evaluating each such plane on the labelled events gives the kernel test of Theorem~\ref{th:main}.
+\end{thm}
+\begin{proof}
+Consider the compact incidence set $(U,V)$ with $\dim U=m$, $\dim V=r$, $AU\subset V\subset\im A$. Completing the observed span $AU$ to any such $V$ can only improve the prediction score. This upper bound on the best score is sharp for every incidence pair. Write $d=\dim AU$ and choose a basis of $U$ whose first $d$ vectors map to a basis of $AU$ and whose remaining vectors lie in $\ker A$. Add small multiples of preimages of a basis of $V\ominus AU$ to $r-d$ of the remaining vectors. For sufficiently small nonzero coefficients the columns remain independent and their image spans $V$. Orthonormalization preserves the two spans. Their planes converge to $U$.
+
+Conversely complete each observed span along a near-optimal sequence and take a convergent subsequence. The continuous score of the completed pair is squeezed between the observed score and the maximum on the incidence set. Its limit is a maximizer. At fixed $V$, $\dim A^{-1}V=\dim\ker A+r\ge m$. Expanding the trace in an eigenbasis gives the stated leading planes, including all ties.
+\end{proof}
+
+With only an intercept and every current symbol observed, $A$ is injective on centered functions. The rank is constant and every maximizing pair is already attained. This explains a stability advantage that depends on coverage as well as linearity.
+
+\begin{example}[An affine head with one exact orbit and a second limiting orbit]\label{ex:linear}
+The target law is uniform on four symbols. The current law is uniform on the first three. Use the orthonormal centered functions
+\[
+ w=\sqrt2(1,-1,0,0),\quad v=(1,1,1,-3)/\sqrt3,\quad
+ u=\sqrt{2/3}(1,1,-2,0).
+\]
+Let $r,s$ be the restrictions of $w,u$ to the first three entries multiplied by $\sqrt3/2$. They are orthonormal under the current law. For $\beta=1/8$ set
+\[
+      K_{ij}=\{1+\beta(r_iw_j+s_iv_j)\}/4.
+\]
+All entries are positive and the target marginal is uniform. For $f=aw+bv+cu$ with $a^2+b^2+c^2=1$, use a slope $p\beta\sqrt3/2$ and the best intercept. Then $Af=(2/\sqrt3)(ar+cs)$ and $Cf=\beta(ar+bs)$. The excess relative to $\beta^2$ is
+\[
+ h=\frac{\mathcal L-(1-\beta^2)}{\beta^2}
+       =c^2+(pa-a)^2+(pc-b)^2 .
+\]
+Its zeros require $f=\pm w$ and $p=1$. But $a=0$, $c\downarrow0$, $b=\sqrt{1-c^2}$ and $p=b/c$ give $h=c^2$ and squared sign distance $2$ from $w$. The current input becomes constant at the limit. In this example the limiting rank, rather than nonlinearity of the predictor, accounts for the discontinuity.
+\end{example}
+
+\subsection{Flexible finite heads and the spectral case}
+
+On $N$ distinct context vectors a scalar linear functional can be chosen to give distinct coordinates $x_1<\cdots<x_N$. A bias and $N-1$ ReLUs with knots at the first $N-1$ coordinates span every vector-valued table. The design is lower triangular after placing the bias first, with nonzero diagonal. For exact GELU $g$, $g(kx)/k\to\max(x,0)$ entrywise as $k\to\infty$. Continuity of the determinant gives an invertible design at a finite scale. This argument makes no claim about the conditioning of that matrix.
+
+Suppose the encoder table is free and the head can distinguish every pair of distinct contexts on a dense set of encoders. For instance the input is the current code and a fixed encoding of the action, or the concatenation of codes along a fixed-length history with the required positions. Merge genuinely identical contexts before forming $C$. By conditioning on the full context, the relaxed risk for squared error averaged over coordinates is
+\begin{equation}\label{eq:oracle}
+  J_0(F)=\frac1m\sum_u\rho_u\,\E[\norm{F(Y)-\E[F(Y)\mid u]}^2\mid u]+r(F)
+\end{equation}
+with a continuous encoder regularizer $r$. Every prediction risk is at least this large. Interpolation makes equality possible on that dense set. Thus the two infima agree, and every minimizing table of $J_0$ is a limit of feasible near-optimal encoders. A noncompact case still needs the scale condition in Theorem~\ref{th:main}. Exact attainment at a particular table also requires the conditional mean to agree on its coincident predictor inputs. The unrestricted version of this distinction is developed in \cite{li2026lpa5}.
+
+For hard whitening the dense set exists on a full finite alphabet whenever $1\le m\le\dim\calH$. Each distinct symbol difference is a nonzero functional on $\calH$, and a generic plane avoids its kernel as a containing space. With $r=0$, $J_0=1-m^{-1}\tr_U C^*C$. Hence the entire leading spectral family, before any compatibility test for exact attainment, is relevant to stability. At full evaluation coverage each end needs a strict gap at a partial cutoff and the evaluated top projectors must agree across ends. With missing evaluation rows, a varying cutoff space can be invisible.
+
+For $m=1$ let $\lambda_1>\lambda_2$ be the top two eigenvalues, $g=\lambda_1-\lambda_2$, and $v$ a top unit function. Every actual predictor with excess $e$ above $1-\lambda_1$ obeys
+\begin{equation}\label{eq:gap}
+ D_\nu(f,v)=\min_{\pm}\norm{f\mp v}_\nu^2
+ \le 2-2\sqrt{\max(0,1-e/g)} .
+\end{equation}
+Indeed $e\ge g(1-|\ip f v_\nu|^2)$, where $\ip f v_\nu$ denotes the native weighted inner product. Section~\ref{sec:gait} uses the entire inequality, including the fact that predictor error cannot improve the spectral bound.
+
+\input{sections/diameter}
+\sectionstart

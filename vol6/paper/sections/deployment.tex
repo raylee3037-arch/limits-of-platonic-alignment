@@ -1,0 +1,64 @@
+\section{When the training and deployment graphs differ}\label{sec:deploy}
+
+A result about a tensor inside the training loss may fail for the tensor later compared by a user. We give two examples at operations used in released models and a test for a frozen linear block. We distinguish changes that leave the scalar risk invariant from symmetries of an optimizer trajectory.
+
+\subsection{An exact test for a last linear block}
+
+Freeze a trunk $x$. Stack all relevant training features including the bias in $T_x$, and the deployment features in $J_x$. For any objective using the last weight $w$ only through $T_xw$, all training-equivalent weights yield the same deployed table exactly when
+\begin{equation}\label{eq:ker}
+                 \ker T_x\subseteq\ker J_x .
+\end{equation}
+Indeed a violating vector $v$ gives $w+tv$ with unchanged training table and unbounded deployment norm. Conversely \eqref{eq:ker} makes $J_xw=J_xT_x^\dagger T_xw$. If a violation occurs at arbitrarily small excess, stability is impossible. Pointwise containment can still leave an unbounded amplification factor as $x$ varies.
+
+\begin{thm}[Uniform transfer for a quadratic block]\label{th:transfer}
+Suppose the actual excess and deployed table at each trunk have the form
+\[
+ e(x)+\norm{T_x v}^2,\qquad b_x+J_x v,\qquad e(x)\ge0
+\]
+for every unrestricted deviation $v$ from a least-squares solution. Stability towards a fixed orbit holds if and only if both of the following hold.
+\begin{enumerate}
+\item The centers $b_x$ converge uniformly to that orbit as $e(x)\to0$.
+\item For some $t,C>0$, $\norm{J_xv}\le C\norm{T_xv}$ for all $x$ with $e(x)<t$ and all $v$.
+\end{enumerate}
+The second test is equivalent in finite dimensions to \eqref{eq:ker} and a uniform bound on $\norm{J_xT_x^\dagger}_{\rm op}$ there.
+\end{thm}
+\begin{proof}
+Sufficiency follows by adding $C\sqrt\delta$ to the center error. Necessity of the first condition follows by taking $v=0$. For the second, choose a slack $\delta$ where all outputs are bounded by $M$. For $e(x)<\delta/2$ the images of $\norm{T_xv}\le\sqrt{\delta/4}$ have $\norm{J_xv}\le2M$ by subtraction of the center. Scaling gives the result for nonzero $T_xv$, and arbitrary scaling forces $J_xv=0$ for kernel vectors.
+\end{proof}
+
+This bound is deduced from the objective and can be checked by linear algebra. It concerns a transfer between two designs. It places no global Lipschitz condition on the prediction network. The equivalence needs the quadratic deviation in the same block. In an end-to-end encoder followed by nonlinear prediction, \eqref{eq:ker} still rules out an exact hidden direction, while the global decision uses Theorem~\ref{th:main}.
+
+\subsection{Batch normalization can conceal a whole evaluation table}
+
+Batch normalization uses different operations when fitting and when evaluating \cite{ioffe2015bn}. The projector in the released LeWorldModel configuration is a biased linear layer, BatchNorm1d, GELU, and a biased linear layer \cite{maes2026lecode}. Consider a population version of that architecture with a deterministic per-frame encoder capable of distinguishing two inputs, fixed batch size $B\ge2$, and clips containing repeated copies of one binary frame. Draw the clip bit independently with probability $p\in(0,1)$, where $p\ne k/B$ for all integers $k$. Use the true population mean and variance to calibrate the input to the normalization layer for evaluation. Loss terms downstream may include dropout, a learned predictor and SIGReg. They must access the varied encoder only through the training-mode projected codes.
+
+\begin{thm}[Two inputs suffice]\label{th:bn}
+If the hidden width is at least $2B$, every achievable training-mode projected table can be preserved on \emph{all} batches while prescribing the two deployed vectors arbitrarily. In particular the loss cannot identify their fixed-rotation class, even at the level of exact minimizers if minimizers exist.
+\end{thm}
+\begin{proof}
+The binary frame and the count $k$ of positive clips determine each training projector output. At the two homogeneous counts the pre-affine normalized coordinates are all zero, so those two outputs must agree. Thus there are at most $2B-1$ training keys. Repeated frames give the same count fraction $r=k/B$ as repeated clips. Reproduce the bit $x$ in each pre-normalization channel by an affine map of two distinct encoder values. With stabilizer $\eta>0$ the pre-affine coordinates are
+\[
+ u_1(r)=\frac{1-r}{\sqrt{r(1-r)+\eta}},\qquad
+ u_0(r)=\frac{-r}{\sqrt{r(1-r)+\eta}} .
+\]
+Both are strictly decreasing inside $(0,1)$ and have opposite signs. Together with zero we get $2B-1$ distinct nodes. The two deployment nodes $u_0(p),u_1(p)$ are new. The trainable scale and offset of each normalization channel implement any affine function of this scalar before GELU. The $2B+1$ nodes admit arbitrary vector interpolation with $2B$ units and a bias by Section~\ref{sec:architecture}. Retain all downstream weights. Every training batch and every common realization of the downstream randomness then has exactly the original loss. Replace the encoder of any minimizing sequence this way to obtain the asserted failure.
+\end{proof}
+
+This is a result about an admissible model and input law. The proof does not require an error in the population moments or a change of raw input law. Running statistics obtained along an actual training trajectory specify a different policy. The interpolation works for any frozen policy producing two distinct new nodes under the construction. Richer frame distributions or smaller widths can remove this particular freedom. Section~\ref{sec:gait} tests for a last-layer manifestation at trained sensor weights.
+
+\subsection{Which I-JEPA tensor is compared?}
+
+In the I-JEPA implementation \cite{assran2023ijepa,meta2023ijepacode}, the encoder returns the output of a final affine LayerNorm. The predictor first applies a biased linear embedding to the visible tokens. The target branch applies another, non-affine feature normalization before the masked smooth-$L^1$ loss. Add $s\one$ to the final online LayerNorm bias. Subtract $sW\one$ from the predictor entry bias for its existing weight $W$. The predictor input is unchanged after that first linear layer. If the teacher is also shifted, its additional normalization removes the shift exactly, including with a positive numerical stabilizer. A frozen unchanged teacher works too.
+
+Thus for the unpenalized prediction objective the \emph{raw returned online tokens} can have unbounded Gram matrices along loss-equivalent configurations. This argument vanishes if the comparison itself removes the translation, and it does not assert invariance of weight decay or the full teacher-update dynamics. It exemplifies why the measurement layer belongs in the theorem statement.
+
+\begin{table}[ht]
+\centering\small
+\caption{Local operator checks in double precision. The batch-normalized construction uses $B=128$, four repeated frames, 2,048 hidden units, 192 output coordinates and $p=0.28$. All 129 counts were evaluated. These are constructed weights.}
+\begin{tabular}{@{}p{.42\linewidth}p{.50\linewidth}@{}}\toprule
+Test & Measured difference or output\\ \midrule
+BatchNorm projector, two fits & Maximum training-code change $2.43\cdot10^{-12}$ or less. The two deployed inner products were $0$ and $-1$ to $2\cdot10^{-11}$, with all four norms one.\\
+LayerNorm shift $s=7$ & First predictor embedding change below $6\cdot10^{-15}$, normalized target change below $3\cdot10^{-15}$. One raw squared norm changed from $71.85$ to $2334.66$.\\
+\bottomrule\end{tabular}
+\end{table}
+\sectionstart

@@ -1,0 +1,30 @@
+\subsection{An integer certificate for the two-code minimum}\label{sec:spherecert}
+
+This subsection completes Lemma~\ref{lem:sphere}. The executable calculation is \code{experiments/sphere\_cert.py}. Its tests use integers and rational numbers. Decimal strings in the summary are for display. All comparisons below apply to both $\gamma=127/128$ and $\gamma=1$ unless distinguished.
+
+\paragraph{Enclosing the functions.}
+For $k=1,2,3$, the absolute $k$th derivatives of both $A$ and $B$ are bounded by $\sum_j w_j t_j^k/(k+1)<1$, by integration over a uniform coordinate in $[-1,1]$. We evaluate both functions and their first two derivatives on $n/128$, $0\le n\le6144$, allowing $10^{-17}$ error at each point and a further $1/128$ between grid points.
+
+To reproduce the rounding bound put $Q=10^{40}$. Truncate the Taylor expansions of sine, cosine and the negative exponential at degree 95. All calls use arguments with $|x|^{96}/96!<1/Q$, checked before the call. This bounds each remainder since negative-exponential derivatives have absolute value at most one on the relevant segment. Rounding down to multiples of $1/Q$ adds less than $1/Q$. For the grid use the sine and cosine of $t_j/128$ as a plane rotation, rounding both output coordinates down once per step. Its matrix differs from the exact unitary by less than $3/Q$ in operator norm, and each rounding vector has norm less than $2/Q$. Inductively the computed vectors have norm at most two and their errors are at most $8n/Q<10^5/Q$.
+
+For $r>0$ compute $U=\sin(t r)/(t r)$, $U'=(\cos(t r)-U)/r$ and $U''=-t^2U-2U'/r$. At zero use $1,0,-t^2/3$. The smallest positive grid argument is $r=1/128$ and $t\ge3/16$. Propagating the preceding errors gives bounds $10^8/Q$, $2\cdot10^{10}/Q$, $6\cdot10^{12}/Q$ respectively, including each integer division. The weights $w_j$, $w_j\varphi_j$ have errors below $10/Q$ by their formulas. Sixteen weighted terms, with one product rounding each, therefore have total error below $10^{-17}$. Direct calls near the root use the Taylor evaluation without the rotation recurrence.
+
+\paragraph{Removing the tails.}
+Drop the two constant terms of \eqref{eq:pairenergy}. A candidate below $-2.24$ is available in each case. Since $\mathrm{sinc}(x)\ge-1/3$, $A(0)<7/3$, and $|B(a)|\le4/a$ for $a>0$ by summing $w_j\varphi_j/t_j$, the cost when $a\ge24$ is at least $-A(0)/6-4/24-B(0)>-2.24$. For $6\le\max(a,b)\le24$ the grid gives $A(d)>-0.1$ for $0\le d\le48$ and $B(u)<0.4$ for $6\le u\le24$. Use $-0.05-0.4-B(0)>-2.24$.
+
+\paragraph{Isolating the minimum.}
+The grid certifies $A'<0$ on $[1/4,12]$ and $B'<0$ on $[1/4,6]$. For $0<r<1/4$ the integral of $-\xi t\sin(t r\xi)$ over $\xi\in[-1,1]$ is strictly negative. Hence the best available distance is $d=a+b$. For a square $[u,u+\Delta]\times[v,v+\Delta]$ of side $\Delta=1/128$ in $[0,6]^2$ use the lower bound
+\[
+ \tfrac\gamma2 A(u+v+2\Delta)-B(u)-B(v)-4\cdot10^{-17}
+\]
+with the rounded grid entries. On cells outside $[3/4,3/2]^2$ it exceeds $-2.23733$ for the independent signs and $-2.23218$ for balanced signs. Inside that square $A''(a+b)>0.04$ and $B''(a),B''(b)<-0.06$. The Hessian is positive definite. Symmetry and the sign change of $\gamma A'(2R)-2B'(R)$ between the following rational endpoints give one global minimum.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Signs & Lower endpoint & Upper endpoint & Reduced cost below\\\midrule
+Conditional iid &1.080516299852&1.080516299853&$-2.24746$\\
+Balanced &1.085446512131&1.085446512132&$-2.24270$\\
+\bottomrule\end{tabular}
+\end{center}
+
+The derivative margins exceed $2\cdot10^{-13}$ in absolute value. Reinsert the constant terms, allowing $3\cdot10^{-12}$ for motion along the diagonal, and multiply by $128\cdot0.09$. This yields the interval of Lemma~\ref{lem:sphere}. The balanced-sign value is in $[1.99390063006,1.99390063014]$. The strict tail margin also applies to sufficiently small positive excess.

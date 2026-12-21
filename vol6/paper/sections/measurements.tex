@@ -1,0 +1,118 @@
+\section{Perturbed walking as an independent test}\label{sec:gait}
+
+\subsection{Design and separation of evidence}
+
+The same recorded walking perturbation generates kinematics (K), ground reaction force (F) and electromyography envelopes (E). Sharing a physical episode does not specify which functions are predictable from each sensor's own past. We used a derived subset of Lorenz and van den Bogert's public walking data \cite{lorenz2024gait,lorenz2024gaitdata}, prepared in investigation 006. No pretrained representations were used. The source and preprocessing lineage are documented in \code{data/README.md}.
+
+We kept 2,026 usable perturbation events from ten participants. Participants 02, 15, 51, 76 and 99 supplied 971 fitting events. Participants 03, 04, 66, 87 and 90 supplied 1,055 held events. In each event the nominal times run from $-120$ to $+350$ ms at 100 Hz. We used eight disjoint blocks of six samples. The three input widths are 24, 12 and 48. The underlying 14 channels are trunk, hip, knee and ankle angles, two vertical forces and eight EMG envelopes. Prior processing includes offline filtering and trial calibration, so these are offline prediction tasks.
+
+We removed the mean waveform for each perturbation class and relative sample time, then divided by channel RMS. These statistics used fitting participants only. This removes a specific common template. Subject-specific time courses and residual phase remain possible. A control permanently deranges the target event within each participant and perturbation class, preserving relative position in the event. The single permutation is a negative control. No model received a participant identifier, perturbation class or clock as a feature. The continuous predictor has learned within-prefix positions.
+
+The quantized experiment defines a finite empirical distribution with a certified optimum. The continuous experiment keeps the block values and trains neural models with stochastic batches. It can reveal generalization and geometric disagreement. Its excess above the population minimum is unknown. The held people appeared in earlier work on the dataset. They were excluded from fitting and checkpoint selection here, so this split provides a held-subject check within the research program.
+
+\subsection{Finite empirical distributions admit exact decisions}
+
+Each view independently used 12 k-means centers on fitting blocks (20 starts, seed 20261220). The seven adjacent transitions per event give 6,797 fitting transitions. For each actual or permuted law let $N$ be its count matrix, $r,c$ the row and column sums, and $\nu=c/\sum_j c_j$. The scalar shared table is centered and white in the \emph{target} marginal. On centered functions the operator for the best conditional prediction is represented by
+\begin{equation}\label{eq:T}
+ T=\diag(c)^{-1}N\trans\diag(r)^{-1}N-\one\nu\trans .
+\end{equation}
+It is self-adjoint in $L^2(\nu)$. The rank-one term removes the constant. In all six laws the leading eigenspace is one-dimensional and the leading function separates all 12 symbols. Its conditional mean is exactly representable by the finite GELU head. Appendix~\ref{sec:certificates} gives rational certificates.
+
+\begin{table}[ht]\centering\small
+\caption{Individual symbol laws. The bound is a certified upper bound on $D_\nu$ for \emph{any} white scalar table and predictor with $h=e/\lambda_1\le0.01$. The last column counts the number of 16 fitted models meeting this tolerance. All spacing and gap bounds are rounded down.}\label{tab:law}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+View & $\lambda_1$ (approx.) & Gap lower & Min.\ spacing lower & Bound & Reached\\\midrule
+K & .74301& .18175 &.00054&.04131&16\\
+F & .56996& .11475 &.04409&.05031&16\\
+E & .08651& .01852 &.00824&.04726&15\\
+K permuted &.16775&.03501&.01272&.04850&3\\
+F permuted &.16157&.04386&.01824&.03719&10\\
+E permuted &.04264&.01610&.00626&.02665&0\\
+\bottomrule\end{tabular}
+\end{table}
+
+We trained 16 scalar tables per law for 16,000 full-law steps with a width-32 GELU head, seeds 14000--14015, AdamW with zero decay and a cosine rate starting at $0.01$. The largest $D_\nu$ among the 47 qualifying real-order runs was $0.01966$ or less. At relative tolerance $10^{-3}$ the counts were 16, 7 and 0. For the permuted EMG law no run qualified at $0.01$. Its mathematical bound still applies.
+
+\begin{table}[ht]\centering\small
+\caption{Certified \emph{lower} bounds on the best squared sign error, allowing the sign to be chosen after seeing the scored data. The oracle columns compare optimal functions. The last two columns allow each end to move anywhere within one percent of its own optimal predictive energy on the fitting law. Lower endpoints are rounded down.}\label{tab:separate}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Pair & Oracle fit & Oracle held & All-near fit & All-near held\\\midrule
+K--F &1.14559&1.37418&.41320&.27151\\
+K--E &1.80878&1.59236&.85430&.44434\\
+F--E &1.87500&1.61299&.86051&.40976\\
+\bottomrule\end{tabular}
+\end{table}
+
+Use the fitting-law optimal functions $v_i$. Let $c_i^*$ be an upper bound for the ratio of evaluation symbol frequencies to their fitting target frequencies and $b_i$ the bound in Table~\ref{tab:law}. Applying the triangle inequality after choosing the best signs gives
+\begin{equation}\label{eq:pairgap}
+ d(f_i,f_j)^2\ge
+   \big[d(v_i,v_j)-\sqrt{c_i^* b_i}-\sqrt{c_j^* b_j}\big]_+^2 .
+\end{equation}
+On the fitting rows the ratios are one. On held rows they are computed on the frozen symbols, using the last seven positions in each event. This deterministic statement concerns the recorded rows and requires no distributional equality between the two groups.
+
+The signed test gives a second description. Set the test vector to the normalized leading K function pulled back to the 6,797 paired fitting targets, and use each view's relative excess as the baseline. Individual optimal values have derivatives approximately $0.50000$, $0.09125$ and $0.00457$. For these unit-norm scalar functions the derivative is one half the squared inner product with the test vector. By the unrounded certificates the pooled slope difference is at least $0.495429$. A strict gap in every modality and a large cross-modality corner can coexist. The separation is present even among exact optima.
+
+\input{sections/vectors}
+
+\subsection{Continuous end-to-end training}
+
+We built a small sensor model using the two-term objective and prediction schedule of LeWorldModel \cite{maes2026lewm,maes2026lecode}. A per-block MLP maps inputs through widths 48 and 24 with GELU and LayerNorm, then a linear--BatchNorm--GELU--linear projector of hidden width 48 produces eight coordinates. The predictor uses one causal block with two heads, a feed-forward width of 32, learned positions, constant trainable modulation instead of an action signal, dropout $0.1$ and a similar prediction projector. At each update, sample 128 fitting events with replacement and a starting offset in $\{0,\ldots,4\}$. Use four adjacent blocks. Feed the first three and predict the next representation at each position. Both branches receive gradients. The real branch duplicates the clip at the shared batch normalization call to match the input count of the permutation control. The statistic \eqref{eq:sig} uses 128 clips and 32 fresh spherical directions. The control averages the two marginal statistics.
+
+We minimize per-coordinate MSE plus $0.09$ times SIGReg, with AdamW decay $0.001$, gradient norm clipping at one, initial rate $0.002$ with cosine decay over the last 90\% to a 2\% floor, and 1,800 steps. K uses seeds 16000--16005, F uses 16100--16105 and E uses 16200--16205. Each real and permuted pair shares initialization and random-number streams. This gives 36 fits with saved states at 0, 400, 1,000 and 1,800 steps. Checkpoint selection uses no held scores. Compared with the reference image architecture, the inputs, backbone, depth, width, actions, number of directions, rate and budget differ.
+
+\begin{table}[ht]\centering\small
+\caption{Continuous one-step prediction on the held people, final checkpoint. Each entry is a median across six runs. All losses are per coordinate. Zero is the target energy. Relative is MSE divided by the zero baseline within each run. Permutation cost is the change on re-pairing held targets, divided by that energy.}\label{tab:sensor}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Training & MSE & Copy & Zero & Relative & Perm.\ cost & Eff.\ rank\\\midrule
+K &.148&.414&.926&.164&.975&7.08\\
+F &.340&1.297&.868&.394&.557&6.54\\
+E &.270&1.383&.874&.310&.972&5.84\\
+K permuted &.381&.456&.646&.598&.172&6.67\\
+F permuted &.528&.984&.710&.733&.066&7.16\\
+E permuted &.613&1.000&.691&.886&.086&7.53\\
+\bottomrule\end{tabular}
+\end{table}
+
+Evaluation uses the checkpoint's frozen running moments. A direct test perturbed a later input and checked the causal prefix in inference mode. During training, batch normalization pools across samples and positions, so the training program has a different information restriction. We also compared the two normalization modes with dropout off on a fitting batch. Raw inference energy and covariance participation ratio $(\sum\lambda)^2/\sum\lambda^2$ are reported to expose collapse. All 90 real-order model-by-held-person combinations beat both copy and zero and incurred higher error on re-pairing. These comparisons are dependent. They demonstrate predictive signal in the learned coordinates on this split.
+
+\subsection{A fixed rotation across people and time}
+
+Fit one orthogonal map by SVD using the fitting people, with each of their eight actual blocks counted once. Use that same map for every held participant and event. Let the unscaled per-coordinate MSE be $M_{ij}$ and divide it by the arithmetic mean of the two held energies for the relative error. No feature centering is applied during alignment. For the best-case summaries we also refit on all held events, or independently within each of ten person-by-chronological-half groups. Both grant extra information and are lower bounds on the cost of the fitted map.
+
+\begin{table}[ht]\centering\small
+\caption{Medians for real-order training on held participants. Same-view rows compare all 15 distinct pairs. Cross-view rows compare 36 pairs. Fit-once, pooled oracle, local oracle and worst group are energy-relative. In the local oracle we average squared errors by group size before normalizing.}\label{tab:align}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Pair & Raw $M_{ij}$ & Fit-once & Pooled oracle & Local oracle & Worst group\\\midrule
+K--K &.358&.391&.358&.306&.449\\
+F--F &.322&.367&.346&.312&.469\\
+E--E &.288&.327&.319&.314&.379\\
+K--F &1.477&1.649&1.438&1.233&1.826\\
+K--E &1.640&1.829&1.674&1.513&1.931\\
+F--E &1.628&1.856&1.648&1.512&1.998\\
+\bottomrule\end{tabular}
+\end{table}
+
+Every reported cross-view fit-once error exceeded every within-view one in these runs. The smallest cross-view relative error was $1.521$ and the largest within-view error $0.608$, rounded. The three disjoint pairs of adjacent seeds gave K errors $(.329,.480,.465)$, F $(.457,.283,.516)$ and E $(.327,.176,.426)$. Comparing the same run at 1,000 versus 1,800 steps gave median errors $.0128$, $.0159$ and $.0152$. Within-run late drift was small compared with the spread across initializations. Training on deranged future events produced cross-view medians $1.659$, $1.833$ and $1.886$, respectively. A large gap by itself is consequently a poor diagnostic of the four-state mechanism.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{transfer-figure.pdf}
+\caption{Each point uses a pair of independently trained continuous models. The fitting people determine a single rotation per pair. Horizontal bars show medians. The same people and models occur in multiple points.}\label{fig:transfer}
+\end{figure}
+
+\subsection{How much disagreement belongs to the seed distribution?}
+
+There is an exact decomposition on labelled Gram matrices. For independent random runs write $G_i=F_i F_i\trans$ with each raw representation table divided by the square root of its number of scalar entries before multiplication. Let $\mu_i=\E G_i$ and $s_i^2=\E\Frob{G_i-\mu_i}^2$. Then
+\begin{equation}\label{eq:variance}
+  \E\Frob{G_i-G_j}^2
+  =\Frob{\mu_i-\mu_j}^2+s_i^2+s_j^2 .
+\end{equation}
+Expand the square and use independence. This identity also holds for the bounded kernels $B$. It is a decomposition of squared kernel error, which differs from the orthogonal MSE in Table~\ref{tab:align}.
+
+Using the empirical six-seed distributions for the held real-order codes, the first term accounts for $77.49\%$, $77.56\%$ and $78.20\%$ of raw kernel disagreement for K--F, K--E and F--E. Correcting the squared difference of sample means by subtracting $(s_i^2+s_j^2)/5$ gives descriptive ratios $72.99\%$, $73.07\%$, $73.84\%$ under an independent equal-size sampling interpretation. The ratio is not itself unbiased. These fractions concern trained mean geometries. They do not measure independent physical information.
+
+\subsection{Two specific checks of mechanism}
+
+First, measure the Jacobian of the last predicted eight-vector with respect to the 24 scalar context inputs at 512 uniformly spaced held prefixes. The per-run 99th percentile largest singular values had medians $4.42$, $5.34$, $5.03$. Rounding each input to a grid of step fitting RMS divided by 32, without altering the targets, increased MSE divided by target energy by median $0.00014$, $0.00011$, $0.00018$. Replacing a full prefix by the nearest other event of the same held person, class and offset instead cost $0.184$, $0.133$ and $0.435$ in that metric. These finite observations do not test every possible shrinking input pair.
+
+Second, at each of the 36 final trunks we sampled 16 positive-probability training batches and formed the design immediately before the encoder's final linear layer, including a bias. Every sampled design has rank 49 at the stored feature precision. A nonzero rational minor verifies each one. Thus varying only this last affine map while preserving the entire sampled training table cannot explain the observed differences at these trunks. The largest RMS amplification from these designs to held designs ranged from 1.43 to 2.16 for the real-order fits. These sampled ratios give no uniform bound over all near-optimal trunks. The exact hidden direction of Theorem~\ref{th:bn} is a possibility allowed by a different law and width.
+\sectionstart

@@ -1,0 +1,26 @@
+\subsection{Certificates for trained weights}\label{sec:weights}
+
+The numerical checks above test implementations. We also resolve threshold decisions for the \emph{actual saved parameters} using directed bounds. Interpret each finite binary64 parameter as the exact dyadic rational it denotes and the network as its real-valued mathematical formula. This certifies the existence of trained witnesses in the stated classes. There is no assumption that the optimizer computed exact real gradients at each step.
+
+\paragraph{Elementary functions.}
+\code{directed.py} uses integer interval endpoints in units of $10^{-70}$. Each product takes the minimum and maximum over endpoint products before outward division. Square roots use integer square roots and a one-unit upper increment. The Gaussian constant is enclosed using $\pi=16\arctan(1/5)-4\arctan(1/239)$ and 60 terms of the alternating series with the first omitted term as error. At $a=x^2/2$, compute
+\[
+ \mathrm{GELU}(x)=\frac{x}{2}+\frac{x^2}{\sqrt{2\pi}}\int_0^1\exp(-a u^2)\,\dif u .
+\]
+Integrate the exponential Taylor polynomial term by term. Choose the degree $n-1$ so that $\lceil a\rceil^n/n!<10^{-38}$. For $|x|\ge10$, direct integration gives $|x|\Phi(-|x|)\le\exp(-x^2/2)/\sqrt{2\pi}<10^{-21}$, so an interval around the positive part suffices. The exponential bound follows by summing the first 90 positive terms for $\exp(50)$. For $|x|\le10$ integrate the cosine series through degree 91 to enclose $\mathrm{sinc}(x)$ with remainder bounded by $10^{92}/92!<10^{-38}$. All arguments are checked at the point of use.
+
+\paragraph{Three-dimensional orthogonal distances.}
+For two unweighted $8\times3$ outputs put $C=F\trans G$. The normalized error is at least $1/2$ if and only if
+\[
+  \norm C_*\le T=\tfrac12(\Frob F^2+\Frob G^2-4R^2).
+\]
+Let $q=\Frob C^2$ and $b$ be the sum of squared two-by-two minors of $C$. For singular values $u_1\ge u_2\ge u_3\ge0$, the four signed sums $\sum_i\epsilon_i u_i$ with $\prod_i\epsilon_i=1$ are the roots of
+\[
+ P(z)=(z^2-q)^2-8\abs{\det C}z-4b .
+\]
+Expand the product using $b=\sum_{i<j}u_i^2u_j^2$ by Cauchy--Binet. Only the nuclear norm can exceed $\sqrt q$. Below $\sqrt q$ the threshold is too small. Above it the sign of $P(T)$ decides. We require strict interval decisions. This checks all qualifying pair counts of Table~\ref{tab:spheretrain}, including the 636 disagreements after the stochastic restart.
+
+\paragraph{White tables.}
+On the four-state law the certificate evaluates the sixteen terms directly and independently uses the orthogonal expansion in \eqref{eq:h}. It checks 868 saved endpoints including continuations. On the walking tasks let $Z$ denote the centered trainable table, $W=\diag(\nu)$ and $Z\trans W Z=LL\trans$ its Cholesky factorization. The weighted positive-diagonal QR encoder is exactly $F=ZL^{-\mathsf T}$. We enclose all 384 risks at step 1,500 and use the disjoint spectral intervals for $S_m$. For each qualifying pair with $C=F\trans W G$, the smallest principal cosine exceeds $c$ if and only if $C\trans C-c^2I$ is positive definite. The interval factorizations either have all positive pivots or encounter a strictly negative pivot. This verifies every count at $c=1/2$ in Table~\ref{tab:vectors}. For K5 seeds 19144 and 19159 the smallest cosine is strictly between $0.003639$ and $0.003640$.
+
+The files \code{cert\_four.py}, \code{cert\_models.py} and \code{cert\_vectors.py} implement these checks. They use the rounded training summaries only for a final comparison after deciding the inequalities independently. Neither the displayed rounded medians nor the large continuous models are included in these interval claims.

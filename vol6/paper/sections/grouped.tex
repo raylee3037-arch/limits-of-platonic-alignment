@@ -1,0 +1,69 @@
+\subsection{Unrestricted three-dimensional codes and grouped batches}\label{sec:group}
+
+The bounded scalar range in Proposition~\ref{prop:shear} could be doing essential work. We next let both the encoder and predictor have unbounded parameters and use the same $17$ knots and fresh projections. The price of an explicit answer here is a specific batch law.
+
+Take four independent fair signs $s,b,h,j$. The clip is
+\begin{equation}\label{eq:group}
+               (s,b,h)\ \longrightarrow\ (s,h,j).
+\end{equation}
+Within one batch of size $128$, draw $b,h,j$ once and draw $s$ independently for each clip. The network receives just one triple at a time. It does not see the group, other examples, or a clock. The shared encoder $f$ is an unrestricted table of eight vectors in $\R^3$. A deterministic head $g$ receives only the current code. Use
+\[
+ L=\tfrac13\E\norm{g(f(s,b,h))-f(s,h,j)}^2+
+        0.09\,\E[(\sigin_{\rm now}+\sigin_{\rm next})/2].
+\]
+All code coordinates are updated on both branches. There is no batch-dependent layer in this model.
+
+\begin{lem}[Two codes in a batch]\label{lem:sphere}
+For a conditionally independent fair draw between two fixed three-dimensional vectors, the expected statistic in \eqref{eq:sig} is minimized exactly by antipodes of common radius $R$, where
+\[
+     1.080516299852 < R < 1.080516299853 .
+\]
+The weighted minimum lies in $[2.04311958909,2.04311958917]$, including the factor $0.09$.
+\end{lem}
+\begin{proof}
+In dimension three $\Omega_t(x)=\sin(t\norm x)/(t\norm x)$, with value one at the origin. Write $A(r)=\sum_j w_j\,\mathrm{sinc}(t_jr)$ and $B(r)=\sum_j w_j\varphi_j\,\mathrm{sinc}(t_jr)$, using $\mathrm{sinc}(u)=\sin(u)/u$. If the two norms are $a,b$ and their distance is $d$, the expected statistic divided by $128$ is
+\begin{equation}\label{eq:pairenergy}
+ (1-\gamma/2)A(0)+\sum_jw_j\varphi_j^2+
+            \tfrac\gamma2 A(d)-B(a)-B(b),\qquad \gamma=127/128 .
+\end{equation}
+The diagonal of the empirical squared characteristic function contributes $1/128$, and the two distinct draws disagree in sign with probability $1/2$. A batch with equal sign counts has the same formula with $\gamma=1$.
+
+Appendix~\ref{sec:spherecert} gives a finite integer certificate. It first excludes the unbounded tails, then shows that $d=a+b$ at the minimum. It excludes all cells outside $[3/4,3/2]^2$ and proves strict convexity inside. Symmetry gives $a=b=R$, fixed by $\gamma A'(2R)=2B'(R)$. The certificate isolates that root and bounds the value.
+\end{proof}
+
+\begin{thm}[Every limiting table on the grouped law]\label{th:grouped}
+Use a biased one-hidden-layer GELU or ReLU predictor with at least seven hidden units. The minimum of $L$ is the regularization minimum in Lemma~\ref{lem:sphere}. The two families are
+\begin{align*}
+ \text{exact minimizers, encoder part}\qquad & f(s,b,h)=sR\,u, \quad \norm u=1,\\
+ \text{limits of near-minimizers}\qquad & f(s,b,h)=sR\,u_b,\quad \norm{u_-}=\norm{u_+}=1.
+\end{align*}
+Consequently the exact solutions form one orthogonal orbit. The limiting squared distance to that orbit, normalized by $R^2$, ranges over the entire interval $[0,2]$.
+\end{thm}
+\begin{proof}
+The first family attains the bound by predicting the current vector. At an exact optimum the prediction error must be zero on every quadruple of signs. Varying $j$ implies that $f$ ignores its last argument. Fixing $s,b$ and varying $h$ now forces $f$ to ignore its second argument as well. The antipode conclusion of the lemma determines the remaining form.
+
+Along a sequence tending to the minimum, the prediction error and each nonnegative group regularization excess vanish. The tail bounds of Lemma~\ref{lem:sphere} give boundedness. Comparing the two futures obtained by varying $j$ still forces every limiting table to ignore its last argument. Each pair at fixed $b$ must be antipodal. Passing to the limit through $g$ would require control that the loss does not give.
+
+Conversely perturb the four positive-sign vectors on the sphere by arbitrarily small amounts so that the eight signed vectors are distinct. Preserve antipodality for every $b,h$. The regularization term stays minimal. Interpolate the conditional mean of the future at the eight inputs. The conditional variance tends to zero since the limiting future no longer depends on $j$. This proves attainability in the limit. The best common direction is parallel to $u_-+u_+$ when this sum is nonzero, giving distance $2-\norm{u_-+u_+}$.
+\end{proof}
+
+\subsection{A measurable cause of failure on this law}
+
+Write $H=(L-\inf L)/(R^2/3)$ and $D=\inf_{\norm u=1}\E\norm{f-sRu}^2/R^2$. Let $P$ average over the last argument, $P_0$ over the last two, and $G=g\circ f$. Use the squared norm $\norm Z_2^2=\E\norm Z^2$. Put
+\[
+ I=\frac{\norm{(1-P)f}_2^2}{R^2},\qquad
+ V=\frac{\norm{(P-P_0)f}_2^2}{R^2},\qquad
+ O=\frac{\norm{(1-P)G}_2^2}{R^2}.
+\]
+The letter $O$ denotes output variation here. Conditioning on $s,b,h$ gives
+\begin{equation}\label{eq:IOV}
+ H\ \ge\ I+ R^{-2}\norm{G(s,b,h)-(Pf)(s,h)}_2^2\
+ \ge\ I+(\sqrt O-\sqrt V)^2 .
+\end{equation}
+The last step is contraction by $1-P$ followed by the reverse triangle inequality. Substituting the limiting tables from Theorem~\ref{th:grouped} shows that $V=1-(1-D/2)^2+o(1)$ as $H\to0$. Thus stability on near solutions is equivalent to vanishing $O$. The small input difference $I$ alone cannot certify it.
+
+For an explicit sequence take $0<\delta<1/8$ and
+\[
+ f_\delta(s,b,h)=s bR\,\big(\cos((2b+h)\delta),\ \sin((2b+h)\delta),\ 0\big).
+\]
+Interpolate the conditional means. The regularizer is exactly minimal, $H=\sin^2\delta$ and $D=2(1-|\sin(2\delta)\cos\delta|)$. This supplies a direct path with no hard normalization in the objective and no compact parameter constraint. Only the constructed tables were placed on the minimizing sphere. The random training in Section~\ref{sec:grouptraining} starts from unconstrained Gaussian entries.
