@@ -1,0 +1,12 @@
+{
+  "seed": 20261221,
+  "rays": 65536,
+  "cases": 65,
+  "symbolic": {
+    "binary_error": "1 - sqrt(3)/2",
+    "tie_support": "3/8",
+    "collapse_at_h": "-1/2"
+  },
+  "max_gap": 1.4902864819282824e-07,
+  "max_lower_over_dual": 1.1102230246251565e-16
+}
