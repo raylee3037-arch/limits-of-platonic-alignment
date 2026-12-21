@@ -1,0 +1,97 @@
+\section{Destructive Interventions, Downstream Gating, and Interface Complexity}\label{sec:gating-matching}
+
+\subsection{Why \texorpdfstring{$\doop(V=v)$}{do(V=v)} fails while downstream veto gating succeeds}
+
+Consider a single condition with passive calibration $(p,s,\ell)=(1/2,1/2,1/4)$ and natural incident $V=Z\sim\mathrm{Unif}[0,1]$. In Mechanism~A, readiness $M$ is an independent fair bit ($G_{11}=1/3$, infeasible at $\eps=0.10$); in Mechanism~B, $M=\ind_{\{Z\in[0,1/4]\cup[1/2,3/4]\}}$ ($G_{11}=1$, feasible). Both share identical passive marginals.
+
+\head{Order-of-intervention trap.}
+Suppose the experimenter allows $Z,M$ to form naturally and then forcibly overrides the incident variable via Pearl's intervention $\doop(V=v)$~\cite{pearl1995causal} without recording the overwritten $Z$. Then \emph{both} mechanisms obey
+\[
+P(Y=1\mid \doop(V=v))=\tfrac{1}{2}\ind_{\{v\le 1/2\}},
+\]
+so every adaptive sequence of $\doop(V=v)$ interventions is completely blind! The intervention destroys the very natural coupling between $M$ and $V$ that deployment depends on.
+
+\head{Non-invasive downstream veto gating.}
+Keep natural $(V,M)$ intact and append a downstream comparator outputting $Y^{(q)}=Y\ind_{\{V\le q\}}$ (probability $\int_0^q h$). For $q\le 1/2$, Mechanisms~A and~B produce $q/2$ and $\min(q,1/4)$, splitting maximally at $q=1/4$ ($1/8$ vs.\ $1/4$).
+
+\begin{prop}[Blackwell-optimal downstream gate and exact trial counts]\label{prop:gate-dominance}
+Under independent preparations returning a single gated bit $Y^{(q)}$ for arbitrary adaptive $q\in[0,1]$, fixed gating at $q=1/4$ Blackwell-dominates the entire adaptive menu: any $q\le 1/4$ is simulated by retaining $Y^{(1/4)}$ with probability $4q$ (else $0$), and $1/4\le q\le 1/2$ by retaining with probability $2-4q$ else outputting $\mathrm{Bern}(1/4)$. Similarly, separating the Example~\ref{ex:switch-008} worst-case and independent mechanisms at $\eps=0.28$ is Blackwell-dominated by $q=1/2$ on condition~2 ($1/4$ vs.\ $1/3$). By exact monotone-likelihood binomial randomization, worst-case error $\le 5\%$ requires \key{exact minimum $n=102$} trials for A vs.\ B ($R_{101}=0.051416$, $R_{102}=0.049839$, cutoff $j=18$, $\theta=0.048997$) and \key{exact minimum $n=321$} trials for worst-case vs.\ independent ($R_{320}=0.050151$, $R_{321}=0.049862$, $j=93$, $\theta=0.322094$).
+\end{prop}
+\formal{Cases.lean; Two.lean: two\_orbit, cone\_iff}
+
+\begin{prop}[One-gate certificate boundary and $L^\infty$ halving obstruction]\label{prop:one-gate}
+For all unknown-memory mechanisms matching Example~\ref{ex:switch-008}, adding the single downstream probability $a=P(Y_2=1,V\le 1/2)\in[1/4,1/2]$ ($x=4a-1$) raises the exact worst-case score to
+\[
+S_{\mathrm{low}}(a)=\begin{cases}
+(1-x)^2/\big[5+9x^2-(6+4\sqrt{3})x\big], & x\le 1/\sqrt{3},\\
+1/3, & x\ge 1/\sqrt{3}.
+\end{cases}
+\]
+At $\eps=0.28$ ($t=0.22963264$), $a\ge a_*=0.29866883\ldots$ certifies feasibility across all compatible memories, whereas every $a<a_*$ still admits opposite-label completions (Figure~\ref{fig:switch-bounds}b). Moreover, no deterministic adaptive protocol issuing finitely many \emph{exact} real-valued linear queries $\int f_j h_i$ can certify general continuous mechanisms (an exact-query path obstruction, distinct from finite-sample randomized trial guarantees): running the protocol along the worst-case constant density $1/2$ on $[0,1/2]$ fixes finitely many integrable kernels $\{f_j\}$, and any extreme point of the weak-$*$ compact convex set $\{0\le f\le 1:\int f f_j=\frac{1}{2}\int f_j,\;\int f=\frac{1}{4}\}$ in $L^\infty([0,1/2])$ is an indicator of a half-measure set (by Banach--Alaoglu and Krein--Milman, since any interior margin would admit a non-trivial null perturbation on one more disjoint subset), preserving every answer along the query path while flipping feasibility.
+\end{prop}
+
+\subsection{Second-order measurements, adaptive linear obstructions, and grid gates}
+
+Using conditionally independent history preparations on the same natural source $V$ yields $Z_{ij}=P(Y_i=Y'_j=1)=\int h_i h_j$ and $G_{ij}=(Z_{ij}-\ell_i\ell_j)/(\sigma_i\sigma_j)$ (analogous to Sobol pick-freeze sampling~\cite{janon2014sobol}, here targeting feasibility rather than sensitivity). Failing to refresh memory adds $\E[\cov(Y_i,Y'_j\mid V)]/(\sigma_i\sigma_j)$ and can masquerade as deterministic feasibility.
+
+\begin{prop}[Necessity of all three second-order entries and linear obstruction]\label{prop:four-worlds}
+On the Example~\ref{ex:switch-008} parameter set, define $A=G_{11}$, $B=G_{22}$, $C=G_{12}$, and construct mechanisms with $h_1=(1+u)/2$, $h_2=(1+v)/2$ on $[0,1/2]$ (for zero-mean balanced functions $u,v$ built from two independent fair signs $r,s$ on quarter-subblocks of $[0,1/2]$), $h_2=1$ on $(1/2,3/4]$, and $h_1=0$ outside $[0,1/2]$, $h_2=0$ outside $[0,3/4]$, so that $A=\frac{1}{3}+\frac{2}{3}\E u^2$, $B=\frac{1}{2}+\frac{1}{2}\E v^2$, and $C=\E[uv]/\sqrt{3}$. The four mechanisms in Table~\ref{tab:four-worlds} prove that deleting any single entry of $(Z_{11},Z_{22},Z_{12})$ leaves World~0 indistinguishable from an infeasible world at $\eps=0.28$, even under deterministic adaptive entry selection. Furthermore, even allowing two deterministic adaptive exact real \emph{linear combinations} of $(A,B,C)$ cannot decide all mechanisms. Across $E$ balanced conditions ($0<t'<1$), any fixed non-adaptive real linear measurement set requires at least $E(E+1)/2$ measurements (as does exact adaptive entrywise querying); with $m$ known equal-mass bins ($m\ge 2$ even) and exact prefix gates only, deterministic adaptive worst-case testing requires at least $E(m-1)$ distinct gate settings.
+\end{prop}
+\begin{proof}[Proof sketch]
+For the two-query linear obstruction on $(A,B,C)$, parameterize an open realizable neighborhood of $(A_0,B_0)=(11/27,5/9)$ via $\alpha=(3A-1)/2$, $\beta=2B-1$, $\zeta=\sqrt{3}C$, $u=\sqrt{\alpha}r$, $v=(\zeta/\sqrt{\alpha})r+\sqrt{\beta-\zeta^2/\alpha}\,s$ (where $\alpha=\beta=1/9$, $|\zeta|<1/9$, $\sqrt{2\beta}<1$). The active boundary $(A-t)(B-t)=(C-t)^2$ ($A,B>t,C<t$) is the curved cone $t(1,1,1)+l(z^2,1,-z)$ ($l,z>0$). Given any nonzero first linear functional $f$, choose $z_0$ in the neighborhood with $f\cdot(z_0^2,1,-z_0)\neq 0$ and adjust $l(z)$ smoothly to hold the first answer constant across an open interval of $z$, fixing the second functional as well. Their common nonzero kernel vector $H$ cannot remain orthogonal to the boundary normal proportional to $(1,z^2,2z)$ on an open $z$-interval; perturbing $\pm\delta H$ at a non-orthogonal boundary point produces opposite-label mechanisms with identical answers. For general $E$, take any strictly positive simplex vector $\lambda$ and form the positive-definite boundary matrix $C_*=t'\one\one\trans+\eta(I-\lambda\lambda\trans/\norm{\lambda}^2)$ with $\eta>0$ sufficiently small (unique simplex minimum $t'$ at $\lambda$, realized strictly inside $[-1,1]$ by $\sqrt{t'}$ times a shared fair sign plus $\sqrt{\eta}$ times an orthogonalized independent fair-sign vector, and extending locally to any nearby positive-definite $C$ via $C^{1/2}C_*^{-1/2}$). For fixed non-adaptive linear measurements, any nonzero symmetric kernel matrix $H$ admits a strictly positive $\lambda$ with $\lambda\trans H\lambda\neq 0$ (else the quadratic form vanishes identically), and perturbing $C_*\pm\delta H$ flips feasibility while preserving all answers, forcing $\binom{E+1}{2}$ measurements. For exact adaptive entrywise querying, fixing a single positive $\lambda$ guarantees $\lambda\trans H\lambda\neq 0$ for every omitted symmetric basis direction $H$, so small perturbations along any unqueried entry preserve all prior answers along the baseline path and force all $\binom{E+1}{2}$ entries (this argument does not by itself extend the fixed-measurement lower bound to arbitrary high-dimensional adaptive linear combinations). For prefix gates with $0<t'<1$ and even $m\ge 2$, choose $a^2=t'+\min\{(1-t')/2,\,t'/m\}$ (satisfying $a^2(1-2/m)<t'<a^2<1$); zeroing an unqueried adjacent pair $(j,j+1)$ of the alternating sequence $\pm a$ preserves all queried prefixes and totals while dropping that condition's energy to $a^2(1-2/m)<t'$.
+\end{proof}
+\formal{Cases.lean (all 4 world judgements certified in exact real/sqrt arithmetic)}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Four opposite-label worlds separating $(Z_{11},Z_{22},Z_{12})$ at $\eps=0.28$ (009 Proposition~\ref{prop:four-worlds}).} Deleting any single second-order column conflates World~0 with an infeasible counterpart.}\label{tab:four-worlds}
+\small
+\begin{tabular}{@{}clrrrrl@{}}
+\toprule
+World & $(u,v)$ on $[0,1/2]$ & $72Z_{11}$ & $72Z_{22}$ & $72Z_{12}$ & Min.\ MSE $D$ & $\eps=0.28$ \\
+\midrule
+0 & $(r/3,\;s/3)$  & 10 & 28 & 9 & 0.276740 & Feasible \\
+1 & $(0,\;s/3)$    &  9 & 28 & 9 & 0.293287 & Infeasible \\
+2 & $(r/3,\;0)$    & 10 & 27 & 9 & 0.283140 & Infeasible \\
+3 & $(r/3,\;-r/3)$ & 10 & 28 & 8 & 0.296320 & Infeasible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Knowing $G_{11}=1$ via coordinate-free paired products still cannot deliver a common reference readout when $\tau>1/\sqrt{3}$ because $r$ and $-r$ share identical coordinate-free paired distributions while their mean direction has squared norm $1/3$.
+
+\subsection{Single-summary kernels, 1-bit partitions, calibration, and sample regimes}
+
+Now restrict the experimental interface deliberately to examine what weaker pairing devices can achieve in the balanced single-condition submodel ($r\in L_0^\infty(\mu)$, $\norm{r}_\infty\le 1$), defining energy $E(r)=\int r^2 d\mu$ and testing the decision problem $E(r)\ge t'$ against $E(r)<t'$.
+
+\begin{theorem}[Forced kernel under a single scalar summary]\label{thm:forced-kernel}
+Fix $0<t'<1$. Suppose two preparation lines draw $(V,V')\sim K$ (with marginals $\mu$, symmetrization $K_s$) and report only the single scalar correlation $Q(r)=\E[XX']=\int r(v)r(v')\,dK(v,v')$. Assuming a balanced $\pm 1$ function exists, $Q$ decides $E(r)\ge t'$ over all admissible $r$ iff there exists known $\rho\neq 0$ such that
+\begin{equation}\label{eq:forced-kernel}
+K_s=\rho\,\Law(V,V)+(1-\rho)\,\mu\otimes\mu,
+\end{equation}
+with $0<\rho\le 1$ in the non-atomic case (and $-1/(m-1)\le\rho\le 1$, $\rho\neq 0$ on $m$ equal bins).
+\end{theorem}
+\begin{proof}[Proof sketch]
+Sufficiency is immediate from $Q(r)=\rho E(r)$. For necessity, polarize $Q,E$ as symmetric bilinear forms and take an interior boundary point $x=\sqrt{t'}s$ ($\norm{x}_\infty=\sqrt{t'}<1$, $E(x)=t'$) for a balanced $\pm 1$ function $s$. If $Q(x,d)=0$ while $E(x,d)\neq 0$, then $x\pm kd$ remain admissible for small $k>0$ with equal $Q$ and opposite sides of $E=t'$, contradiction; hence $Q(x,x)\neq 0$ and $t'Q(x,d)=Q(x,x)E(x,d)$ for all $d$. For any bounded zero-mean $v$, rescaling $x+\delta v$ to energy $t'$ gives $z=ax+bv$ ($b\neq 0$) still strictly inside the $\ell^\infty$ unit ball with $E(x,z)\neq 0$; bilinear symmetry forces $Q(z,z)=Q(x,x)$ and subtracting yields $Q(v,w)=\rho E(v,w)$ everywhere with $\rho=Q(x,x)/t'$. Evaluating on indicator differences $\ind_A-\mu(A)$ determines $K_s$ uniquely, and nonnegativity fixes the range of $\rho$.
+\end{proof}
+\formal{Matching.lean: threshold\_kernel, threshold\_ray, scalar\_forced}
+
+\begin{cor}[1-bit randomized partition channel]\label{cor:one-bit}
+On $m\ge 2$ equal-mass piecewise-constant bins, randomly permuting bin labels and partitioning into $q$ nonempty groups---passing only the group index from line~1 to line~2 for conditional resampling~\cite{davies2014random}---yields average kernel $\E A_P=\frac{1}{m}\one\one\trans+\rho(I-\frac{1}{m}\one\one\trans)$ with $\rho=(q-1)/(m-1)$, attaining the trace-optimal worst-direction eigenvalue among all $q$-group partitions (in particular, random bisection works for any general $m\ge 2$ at $q=2$). When $m=2^d$, uniform cyclic rotation over the $m-1$ nonzero parity vectors $a\cdot i\bmod 2$ realizes $\rho=1/(m-1)$ deterministically in $m-1$ equally sized 1-bit partitions.
+\end{cor}
+
+\head{Match-rate calibration and Lipschitz binning.}
+When line pairs match the source with probability $\rho_{ij}>0$ (else independent), $J_{ij}-\ell_i\ell_j=\rho_{ij}\sigma_i\sigma_j G_{ij}$, where $\rho_{ij}$ is calibrated via a balanced reference sign $R(V)=2\ind_{\{V\le 1/2\}}-1$ ($2P(R=R')-1=\rho_{ij}$). Direct subtraction $M_{ij}=J_{ij}-\ell_i\ell_j-t\sigma_i\sigma_j\rho_{ij}$ preserves copositivity across all symmetric matrices (and across the Example~\ref{ex:switch-008} boundary neighborhood) iff $\rho_{ij}=u_i u_j$ factorizes; otherwise uncorrected subtraction fails in general, and entrywise calibration dividing by $\rho_{ij}$ is one remedy (\code{decide.py} implements exact rational outer-enclosure certification for \code{perfect}, \code{factor}, and \code{separate} modes). Conversely, if a physical prior guarantees $h_i$ is $L_i$-Lipschitz inside known threshold intervals, binning into cells of width $\le w$ eliminates exact revisiting altogether with exact bias bound $0\le S(G)-S(\widetilde{G})\le B_w:=\max_i L_i^2 w^2/(12\sigma_i^2)$ (e.g., $L_i\le 2,\Delta=0.01,w=1/16$ gives $B_w\le 1/144<2\Delta$).
+
+\begin{theorem}[Three-regime minimax sample complexity]\label{thm:three-regimes}
+In the single-condition $m$-bin balanced model ($4\mid m$, uniform bin index $I\in\{1,\ldots,m\}$, binary sign $R\in\{\pm 1\}$ with $\E[R\mid I]=r_I$, $t'=0.4720375$, $0<\gamma\le 1/16$, fixed risk $\alpha\in(0,1/2)$), the worst-case sample complexity separating $T\le t'-\gamma$ from $T\ge t'+\gamma$ exhibits three distinct asymptotic regimes:
+\begin{enumerate}
+\item \key{Independent natural single draws $(I,R)$:} $\Theta(\gamma^{-2}+\sqrt{m}/\gamma)$ singles.
+\item \key{Matched-bin pairs:} $\Theta(\gamma^{-2})$ pairs (independent of bin resolution $m$).
+\item \key{Independent anonymous 1-bit random bisections retaining \emph{only} sign products:} Drawing an independent anonymous random bisection on each pair (via random permutation and halving for any $4\mid m$, or uniform random nonzero parity checks when $m=2^d$) and keeping only the product $RR'$ (discarding partition identity and group index) requires $\Theta((m-1)^2/\gamma^2)$ pairs ($\rho=1/(m-1)$).
+\end{enumerate}
+For example, at $\alpha=0.05,\gamma=1/64,m=8$, matched pairs suffice in $24{,}542$ pairs, whereas anonymous 1-bit product-only pairs require $>80{,}939$ pairs (sufficient bound $1{,}202{,}511$). (Deterministic cycling over parity partitions on a known clock is distinct: even if labels are dropped, timestamps would recover which partition ran, and on $4$ bins a single Walsh direction yields partition product means $(T,0,0)$ rather than $T/3$ on every step; the lower bound here governs the anonymous mixed product law.)
+\end{theorem}
+\begin{proof}[Proof sketch]
+Upper bounds: for~(1), the second-order U-statistic $\widehat{T}=\binom{n}{2}^{-1}\sum_{a<b}m\ind_{I_a=I_b}R_a R_b$ has exact mean $T$ and variance $[2(m-T^2)+4(n-2)(T-T^2)]/[n(n-1)]$, giving $O(\gamma^{-2}+\sqrt{m}/\gamma)$ by Chebyshev; for~(2) and~(3), bounded sign products in $[-1,1]$ with mean $\rho T$ ($\rho=1$ and $\rho=1/(m-1)$ respectively) satisfy one-sided Hoeffding $n\ge 2\log(1/\alpha)/(\rho\gamma)^2$. Lower bounds: comparing constant-amplitude balanced signs $a=\sqrt{t'-\gamma}$ vs.\ $b=\sqrt{t'+\gamma}$ via $\chi^2$/Pinsker gives $\Omega(\gamma^{-2})$ for~(1)--(2), and applying the same Pinsker bound directly to sign products of mean $\rho(t'\pm\gamma)$ gives $n\ge 2(1-2\alpha)^2(1-\rho^2(t'-\gamma)^2)/(4\rho^2\gamma^2)=\Omega((m-1)^2/\gamma^2)$ for~(3) specifically because partition labels are discarded. For the $\sqrt{m}/\gamma$ lower bound in~(1), perturb a $++--$ baseline of amplitude $a$ on $m/2$ same-sign adjacent pairs by $\pm\sqrt{2\gamma}\xi_j$ (independent fair $\xi_j$); averaging likelihood ratios over $\xi$ yields $1+\chi^2=\E_{\xi,\xi'}(1+\frac{2c}{m}\sum_{j=1}^{m/2}\xi_j\xi_j')^n\le\exp(n^2 c^2/m)$ with $c=2\gamma/(1-a^2)$ (compare~\cite{paninski2008coincidence}), forcing $n\ge\sqrt{m\log(1+4(1-2\alpha)^2)}/c$.
+\end{proof}

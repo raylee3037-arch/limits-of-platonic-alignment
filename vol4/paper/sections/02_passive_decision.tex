@@ -1,0 +1,104 @@
+\section{Part~I: Passive Identifiability from Finite Records}\label{sec:passive}
+
+\subsection{Logical identifiability and minimal calibration menus}
+
+Fix a nonempty world class $\Wcal$, a task predicate $b:\Wcal\to\{0,1\}$ (such as $b(w)=\ind_{\Rcal_w\neq\varnothing}$ from~\eqref{eq:deploy-criterion}), and for each $w\in\Wcal$ a set $T_w$ of deterministic or tolerance-admissible calibration records. Given an observed record $t$, let $\Ccal(t)=\{w\in\Wcal:t\in T_w\}$ be the compatible world set.
+
+\begin{prop}[Logical identifiability and recipe delivery]\label{prop:logical-id}
+Assume $\Ccal(t)\neq\varnothing$ (otherwise the model contradicts the record).
+\begin{enumerate}
+\item The existence predicate $b(w)$ is determined by $t$ if and only if there exist no $u,v\in\Ccal(t)$ with $b(u)=1$ and $b(v)=0$.
+\item A single deployable readout recipe valid across all compatible worlds exists if and only if $\bigcap_{w\in\Ccal(t)}\Rcal_w\neq\varnothing$.
+\end{enumerate}
+\end{prop}
+
+\begin{prop}[Minimal deterministic calibration menu]\label{prop:menu-hitting}
+Suppose a calibration menu offers deterministic physical summaries $\{r_j(w)\}_{j\in\mathcal{M}}$. For each opposite-label pair $(u,v)$ with $b(u)=1$ and $b(v)=0$, define the distinguishing set $D_{uv}=\{j\in\mathcal{M}:r_j(u)\neq r_j(v)\}$. A subset $J\subseteq\mathcal{M}$ identifies $b$ on $\Wcal$ if and only if $J$ is a hitting set of $\{D_{uv}\}$, i.e., $J\cap D_{uv}\neq\varnothing$ for every opposite-label pair $(u,v)$. Under independent coordinate tolerances $|r_j-r_j^{\mathrm{obs}}|\le a_j$, the condition replaces inequality by $|r_j(u)-r_j(v)|>2a_j$; when measurement errors share a latent state, joint record compatibility must be checked directly rather than coordinatewise.
+\end{prop}
+
+For conditional deterministic menus where step $t+1$ may depend on previous outputs, horizon $d+1$ suffices from compatible state set $U$ iff there exists an admissible action whose every realizable successor set is solvable within horizon $d$; when the apparatus carries memory, $U$ must track post-action internal states rather than resetting initial states arbitrarily.
+\formal{Observation.lean: record\_iff, physical\_factor\_iff, calibration\_iff, one\_recipe\_iff, recipe\_gap}
+
+\subsection{Fixed-budget minimax risk and dominated continuous records}
+
+Fix any calibration protocol $\pi$ (including sample size, reset rule, quantization, or pre-committed adaptive policy) whose complete record takes values in a finite alphabet $\Tcal$ with law $p_w(t)=P_w^\pi(t)$. Allow randomized binary decisions $q:\Tcal\to[0,1]$ outputting $1$ with probability $q(t)$.
+
+\begin{theorem}[Finite-record minimax risk]\label{thm:finite-minimax}
+Let $C=\conv\{(2b(w)-1)p_w:w\in\Wcal\}\subset\R^{\Tcal}$ and $d=\inf_{z\in C}\sum_{t\in\Tcal}|z(t)|$. Then an optimal randomized test exists and
+\begin{equation}\label{eq:minimax-passive}
+\inf_{0\le q\le 1}\;\sup_{w\in\Wcal} P_w^\pi(\text{error}) \;=\; \frac{1-d}{2}.
+\end{equation}
+Equivalently, for $0\le\alpha<1/2$, a test with worst-case error at most $\alpha$ exists iff every signed mixture $z\in C$ satisfies $\norm{z}_1\ge 1-2\alpha$.
+\end{theorem}
+\begin{proof}
+Setting $g=2q-1\in[-1,1]^{\Tcal}$, the margin $\Pr(\text{correct})-\Pr(\text{error})$ at world $w$ is $\ip{g}{(2b(w)-1)p_w}$. Achieving margin at least $r=1-2\alpha$ on all $w\in\Wcal$ is equivalent to $\ip{g}{z}\ge r$ for all $z\in C$. Necessity follows from $\norm{g}_\infty\le 1$. Conversely, if $C$ misses the open $\ell^1$ ball $B(0,r)$, convex separation yields $f\in\R^{\Tcal}$ and $u>0$ with $f(x)<u\le f(z)$ for all $x\in B(0,r)$ and $z\in C$. Approaching radius $r$ along each coordinate gives $r|f_t|\le u$, so $g=rf/u\in[-1,1]^{\Tcal}$ achieves margin $r$ without assuming compactness of $\Wcal$.
+\end{proof}
+\formal{Testing.lean: signed\_separation, finite\_test\_iff}
+
+Normalizing positive and negative classes separately expresses the minimax risk as
+\[
+\sup_{\lambda,\,p_1,\,p_0}\sum_{t\in\Tcal}\min\{\lambda p_1(t),(1-\lambda)p_0(t)\},
+\]
+linking to classical composite testing~\cite{bertanha2020kraft} while keeping class prior weights free to control worst-case one-sided error. Crucially, for $n$ independent samples, the world mixture is $\sum_w\lambda_w p_w^{\otimes n}$, never $(\sum_w\lambda_w p_w)^{\otimes n}$, because one physical device retains its mechanism across all $n$ trials.
+
+\begin{example}[Pairwise distinguishable yet single-shot blind]\label{ex:pair-vs-mix}
+Consider two environments $e\in\{0,1\}$, uniform sign $Z\in\{\pm 1\}$, and three-site outputs $(Z,Z,s_e Z)$ with mounting polarity $s_e\in\{\pm 1\}$. For any $\eps<2$, cross-environment reuse holds iff $s_0=s_1$. Suppose each trial samples environment $e=1$ with probability $p\in(0,1)$ and records $(e,X)$. Every opposite-label pair differs with total variation at least $\min(p,1-p)$, yet the uniform mixture of the two $s_0=s_1$ worlds has the exact same single-shot distribution as the uniform mixture of the two $s_0\neq s_1$ worlds. Over $n\ge 1$ i.i.d.\ draws,
+\[
+R_n^*=\frac{p^n+(1-p)^n}{2},
+\]
+attained by comparing signs once both environments appear and guessing otherwise; deterministic coverage of both environments achieves $R^*=0$ in two trials.
+\end{example}
+
+\begin{theorem}[Uniform identifiability under i.i.d.\ resets]\label{thm:iid-reset}
+Suppose each trial resets independently under a fixed protocol with finite alphabet $\Tcal$ and single-shot law $p_w$. The following are equivalent:
+\begin{enumerate}
+\item There exist finite $n$ and $\alpha<1/2$ with worst-case error at most $\alpha$.
+\item For every $\alpha>0$, there exists finite $n$ (uniform over $\Wcal$) with worst-case error at most $\alpha$.
+\item There exists $d>0$ such that every opposite-label pair $(u,v)$ satisfies $\max_{j\in\Tcal}|p_u(j)-p_v(j)|\ge 2d$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$(1)\Rightarrow(3)$: By telescoping product laws, $1-2\alpha\le\norm{p_u^{\otimes n}-p_v^{\otimes n}}_1\le n\norm{p_u-p_v}_1\le n|\Tcal|\norm{p_u-p_v}_\infty$. $(3)\Rightarrow(2)$: Declare $1$ iff the empirical frequency $\hat p$ lies within the open $\ell^\infty$ ball of radius $d$ around some $b(w)=1$ law. Since $\E\norm{\hat p-p_w}_2^2=(1-\sum_j p_w(j)^2)/n\le 1/n$, Markov's inequality bounds the error by $1/(nd^2)\le\alpha$ for $n\ge 1/(\alpha d^2)$.
+\end{proof}
+\formal{Uniform.lean: run\_dist, run\_variance, empirical\_bound, test\_needs\_gap, gap\_gives\_test, uniform\_iff}
+
+For a finite menu of reset actions $a$, condition~(3) generalizes to $\inf_{b(u)\neq b(v)}\max_{a,j}|p_u^a(j)-p_v^a(j)|>0$ (sufficiency packs all actions into one round; necessity holds even for adaptive policies by maximal coupling: letting $\eta=\max_a\TV(p_u^a,p_v^a)$ be the maximum single-shot total variation across actions for an opposite-label pair $(u,v)$, coupling action randomness and maximally coupling each response gives $n$-step error $\ge(1-\eta)^n/2$). Continuous parameters without a margin break uniformity: in the variable-threshold switch with $a\in(0,1)$ and $b=4a/(1+3a)$ (min errors $0$ vs.\ $2-2\cos(\pi/12)$ across $\eps=0.05$), passive sampling splits only on $a<v\le b$ of length $d=b-a$, yielding exact risk $R_n^*=(1-d)^n/2\to 1/2$ as $a\downarrow 0$.
+
+\begin{theorem}[Dominated continuous records]\label{thm:continuous-dom}
+If all complete-record laws $\{P_w^\pi\}_{w\in\Wcal}$ admit densities with respect to a common $\sigma$-finite measure, Theorem~\ref{thm:finite-minimax} holds verbatim with $L^1$ norm in place of $\ell^1$ (via $(L^1)^*=L^\infty$). Under i.i.d.\ resets, arbitrary accuracy $\alpha>0$ is uniformly achievable iff some finite batch $n$ separates the signed batch-density convex hull from $0$ in $L^1$ (amplified by odd-batch majority voting via Hoeffding). A convenient sufficient condition is $L^1$-total boundedness plus a uniform pairwise TV gap.
+\end{theorem}
+
+\subsection{Infinite smooth harmonics and periodic calibration grids}
+
+Dropping total boundedness breaks Theorem~\ref{thm:iid-reset} even under exact phase observation and analytic conditional means with large pairwise total variation (while the binary response $Y$ itself remains stochastic).
+
+\begin{theorem}[Smooth infinite-frequency unidentifiability]\label{thm:infinite-freq}
+Let environments $e\in\{0,1\}$ be uniform, reference sites read $V\sim\mathrm{Unif}[0,1)$ and $V^2$, and a binary output $Y\in\{-1,1\}$ obey
+\[
+P_{j,s}(Y=y\mid V=v,e)=\tfrac{1}{2}\big(1+y\,s^e\cos(2\pi jv)\big),\qquad j\in\{1,2,\ldots\},\quad s\in\{\pm 1\}.
+\]
+Each individual environment achieves minimum MSE $2-2\cos(\pi/8)\approx 0.152241$; across both environments, $s=+1$ achieves $0.152241$ while $s=-1$ forces $2-\sqrt{2}\approx 0.585786$, so feasibility at $\eps=0.20$ is exactly $s=+1$. Taking as common reference measure the null law $P_0$ under which $e,V,Y$ are independent and uniform, each single-shot density is $1+Y s^e\cos(2\pi jV)$ and every opposite-label pair satisfies
+\[
+\TV(P_{j,+},P_{k,-})=\tfrac{1}{2}\int_0^1\max(|\cos(2\pi jv)|,|\cos(2\pi kv)|)\,dv\ge\frac{1}{\pi}.
+\]
+Because the zero-mean terms $Y s^e\cos(2\pi jV)$ are pairwise $P_0$-orthogonal across distinct $(j,s)$ with squared norm $1/2$ (harmonic orthogonality across $j\neq k$, and environment cancellation across $s\neq s'$ when $j=k$), the $n$-shot likelihood ratios $L_{j,s}=dP_{j,s}^{\otimes n}/dP_0^{\otimes n}$ satisfy $\E_{P_0^{\otimes n}}[L_{j,s}L_{k,s'}]=\big(1+\ind_{\{j=k\}}(1+ss')/4\big)^n$. Restricting to $j\in\{1,\ldots,K\}$ with uniform mixtures $L_\pm=K^{-1}\sum_{j=1}^K L_{j,\pm}$ yields $\E_{P_0^{\otimes n}}(L_+-L_-)^2=2((3/2)^n-1)/K$ and minimax risk
+\begin{equation}\label{eq:freq-lower}
+R_{n,K}^*\ge\max\!\left\{2^{-n-1},\;\frac{1-\sqrt{((3/2)^n-1)/(2K)}}{2}\right\}\xrightarrow{K\to\infty}\frac{1}{2}.
+\end{equation}
+Conversely, capping the allowed set at $K$ harmonics allows maximum sample correlation over $2K$ hypotheses with worst-case error at most $2K\exp(-n/32)$ (sample complexity $O(\log K)$). Actively commanding $V=0$ in $e=1$ yields a deterministic one-shot readout $Y=s$ \emph{only} if the protocol separately guarantees that the conditional response law remains invariant at the intervened point $V=0$; if instead the realized phase carries unknown command error of magnitude at most $\delta<1/(4K)$ under frequency cap $K$, the conditional mean preserves a uniform sign margin $\cos(2\pi K\delta)>0$ usable via repeated independent trials, not one-shot certainty (for example, at $j=K$ and bias $\delta=1/(8K)$, the single-shot error remains $(1-1/\sqrt{2})/2$). Uniform unrecorded command jitter on $[-\delta,\delta]$ attenuates amplitude by $\sin(2\pi j\delta)/(2\pi j\delta)\to 0$ as $j\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Periodic phase-grid divisibility criterion]\label{thm:grid-div}
+Keep the deployment problem of Theorem~\ref{thm:infinite-freq} with known finite nonempty harmonic set $J\subset\mathbb{Z}_{>0}$, but restrict calibration records to $(e,Y,\text{bin})$ over $M\ge 1$ equal-width bins on $[0,1)$.
+\begin{enumerate}
+\item With a single grid starting at $0$, uniform identifiability to any $\alpha>0$ holds iff \key{$M\nmid 2j$ for all $j\in J$}.
+\item Randomizing equally between the unshifted grid and a half-bin-shifted periodic grid (recording the grid label) relaxes the necessary and sufficient condition to \key{$M\nmid j$ for all $j\in J$}.
+\item For $J=\{1,\ldots,K\}$, single-grid calibration requires odd $M>K$ or even $M>2K$, whereas staggered calibration requires only $M>K$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix physical grid shift $\delta\in\{0,1/2\}$ (conditioning probabilities on the recorded grid label). For harmonic $j$, write $\theta_j=2\pi j/M$ and angular offset $d_j=2\pi j\delta/M$; the cosine mean on bin $b$ is $q_{j,b}(\delta)=\frac{M}{2\pi j}[\sin((b+1)\theta_j+d_j)-\sin(b\theta_j+d_j)]$, giving conditional bin-outcome probabilities $(1+ys^e q_{j,b}(\delta))/(4M)$ (note that the half-bin angular offsets $d_j$ and $d_k$ generally differ across distinct frequencies). A cross-frequency opposite-sign collision between $P_{j,+}$ and $P_{k,-}$ requires equal bin laws in $e=0$ ($q_{j,b}(\delta)=q_{k,b}(\delta)$) and in $e=1$ ($q_{j,b}(\delta)=-q_{k,b}(\delta)$), forcing $q_{j,b}(\delta)=q_{k,b}(\delta)=0$ for all $b$; conversely, vanishing on all bins collapses $P_{j,+}$ and $P_{j,-}$. At $\delta=0$, vanishing on bin $0$ forces $\sin\theta_j=0$, i.e., $M\mid 2j$, which kills all bins simultaneously. When $\theta_j=m\pi$ with $m$ odd, the half-bin shift $\delta=1/2$ gives $d_j=\theta_j/2$ and $\sin(3\theta_j/2)-\sin(\theta_j/2)=\pm 2\neq 0$; when $m$ is even ($M\mid j$), both grids vanish.
+\end{proof}
+\formal{Grid.lean: finite\_worlds\_iff, paired\_test\_iff, grid\_identification, stagger\_identification}
+
+Notably, finer quantization is not monotone: for $J=\{1,2\}$, $M=3$ bins suffice unshifted while $M=4$ bins completely erase $j=2$ ($4\mid 2\cdot 2$), and adding a labeled half-bin shift restores identifiability (Figure~\ref{fig:grid-pulses}a; verified numerically across all $9{,}312$ pairs with $1\le M\le 96$ and $1\le j\le 2M$).

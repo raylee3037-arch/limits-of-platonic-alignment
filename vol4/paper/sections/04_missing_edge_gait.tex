@@ -1,0 +1,92 @@
+\section{Missing-Edge Bounds and Gait Temporal Consistency}\label{sec:missing-gait}
+
+\subsection{Missing-moment LP duality and the global-vs-local gap}
+
+Following Kim's comparison of global constraints against locally consistent relaxations~\cite{kim2026markov}---adapted strictly to classical probabilities without assuming that one modality screens off the others---we quantify how missing joint observations affect the cross-environment score $s_e(f;P)=\min_{\lambda\in\Delta_k}\lambda\trans G\lambda$. Note that even if $B\perp(A,C)\mid S$, the chain rule yields only $I(A:C\mid B)\le I(A:C\mid S)+\min\{I(A:S\mid B),I(C:S\mid B)\}$, which can be $1$ bit when $A,C$ read one independent source bit and $B$ reads another.
+
+\begin{prop}[Missing-moment LP duality]\label{prop:missing-moment}
+Let $\Omega$ be a finite event space, $M$ a matrix of observable summary rows, and $h:\Omega\to\R$ an unobserved target observable. Over all distributions $p,q$ matching $M$ within $\norm{M(p-q)}_\infty\le 2a$,
+\[
+\sup_{\norm{M(p-q)}_\infty\le 2a}\big|\ip{h}{p-q}\big|
+\;=\;2\inf_{c\in\R,\;\lambda}\big(\norm{h-c\one-M\trans\lambda}_\infty+a\norm{\lambda}_1\big).
+\]
+In particular, at $a=0$, $\ip{h}{p}$ is identifiable iff $h\in\mathrm{span}\{\one,\text{rows of }M\}$.
+\end{prop}
+
+For three sites $(A,B,C)$ where only adjacent tables $P_{AB}$ and $P_{BC}$ are recorded together with a conditioning stratum $L$ (so $Z=(L,B)$), form the conditionally independent splice $Q=P_Z P_{A\mid Z}P_{C\mid Z}$. With whitened readouts $(U,V,W)$ ($V$ measurable in $Z$), the unique differing Gram entry is the conditional residual covariance
+\[
+d=\E_P[UW]-\E_Q[UW]=\E_P\big[(U-\E[U\mid Z])(W-\E[W\mid Z])\big],
+\qquad |s_e(f;P)-s_e(f;Q)|\le\frac{|d|}{2}.
+\]
+If $I_P(A:C\mid Z)\le\delta$ and $|W|\le L_0$, Pinsker's inequality bounds $|d|\le L_0\sqrt{2\delta}$; crucially, whitening tails cannot be neglected: when $B\sim\mathrm{Bern}(p)$, under $P$ sites $A,C$ share both a copy-choice bit (copying $B$ with probability $1/3$) and a fallback $\mathrm{Bern}(p)$ bit, whereas under the conditionally independent splice $Q$ both the copy-choice bit and the fallback bit are resampled independently given $B$ (sharing the choice bit would retain cross-correlation $1/3$ instead of yielding $s(Q)=1/2$). Then $I_P(A:C\mid B)\le h(p)\to 0$ as $p\to 0$, yet the whitened peak $\sqrt{(1-p)/p}$ blows up and keeps $s(P)=2/3$ ($D=0.367007$) separated from $s(Q)=1/2$ ($D=0.585786$).
+\formal{Moments.lean: scalar\_calibration, quad\_transfer, corr\_transfer, missing\_edge, residual\_identity}
+
+\subsection{Exact single-missing-edge bounds, copositivity, and concentration}
+
+\begin{theorem}[Single-missing-edge coupling range]\label{thm:single-missing}
+Fix three 1D readouts $(U,V,W)$ and adjacent marginals $P_{A,Z},P_{C,Z}$. Over all classical couplings compatible with both tables, $\E[UW]$ achieves its maximum (resp.\ minimum) by comonotonic (resp.\ countermonotonic) pairing within each stratum $Z=z$, and the feasible score $s_e(f;P)$ sweeps the exact closed interval $[s_e^-,s_e^+]$.
+\end{theorem}
+
+\begin{theorem}[Common-counterexample minimax criterion]\label{thm:common-counter}
+Let $\Pcal$ be a nonempty compact convex finite-dimensional set of compatible joint tables with fixed calibration moments, $\Fcal$ a compact recipe set, $A$ a compact index set of environment-weight pairs, and $q(P,f,a)$ jointly continuous and affine in $P$. Then every compatible world admits \emph{some} feasible recipe iff
+\[
+\min_{P\in\Pcal}\max_{f\in\Fcal}\min_{a\in A} q(P,f,a)
+\;=\;\inf_{\alpha:\Fcal\to A}\;\sup_{\nu\text{ finitely supported prob.}}\;\min_{P\in\Pcal}\sum_f\nu_f\,q(P,f,\alpha(f))\;\ge\; c^2.
+\]
+\end{theorem}
+
+\begin{prop}[Model-free finite-sample concentration]\label{prop:hoeffding-free}
+For $k$ sites, $E$ environments, a prespecified (or independently selected) catalog of $N$ candidate recipes whose true population-whitened outputs satisfy $|U_i|\le L_0$, and $n$ i.i.d.\ events per environment with per-environment empirical re-whitening, set $M=EN(k+k(k+1)/2)$, $t=L_0^2\sqrt{2\log(2M/\alpha)/n}$, and $b=t+t^2<1$. With probability at least $1-\alpha$, $|\max_f\min_e\hat s_e(f)-\max_f\min_e s_e(f)|\le 2b(1-1/k)$ without conditional independence assumptions~\cite{hoeffding1963probability}.
+\end{prop}
+
+\begin{theorem}[Explicit three-site copositivity cutoff]\label{thm:missing-cutoff}
+Let $r=G_{AB}$, $s=G_{BC}$ be observed correlations and $x=G_{AC}$ the missing correlation, with local threshold shorthand $t_{\mathrm{cop}}=(1-\eps/2)^2\in(0,1)$ (denoted $t$ within this proof). Passing fails immediately if $\min(r,s)<2t_{\mathrm{cop}}-1$; otherwise set $u=(t_{\mathrm{cop}}-r)/(1-t_{\mathrm{cop}})$ and $v=(t_{\mathrm{cop}}-s)/(1-t_{\mathrm{cop}})$. A feasible joint table passes iff $x\ge x_{\mathrm{req}}$, where
+\begin{equation}\label{eq:xreq}
+x_{\mathrm{req}}=t_{\mathrm{cop}}+(1-t_{\mathrm{cop}})\begin{cases}
+-1, & u+v\le 0,\\
+uv-\sqrt{1-u^2}\sqrt{1-v^2}, & u+v>0.
+\end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Homogenizing $\min_{\lambda\in\Delta_3}\lambda\trans G\lambda\ge t$ yields the order-3 copositivity condition~\cite{kannike2012copositivity} $Q=a^2+b^2+c^2-2uab-2vbc+2wac\ge 0$ for all $a,b,c\ge 0$, with $w=(x-t)/(1-t)$ and $u,v\in[-1,1]$. For $u+v\le 0$, $Q=(a-c-ub)^2+(1-u^2)b^2+2(w+1)ac-2(u+v)bc$, giving sufficiency of $w\ge -1$; necessity follows from evaluating at $(a,b,c)=(1,0,1)$, where $Q=2(w+1)\ge 0$. For $u+v>0$, with $U=\sqrt{1-u^2}$ and $V=\sqrt{1-v^2}$, $Q=(b-ua-vc)^2+(Ua-Vc)^2+2(w-uv+UV)ac$, giving sufficiency of $w\ge uv-UV$. For necessity when $U,V>0$, the vector $(a,b,c)=(V,uV+vU,U)$ satisfies $a,c>0$ and $b\ge 0$ (since $(uV)^2-(vU)^2=(u-v)(u+v)$ with $u+v>0$), making both squares vanish and forcing $w\ge uv-UV$. At the endpoint $u=1$ ($U=0$), $(V,uV+vU,U)$ has $c=0$ and fails to test the $ac$ term; instead take $a=1$, $c\downarrow 0$, and $b=u+vc=1+vc\ge 0$, which yields $Q=(1-v^2)c^2+2(w-v)c\ge 0$ and forces $w\ge v=uv-UV$. The endpoint $v=1$ ($V=0$) is symmetric and covers $u=v=1$.
+\end{proof}
+\formal{Boundary.lean: edge\_scaled, edge\_pairs, edge\_inactive, edge\_expand, tangent\_positive, edge\_swap, edge\_endpoint, edge\_active, missing\_cutoff}
+
+\subsection{Missing-edge and temporal-link audit on 20-cell perturbed gait}
+
+We apply Theorems~\ref{thm:single-missing} and~\ref{thm:missing-cutoff} to the Dana~L.\ Lorenz and Antonie~J.\ van den Bogert treadmill-perturbation archive~\cite{lorenz2024gait,lorenz2024gaitdata} ($10$ subjects, $2{,}009$ strides, $9$ overlapping $120\,$ms windows per stride $=18{,}081$ windows, $20$ pre/post cells) using the fixed 72-weight Volume~III readout for kinematics ($K$), ground reaction forces ($F$), and surface EMG ($E$) (unquantized global error $0.445444$). Quantizing each score into $2,4,8,16$ bins and dropping one pairwise link while retaining overlap site $B$, perturbation stage, and relative slot yields three sharp empirical findings (Table~\ref{tab:gait-008}):
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Missing-edge gait audit at $\eps=0.45$ across quantization levels and overlap sites (008).} Top: per-cell passes and conditional-independence false negatives across quantization levels. Bottom: 8-level per-cell certification status and feasible global error ranges.}\label{tab:gait-008}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Levels & Actual pass / 20 & $K$-overlap miss & $F$-overlap miss & $E$-overlap miss & Actual global $D$ \\
+\midrule
+2 (binary) & 0 & 0 & 0 & 0 & 0.714174 \\
+4          & 0 & 0 & 0 & 0 & 0.595836 \\
+8          & 11 & 3 & 4 & 9 & 0.511315 \\
+16         & 12 & 1 & 2 & 3 & 0.506664 \\
+Unquantized & 20 & 0 & 0 & 0 & 0.445444 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrrcc@{}}
+\toprule
+8-level overlap ($B$) & Certified pass & Certified fail & Ambiguous & Feasible global $D$ & Cond.-indep.\ $D$ \\
+\midrule
+$K$ (kinematics) & 1 & 0 & 19 & $0.422652$--$0.755922$ & 0.530301 \\
+$F$ (force)      & 0 & 2 & 18 & $0.461738$--$0.651471$ & 0.531508 \\
+$E$ (EMG)        & 1 & 3 & 16 & $0.473105$--$0.704457$ & 0.563622 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item \key{Binary negative \& singleton warning:} At $2$ levels, every non-degenerate binary readout reduces to a fixed sign; the full binary global error is $0.714174$ ($0/20$ cells pass at $\eps\in\{0.44,0.45,0.50\}$), and even best-case missing-edge couplings yield $0.584699$ ($K$), $0.618048$ ($F$), and $0.573837$ ($E$), immediately refuting feasibility. Conversely, unquantized records create $18{,}081$ singleton strata, forcing conditional-independence splicing to reconstruct the exact table identically---a finite-sample identity artifact, not genuine conditional independence (singleton counts drop to $1{,}584/1{,}831/2{,}497$ at 8 levels).
+\item \key{Cell-level missing-edge flips (8 levels, $\eps=0.45$, $E$ overlap):} In cell \code{03 post}, $x_{\mathrm{req}}=0.711610$ exceeds the comonotonic ceiling $0.705061$ (actual $0.441230$), certifying failure from adjacent tables alone; in \code{04 post}, $x_{\mathrm{req}}=0.567502$ is cleared by the actual correlation $0.567961$ ($D=0.449896$) but missed by conditional independence ($0.350466$). All $1{,}200$ rational score intervals are independently verified to width $<1.34\times 10^{-16}$.
+\item \key{Temporal-link consistency (256 adjacent-window masks):} Retaining $K$ as overlap at 8 levels and $\eps=0.45$ leaves global feasibility ambiguous ($D\in[0.422652,0.755922]$). Restoring $k\in\{0,\ldots,8\}$ of the $8$ adjacent same-stride window links lets us compare \emph{code-only} ($K$ trajectory only; per-slot re-pairing) against \emph{joint-table trajectories} (whole-block optimal assignment, certified by $169{,}072$ exact primal-dual integer assignment witnesses). Retaining $k\le 2$ links never resolves the table ($0/1$, $0/8$, $0/28$); at $k=3$, $20/56$ subsets resolve global failure under joint trajectories versus only $8/56$ under code-only (Figure~\ref{fig:gait-active}a), and at $k=4$ all $70/70$ joint subsets succeed versus $55/70$ code-only. On Mask~35 (links $1\text{--}2,2\text{--}3,6\text{--}7$), both regimes have the exact same $K$-singleton count ($5{,}094/18{,}081$; $229/1{,}107$ in \code{03 post}), yet code-only allows $\max G_{FE}=0.504385>0.494900$ ($D=0.447778$, ambiguous) while joint consistency caps $\max G_{FE}=0.478201<0.494900$ ($D=0.453988$, certified failure)---demonstrating genuine multi-step temporal consistency gain independent of singleton collisions.
+\end{enumerate}

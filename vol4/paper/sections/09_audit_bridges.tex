@@ -1,0 +1,67 @@
+\section{Formal Verification Inventory and Bridge to Volume~V}\label{sec:audit}
+
+\subsection{Complete Lean~4.34.0 inventory and proof-boundary ledger}
+
+Selected algebraic, decision-theoretic, control, and refinement theorems of Volume~IV are packaged in two self-contained, offline-verifiable Lean~4.34.0 bundles under \code{vol4/lean/passive/} (namespace \code{PhysicalID}, matching source audit~008) and \code{vol4/lean/active/} (namespace \code{ActiveID}, matching source audit~009, which also includes verbatim copies of the four imported passive modules \code{Orbit}, \code{UnknownMemory}, \code{Testing}, and \code{Uniform}). Built against Mathlib commit \code{5ed29652} with \code{-DwarningAsError=true}, all \key{25 distinct new modules and 149 new theorem and lemma declarations} compile with zero warnings, zero \code{sorry}, zero custom axioms, and exclusively standard Lean axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), as itemized in Table~\ref{tab:lean-audit}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Lean~4.34.0 verification inventory for Volume~IV.} Top: 10 passive modules (70 decls, \code{PhysicalID}). Bottom: 15 new active modules (79 new decls, \code{ActiveID}; 4 additional passive modules reused verbatim in \code{vol4/lean/active/proof/}).}\label{tab:lean-audit}
+\small
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Module & Decls & Core machine-checked results \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Part~I --- Passive Identifiability} (\code{vol4/lean/passive/proof/}, 10 modules, 70 decls)} \\
+\code{Observation.lean}   & 11 & Logical/factor/menu/single-recipe iff; tilt-reversal \& drift witnesses \\
+\code{Testing.lean}       &  6 & Open $\ell^1$-ball separation; finite-record minimax threshold iff \\
+\code{Uniform.lean}       &  7 & Product laws, variance, empirical test, uniform i.i.d.\ reset iff \\
+\code{Graph.lean}         &  5 & Co-occurrence union-graph orbits, pairwise change of variables (\code{relative\_pose}), pooled loss \\
+\code{Orbit.lean}         &  5 & Common center, Hilbert response-hull criterion, binary apparatus orbit \\
+\code{Moments.lean}       & 10 & Nested correlations, latch scaling, moment transfer, residual identity \\
+\code{Threshold.lean}     &  4 & Orthogonal chain certificate and exact magnitude criterion $k r^2\le 1$ \\
+\code{Boundary.lean}      &  9 & Order-3 copositivity homogenization and two-branch cutoff $x_{\mathrm{req}}$ \\
+\code{UnknownMemory.lean} &  5 & Convex-union mixture hull and quantifier-swap uniform readout iff \\
+\code{Grid.lean}          &  8 & Paired finite-world test; single ($M\nmid 2j$) \& staggered ($M\nmid j$) grids \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Part~II --- Active Observation \& Intervention} (\code{vol4/lean/active/proof/}, 15 new modules, 79 new decls)} \\
+\code{Control.lean}       &  4 & Stateful backward reachability \code{tree\_iff}, persistent pair, fiber readability \\
+\code{Minimax.lean}       &  4 & Active randomized-policy minimax duality and $\ell^1$ vote reduction \\
+\code{Reset.lean}         &  3 & Action-outcome logged uniform reset equivalence \\
+\code{Adaptive.lean}      &  6 & Inductive adaptive tree \code{Attain}, coupling overlap, \code{adaptive\_iff} \\
+\code{Two.lean}           &  4 & 2D copositivity closed form, homogenization, Hilbert 2-condition orbit \\
+\code{Coverage.lean}      &  7 & Sharp blind-spot $b=2\gamma$ boundary, infimum sandwich, positive scaling \\
+\code{Deployment.lean}    &  3 & \code{measured\_deployment}: \code{ApparatusFits} iff measured copositivity \\
+\code{Cases.lean}         &  8 & Exact real/sqrt verification of the 4 worlds, gate mixing, swap gain \\
+\code{Signature.lean}     &  5 & Abstract compact-image \code{signature\_iff} under \code{Emulate}/\code{Obscure} \\
+\code{Matching.lean}      &  6 & Single-summary threshold forcing scalar proportionality $Q=\rho E$ \\
+\code{Refresh.lean}       & 12 & Residual overlap, moment-matching pulse iff, degree-1/2 Chebyshev gap \\
+\code{Address.lean}       &  4 & Hit cap $\min\{M,2^k,L\}$, paired misses, randomized seed lower bound \\
+\code{Entropy.lean}       &  6 & Binary-entropy chord bound and exact refinement minimum $2m_y\log 2$ \\
+\code{Link.lean}          &  3 & Common-prior joint-mass preservation and analytic refinement equivalence \\
+\code{Experiment.lean}    &  4 & \code{active\_risk\_iff} and \code{risk\_entropy\_iff} entropy duality \\
+\midrule
+\textbf{Volume~IV Total} & \textbf{149} & \textbf{25 new modules (0~\texttt{sorry}, 0~custom axioms; Mathlib \texttt{5ed29652})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\head{Explicit Lean vs.\ paper, bundled-CLI, and companion-archive boundaries.}
+No empirical gait counts or floating-point approximations are supplied to Lean. Each main result combines specific Lean lemmas with analytic proofs or exact rational scripts:
+\begin{itemize}
+\item \key{Analytic paper proofs:} Continuous-density $(L^1)^*=L^\infty$ duality (Theorem~\ref{thm:continuous-dom}), infinite-harmonic Fourier bounds (Theorem~\ref{thm:infinite-freq}), base-environment permutation alignment in Proposition~\ref{prop:union-graph} (note that \code{Graph.lean:relative\_pose} verifies the single-pair change of variables $f(ax)=g(bx)\Leftrightarrow f(y)=g(ba^{-1}y)$ without constructing the cross-site base alignment), the reference-subspace and bare-flag counterexamples (Remarks~\ref{rem:ref-readability} and~\ref{rem:bare-flag}, analytic review checks outside Lean), non-atomic micro-block phase randomization supplying the \code{Emulate}/\code{Obscure} hypotheses of \code{Signature.lean} (Theorem~\ref{thm:revisit-id}), general-degree Chebyshev polynomial interpolation and adaptive Hellinger affinity propagation supplying the inputs of \code{Refresh.lean} (Theorem~\ref{thm:chebyshev-pulse}), Paninski chi-square sample lower bounds (Theorem~\ref{thm:three-regimes}), and the single-sector SAC height-cost derivation (Lemma~\ref{lem:sac-scalar}).
+\item \key{Bundled CLI scripts in \code{vol4/lean/}:} Finite-sample interval envelopes (\code{passive/calibrate.py}, requiring NumPy and SciPy), stateful backward-reachability tree synthesis (\code{active/control.py}), copositivity match-rate certification (\code{active/decide.py}, whose valid statuses include \code{undetermined}), and rational pulse-depth certification (\code{active/refresh.py} with \code{active/bounds.py}).
+\item \key{Companion archive scripts (not bundled in \code{vol4/lean/}):} Full gait primal-dual assignment witnesses ($169{,}072$ certificates via \code{integer\_check.py}) reside in \code{Physical-Identifiability-008.zip}. Exact four-world minimax LP verification (\code{policy\_check.py}), the 8-port apparatus table (\code{address.py}, \code{results/active\_choice.csv}), $168$ universal-encoding swap witnesses (\code{integer\_gait.py}), and $28{,}258$ group-dispatch replay steps (\code{dispatch\_check.py}) reside in \code{Active-Observation-009.zip} alongside the derived gait score tables.
+\end{itemize}
+
+\subsection{Bridge to Volume~V: from static physical certification to dynamic JEPA training}
+
+Volumes~I--IV complete the static and operational theory of Platonic alignment:
+\begin{itemize}
+\item Volume~I~\cite{li2026lpa1} showed that pairwise spectral diagnostics cannot see multi-site shared capacity.
+\item Volume~II~\cite{li2026lpa2} established exact and approximate orthogonal alignment criteria for partial views.
+\item Volume~III~\cite{li2026lpa3} audited raw physical sensors and derived cross-environment reuse boundaries.
+\item \textbf{Volume~IV} separated whether a physical system \emph{admits} reusable alignment from whether finite passive or active protocols can \emph{certify} it, proving exact minimax, revisit, gating, imperfect-reset, and active-inference laws.
+\end{itemize}
+
+Yet a fundamental gap remains: throughout Volumes~II--IV, we asked whether a fixed orthogonal alignment \emph{exists} and can be \emph{identified} by an observer. Real multimodal world models—particularly Joint-Embedding Predictive Architectures (JEPAs)—do not run explicit convex QPs or backward-reachability solvers; they optimize dynamic predictive objectives over partial views with learned predictors and anti-collapse regularizers. \textbf{Volume~V}~\cite{li2026lpa5} takes this exact next step: formalizing dynamic partial-observation JEPAs, proving when isotropic encoders achieve exact alignment, uncovering a sharp ``exact-versus-near-optimal cliff'' for learned predictors and an exact Lipschitz stability law, and demonstrating a four-state counterexample where identical operator spectra and gaps still sweep the entire alignment-error range $[0,2]$.

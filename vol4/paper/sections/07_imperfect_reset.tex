@@ -1,0 +1,89 @@
+\section{Imperfect Memory Refresh and the Chebyshev Depth--Work Inversion}\label{sec:imperfect-reset}
+
+Exact conditional independence between two preparations on the same source $V$ is a strong physical idealization. We replace it by two testable weaker priors in the balanced submodel of Section~\ref{sec:active-control}: fix thresholds $0\le l<h\le 1$ with promise $T\le l$ or $T\ge h$, and a common covered revisitable region $D$ of conditional mass $m=1-b$ (missing conditional mass $b\in[0,1]$). Each trial selects a condition pair and pulse setting, reads an initial sign $X_i$, applies $k$ reset pulses while holding $V$, and reads only the final sign $X'_j$ (with no intermediate readout or reset-success flag), where the binary joint law on $(X_i,X'_j)$ given $V=V'=v$ must remain valid and preserve both specified conditional marginals. Since $b\ge h-l$ is already ruled out by Corollary~\ref{cor:blind-spot}, in the remaining regime $b<h-l$ we set $P=m-l>0$, $N=1-h\ge 0$, and positive effective margin $d=P-N=h-l-b>0$.
+
+\subsection{Two-sided residual bounds and shared-decay Chebyshev criterion}
+
+Let $q_{ij}(v)=\E[X_i X'_j\mid V=V'=v]$ and $u_{ij}=r_i r_j$. Suppose first that residual memory obeys only the pointwise two-sided bound
+\begin{equation}\label{eq:res-bound}
+-\eta_-(1-u_{ij})\le q_{ij}-u_{ij}\le\eta_+(1-u_{ij}),\qquad 0\le\eta_+,\eta_-\le 1.
+\end{equation}
+
+\begin{theorem}[Residual-covariance identifiability threshold]\label{thm:res-thresh}
+Under~\eqref{eq:res-bound} alone, uniform finite-sample identifiability to arbitrary $\alpha>0$ holds iff
+\begin{equation}\label{eq:res-iff}
+b<h-l\qquad\text{and}\qquad \eta_+ P+\eta_- N<d.
+\end{equation}
+Otherwise the minimax risk over all fixed-horizon adaptive experiments is $1/2$. If one knows only nonnegative residuals ($\eta_-=0$) with separate upper bounds $\eta_+(k)=a^k$ across pulse counts $k\in\{1,\ldots,K\}$ and no shared decay law, shorter pulse depths do not improve this worst-case identifiability criterion, which reduces to $a^K P<d$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+\emph{Sufficiency:} Setting $z=\min_{\lambda\in\Delta_E}\lambda\trans(\int_D q\,d\mu_0)\lambda$, nonnegativity of $\lambda_i\lambda_j$ allows weighting~\eqref{eq:res-bound} directly to get $c-\eta_-(m-c)\le z\le c+\eta_+(m-c)$, placing the low side at most at $l+\eta_+P$ and the high side at least at $h-b-\eta_-N$; strict separation holds whenever $\eta_+P+\eta_-N<d$. \emph{Necessity:} Take identical conditions on $D$: on the low side assign mass $l$ to balanced deterministic $\pm 1$ signs and mass $P$ to fair random bits (fair bits on the hole); on the high side assign mass $h-b$ to balanced deterministic signs and mass $N$ to fair bits (balanced deterministic signs on the hole), attaining scores $l$ and $h$. When $\eta_+P+\eta_-N\ge d$, set $x=\min(d,\eta_+P)$ and $y=d-x$; on the fair-bit portion, couple the low side to repeat the first sign with probability $x/P$ (else independent) and the high side to flip the first sign with probability $y/N$ (else independent), skipping any zero-mass portion. Both covered product integrals equal $l+x=h-b-y$, and distributing these proportions identically inside each micro-block yields identical paired laws and minimax risk $1/2$ via Section~\ref{sec:active-control}'s phase coupling. For separate upper bounds $\eta_+(k)=a^k$ without a shared decay law, every shorter pulse depth can use the same residual coupling as depth~$K$.
+\end{proof}
+
+Now impose a \emph{shared physical decay law}: at each $(i,j,v)$ there exists a single nonnegative finite measure $\beta_{ij,v}$ supported on $[0,a]$ ($0<a<1$) of total mass at most $1-u_{ij}(v)$ such that for every pulse count $k\ge 1$,
+\begin{equation}\label{eq:shared-decay}
+q_{ij,k}(v)=u_{ij}(v)+\int_{[0,a]} x^k\,d\beta_{ij,v}(x).
+\end{equation}
+(Physically, each pulse refreshes the internal bit independently with probability $1-x$ and retains it with probability $x\in[0,a]$, so $\beta=(1-r^2)\delta_x$.)
+
+\begin{theorem}[Minimal pulse depth via Chebyshev extremal polynomials]\label{thm:chebyshev-pulse}
+For any nonempty finite pulse-count menu $J\subset\mathbb{Z}_{>0}$, define the extremal polynomial amplification factor
+\begin{equation}\label{eq:AJ}
+A_J:=\max\!\left\{p(1)\;\middle|\;p(x)=p_0+\sum_{k\in J}p_k x^k,\;\sup_{x\in[0,a]}|p(x)|\le 1\right\}.
+\end{equation}
+Under~\eqref{eq:shared-decay}, uniform finite-sample identifiability holds iff
+\begin{equation}\label{eq:cheb-iff}
+b<h-l\qquad\text{and}\qquad d\,A_J>P+N.
+\end{equation}
+In particular:
+\begin{itemize}
+\item For a single fixed pulse depth $J=\{K\}$, $A_{\{K\}}=2/a^K-1$, reducing~\eqref{eq:cheb-iff} to $a^K P<d$.
+\item For interleaved pulse depths $J=\{1,\ldots,K\}$, the Chebyshev polynomial of the first kind attains the exact optimum $A_{\{1,\ldots,K\}}=\Tcheb_K(2/a-1)$, giving minimal pulse depth
+\[
+K_{\min}=1+\left\lfloor\frac{\operatorname{arcosh}((P+N)/d)}{\operatorname{arcosh}(2/a-1)}\right\rfloor.
+\]
+\end{itemize}
+\end{theorem}
+\begin{proof}[Proof sketch]
+\emph{Sufficiency:} Pad each decay measure $\beta_{ij,v}$ with deficit mass at $x=0$ so its total mass equals $1-u_{ij}(v)$ (leaving every positive moment $k\ge 1$ unchanged while bringing the formal constant term $p_0 m$ inside the polynomial without an extra reading). Form $Z_{ij}=p_0 m+\sum_{k\in J}p_k\int_D q_{ij,k}\,d\mu_0$ and take the simplex minimum $z=\min_{\lambda\in\Delta_E}z_\lambda$, where $z_\lambda=\lambda\trans Z\lambda$ and $c_\lambda=\int_D(\sum_i\lambda_i r_i)^2 d\mu_0$. Using~\eqref{eq:shared-decay} and $|p(x)|\le 1$ on $[0,a]$, every $\lambda\in\Delta_E$ satisfies $|z_\lambda-A_J c_\lambda|\le m-c_\lambda$. On the low side, evaluating at a single weight $\lambda_*\in\Delta_E$ with $c_{\lambda_*}\le l$ gives $z\le z_{\lambda_*}\le A_J l+P$; on the high side, every $\lambda\in\Delta_E$ has $c_\lambda\ge h-b$, giving $z\ge A_J(h-b)-N$, which separates the two sides by positive gap $dA_J-(P+N)>0$. \emph{Necessity:} By convex separation on $\phi(x)=(1,(x^k)_{k\in J})$, there exist nodes $x_i\in[0,a]$ and weights $w_i$ with $\sum_i w_i\phi(x_i)=\phi(1)$, $\sum_i w_i=1$, and $\sum_i|w_i|=A_J$ (analogous to moment-matching lower bounds~\cite{wu2019chebyshev}). Whenever $dA_J\le P+N$, splitting $d\sum_i w_i\delta_{x_i}$ into positive/negative parts and padding equal mass $(P+N-dA_J)/2$ yields nonnegative decay measures $U,V$ on $[0,a]$ of masses $P,N$ whose moments \emph{differ} by $d$: $\int x^k\,d(U-V)=d$ for every $k\in J$. Assigning $U$ and $V$ to the fair-bit portions of Theorem~\ref{thm:res-thresh}'s two endpoint worlds makes the observed covered product integrals match identically across every $k\in J$: $l+\int x^k\,dU=h-b+\int x^k\,dV$; micro-block phase randomization then drives total variation to~$0$.
+\end{proof}
+\formal{Refresh.lean: residual\_overlap, pulse\_iff, one\_pulse\_iff, two\_pulses, quadratic\_distance, pulse\_hard\_pair}
+
+\subsection{Minimum reset depth versus total experimental work}
+
+Interleaving shorter pulses can cut the maximum reset depth per trial in half, yet dramatically \emph{increase} total experimental cost. Fix a single balanced condition with $b=0$, $\eps=0.10$ ($t'=0.4720375$), $\gamma=1/32$, and retention cap $a=1/2$, so $l=35263/80000$, $h=40263/80000$, $P=44737/80000$, $N=39737/80000$, and $d=1/16$.
+\begin{itemize}
+\item \key{Single fixed depth:} $a^3 P>d>a^4 P$, so minimal fixed depth is $K=4$.
+\item \key{Interleaved depths $\{1,2\}$:} $A_{\{1\}}=3$ fails ($3d<P+N$), while $A_{\{1,2\}}=\Tcheb_2(3)=17$ succeeds via $p(x)=1-16x+32x^2$ (nodes $(0,1/4,1/2)$, weights $(3,-8,6)$).
+\end{itemize}
+However, the separation margin shrinks to $17d-(P+N)=0.006575$ while the polynomial coefficient norm explodes to $M=|{-16}|+|32|=48$, leaving a worst-case per-action mean gap of only $\delta=263/1{,}920{,}000$ attained simultaneously on $k\in\{1,2\}$ by a constructed hard pair: retention $1/2$ (mass $s=71737/192000$) on the low side vs.\ retention $1/4$ (mass $N$) on the high side, with product means $x_k=l+s/2^k$, $y_k=h+N/4^k$ satisfying $x_1-y_1=\delta$ and $x_2-y_2=-\delta$. Under micro-block phase randomization, both mixtures converge as micro-block count $M_{\mathrm{blk}}\to\infty$ to ideal step-independent binary product channels whose worst-action Bhattacharyya--Hellinger affinity is
+\[
+A_*=\min_{k\in\{1,2\}}\frac{\sqrt{(1+x_k)(1+y_k)}+\sqrt{(1-x_k)(1-y_k)}}{2}.
+\]
+Conditioning on shared history and randomness yields step-by-step adaptive affinity propagation $A(P_0,P_1)\ge A_*^n$ across all coordinate-aware adaptive policies; combined with Cauchy--Schwarz $\TV\le\sqrt{1-A^2}$, any $n$-pair policy achieving worst-case risk $\alpha$ must satisfy $n\ge\frac{\log(4\alpha(1-\alpha))}{2\log A_*}$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Depth-versus-work inversion under imperfect reset ($a=1/2$, $\gamma=1/32$, $b=0$; 009 \code{refresh.py}).} On the constructed model, cutting maximum depth from $4$ to $2$ yields a necessary lower bound over $6{,}796\times$ larger than the sufficient fixed-depth-$4$ upper bound at $\alpha=5\%$.}\label{tab:pulses}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Worst-case error $\alpha$ & Depth $\le 2$ adaptive LB (pairs) & Interleaved $\{1,2\}$ UB (pairs) & Fixed depth $4$ UB (pairs) \\
+\midrule
+10\% & 132,029,270 &   981,740,339 & 24,271 \\
+ 5\% & \textbf{214,618,373} & 1,277,273,629 & \textbf{31,578} \\
+ 1\% & 417,278,169 & 1,963,480,678 & 48,542 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\alpha=5\%$, fixed depth~$4$ has a sufficient upper bound of $31{,}578$ pairs ($\le 126{,}312$ total pulses), whereas \emph{any} adaptive policy limited to depth $\le 2$ on the constructed model faces a necessary lower bound of $214{,}618{,}373$ pairs (and hence over $2.14\times 10^8$ pulses; Table~\ref{tab:pulses}, Figure~\ref{fig:grid-pulses}b). Minimizing single-trial intervention depth does not minimize total physical work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_grid_and_pulses.pdf}
+\caption{\textbf{Periodic phase-grid aliasing (Part~I) and imperfect-reset depth--work inversion (Part~II).}
+(a)~Peak bin-averaged second-harmonic signal $\max_b|q_{2,b}|$ across $M=2,3,4,5$ bins: $M=3$ identifies $J=\{1,2\}$, $M=4$ aliases $j=2$ identically to zero ($4\mid 2\cdot 2$), and half-bin staggering restores it (Theorem~\ref{thm:grid-div}).
+(b)~Log-scale trial-pair bounds for imperfect reset ($a=1/2$, $\gamma=1/32$): depth $\le 2$ forces $\ge 214.6$M pairs at $\alpha=5\%$, over $6{,}796\times$ more than fixed depth~$4$ ($31{,}578$ pairs; Theorem~\ref{thm:chebyshev-pulse}).}
+\label{fig:grid-pulses}
+\end{figure}

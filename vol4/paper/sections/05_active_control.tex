@@ -1,0 +1,102 @@
+\section{Part~II: Stateful Active Control and Continuous-Source Revisiting}\label{sec:active-control}
+
+Part~I established that passive calibration frequently leaves opposite-label physical worlds indistinguishable. Part~II turns to active observation and minimal physical intervention: keeping the deployment predicate $b(w)$ permanently fixed on the unmodified device, we ask which feedback control trees, source-revisiting mechanisms, downstream gates, or memory-refresh sequences suffice to decide $b(w)$ at minimum cost.
+
+\subsection{Stateful zero-error control and finite-budget minimax duality}
+
+Model an active apparatus with internal memory via state pairs $x=(w,s)$ and labeled transitions $x\xrightarrow{a,y}x'$ preserving $b(w)$, where action $a$ carries nonnegative integer cost $p_a$. For a compatible state set $U$, let $U_{a,y}=\{x':\exists x\in U,\;x\xrightarrow{a,y}x'\}$ be the post-observation successor set, and let $C(U)$ hold iff $b$ is constant on $U$.
+
+\begin{theorem}[Stateful zero-error backward reachability]\label{thm:stateful-tree}
+Within depth at most $n$ and worst-branch cost at most $B$, zero-error identification from compatible state set $U$ is achievable iff $W_n(U,B)$ holds, defined inductively by $W_0(U,B)=C(U)$ and
+\begin{equation}\label{eq:backward-reach}
+W_{n+1}(U,B)=C(U)\;\lor\;\exists a\;\Big[p_a\le B,\;a\text{ admissible on all }U,\;\forall y,\;W_n(U_{a,y},B-p_a)\Big].
+\end{equation}
+\end{theorem}
+\formal{Control.lean: tree\_iff, persistent\_pair, goal\_readable}
+
+Minimum worst-branch cost satisfies $V_n(U)=0$ whenever $C(U)$ already holds, $V_0(U)=+\infty$ when $\neg C(U)$, and otherwise $V_n(U)=\min_a\big(p_a+\max_{y:U_{a,y}\neq\varnothing}V_{n-1}(U_{a,y})\big)$, implemented directly by \code{control.py}. Crucially, failure can occur both at the pair level (a persistent opposite-label pair whose every common action produces a shared output leading back into the same set) and purely at the \emph{set level}: with four states $(j,b)\in\{0,1\}^2$ and one shutter opening revealing $b$ iff the chosen port matches $j$ else returning blank, every opposite-label pair is separable in one step, yet no single port choice separates all four simultaneously. Unlike monotone passive menus~\cite{golovin2010ec2}, replacing a stateful action can destroy solvability.
+
+Now allow stochastic transitions and finite budget/horizon constraints defining a nonempty finite set $\Pi_B$ of pure feedback trees producing finite terminal records $t\in T$ with law $p_w^\pi(t)$. Set $X_w(\pi,t)=(2b(w)-1)p_w^\pi(t)$ and $K=\conv\{X_w:w\in W\}$.
+
+\begin{theorem}[Noisy active minimax duality]\label{thm:active-minimax}
+Over randomized mixtures of pure feedback trees in $\Pi_B$ and terminal decision rules, the optimal worst-case classification error is
+\begin{equation}\label{eq:active-minimax}
+R_B=\frac{1-d_B}{2},\qquad
+d_B=\inf_{x\in K}\;\max_{\pi\in\Pi_B}\sum_{t\in T}|x(\pi,t)|.
+\end{equation}
+\end{theorem}
+\formal{Minimax.lean: policy\_minimax, votes, best\_vote, active\_test\_iff}
+
+Crucially, every pure policy $\pi\in\Pi_B$ is evaluated against the \emph{same} world mixture $x\in K$, and the world remains fixed along an entire trajectory. For a fixed finite prior with unnormalized state-mass vector $\mu$ and Bayes transition operator $T_{a,y}$, the unrestricted-memory maximum margin satisfies the backward dynamic program~\cite{nitinawarat2013controlled}
+\[
+V_0(\mu)=\Big|\sum_x(2b(x)-1)\mu_x\Big|,\qquad
+V_{n,B}(\mu)=\max\!\left(V_0(\mu),\;\max_{a\text{ admissible}}\sum_y V_{n-1,B-p_a}(T_{a,y}\mu)\right),
+\]
+and $d_B=\inf_{\text{prior }\mu} V_{n,B}(\mu)$ over general world sets (attaining a minimum when the world-law set is compact or over its closed convex hull); bounded controller memory restricts optimization to realizable finite-state policies.
+
+\begin{theorem}[Adaptive equivalence under independent resets]\label{thm:adaptive-reset}
+If each trial resets independently with finite action menu $A$, finite output alphabet $Y$, and laws $P_w^a$, the following are equivalent:
+\begin{enumerate}
+\item Some finite-horizon adaptive experiment achieves worst-case error strictly below $1/2$.
+\item $\exists\delta>0$ such that every opposite-label pair $(u,v)$ satisfies $\max_{a,y}|P_u^a(y)-P_v^a(y)|\ge\delta$.
+\item Uniform non-adaptive action sampling recording $(a,y)$ achieves any $\alpha>0$ in finite trials (with $k\ge 8\delta^{-2}\log(2|A||Y|/\alpha)$ repeats per action sufficient).
+\item Adaptive experiments achieve any $\alpha>0$ in finite trials.
+\end{enumerate}
+\end{theorem}
+\formal{Reset.lean; Adaptive.lean: Attain, adaptive\_overlap, implement\_logged, adaptive\_iff}
+
+\subsection{Continuous-source revisiting and sharp blind-spot bounds}
+
+Return to the unknown-memory switch family of Section~\ref{sec:orbits} with $V\sim\mathrm{Unif}[0,1]$, $Y_i=M_i\ind_{\{V\le p_i\}}$, $h_i(v)=P(Y_i=1\mid V=v)$, $\sigma_i^2=\ell_i(1-\ell_i)$, and score $S(G)=\min_{\lambda\in\Delta_E}\lambda\trans G\lambda$ with $G_{ij}=(\int h_i h_j-\ell_i\ell_j)/(\sigma_i\sigma_j)$ (\code{Deployment.lean: measured\_deployment}). Throughout Part~II we keep the four threshold scales distinct from Section~\ref{sec:missing-gait}'s local $t_{\mathrm{cop}}=c^2$: for $0\le\eps<2-\sqrt{2}$, set
+\[
+c=1-\frac{\eps}{2},\qquad \tau=2c^2-1>0,\qquad t=\tau^2,\qquad t'=\frac{3t-1}{2},
+\]
+so deployment feasibility holds iff $S(G)\ge t$. We specify the physical protocol explicitly: (i)~the response class $\{h_i\}$ carries no extra smoothness prior beyond $0\le h_i\le\ind_{[0,p_i]}$ and $\int h_i=\ell_i$ (retaining Section~\ref{sec:orbits}'s full reference readability on $L_0^2([0,1])$); (ii)~as baseline, each condition $i$ permits single-line synchronized natural draws $(V,Y_i)$ supplying the required cell labels; (iii)~the two-line menu is \emph{finite}, with each action $a$ selecting a condition pair $(i,j)$ and a known source coupling $K_a(dv,dv')$ with uniform marginals, independently re-preparing histories given $(V,V')$, conditionally independent across trials, and recording exact paired coordinates $(a,V,V',Y_i,Y'_j)$. A verified same-source flag may replace exact paired coordinates if the record also determines the required cell, action subcell, and inverse-probability weight on verified revisits (the single-line baseline still supplies the required cell labels). Define the diagonal measure $\nu_a(B)=K_a\{V=V'\in B\}$ with Radon--Nikodym density $0\le d_a=d\nu_a/d\mu\le 1$, and the \emph{revisitable region} $D_{ij}=\bigcup_{a\to ij}\{d_a>0\}$.
+
+Partition $[0,1]$ by all $p_i$ and all $D_{ij}$ memberships into finite positive-measure cells $B$ of mass $w_B=\mu(B)$ and active condition set $I_B$. Each realizable first- and second-moment table $(m_B,N_B)$ lies in the \emph{compact convex moment set} $\Mcal_B=\conv\{(z,zz\trans):z\in[0,1]^{I_B}\}$~\cite{bayer2006cubature} with $\sum_B w_B m_{Bi}=\ell_i$. (Even for a single active coordinate, $\Mcal_B=\{(m,N):0\le m\le 1,\,m^2\le N\le m\}$ has a parabolic lower boundary with infinitely many extreme points; Carath\'eodory's theorem guarantees that each individual table is a convex combination of at most $1+|I_B|+|I_B|(|I_B|+1)/2$ points in $[0,1]^{I_B}$, and because the uniform measure on $B$ is non-atomic, partitioning $B$ by those weights realizes every table in $\Mcal_B$ exactly.) Let $L$ be the projection keeping all $m_B$ and all $N_{Bij}$ with $B\subseteq D_{ij}$. Under margin promise $S\le t_-$ versus $S\ge t_+$ ($t_-<t\le t_+$, $t_-<t_+$), let $\Lcal_-,\Lcal_+$ denote the projections onto $L$ of the two feasible moment classes.
+
+\begin{theorem}[Continuous-source revisit identifiability]\label{thm:revisit-id}
+Under the two-line physical protocol above, the following are equivalent:
+\begin{enumerate}
+\item Some finite-horizon adaptive experiment achieves worst-case error strictly below $1/2$.
+\item $\Lcal_-\cap\Lcal_+=\varnothing$.
+\item For every $\alpha>0$, a non-adaptive finite experiment achieves worst-case error at most $\alpha$.
+\end{enumerate}
+When $\Lcal_-\cap\Lcal_+\neq\varnothing$ (with both sides nonempty), the minimax risk over all finite-horizon adaptive learners---even reading exact continuous coordinates---is $1/2$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+$(2)\Rightarrow(3)$: Compactness of $\Mcal_B$ and continuity of $S$ make $\Lcal_-,\Lcal_+$ disjoint compact sets with positive separation. Baseline single-line draws estimate each $w_B m_{Bi}$ via $\ind_B(V)Y_i$, and each readable $N_{Bij}$ is estimated across sub-cells $C_a\subseteq B$ via truncated inverse-density estimators $Z_a=\ind_{\{V=V'\in C_a,\,d_a(V)\ge\eta\}}Y_i Y'_j/d_a(V)$ (computable whenever the record supplies cell, subcell, and weight $1/d_a(V)$ on verified revisits) with uniform truncation bias $\le\mu(C_a\cap\{d_a<\eta\})\to 0$ as $\eta\downarrow 0$; choosing $\eta$ small enough and applying Hoeffding bounds achieves any $\alpha>0$ uniformly. $(1)\Rightarrow(2)$: Given opposite-label moment tables sharing $L$, Carath\'eodory's theorem yields finite vector laws $Q_B^\pm$ on $[0,1]^{I_B}$ realizing their cell moments. Split each cell $B$ into $J=2^k$ equal-mass micro-blocks carrying uniform local ranks $u\in[0,1)$, draw an independent uniform phase shift $\theta$ per micro-block, and define a fixed world response on each micro-block from $Q_B^\pm$ via $(u+\theta)\bmod 1$ (preserving every cell moment and threshold constraint along the entire run; compare~\cite{shah2020hardness}). Couple controller randomness between the two prior mixtures. As long as no trial re-enters a previously visited micro-block and no single trial places two \emph{distinct} coordinates $(V\neq V')$ into the same micro-block, every fresh coordinate sees an independent phase: single visits match via $m_{Bi}$ and exact repeats $V=V'$ match via $(m_{Bi},m_{Bj},N_{Bij})$ because $V=V'$ occurs with positive probability only inside $D_{ij}$ where $N_{Bij}$ is visible in $L$. Define $q_J:=\max_{a\in A} K_a\{V\neq V'\text{ lie in the same micro-block}\}$; by nested refinement, injectivity of cell ranks on full-measure subsets, and uniform marginals, $q_J\to 0$ as $J\to\infty$ across the finite action menu. Cross-trial micro-block collisions have probability at most $4\binom{n}{2}/J$, so total variation between the $n$-trial mixtures is bounded by $4\binom{n}{2}/J+n q_J\to 0$ as $J\to\infty$, forcing minimax risk $1/2$.
+\end{proof}
+\formal{Signature.lean: signature\_iff; Coverage.lean: bounded\_inf, visible\_cut, common\_hole, critical\_mass}
+
+\begin{remark}[Why a bare same-source flag without revisit weights fails]\label{rem:bare-flag}
+A single verified same-source bit without cell and inverse-weight information is strictly too weak for Theorem~\ref{thm:revisit-id}, even with full active coverage ($b=0$). Take a balanced single environment ($p=1/2$, $\ell=1/4$, renormalized active half $\mu_0$) split into equal-mass halves $A,B$ with diagonal revisit density $d(v)=1/4$ on $A$ and $3/4$ on $B$, pairing the remaining mass independently from the normalized residual marginal $(1-d)\mu_0$ (and using an identical coupling outside the active half). Set low-side $r_-=0$ on $A$ and balanced $\pm 1/\sqrt{3}$ on $B$; set high-side $r_+=$ balanced $\pm 1$ on $A$ and $0$ on $B$. Then
+\[
+T_-=\frac{1}{6},\qquad T_+=\frac{1}{2},\qquad
+\int d\,r_-^2\,d\mu_0=\int d\,r_+^2\,d\mu_0=\frac{1}{8},
+\]
+with $\int d\,r_\pm\,d\mu_0=\int(1-d)r_\pm\,d\mu_0=0$. Both worlds induce the exact same joint law of $(\text{flag},Y,Y')$: on the normalized active half, $\text{flag}=1$ has outcome probabilities $(5,3,3,5)/32$ on $(00,01,10,11)$ and $\text{flag}=0$ has $1/8$ on each outcome, yet $T_-<t'-\gamma$ and $T_+>t'+\gamma$ at $t'=0.4720375,\gamma=0.02$. Even adding coordinate-bearing single-line draws cannot restore uniform identifiability because hiding the balanced signs inside arbitrarily fine independent micro-blocks leaves the anonymous paired law invariant while making finite single-line micro-block collisions vanish as block resolution grows.
+\end{remark}
+
+\begin{cor}[Sharp blind-spot threshold]\label{cor:blind-spot}
+In the balanced submodel ($p_i=1/2$, $\ell_i=1/4$, $h_i=(1+r_i)/2$ on $[0,1/2]$ where $r_i\in[-1,1]$ has zero conditional mean under the renormalized first-half measure $\mu_0$, normalized score $T=\min_{\lambda\in\Delta_E}\int(\sum_i\lambda_i r_i)^2 d\mu_0$, threshold $t'=(3t-1)/2$, margin $0<\gamma\le\min(t',1-t')$ so both classes $T\le t'-\gamma$ and $T\ge t'+\gamma$ are nonempty), suppose all condition pairs share a common revisitable region leaving uncovered conditional mass $b\in[0,1]$. Uniform finite-sample identifiability holds iff
+\begin{equation}\label{eq:blind-spot}
+b\;<\;2\gamma.
+\end{equation}
+\end{cor}
+\begin{proof}[Proof sketch]
+Let $c=\min_{\lambda\in\Delta_E}\int_D(\sum_i\lambda_i r_i)^2 d\mu_0$ be the unnormalized covered integral; since the uncovered contribution lies in $[0,b]$ for every $\lambda$, $c\le T\le c+b$, separating $T\le t'-\gamma$ from $T\ge t'+\gamma$ by $2\gamma-b>0$ whenever $b<2\gamma$. Conversely, if $b\ge 2\gamma$, set $c=\max(0,t'+\gamma-b)\in[0,\min(1-b,t'-\gamma)]$; on the covered region set every $r_i$ equal to the same balanced $\pm\sqrt{c/(1-b)}$ (zero if $b=1$), and on the uncovered region set $r_i=0$ on the low side versus a common balanced $\pm 1$ sign on the high side (balanced inside every visible cell). Both sides match all first moments and visible second moments while attaining $T=c\le t'-\gamma$ and $T=c+b\ge t'+\gamma$, so Theorem~\ref{thm:revisit-id} forces minimax risk $1/2$.
+\end{proof}
+In the same balanced model comparing $r=0$ on the low side against the family of hidden balanced $\pm 1$ signs on the high side, pure near-revisiting with uniform wrap-around jitter $V'=V+\mathrm{Unif}[-d,d]$ on the normalized active half-circle ($d=10^{-6}$, micro-block resolution $J=10^{12}$, $n=1000$ valid active pairs) has collision rate $q_J=5\times 10^{-7}$ and forces worst-case error $\ge 0.499749001$ over that high-side family, whereas exact coordinate revisiting achieves the attainable upper bound $2^{-n}/(1+2^{-n})$ on $n$ active pairs (specific to this $r=0$ vs.\ balanced-sign family, not general margin problems).
+
+\begin{cor}[Exact revisit coverage for the two-condition switch]\label{cor:008-revisit}
+For the Example~\ref{ex:switch-008} switch ($p=(1/2,3/4)$, $\ell=(1/4,1/2)$, $\eps=0.28$, $t=\tau^2=0.22963264$), fix any risk target $\alpha\in(0,1/2)$ and let $b_{ij}=\mu([0,\min(p_i,p_j)]\setminus D_{ij})$ and $b_*=\max_{ij}b_{ij}$. Then
+\[
+\Big[\forall\Delta>0\;\;\exists n(\Delta,\alpha)<\infty\text{ uniformly distinguishing }S\le t-\Delta\text{ from }S\ge t+\Delta\Big]
+\;\Longleftrightarrow\; b_*=0,
+\]
+i.e., $D_{11}$ covers $[0,1/2]$, $D_{22}$ covers $[0,3/4]$, and $D_{12}$ covers $[0,1/2]$ almost everywhere. For a fixed positive margin $\Delta$, $\Delta>4b_*/3$ suffices even when $b_*>0$, whereas $\Delta\le b_*/3072$ makes uniform identification impossible.
+\end{cor}
+\begin{proof}[Proof sketch]
+\emph{Sufficiency:} Across any missing cell, two completions with identical cell means differ by at most $1/2$ in each second moment (as $[0,1]$-valued variances and covariances are bounded in magnitude by $1/4$). Weighting by missing mass and dividing by $\sigma_i\sigma_j\ge 3/16$ gives $|S-S'|\le 8b_*/3$, which is $<2\Delta$ whenever $\Delta>4b_*/3$ (and $0$ when $b_*=0$). \emph{Necessity:} Define two cell laws on $(h_1,h_2)$: $L$ takes constant $(1/2,1/2)$ on $[0,1/2]$, $(0,1)$ on $(1/2,3/4]$, and $(0,0)$ on $(3/4,1]$; $H$ uses support $\{0,1/2,1\}$ on each active leg with marginals $p^H=(1/4,1/2,1/4)$ on leg~1 and $q^H=(1/6,1/3,1/2)$ on leg~2 (product law when both are active, point mass at $0$ when inactive). On every visible cell set the mixture $(1-z)L+zH$, which preserves global means $\ell=(1/4,1/2)$ with Gram entries $A=(1+z)/3$, $B=1/2+z/4$, $C=z/(3\sqrt{3})$ and crosses $S=t$ uniquely at $z_0\in(1/16,1/4)$ ($z_0\approx 0.117657$). Writing $e=(1,-2,1)$ and $d=(-1,0,1)$ on $\{0,1/2,1\}$, perturb every missing cell for entry $(1,1)$, $(2,2)$, or $(1,2)$ by $\pm e\otimes q^H/384$, $\pm p^H\otimes e/384$, or $\pm d\otimes d/384$ respectively (only on active legs). Because $z_0>1/16$ and the smallest positive entry of $H$ exceeds $1/24$, both signs remain nonnegative; each perturbation preserves cell totals, all first moments, and the other two second moments while shifting the target second moment by $\pm 1/768$ (diagonal) or $\pm 1/384$ (cross), shifting the normalized Gram entry by at least $b_{ij}/192$ and less than $1/48$. Since $3A>B+2C$ and $3B>A+2C$ persist under these bounds, both optimal simplex weights remain $>1/4$, moving $S$ across $t\pm b_{ij}/3072$ while preserving all observable moments in $L$, so Theorem~\ref{thm:revisit-id} applies.
+\end{proof}

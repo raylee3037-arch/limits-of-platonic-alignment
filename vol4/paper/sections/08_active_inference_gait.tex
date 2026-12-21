@@ -1,0 +1,104 @@
+\section{Active Inference, SAC Delivery Duality, and Gait Replay}\label{sec:ai-gait}
+
+\subsection{Lookahead active inference versus greedy heuristics on a one-shot shutter}
+
+By the chain rule, the mutual information of a candidate action decomposes as
+\[
+I(W,S_k;Y\mid T_k,a)=I(B;Y\mid T_k,a)+I(W,S_k;Y\mid B,T_k,a).
+\]
+The second term mixes irrelevant nuisance detail with routing state required for future measurements. Following multi-step belief planning in Sophisticated Inference~\cite{friston2021sophisticated,sajid2021active}, we isolate this separation cleanly on a one-shot $M=2^d$-port calibration apparatus for a two-condition polarity task ($B=1$ iff polarities match). The single polarity marker sits at an unknown port $J\in\{0,\ldots,M-1\}$; querying one address bit costs $1$ step on a fixed reading clock; opening a shutter at port $i$ consumes the marker irreversibly, returning $B$ if $i=J$ and blank otherwise; an optional distractor meter reveals an independent $M$-valued nuisance variable $U$ in $1$ step. No free out-of-band address log or auxiliary wire carries $J$ outside the controller's internal memory, which holds at most $L\ge 1$ internal states across $k\le d$ bit reads and one final shutter opening.
+
+\begin{theorem}[One-shot port-shutter risk and memory capacity]\label{thm:shutter}
+With private randomization over worst-case $(B,J)$ under the fixed-clock, no-free-log protocol above, the optimal error is
+\begin{equation}\label{eq:shutter-risk}
+R(k,L)=\frac{1}{2}\!\left(1-\frac{\min\{M,2^k,L\}}{M}\right).
+\end{equation}
+Non-adaptive port selection incurs error $(1-1/M)/2$ regardless of $k$. Zero error requires and is achieved by $d$ address reads, $L\ge M$ internal states (i.e., $d$ bits of working memory---arbitrarily larger than the $1$-bit final label), and $1$ shutter opening.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Set $R=\min\{M,2^k,L\}$. For any fixed random seed, $k$ binary reads yield at most $2^k$ histories and internal memory restricts terminal port choices to at most $L$, so at most $R$ addresses hit $J$ while all $M-R$ missed addresses produce identical blank observations for $B\in\{0,1\}$, giving average error at least $\frac{1}{2}(1-R/M)$ under uniform $(B,J)$. Conversely, drawing a private uniform random seed $s\in\{0,\ldots,M-1\}$ independent of the hidden address $J$ and available throughout the run, reading the top $k$ bits of $J$, XORing each with the corresponding bit of $s$, streaming the prefix modulo $R$ via $z\leftarrow(2z+\text{bit})\bmod R$ in $R\le L$ states, and opening port $s\oplus(z\,2^{d-k})$ hits exactly $R$ of $M$ addresses uniformly (guessing fairly on blank).
+\end{proof}
+\formal{Address.lean: hit\_cap, paired\_misses, seed\_lower}
+
+On $M=8$ ports ($d=3,L=8$, horizon $4$; Table~\ref{tab:ports}, Figure~\ref{fig:active-ports}a), assuming an independent uniform prior over $(J,B,U)$ and optimal continuation after the first action, myopic label-MI maximization immediately opens the shutter ($0.125$ bit immediate label MI $\Rightarrow 43.75\%$ error); myopic full-state-MI maximization reads the distractor ($3$ bits state MI $\Rightarrow 25\%$ error); only lookahead planning reads an address bit carrying \emph{zero} immediate label information to reach $0\%$ error.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{8-port one-shot shutter first-action comparison (009 Theorem~\ref{thm:shutter}).} Both myopic information heuristics fail structurally; lookahead selects an action with zero immediate label MI.}\label{tab:ports}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+First action ($M=8,L=8$, 4 steps) & Imm.\ state MI & Imm.\ label MI & Term.\ label $H_2$ & Optimal error \\
+\midrule
+Read address bit & 1.000 bit & \textbf{0.000 bit} & \textbf{0.000 bit} & \textbf{0.00\%} \\
+Open shutter immediately & 0.669 bit & 0.125 bit & 0.875 bit & 43.75\% \\
+Read unrelated distractor & 3.000 bit & 0.000 bit & 0.500 bit & 25.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact SAC scalar delivery formula and classification-neutral refinement}
+
+We connect a fixed executable policy $\pi$ directly to the Simultaneous Adelic Comparison (SAC) framework~\cite{openai2026sac} (Definitions~4.8, Propositions~3.17 and~6.19; cf.\ companion artifact~\cite{li2026pricing}). Crucially, SAC's order-invariance (Proposition~6.19) applies to appending items to a \emph{fixed} record list; changing physical action order (shutter before address vs.\ address before shutter) produces two different physical lists and cannot recover a consumed marker.
+
+For finite rational priors expanded into an equal-weight base variable $U_0$ containing the world, noise, and controller randomness, and deterministic records $[F_i(U_0)]_{a_i}$ placed at distinct heights $0=a_0<a_1<\cdots<a_k$ along a single height axis within a single scalar sector (unit-bit height cost $\kappa>0$, $G_j$ denoting all records at height $\ge a_j$):
+
+\begin{lemma}[Single-sector scalar SAC formula]\label{lem:sac-scalar}
+Relative to equal-weight base $[U_0]_0$, the single-sector scalar SAC cone value is exactly
+\begin{equation}\label{eq:sac-scalar}
+\Pi=\kappa\sum_{j=1}^k(a_j-a_{j-1})H_2(G_j).
+\end{equation}
+Mapping arrival time $s_i$ to height $H-s_i$ with decision deadline $D<H$ and persistent record $T_s^\pi$ up to time $s$, the marginal delivery cost of appending $B@(H-D)$ is
+\[
+c_\pi\big(B@(H-D)\big)=\kappa\int_D^H H_2(B\mid T_s^\pi)\,ds,
+\]
+which vanishes on full-support rational priors iff the joint record available \emph{by deadline $D$} uniquely determines $B$. (If $B$ is revealed only strictly after $D$, $B$ becomes known eventually while the integral over $[D,H]$ remains strictly positive.)
+\end{lemma}
+\begin{proof}[Proof sketch]
+From SAC Proposition~3.17, $n$-copy joint type-counting conditional encoding bounds the cost of lifting $F$ from height $a$ to $b\ge a$ with side information $G$ at $b$ by $\kappa(b-a)H_2(F\mid G)$. Appending $G_j$ top-down with side information $G_{j+1}$ ($G_{k+1}=\varnothing$) gives the upper bound $\kappa\sum_{j=1}^k a_j H_2(G_j\mid G_{j+1})$, which telescopes to $\kappa\sum_{j=1}^k(a_j-a_{j-1})H_2(G_j)$. Conversely, lifting the base variable $U_0$ step-by-step from height $0$ to $a_k$ using existing $G_j$ costs at most $\kappa\sum_{j=1}^k(a_j-a_{j-1})H_2(U_0\mid G_j)$, while the resulting top-height $U_0$ supplies all records at single-variable value $\kappa a_k H_2(U_0)$; subtracting yields the matching lower bound. Subtracting the value before and after appending $B@(H-D)$ gives the step-function integral.
+\end{proof}
+
+To bridge terminal Shannon entropy $L_\pi(\nu)=H_2(B\mid T^\pi)$ to exact Bayes error $r_\pi(\nu)=\sum_y\min(a_y,b_y)$ (where $a_y=P_\nu(B=1,y)$, $b_y=P_\nu(B=0,y)$, satisfying $2r_\pi(\nu)\le L_\pi(\nu)\le h_2(r_\pi(\nu))$), consider an analytical auxiliary label $Z$ refining each record $y$ into $(a_{yz},b_{yz})$ without improving Bayes error, i.e., $\sum_z\min(a_{yz},b_{yz})=\min(a_y,b_y)$. Crucially, $Z$ may depend on the true label $B$ and extra base indices: it serves solely as a \emph{variational analytical characterization}, never as an operational measurement available to the experimenter.
+
+\begin{prop}[Classification-neutral refinement and active-risk entropy duality]\label{prop:sac-refinement}
+Minimizing over all classification-neutral variational refinements $Z$ collapses the binary-entropy gap identically:
+\begin{equation}\label{eq:refinement-exact}
+\underline{L}_\pi(\nu):=\min_Z H_2(B\mid T^\pi,Z)=2r_\pi(\nu),
+\end{equation}
+attained by a binary auxiliary split $(m_y,m_y)$ and $(a_y-m_y,b_y-m_y)$ per record ($m_y=\min(a_y,b_y)$). Combining with Theorem~\ref{thm:active-minimax} yields the exact minimax-entropy duality
+\begin{equation}\label{eq:sac-minimax-duality}
+R_B=\frac{1}{2}\sup_\nu\min_{\pi\in\Pi_B}\underline{L}_\pi(\nu).
+\end{equation}
+\end{prop}
+\formal{Entropy.lean: refinement\_min (gives $2m_y\log 2$ in nats); Link.lean; Experiment.lean: active\_risk\_iff, risk\_entropy\_iff}
+
+\head{Quantifying finite-budget adaptive gain on the four-world instance.}
+On the four mechanisms of Table~\ref{tab:four-worlds} ($Z_{11},Z_{22},Z_{12}$ product trials, denominator $72$), exact rational LP and dynamic programming over $\binom{18}{6}=18{,}564$ count states up to $n=12$ (independently verified in exact rational arithmetic by \code{policy\_check.py} in the companion 009 archive) evaluate the seven budgets $n\in\{1,2,4,6,8,10,12\}$. At $n=1,2$ the optima coincide. At each tested budget $n\in\{4,6,8,10,12\}$ feedback strictly improves the minimax risk. The largest observed reduction is about $0.036$ percentage points at $n=8$ ($49.3075\%$ vs.\ $49.2715\%$; at $n=12$, $49.1402\%$ vs.\ $49.1055\%$; Figure~\ref{fig:active-ports}b). Thus on weak-signal menus ($1/72$ gap per action), choosing a better physical observable outweighs optimizing feedback scheduling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_active_ports.pdf}
+\caption{\textbf{Active inference lookahead versus finite-budget feedback gain (Part~II).}
+(a)~8-port one-shot shutter under an independent uniform prior and optimal continuation: reading an address bit carries $0$ immediate label MI yet reaches $0\%$ error, whereas myopic label-MI ($43.75\%$) and state-MI ($25\%$) heuristics fail structurally (Theorem~\ref{thm:shutter}).
+(b)~Exact rational adaptive vs.\ non-adaptive minimax risk on the 4-world second-order menu across the seven tested budgets $n\in\{1,2,4,6,8,10,12\}$ (coinciding at $n=1,2$; largest observed gap $\approx 0.036$ pp at $n=8$).}
+\label{fig:active-ports}
+\end{figure}
+
+\subsection{Active gait-archive replay: universal lower bounds and 179-bit certification}
+
+Finally, we revisit the 8-level $K$-overlap gait archive of Section~\ref{sec:missing-gait} ($20$ cells, $18{,}081$ windows, starting from only $K\text{--}F$ and $K\text{--}E$ group histograms keyed by $g=(e,\text{stage},\text{slot},K)$). All conclusions below concern this fixed 72-weight projection and 8-level discrete table, and do not rule out alternative physical readouts or non-discretized features. In each cell $e$, the sole missing statistic is the integer cross-sum $H_e=\sum FE$, whose feasibility reduces via certified rational bisection (\code{bounds.py}) to a single exact integer threshold $H_e\ge c_e$ (for \code{o03R} at $\eps=0.45$, initial upper bound $H_{\max}=14{,}797$ and pass cutoff $c_e=14{,}553$).
+
+\begin{enumerate}
+\item \key{Universal one-way encoding lower bound (168 integer swap witnesses):} Suppose a sender transmits a fixed per-window, one-way, fixed-width, non-interactive message $\phi(x)$ (bins $0$--$7$) to be tabulated jointly with the receiver bin $y$ inside every stratum $g$. For any such encoding required to decide \emph{every} compatible pairing table, merging any two bins $x\neq x'$ fails: \code{integer\_gait.py} (in the companion 009 archive) constructs $168$ explicit integer subset-sum swap certificates across all $\binom{8}{2}=28$ pairs, both directions ($F\to E$, $E\to F$), and all three budgets $\eps\in\{0.44,0.45,0.50\}$ (e.g., merging bins $0$ and $7$ in $F\to E$ at $\eps=0.45$ flips \code{o03R} from $14{,}504$ to $14{,}553$ with identical adjacent tables and messages). Hence universal worst-case certification under this fixed one-way protocol demands all $8$ levels ($3$ bits/window).
+\item \key{Actual-table global encodings (4,140 set partitions):} On the realized gait table, pre-selecting the worst-case-width-minimizing 1-bit threshold from initial marginals alone yields bin $\ge 4$ (nonnegative standardized projection) in both directions at $\eps=0.45$. That single globally fixed binary code applied per window suffices to refute global feasibility (certifying failure in $4$ cells \code{o02L}, \code{o02R}, \code{o03R}, \code{o66L}; cutting \code{o03R}'s correlation ceiling from $0.622736$ to $0.366658$ under $F\to E$ and $0.394413$ under $E\to F$, below $0.494900$; $73/127$ $F\to E$ and $75/127$ $E\to F$ binary codes succeed). At looser budget $\eps=0.50$, \emph{all} $127$ binary codes and all ternary codes fail; a 4-symbol code (\code{00012333}) is the exact minimum alphabet size.
+\item \key{Post-hoc active group-level dispatch (37 groups, 179 net payload bits):} Added post-hoc after inspecting the full table (not pre-registered), this menu assumes group-level archive addressing, same-window correlation at the archive, skipping constant groups, and counts only the \emph{net response payload bits} (excluding address headers, policy configuration, waiting, and archive storage). Under that menu, querying all non-constant groups costs $12{,}577$ bits (not $18{,}081$ unconditional window bits). Ordering groups strictly from initial marginals alone to request $F\ge 4$ tabulated against $E$ narrows \code{o03R}'s upper bound from $14{,}797$ down to $14{,}558$ after $36$ groups ($172$ bits); querying group~37 (stage~6, slot~4, $K=3$, $7$ windows) drops the upper bound by $8$ to \key{$14{,}550<14{,}553$}, refuting global feasibility in \key{$179$ net payload bits} (both marginal-planned dispatch and feedback environment-switching stop identically at $179$ bits; Figure~\ref{fig:gait-active}b). By contrast, offline full-table certificates computed after revealing the entire table use distinct action sets and tolerances: exact 0--1 knapsack dynamic programming certifies offline minima of $112$ bits ($20$ groups; $14{,}552<14{,}553$) for fixed threshold $F\ge 4$ at $\eps=0.45$, $83$ bits ($15$ groups) when allowing arbitrary per-group binary codes at $\eps=0.45$, and $808$ bits ($128$ groups) for arbitrary per-group binary codes under $F\to E$ at $\eps=0.50$ (where fixed threshold~$4$ never resolves the table and marginal-only heuristics fail to find the $808$-bit certificate)---cleanly separating action-space insufficiency from policy suboptimality.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gait_active.pdf}
+\caption{\textbf{Gait temporal-link recovery (Part~I) and active group-level replay (Part~II).}
+(a)~Percentage of $k$-link subsets resolving 8-level $K$-overlap gait at $\eps=0.45$: joint-table trajectory consistency resolves $20/56$ three-link subsets ($12$ more than $K$-trajectory-only) and all $70/70$ four-link subsets (Section~\ref{sec:missing-gait}).
+(b)~Exact step-by-step integer upper bound $H_{\max}$ on \code{o03R} ($F\to E$, bin $\ge 4$, net payload bits): marginal-planned and feedback dispatch both cross pass cutoff $14{,}553$ at group~37 ($179$ bits, $14{,}550<14{,}553$), compared against the post-hoc offline knapsack minimum ($112$ bits, $20$ groups) and full non-constant menu cost ($12{,}577$ bits).}
+\label{fig:gait-active}
+\end{figure}
