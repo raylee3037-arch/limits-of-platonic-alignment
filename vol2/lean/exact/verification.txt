@@ -1,0 +1,305 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+Included Lean sources checked in dependency order.
+Lean -j2 -DwarningAsError=true. All named theorems and lemmas audited.
+Allowed core axioms: Classical.choice, Quot.sound, propext
+
+Rigid.lean
+'Align.match_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.rotation_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.simultaneous_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Whitening.lean
+'Align.dim_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.inner_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.inner_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.lift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.push_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Worlds.lean
+'Align.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.faithful_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.label_eq' depends on axioms: [propext, Quot.sound]
+'Align.common_label' depends on axioms: [propext, Quot.sound]
+'Align.through_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Cuts.lean
+'Blind.same_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.reverse_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cuts_of_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.weight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.wire_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.equal_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Sharing.lean
+'Blind.restrict_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.eval_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.block_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Change.lean
+'Blind.pull_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.ev_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.swap_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.last_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.orth_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.mix_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pull_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.both_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Frames.lean
+'Blind.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.signs_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Margins.lean
+'Blind.heavy_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rowsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.pair_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.first_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Triple.lean
+'Align.total_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.law_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.law_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.full_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.full_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Latin.lean
+'Align.latin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.latin_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.latin_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.c_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.r_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.cube_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.cube_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.cube_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.local_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Conference.lean
+'Align.double_conf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.conference_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.turn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.turn_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.turn_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Path.lean
+'Align.clean_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.clean_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.noisy_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.path_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.path_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.separated64' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Observable.lean
+'Align.positive_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.squared_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.delta_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.delta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.squared_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Energy.lean
+'Align.unif_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.unif_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.centered_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.against_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.independent_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.latin_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_latin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Coordinate.lean
+'Align.prob_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.avg_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.sq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.law_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.prob_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.col_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.marginal_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.marginal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Mixture.lean
+'Align.marginal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.unit_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.shifted_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cause.lean
+'Align.retain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.retain_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.retain_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.retain_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.retain_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.coded_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.noisy_explanation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.minimum_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.positive_emissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Four.lean
+'Blind.extra_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.extra_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.merge_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.extend_gets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.four_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Planar.lean
+'Blind.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.scaled_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.both_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.valued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.planar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.rotated_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.envelope_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Separation.lean
+'Blind.no_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.two_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.three_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.four_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.readout_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.planar_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Original.lean
+'Align.sign_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.signs_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.heavy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.cw_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.code_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.decode_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.cw_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.original64' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Bottleneck.lean
+'Align.inner_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.block_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.marginal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ContextRisk.lean
+'Align.zero_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.heavy_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.heavy_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.heavy_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.heavy_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OriginalBound.lean
+'Align.heavy_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.context_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.context_weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Doubled.lean
+'Align.doubled_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.doubled_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.product_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.first_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.doubled_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.doubled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.doubled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ContextSharp.lean
+'Align.sharp_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.context64' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PairSupport.lean
+'Align.transport_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.star_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.star_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Hidden.lean
+'Align.injective_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.hidden_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.hidden_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.hidden_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.hidden_no_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.latent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProductNoise.lean
+'Align.product_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.rotation_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.replacement_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ThreeViews.lean
+'Align.graph_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.separate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.separated_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.three_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Risk.lean
+'Align.mix_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.risk_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.exact_and_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sampling.lean
+'Align.noBreak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.noBreak_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.iid_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.iid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mass_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.sample_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.testing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.clean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.overlap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.clean_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.testing_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Decision.lean
+'Align.near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.half_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.exact_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Alignment.lean
+'Align.common_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.no_summary_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.source64' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled from source in this pass: Alignment, Cause.
+Already checked from the same sources: Rigid, Whitening, Worlds, Cuts, Sharing, Change, Frames, Margins, Triple, Latin, Conference, Path, Observable, Energy, Coordinate, Mixture, Four, Planar, Separation, Original, Bottleneck, ContextRisk, OriginalBound, Doubled, ContextSharp, PairSupport, Hidden, ProductNoise, ThreeViews, Risk, Sampling, Decision.
+PASS: 149 new theorems/lemmas in 26 modules, 79 supporting theorems/lemmas in 8 modules.
