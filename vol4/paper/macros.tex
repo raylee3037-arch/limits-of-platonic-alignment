@@ -1,0 +1,62 @@
+% Unified series macros + Volume IV notation
+\newcommand{\key}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\key{#1}\enspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\formal}[1]{\par\smallskip{\raggedright\noindent\footnotesize\sffamily\color{slate}Lean~4:\enspace\texttt{#1}\par}}
+\newcommand{\breakbar}{\par\vspace{.25em}\noindent{\color{rulegray}\rule{\linewidth}{.5pt}}\par\vspace{.25em}}
+
+% Standard mathematical symbols (consistent across Volumes I--VI)
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Frob}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\doop}{do}
+
+% Volume IV macros
+\newcommand{\Wcal}{\mathcal W}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Tcheb}{\mathsf T}
+
+% Series Context Callout Box (safe lrbox implementation)
+\newsavebox{\seriesboxcontent}
+\newenvironment{seriesbox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\seriesboxcontent}%
+  \begin{minipage}{\dimexpr\linewidth-18pt\relax}%
+  \small\setlength{\parskip}{3pt}%
+  {\sffamily\footnotesize\bfseries\color{teal}#1}\par\vspace{3pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{wash}{\usebox{\seriesboxcontent}}%
+  \par\medskip
+}

@@ -1,0 +1,37 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\noindent\sffamily\footnotesize\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\enspace\textperiodcentered\enspace VOLUME IV\hfill\textcolor{slate}{Guicong Li\enspace\textperiodcentered\enspace December 2026}}
+\par\vspace{6pt}
+
+{\noindent\fontsize{22.5}{26.5}\selectfont\bfseries\color{ink}Passive Identifiability, Active Observation, and Minimal Physical Intervention\par}
+\vspace{5pt}
+{\noindent\large\color{slate}Separating World Feasibility from Finite-Sample Certification, Stateful Control, Imperfect Reset, and Active Replay\par}
+\vspace{7pt}
+{\noindent\color{teal}\rule{\linewidth}{1.0pt}}
+\vspace{6pt}
+
+\begin{abstract}\noindent
+Volume~III showed that even when physical modalities arise from a single underlying process, cross-environment orthogonal reuse fails unless an exact convex-hull and copositivity criterion holds, and that finite observations alone cannot certify reuse without physical priors. This volume addresses the resulting statistical and operational identification problem in two parts. \textbf{Part~I (Passive Identifiability)} separates whether a physical world \emph{admits} a reusable common readout from whether a fixed finite observation protocol \emph{certifies} its existence. For any finite-alphabet or dominated continuous protocol, the minimax classification error equals $(1-d)/2$, where $d$ is the $\ell^1$/$L^1$ distance from the origin to the convex hull of signed record laws. For i.i.d.\ resets on a finite alphabet, a uniform one-shot gap between opposite labels is necessary and sufficient. For dominated continuous records the exact criterion is positive signed-hull separation in $L^1$ at some finite batch size; pairwise total variation alone can fail, as shown by an infinite smooth harmonic family with pairwise total variation at least $1/\pi$, while $M$-bin periodic phase grids exhibit exact divisibility blind spots ($M\mid 2j$ unshifted; $M\mid j$ staggered). For stateful switches, we characterize device parameter orbits via metric magnitude, establish a quantifier-swap equivalence under unknown memory coupling, compute sharp interval envelopes ($[0.056769,0.298698]$), derive explicit three-site copositivity cutoffs for missing edges, and audit temporal-link recovery on 20 perturbation-gait environments. \textbf{Part~II (Active Observation and Minimal Physical Intervention)} characterizes when feedback control, source revisiting, downstream gating, and imperfect memory refresh resolve passive ambiguity. We prove backward-reachability criteria for stateful zero-error control, finite-budget minimax duality $R_B=(1-d_B)/2$, continuous-source revisit identifiability ($\mathcal{L}_-\cap\mathcal{L}_+=\varnothing$, sharp blind-spot bound $b<2\gamma$), and exact three-regime sample complexity across collision, matched-pair, and 1-bit parity interfaces. Crucially, destructive $\operatorname{do}(V=v)$ interventions erase the natural correlation required by deployment, whereas non-invasive downstream veto gating separates opposite worlds ($102$ trials at $5\%$ risk). Under imperfect memory refresh with shared decay, minimal pulse depth is governed by the Chebyshev criterion $d\mathsf{T}_K(2/a-1)>P+N$, exhibiting a stark depth-versus-work inversion (a necessary lower bound of $>2.14\times 10^8$ pairs at depth $\le 2$ on the constructed model vs.\ a sufficient upper bound of $31{,}578$ pairs at fixed depth~$4$). Finally, we separate lookahead active inference from myopic heuristics on an 8-port one-shot shutter ($0\%$ vs.\ $43.75\%$/$25\%$ risk), connect terminal delivery cost to a scalar Simultaneous Adelic Comparison (SAC) refinement duality $R_B=\frac{1}{2}\sup_\nu\min_\pi\underline{L}_\pi(\nu)$, and certify post-hoc active gait-archive replay in 37 groups ($179$ net payload bits, integer upper bound $14{,}550<14{,}553$). Selected algebraic, decision-theoretic, control, and refinement results are verified in Lean~4.34.0 across 25 new modules (149 new theorem and lemma declarations; 0~\texttt{sorry}, 0~custom axioms); Section~\ref{sec:audit} itemizes the exact boundary among Lean proofs, analytic proofs, rational certificates, and empirical replay observations.
+\end{abstract}
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume~IV} of \emph{Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics}. Volume~I~\cite{li2026lpa1} exposes multi-site sharing blindness under identical cut spectra; Volume~II~\cite{li2026lpa2} gives exact and approximate orthogonal alignment theorems for partial views; Volume~III~\cite{li2026lpa3} audits raw physical modalities and derives cross-environment reuse criteria. \textbf{Volume~IV (this work)} determines when passive records or minimal active physical interventions can certify whether reusable alignment exists. Volumes~V--VI~\cite{li2026lpa5,li2026lpa6} then move from static sensor readouts to dynamic partial-observation JEPA training, learned-predictor stability cliffs, SIGReg dynamics, and gradient reachability barriers.
+\end{seriesbox}
+
+\input{sections/01_intro}
+\input{sections/02_passive_decision}
+\input{sections/03_device_orbits}
+\input{sections/04_missing_edge_gait}
+\input{sections/05_active_control}
+\input{sections/06_gating_matching}
+\input{sections/07_imperfect_reset}
+\input{sections/08_active_inference_gait}
+\input{sections/09_audit_bridges}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
