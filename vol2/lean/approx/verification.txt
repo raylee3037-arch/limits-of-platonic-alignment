@@ -1,0 +1,368 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+mathlib 5ed2965256430c3649e86755f9576b54eca72435
+Included Lean sources checked in dependency order.
+Lean -j2 -DwarningAsError=true. All named theorems and lemmas audited.
+Allowed core axioms: Classical.choice, Quot.sound, propext
+
+Prior/Rigid.lean
+'Align.match_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.rotation_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.simultaneous_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Whitening.lean
+'Align.dim_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.inner_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.inner_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.lift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.push_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.white_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Worlds.lean
+'Align.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.faithful_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.label_eq' depends on axioms: [propext, Quot.sound]
+'Align.common_label' depends on axioms: [propext, Quot.sound]
+'Align.through_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Align.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Singular.lean
+'Approx.out_of_cast' depends on axioms: [propext]
+'Approx.singular_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KyFan.lean
+'Approx.fill_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.budget_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.ky_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.ky_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+View.lean
+'Approx.read_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.white_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.local_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.local_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.dim_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.col_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.err_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.project_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.project_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.white_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Anchor.lean
+'Approx.rows_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.support_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.projected_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.score_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwoViews.lean
+'Approx.cross_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.err_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.cross_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.exact_pair_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Star.lean
+'Approx.target_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.target_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.star_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.zero_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.star_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.star_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Conditional.lean
+'Approx.avg_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.avg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.view_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.projection_is_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.projected_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.conditional_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.cross_is_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Power.lean
+'Approx.energy_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.eig_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.power_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.full_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.power_le_ky' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Together.lean
+'Approx.bundle_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.necessary_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.sufficient_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.together_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralWindow.lean
+'Approx.on_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.synth_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.synth_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.projected_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.captured_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.anchor_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.stack_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.frame_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.world_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.spectral_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.spectral_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pooled.lean
+'Approx.local_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.bundle_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pooled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.bundle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pooled_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.bundle_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pooled_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LimitTest.lean
+'Approx.inf_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.star_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.scatter_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.vanishing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Coverage.lean
+'Approx.coverage_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.square_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.image_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coverage_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.overlap_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.visible_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Band.lean
+'Approx.band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.trace_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.selected_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Critical.lean
+'Approx.critical_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.critical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.diagonal_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.uniform_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Directional.lean
+'Approx.synth_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.dir_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.directional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.both_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fixed.lean
+'Approx.synth_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.covariance_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.covariance_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TaskSpectrum.lean
+'Approx.restricted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.restricted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.covariance_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.covariance_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.covariance_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.procrustes_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.task_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.task_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PositivePairs.lean
+'Approx.positive_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.positive_cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.ideal_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.positive_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.positive_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.optimum_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LocalOptima.lean
+'Approx.pushed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pushed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.population_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.positive_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fixed_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.Compressed.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.Compressed.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.Compressed.optimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.Compressed.target_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.optima_star_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Readouts.lean
+'Approx.synth_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.target_dir_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.polar_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.worst_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.target_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.star_both_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Moments.lean
+'Approx.prodAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.dot_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.energy_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.energy_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.energy_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.dot_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.row_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.col_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fromRow_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.fromCol_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.row_col_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.row_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.col_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Split.lean
+'Approx.reassociate_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.left_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.right_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.one_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.left_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.both_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.left_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.right_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinWorlds.lean
+'Approx.third_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.third_cycle_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.next_cycle' depends on axioms: [propext]
+'Approx.triangle_cyclic' depends on axioms: [propext, Quot.sound]
+'Approx.coherent_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.cyclic_inj' depends on axioms: [Quot.sound]
+
+Tables.lean
+'Approx.same_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.all_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.unit_comp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.relabel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.link_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SimultaneousGap.lean
+'Approx.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.cyclic_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.coherent_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triangle_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.simultaneous_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prior/Cuts.lean
+'Blind.same_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.reverse_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.gram_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cuts_of_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.weight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.heavy_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.wire_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.cw_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.symm_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.equal_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blind.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Incidence.lean
+'Approx.tensor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.indicator_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.balanced_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.same_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.tensor_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.swap_inj' does not depend on any axioms
+'Approx.twin_grams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.twin_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PairStats.lean
+'Approx.table_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.unit_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.cyclic_pair_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.same_pair_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.same_edge_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.same_separate_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CenterGap.lean
+'Approx.aggregate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.unit_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.normalize_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.center_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.center_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Uniform.lean
+'Approx.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.uniform_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.weight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.unit_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.line_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.scalar_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.scalar_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.err_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.err_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_sum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.triple_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.scalar_together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.center_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.scalar_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Grid.lean
+'Approx.grid_injective' depends on axioms: [propext, Quot.sound]
+'Approx.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSharp.lean
+'Approx.grid_cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.trit_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.char_three' depends on axioms: [propext, Quot.sound]
+'Approx.columns_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.columns_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LawGap.lean
+'Approx.threshold_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.pair_threshold_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.sharp_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.small_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.no_exact_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.arbitrarily_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Criterion.lean
+'Approx.pair_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.spectral_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approx.grid_729' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiled from source in this pass: Criterion, Readouts.
+Already checked from the same sources: Rigid, Whitening, Worlds, Singular, KyFan, View, Anchor, TwoViews, Star, Conditional, Power, Together, SpectralWindow, Pooled, LimitTest, Coverage, Band, Critical, Directional, Fixed, TaskSpectrum, PositivePairs, LocalOptima, Moments, Split, TwinWorlds, Tables, SimultaneousGap, Cuts, Incidence, PairStats, CenterGap, Uniform, Grid, GridSharp, LawGap.
+PASS: 250 new theorems/lemmas in 34 modules, 33 supporting theorems/lemmas in 4 modules.
