@@ -5,8 +5,8 @@
 **Part I: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics (Vols. I–VI)**  
 **Part II: Active Observation, Private Suspension, and Conditional Reactivation (Vols. VII–X)**
 
-**[Start with the reading guide](READING_GUIDE.md#start-with-a-grey-rat)** · [JEPA researchers](READING_GUIDE.md#jepa-researchers) · [ML engineers](READING_GUIDE.md#ml-engineers) · [Guide for LLMs](LLM_READING_GUIDE.md#english-start)  
-**[中文阅读指南](READING_GUIDE.md#先看一只灰老鼠)** · [JEPA 研究者](READING_GUIDE.md#jepa-研究者) · [机器学习工程师](READING_GUIDE.md#机器学习工程师) · [给 LLM 的独立指南](LLM_READING_GUIDE.md#中文开局)
+**[3-minute zero-math guide (ELI5)](NO_BRAIN_NEEDED_GUIDE.md#the-my-brain-is-fried-guide)** · [Technical workbook](READING_GUIDE.md#start-with-a-grey-rat) · [JEPA researchers](READING_GUIDE.md#jepa-researchers) · [ML engineers](READING_GUIDE.md#ml-engineers) · [Guide for LLMs](LLM_READING_GUIDE.md#english-start)  
+**[我有严重的智力障碍版指南（3分钟人话）](NO_BRAIN_NEEDED_GUIDE.md#我有严重的智力障碍直接给我讲人话)** · [硬核阅读指南](READING_GUIDE.md#先看一只灰老鼠) · [JEPA 研究者](READING_GUIDE.md#jepa-研究者) · [机器学习工程师](READING_GUIDE.md#机器学习工程师) · [给 LLM 的独立指南](LLM_READING_GUIDE.md#中文开局)
 
 **Author:** Guicong Li (李桂聪)  
 **Series Scale:** Ten progressive, self-contained monographs (**377 pages**, zero LaTeX layout warnings) accompanied by **344 new Lean 4.34.0 modules and 2,336 new verified theorem/lemma declarations** (460 `.lean` files total including 116 reused dependency-closure copies; `0 sorry`, `0` custom axioms; Mathlib `5ed29652`), plus bundled offline verification harnesses and interactive controller demos.
@@ -83,7 +83,7 @@ The standalone core Lean modules across Volumes I–X compile without assuming e
 
 ## 中文总览：《柏拉图对齐的边界》十卷专著系列（上半场 + 中场杂谈 + 下半场）
 
-第一次读这套论文，可以先从[灰老鼠的两道题](READING_GUIDE.md#先看一只灰老鼠)开始，再选推导或实验路线。要让模型协助续推，可复制[短说明](LLM_READING_GUIDE.md#可复制的短说明)并附上相应章节。
+第一次读这套论文，想不看公式 3 分钟听懂人话，直接点[我有严重的智力障碍版指南](NO_BRAIN_NEEDED_GUIDE.md#我有严重的智力障碍直接给我讲人话)；想动手推公式或跑实验，从[灰老鼠的两道题](READING_GUIDE.md#先看一只灰老鼠)开始；要让模型协助续推，复制[短说明](LLM_READING_GUIDE.md#可复制的短说明)并附上相应章节。
 
 **作者：** 李桂聪（Guicong Li）  
 **全系列规模：** 十卷独立成文、层层递进的英文数学专论（共 **377 页**，零版面编译警告），包含 **344 个新增 Lean 4.34.0 模块、2,336 条新增形式化定理与引理**（另随附 116 个复用依赖副本，合计 460 个 `.lean` 文件；0 `sorry`、0 新增公理）。各卷严格区分 Lean 形式化陈述、纸笔解析推导、计算证书与实测结果。
@@ -111,13 +111,14 @@ The standalone core Lean modules across Volumes I–X compile without assuming e
 
 ```text
 .
-├── README.md        # Master 10-volume overview & reader roadmap (this file)
-├── READING_GUIDE.md # Two paths with derivations and runnable examples (中文 / English)
-├── LLM_READING_GUIDE.md  # Context brief, source lookup and counterexamples (中文 / English)
-├── INTERLUDE.md     # 中场杂谈 / Interlude: Chekhov's Gun & Turning Right
-├── REPRODUCE.md     # Offline verification, Lean 4.34.0 compilation, and PDF build guide
-├── LICENSE          # MIT + NO CLAUDE License (MITNC-1.0 / LicenseRef-MITNC-1.0)
-├── .gitignore       # Ignores build/cache artifacts
+├── README.md                # Master 10-volume overview & reader roadmap (this file)
+├── NO_BRAIN_NEEDED_GUIDE.md # 3-minute zero-math plain-language guide (中文玩梗版 / English ELI5)
+├── READING_GUIDE.md         # Two technical paths with derivations & runnable examples (中文 / English)
+├── LLM_READING_GUIDE.md     # Context brief, source lookup and counterexamples (中文 / English)
+├── INTERLUDE.md             # 中场杂谈 / Interlude: Chekhov's Gun & Turning Right
+├── REPRODUCE.md             # Offline verification, Lean 4.34.0 compilation, and PDF build guide
+├── LICENSE                  # MIT + NO CLAUDE License (MITNC-1.0 / LicenseRef-MITNC-1.0)
+├── .gitignore               # Ignores build/cache artifacts
 ├── vol1/            # Vol. I:    Multi-site cut-blindness & tensor subrank (13 pp.)
 ├── vol2/            # Vol. II:   Static exact & approximate orthogonal alignment (18 pp.)
 ├── vol3/            # Vol. III:  Physical modalities & cross-environment reuse (17 pp.)
