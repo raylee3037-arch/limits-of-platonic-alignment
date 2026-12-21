@@ -1,0 +1,57 @@
+\input{preamble}
+\input{macros}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\noindent\sffamily\footnotesize\bfseries\color{teal}LIMITS OF PLATONIC ALIGNMENT\enspace\textperiodcentered\enspace VOLUME VI\hfill\textcolor{slate}{Guicong Li\enspace\textperiodcentered\enspace December 2026}}
+\par\vspace{6pt}
+
+{\noindent\fontsize{22.5}{26.5}\selectfont\bfseries\color{ink}Near-Optimal JEPA Training, SIGReg\\Instability, and Reachability Barriers\par}
+\vspace{5pt}
+{\noindent\large\color{slate}Value-Response Criteria, Divergent Gradient Trajectories, Single-Frame Loss Barriers, AdamW Reachability, and Series Epilogue\par}
+\vspace{7pt}
+{\noindent\color{teal}\rule{\linewidth}{1.0pt}}
+\vspace{6pt}
+
+\begin{abstract}\noindent
+Volume~V showed that population-optimal JEPAs can align uniquely up to a fixed orthogonal rotation yet jump discontinuously at arbitrarily small positive training slack. This concluding volume characterizes near-optimal alignment stability \emph{without} assuming a Lipschitz bound on the predictor, audits real neural and SIGReg training runs, proves topological loss barriers under partial frame copying, and closes the six-volume series with a sufficient condition excluding reachability under the stated AdamW update. Perturbing each training loss by a small signed measurement of the normalized representation Gram matrix, stability across arbitrary architectures is equivalent to common two-sided derivatives of these optimal values together with a positive remaining scale; a single random quadratic probe detects nonuniqueness almost surely. We eliminate trainable last layers, prove sharp two-run error diameters at any tolerance, and construct an open set of discrete gradient-descent trajectories for a ReLU head whose training excess vanishes while fixed-sign alignment error converges to its maximum~$2$. Under finite-frequency SIGReg, representations stay bounded yet admit state-dependent reflections. The grouped eight-state limits (Theorem~\ref{th:grouped}) are indexed by two unit vectors. In the independent two-frame Gaussian model (Theorem~\ref{th:history}), the limiting linear encoders admit reflections on arbitrary subspaces. In the sampled two-frame arm with no copying ($p=0$), all $32$ fits met the scale-normalized excess bound $H=(L-L_\star)/q\le 10^{-3}$ (whereas dividing by $L_\star$ rather than $q$ multiplies excess by $\approx 10.43$, under which $0/32$ pass). Of their $496$ unordered pairs, $366$ had fixed-map MSE $D_{12}\ge 0.5$, including $12$ of $16$ disjoint pairs (while state-conditioned maps cut all errors below $0.01345$). On quantized human-walking data, a narrow certified spectral gap sends the worst principal angle to $89.79^\circ$ at normalized excess $\eta/S_m=10^{-3}$ before dropping below $0.70^\circ$ with longer training. Integrating our single-frame copying addendum, we separate exact uniqueness, near-optimal stability, and training reachability. The exact encoder orbit is already unique at zero copying probability ($p=0$), but near-minimizers can stay far from it. For the three-dimensional linear-head task with $1\%$ copying ($p=0.01$), normalized excess $H_{0.01}\le 0.001$ implies single-model orbit error $D\le 4H_{0.01}\le 0.004$ (and pairwise error $D_{12}\le 0.016$ when both fits qualify). With $1\%$ copying, none of the $32$ fits met the same normalized tolerance $H_{0.01}=(L_{0.01}-L_\star)/q\le 10^{-3}$. Every continuous linear-head model path from any of these $32$ endpoints to that sublevel must exceed $0.02$ in normalized excess somewhere (with discrete jump $>1/55$ between distinct spectral-index basins inside $H_p\le 0.02$, and fixed-encoder head-replacement lower bound $H_{0.01}>0.0035885$ over all measurable predictors). Under the stated real-arithmetic AdamW assumptions (zero weight decay, zero initial moments, bias correction), a remaining learning-rate sum of at most $0.05052$ excludes reaching the target from those endpoints ($d_A(A_{t+n},\calP)\ge d_A(A_t,\calP)-21.9\sum_{i=0}^{n-1}\alpha_{t+i}$), leaving training-state reachability as the series' closing open problem. Selected results are verified in Lean~4.34.0 across 33 new modules (253 new theorem and lemma declarations; 0~\texttt{sorry}, 0~custom axioms), bringing the six-volume series to 154 new modules and 1,120 new declarations with explicit boundaries between Lean proofs, analytic arguments, computational certificates, and empirical runs.
+\end{abstract}
+
+\begin{seriesbox}{Series Context --- Limits of Platonic Alignment (Volumes I--VI)}
+This monograph is \textbf{Volume~VI (Final Volume \& Epilogue)} of \emph{Limits of Platonic Alignment: Multi-Site Blindness, Physical Identifiability, and JEPA Training Dynamics}. Volumes~I--V~\cite{li2026lpa1,li2026lpa2,li2026lpa3,li2026lpa4,li2026lpa5} progressed from multi-site cut-spectrum blindness, static partial-view orthogonal alignment, physical-sensor cross-environment reuse, and passive/active identifiability to population-level dynamic JEPA optima and the learned-predictor cliff. \textbf{Volume~VI (this work)} closes the arc by auditing actual near-optimal training, SIGReg geometry, single-frame topological barriers, and a sufficient condition excluding reachability under the stated zero-decay AdamW update, concluding with the series' closing open problem on training-state reachability (with the cumulative six-volume Lean verification ledger recorded in Appendix~\ref{sec:lean-vi-table}).
+\end{seriesbox}
+
+\breakbar
+{\small\sffamily\color{slate}
+\noindent\hyperref[sec:question]{1\quad Question}\enspace\textperiodcentered\enspace
+\hyperref[sec:derivative]{2\quad Value test}\enspace\textperiodcentered\enspace
+\hyperref[sec:architecture]{3\quad Prediction heads}\enspace\textperiodcentered\enspace
+\hyperref[sec:four]{4\quad Training escape}\enspace\textperiodcentered\enspace
+\hyperref[sec:soft]{5\quad SIGReg}\par
+\noindent\hyperref[sec:deploy]{6\quad Deployment}\enspace\textperiodcentered\enspace
+\hyperref[sec:actual]{7\quad Optimization}\enspace\textperiodcentered\enspace
+\hyperref[sec:gait]{8\quad Walking data}\enspace\textperiodcentered\enspace
+\hyperref[sec:scope]{9\quad Scope}\enspace\textperiodcentered\enspace
+\hyperref[sec:masking]{10\quad Single-frame barrier}\par
+\noindent\hyperref[sec:appendix]{Appendices A--D \& Lean Ledger}\enspace\textperiodcentered\enspace
+\hyperref[sec:closing]{Epilogue, Remaining Rate \& Open Problem}\par}
+\breakbar\vspace{4pt}
+
+\input{sections/question}
+\input{sections/response}
+\input{sections/architecture}
+\input{sections/four}
+\input{sections/regularizer}
+\input{sections/deployment}
+\input{sections/optimization}
+\input{sections/measurements}
+\input{sections/scope}
+\input{sections/masking_addendum}
+\input{sections/technical}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\input{sections/closing}
+\end{document}

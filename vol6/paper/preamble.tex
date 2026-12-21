@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=23pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{inconsolata}
+\usepackage{microtype,booktabs,array,graphicx,xcolor,fancyhdr,titlesec,enumitem,needspace,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=quad,hypcap=false,skip=6pt]{caption}
+
+% Unified Six-Volume Series Palette ("Limits of Platonic Alignment")
+\definecolor{ink}{HTML}{173146}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{rust}{HTML}{9B432C}
+\definecolor{slate}{HTML}{465D70}
+\definecolor{rulegray}{HTML}{BDCBD0}
+\definecolor{wash}{HTML}{EAF4F3}
+
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{
+  pdftitle={Limits of Platonic Alignment VI: Near-Optimal JEPA Training, SIGReg Instability, and Reachability Barriers},
+  pdfsubject={Limits of Platonic Alignment, Volume VI -- Near-optimal JEPA training, SIGReg instability, single-frame barriers, AdamW reachability, and series epilogue},
+  pdfauthor={Guicong Li}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}Limits of Platonic Alignment\enspace\textperiodcentered\enspace Vol.\,VI\quad\textcolor{slate}{Near-Optimal JEPAs \& Epilogue}}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Value test, SIGReg \& reachability}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Guicong Li\quad\textperiodcentered\quad Selected results verified in Lean 4.34.0}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\color{ink}\Large\bfseries}{\color{teal}\thesection}{.55em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\thesubsection}{.62em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\newtheoremstyle{compactthm}{9pt}{6pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\newtheoremstyle{compactremark}{8pt}{6pt}{}{}{\color{rust}\bfseries}{.}{.5em}{}
+\theoremstyle{compactthm}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{compactremark}
+\newtheorem{example}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt plus .5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.09}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.22}
+\renewcommand{\proofname}{Proof}
+\urlstyle{same}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\graphicspath{{figures/}}
