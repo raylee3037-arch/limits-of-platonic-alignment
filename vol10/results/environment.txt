@@ -1,4 +1,0 @@
-Python 3.13.5
-NumPy 2.4.3
-SciPy 1.17.1
-Single-threaded BLAS. No random seeds, network, or data downloads.
